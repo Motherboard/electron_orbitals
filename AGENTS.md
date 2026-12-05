@@ -128,7 +128,7 @@ Short in-prose references like `[T5](tut:08#T5)` are fine in running text. Do no
 ### Units
 
 - Equations are in **Hartree atomic units** unless marked otherwise (*ħ* = *m*<sub>e</sub> = *e* = 4πε₀ = 1).
-- **Every displayed physical equation** (a line starting with `> ` that contains `=`, `≈` or `∝` and physical quantities) ends with `&nbsp;&nbsp; (SI)` or `&nbsp;&nbsp; (a.u.)`.
+- **Every displayed physical equation** (a line starting with `> ` that contains `=`, `≈`, `∝`, `~`, `≳`, `≲`, `≤` or `≥` and physical quantities) ends with `&nbsp;&nbsp; (SI)` or `&nbsp;&nbsp; (a.u.)`.
 - Pure math identities (Euler's formula, trig identities, a chain rule) need no tag. Never invent tags such as "(identity)", "(geometry)" or "(the app keeps the first two terms)"; put that information in the prose.
 
 ### Bold and italics
@@ -157,7 +157,7 @@ State these wherever they matter, and keep them consistent across chapters:
 ### HTML comments and lint suppressions
 
 - The renderer strips `<!-- … -->` comments.
-- `<!-- lint-ignore: level-ref -->` is acceptable only on prose that explains the level labels themselves (the "First read" and "How to read the boxes" notes, the Chapter 7 roadmap, glossary rows that say "level 1/2").
+- `<!-- lint-ignore: level-ref -->` is acceptable only on prose that explains the capitalized `Level N` box labels themselves (the "First read" and "How to read the boxes" notes, and the Chapter 7 roadmap; lowercase physics phrases like "level 1/2" do not trigger it unless paired with a box noun like "level 2 box").
 - Any other suppression needs a written reason next to it. `nest-parent` should never be suppressed. The linter ignores a bare `<!-- lint-ignore: nest-parent -->` and reports it; it only honours `<!-- lint-ignore: nest-parent — reason -->`.
 
 ### Demos and figures

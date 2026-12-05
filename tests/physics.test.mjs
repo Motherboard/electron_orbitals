@@ -1329,9 +1329,21 @@ test('single-photon Fock cap, Zeeman partial WW rate, s-wave cusp, and markdown 
       assert.equal(opens, closes, `Unbalanced <${tag}> in ${ch.file}`);
     }
     assertInlineTagNesting(rendered, ch.file);
+    for (const tm of rendered.matchAll(/<table[\s\S]*?<\/table>/g)) {
+      const hdr = tm[0].match(/<thead>[\s\S]*?<\/thead>/);
+      const hdrCols = hdr ? (hdr[0].match(/<th\b/g) || []).length : 0;
+      for (const rm of tm[0].matchAll(/<tbody>[\s\S]*?<\/tbody>/g)) {
+        for (const tr of rm[0].matchAll(/<tr\b[\s\S]*?<\/tr>/g)) {
+          assert.equal((tr[0].match(/<td\b/g) || []).length, hdrCols, `Table column mismatch in ${ch.file}: ${tr[0].slice(0, 120)}`);
+        }
+      }
+    }
   }
   assert.ok(renderTutMarkdown('  - orphan indented bullet\n\n  - spaced bullet\n', []).includes('<ul>'));
   assert.equal(parseTutInline('z\\* and *em*'), 'z* and <em>em</em>');
+  const tblPipe = renderTutMarkdown('| Col 1 | Col 2 |\n| :--- | :--- |\n| ok | precessing `|2p, m_x = +1⟩` |\n', []);
+  assert.equal((tblPipe.match(/<td\b/g) || []).length, 2, 'Pipe inside backticks must not split a table cell');
+  assert.ok(tblPipe.includes('<code>|2p, m_x = +1⟩</code>'));
 });
 
 test('ionization-safe wave calibration: Coulomb photoionization rates, safe Tref, 1π, and l = 6 grid channels', () => {

@@ -181,7 +181,7 @@ A full turn returns to the same point, so Φ must be single-valued, which forces
 
 > *e*<sup>*im*(φ+2π)</sup> = *e*<sup>*im*φ</sup> &nbsp;⇒&nbsp; *e*<sup>*i*2π*m*</sup> = 1 &nbsp;⇒&nbsp; *m* = 0, ±1, ±2, …
 
-For 1s, the reduced radial wave *u*(*r*) = *r R*<sub>10</sub>(*r*) = *r e*<sup>−*r*</sup> satisfies the *l* = 0 radial equation with a single constant on the right, the ground-state energy:
+For 1s, the reduced radial wave *u*(*r*) = *r R*<sub>10</sub>(*r*) = 2*r e*<sup>−*r*</sup> satisfies the *l* = 0 radial equation with a single constant on the right, the ground-state energy:
 
 > −½ *u*″ − *u*/*r* = −½ *u* &nbsp;⇒&nbsp; *E*₁ = −½ Ha ≈ −13.61 eV &nbsp;&nbsp; (a.u.)
 

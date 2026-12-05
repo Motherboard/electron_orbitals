@@ -75,8 +75,8 @@ STEP_RE = re.compile(r"\bStep\s+\d+\b", re.IGNORECASE)
 # (an energy level, "population of level 2"). Lower case is still caught when it
 # names a box ("the level 2 box", "level 3 derivation").
 LEVEL_REF_RE = re.compile(
-    r"\bLevel\s*[123]\b"
-    r"|(?i:\blevel[\s-]*[123]\s+(?:box(?:es)?|pictures?|key\s+ideas?|derivations?)\b)"
+    r"\bLevel[\s-]*[123]\b"
+    r"|(?i:\blevel[\s-]*[123]\s+(?:box(?:es)?|pictures?|key\s+ideas?|(?:full\s+)?derivations?)\b)"
 )
 REL_BOX_REF_RE = re.compile(
     r"\b(?:derived below|in the box below|computed in the box|proofs?\s+in\s+the\s+[^.\n]{0,30}box"
@@ -91,7 +91,7 @@ YOUNEED_RE = re.compile(
     r"^\s*(?:[-*]\s+)?(?:\*\*You need:?\*\*:?|You need:)",
     re.IGNORECASE,
 )
-CHECK_RE = re.compile(r"✓|\*\*Check\b[^*\n]*\*\*|^\s*Check:", re.MULTILINE)
+CHECK_RE = re.compile(r"✓|\*\*Check\b(?:(?!\*\*).)*\*\*|^\s*Check:", re.MULTILINE)
 # Start of the closing Check paragraph: "**Check:**", "**Check —**", "**Check (n = 1):**", "Check:"
 CHECK_START_RE = re.compile(r"^\s*(?:\*\*Check\b|Check:)")
 FULL_ALGEBRA_LINK_RE = re.compile(
@@ -750,7 +750,7 @@ class Linter:
                     pending_ignore.clear()
                 if all_stack and not all_stack[-1].awaiting_summary:
                     all_stack[-1].total_own_lines += 1
-                    if not raw.strip():
+                    if not trim:
                         all_stack[-1].blank_lines.append(line_no)
                 continue
 
@@ -1208,7 +1208,7 @@ class Linter:
                 # "Full algebra: [A](tut:NN#a) and [B](tut:NN#b)."
                 pointed: Set[str] = set()
                 for pm in FULL_ALGEBRA_LINK_RE.finditer(own_nocode):
-                    rest = own_nocode[pm.start() :].split("\n", 1)[0]
+                    rest = re.split(r"\n\s*\n", own_nocode[pm.start() :], maxsplit=1)[0]
                     for lm in TUT_LINK_RE.finditer(rest):
                         if lm.group(3) and (cur_ch is None or lm.group(2) == cur_ch):
                             pointed.add(lm.group(3))
@@ -1414,7 +1414,7 @@ class Linter:
             prev_ln, cur_ln = body[i - 1][0], body[i][0]
             if any(prev_ln < x < cur_ln for x in boundaries):
                 break
-            if block_kind(body[i - 1][1].strip()) not in ("para", "item"):
+            if block_kind(body[i - 1][1].strip()) != "para":
                 break
             i -= 1
         start_ln, start_text, start_ign, _ = body[i]
@@ -1454,6 +1454,7 @@ class Linter:
 
         def _norm_title(t: str) -> str:
             t = re.sub(r"<[^>]+>", "", t)
+            t = unicodedata.normalize("NFKC", t)
             t = re.sub(r"[*\\_^`]", "", t)
             return re.sub(r"\s+", " ", t).strip().lower()
 

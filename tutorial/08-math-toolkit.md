@@ -682,7 +682,7 @@ where the last step uses the cos and sin identities of [T1](tut:08#T1). For a pu
 
 > Θ(*t*) = ∫₀<sup>*t*</sup> Ω(*t*′) *dt*′
 
-The same strategy handles the three-level ladder. Its matrix *M* = [[0, 1, 0], [1, 0, 1], [0, 1, 0]] has eigenvalues λ = 0, ±√2 (the 3×3 determinant of the main text). Splitting \|+1⟩ into those three eigenvectors and letting each spin at its own rate shows that the full ladder transfer needs Θ = √2 π rather than π. Finally, a nonzero detuning Δ adds ∓Δ/2 to the two diagonal entries of *H*; its eigenvalues become ±½√(Ω² + Δ²), so the populations oscillate faster, at √(Ω² + Δ²), but never transfer completely.
+The same strategy handles the three-level ladder. Its matrix *M* = [[0, 1, 0], [1, 0, 1], [0, 1, 0]] has eigenvalues λ = 0, ±√2 (the 3×3 determinant of the main text). Splitting \|+1⟩ into those three eigenvectors and letting each spin at its own rate shows that the full ladder transfer needs Θ = √2 π rather than π. Finally, a nonzero detuning Δ adds ±Δ/2 to the two diagonal entries of *H*; its eigenvalues become ±½√(Ω² + Δ²), so the populations oscillate faster, at √(Ω² + Δ²), but never transfer completely.
 
 Full algebra: [Oscillator check, three-level ladder, and detuning](tut:08#box-t4-ladder).
 
@@ -1015,7 +1015,7 @@ Full algebra: [Integration by parts, 2s–2p₀ dipole integral, and parity of t
 <details>
 <summary>Level 3 · Full derivation: integration by parts, 2s–2p₀ dipole integral, and parity of the Y<sub>l</sub> {#box-t6-gamma}</summary>
 
-**You need:** [T5 · Spherical & cylindrical coordinates](tut:08#T5) (the volume element *r*² sin θ *dr d*θ *d*φ) and single-variable integration by parts, ∫ *u dv* = *uv* − ∫ *v du*.
+**You need:** [T1 · Complex numbers & Euler's formula](tut:08#T1) (*e*<sup>*im*π</sup> = (−1)<sup>*m*</sup>), [T5 · Spherical & cylindrical coordinates](tut:08#T5) (the volume element *r*² sin θ *dr d*θ *d*φ, plus [Harmonic polynomials, the angular eigenvalue, and parity](tut:08#box-t5-angular) for the angle form of *Y*<sub>*l*</sub><sup>*m*</sup>), and single-variable integration by parts, ∫ *u dv* = *uv* − ∫ *v du*.
 
 **Step 1 — Integration by parts.** Set *dv* = *e*<sup>−*ar*</sup> *dr* so that *v* = −*e*<sup>−*ar*</sup>/*a*:
 - *n* = 0: *I*₀ = [−*e*<sup>−*ar*</sup>/*a*]₀<sup>∞</sup> = 0 − (−1/*a*) = 1/*a*.
@@ -1417,7 +1417,7 @@ Full algebra: [First-order shifts, degenerate levels, and the n = 2 Stark split]
 <details>
 <summary>Level 3 · Full derivation: first-order shifts, degenerate levels, and the n = 2 Stark split {#box-t7-perturb-proof}</summary>
 
-**You need:** the vocabulary of this section and the Hermitian property of [Orthonormal expansions, azimuthal orthogonality, and Hermitian operators](tut:08#box-t7-hermitian) (its Step 4 gives the φ integral ∫₀<sup>2π</sup> *e*<sup>*i*(*m* − *m*′)φ</sup> *d*φ = 2πδ<sub>*mm*′</sub>), [T4 · Coupled 2×2 ODEs & 3×3 eigenvalues](tut:08#T4) (eigenvalues and eigenvectors of a 2×2 matrix), and [T6 · Radial integrals & odd/even symmetry](tut:08#T6) (parity, ⟨2s\|*z*\|2p₀⟩ = −3 and ⟨*r*²⟩ for 1s).
+**You need:** the vocabulary of this section and the Hermitian property of [Orthonormal expansions, azimuthal orthogonality, and Hermitian operators](tut:08#box-t7-hermitian) (its Step 4 gives the φ integral ∫₀<sup>2π</sup> *e*<sup>*i*(*m* − *m*′)φ</sup> *d*φ = 2πδ<sub>*mm*′</sub>), [T4 · Coupled 2×2 ODEs & 3×3 eigenvalues](tut:08#T4) (eigenvalues and eigenvectors of a 2×2 matrix), and [T6 · Radial integrals & odd/even symmetry](tut:08#T6) (parity, ⟨2s\|*z*\|2p₀⟩ = −3, and the radial integral ∫₀<sup>∞</sup> *r*<sup>*n*</sup> *e*<sup>−*ar*</sup> *dr* = *n*!/*a*<sup>*n*+1</sup>).
 
 **Step 1 — Bookkeeping.** Put a counting parameter ε in front of the small term, *Ĥ* = *Ĥ*₀ + ε*V*, and expand ψ = ψ⁽⁰⁾ + εψ⁽¹⁾ + … and *E* = *E*⁽⁰⁾ + ε*E*⁽¹⁾ + …. Insert both into *Ĥ*ψ = *E*ψ. The terms without ε give *Ĥ*₀ψ⁽⁰⁾ = *E*⁽⁰⁾ψ⁽⁰⁾, true by assumption. The terms with one power of ε give *Ĥ*₀ψ⁽¹⁾ + *V*ψ⁽⁰⁾ = *E*⁽⁰⁾ψ⁽¹⁾ + *E*⁽¹⁾ψ⁽⁰⁾, that is
 
@@ -1570,7 +1570,7 @@ The envelope cos(Δω *t*/2) changes sign every 2π/Δω, and the loudness, whic
 
 In frequency language this is the combination (convolution) of the photon's and the atom's Lorentzians, each of half width Γ/2, whose widths add.
 
-**Check:** At δ = 0 Step 5 gives 1 and at δ = ±Γ it gives ½ (FWHM = 2Γ, twice the single-exponential width of Step 2); at δ = Γ/2 it gives 1/(1 + ¼) = 80%. Integrating the cascade equation numerically for Γ*T* = 50 reproduces 1, 0.80 and 0.50 at δ = 0, Γ/2 and Γ. The detuned Rabi peak of T4, Ω²/(Ω² + Δ²) = 1/(1 + Δ²/Ω²), equals ½ at Δ = ±Ω, so its FWHM is 2Ω. For the Gaussian of Step 4 with *a* = 1: Δ*t* = 2√(0.347) ≈ 1.177 and Δω = 2√(1.386) ≈ 2.355, whose product 2.772 is 4 ln 2. ✓
+**Check:** At δ = 0 Step 5 gives 1 and at δ = ±Γ it gives ½ (FWHM = 2Γ, twice the single-exponential width of Step 2); at δ = Γ/2 it gives 1/(1 + ¼) = 80%. Integrating the cascade equation numerically for Γ*T* = 50 reproduces 1, 0.80 and 0.50 at δ = 0, Γ/2 and Γ. The detuned Rabi peak of T4, Ω²/(Ω² + Δ²) = 1/(1 + Δ²/Ω²), equals ½ at Δ = ±Ω, so its FWHM is 2Ω. For the Gaussian of Step 4 with *a* = 1: Δ*t* = 2√(ln 2 / 2) ≈ 1.1774 and Δω = 2√(2 ln 2) ≈ 2.3548, whose product 2.7726 equals 4 ln 2 ≈ 2.773. ✓
 
 </details>
 

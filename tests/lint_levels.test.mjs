@@ -1073,3 +1073,113 @@ test('fourth-review rules: scaling relations as equations, l2-pointer per L3 chi
     assert.equal(parseDiagnostics(resLegacy.stdout).filter((d) => d.rule === 'l3-check').length, 0);
   });
 });
+
+test('fifth-review linter edge cases: bullet-before-Check, formatted Check without tick, comment split, Level-2/full derivation, NFKC box labels, wrapped Full algebra', () => {
+  const lines = [
+    '# 1. Edge Cases',
+    '',
+    'See Level-2 for more.',
+    'See the level 3 full derivation for more.',
+    'Safe physics prose about level 2 and level 1/2.',
+    'Links: [A<sub>21</sub> from Einstein](tut:01#box-a21) and [x<sup>2</sup> check](tut:01#box-x2).',
+    '',
+    '<details>',
+    '<summary>Level 1 · Picture: A₂₁ from Einstein {#box-a21}</summary>',
+    '',
+    'Words.',
+    '',
+    '<details>',
+    '<summary>Level 2 · Key idea: wrapped multi-child pointer</summary>',
+    '',
+    '> *a* = *b*',
+    '',
+    'Full algebra: [bullet before check](tut:01#box-bullet) and',
+    '[formatted check without tick](tut:01#box-notick).',
+    '',
+    '<details>',
+    '<summary>Level 3 · Full derivation: bullet before check {#box-bullet}</summary>',
+    '',
+    '**You need:** algebra.',
+    '',
+    '- Bullet item right before check without blank line.',
+    '**Check:** valid separate paragraph ✓.',
+    '',
+    '</details>',
+    '',
+    '<details>',
+    '<summary>Level 3 · Full derivation: formatted check without tick {#box-notick}</summary>',
+    '',
+    '**You need:** algebra.',
+    '',
+    '**Check (*n* = 1):** missing tick here.',
+    '',
+    '</details>',
+    '',
+    '</details>',
+    '',
+    '</details>',
+    '',
+    '<details>',
+    '<summary>Level 1 · Picture: x² check {#box-x2}</summary>',
+    '',
+    'Words.',
+    '',
+    '<details>',
+    '<summary>Level 2 · Key idea: comment-split check</summary>',
+    '',
+    '> *x* = *y*',
+    '',
+    'Full algebra: [trailing after comment](tut:01#box-comment).',
+    '',
+    '<details>',
+    '<summary>Level 3 · Full derivation: trailing after comment {#box-comment}</summary>',
+    '',
+    '**You need:** algebra.',
+    '',
+    '**Check:** works ✓.',
+    '<!-- standalone comment splits paragraph in renderer -->',
+    'Trailing line after check.',
+    '',
+    '</details>',
+    '',
+    '</details>',
+    '',
+    '</details>',
+    '',
+  ];
+  const ln = (s) => {
+    const i = lines.indexOf(s);
+    assert.ok(i >= 0, `fixture line not found: ${s}`);
+    return i + 1;
+  };
+
+  withTempChapter('01-fifth.md', lines.join('\n'), (filePath) => {
+    const res = runLinter([filePath]);
+    const diags = parseDiagnostics(res.stdout);
+    const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
+
+    // 1. Hyphenated Level-2 and "the level 3 full derivation" both fire; "level 2" & "level 1/2" pass
+    const lr = diags.filter((d) => d.rule === 'level-ref');
+    assert.deepEqual(
+      lr.map((d) => d.line),
+      [ln('See Level-2 for more.'), ln('See the level 3 full derivation for more.')],
+      `level-ref:\n${res.stdout}`
+    );
+
+    // 2. NFKC normalization: A<sub>21</sub> == A₂₁ and x<sup>2</sup> == x²
+    assert.deepEqual(at('box-link-label'), [], `box-link-label:\n${res.stdout}`);
+
+    // 3. Wrapped multi-line "Full algebra:" covers both #box-bullet and #box-notick
+    assert.deepEqual(at('l2-pointer'), [], `l2-pointer:\n${res.stdout}`);
+
+    // 4. l3-check: bullet-before-Check passes; formatted Check without ✓ reports "no ✓" on Check line; comment splits trailing line
+    const l3c = diags.filter((d) => d.rule === 'l3-check');
+    assert.deepEqual(
+      l3c.map((d) => d.line),
+      [ln('**Check (*n* = 1):** missing tick here.'), ln('Trailing line after check.')],
+      `l3-check:\n${res.stdout}`
+    );
+    assert.match(l3c[0].msg, /no ✓/);
+    assert.match(l3c[1].msg, /not one/);
+  });
+});

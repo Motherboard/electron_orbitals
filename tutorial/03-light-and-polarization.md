@@ -10,7 +10,7 @@ To understand how laser pulses and single photons drive chemical spectroscopy an
 > - **Polarization** is the direction in which the field oscillates: along a line (linear), or rotating in a circle (circular σ⁺/σ⁻). Circular light carries angular momentum and picks out which *m* the atom ends up in (Chapter 4).
 > - Brighter light means a larger field. The **population** of the target orbital (the probability of finding the electron there) moves at a rate set by the field **amplitude**, which grows only as the **square root** of intensity.
 
-> **First read:** §3.0 if electric fields are new to you, then the main text of §3.1 (why the field is uniform across the atom), §3.3 (circular light and why linear light is a sum of σ⁺ and σ⁻) and "Pulse Area, Intensity & the Power Slider" in §3.4. §3.2's complex-polarization algebra and the bandwidth details of §3.4 can wait.
+> **First read:** §3.0 if electric fields are new to you, then the main text of §3.1 (why the field is uniform across the atom), "Linear Polarization" in §3.2, §3.3 (circular light and why linear light is a sum of σ⁺ and σ⁻), and in §3.4 the opening time–bandwidth rule and "Pulse Area, Intensity & the Power Slider". §3.2's complex-polarization algebra and the bandwidth derivations in §3.4 can wait.
 
 ---
 
