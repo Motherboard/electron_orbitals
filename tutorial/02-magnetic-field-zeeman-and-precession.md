@@ -397,8 +397,8 @@ Full algebra: [Evaluating ⟨ρ_cyl²⟩ for 2p, ±1 and 2s](tut:02#box-ch2-rho2
 - **2p** (*n* = 2, *l* = 1): *R*<sub>21</sub>² = *r*²*e*<sup>−*r*</sup>/24, so ⟨*r*²⟩ = (1/24)∫₀<sup>∞</sup> *r*⁶*e*<sup>−*r*</sup>*dr* = 6!/24 = 720/24 = **30** *a*₀².
 - **2s** (*n* = 2, *l* = 0): *R*<sub>20</sub>² = ½(1 − *r*/2)²*e*<sup>−*r*</sup> = ½(1 − *r* + *r*²/4)*e*<sup>−*r*</sup>, so ⟨*r*²⟩ = ½(4! − 5! + 6!/4) = ½(24 − 120 + 180) = **42** *a*₀².
 
-**Step 3 — angular factor ⟨sin²θ⟩.** For *m* = ±1 and *l* = 0, \|*Y*\|² does not depend on φ, so the φ integral gives the same 2π in the numerator and in the normalization and cancels. Set *u* = cos θ, so sin²θ = 1 − *u*² and sin θ *d*θ becomes *du* over [−1, 1]:
-- For *m* = ±1 (\|*Y*\|² ∝ sin²θ): ⟨sin²θ⟩ = ∫<sub>−1</sub><sup>1</sup> (1 − *u*²)² *du* / ∫<sub>−1</sub><sup>1</sup> (1 − *u*²) *du* = (16/15)/(4/3) = **4/5**.
+**Step 3 — angular factor ⟨sin²θ⟩.** For any single orbital, \|*Y*<sub>*l*</sub><sup>*m*</sup>\|² does not depend on φ, so the φ integral gives the same 2π in the numerator and in the normalization and cancels. Set *u* = cos θ, so sin²θ = 1 − *u*² and sin θ *d*θ becomes *du* over [−1, 1]:
+- For a *p* orbital with *m* = ±1 (*l* = 1, \|*Y*<sub>1</sub><sup>±1</sup>\|² ∝ sin²θ): ⟨sin²θ⟩ = ∫<sub>−1</sub><sup>1</sup> (1 − *u*²)² *du* / ∫<sub>−1</sub><sup>1</sup> (1 − *u*²) *du* = (16/15)/(4/3) = **4/5**.
 - For *l* = 0 (spherical, \|*Y*\|² constant): ⟨sin²θ⟩ = ∫<sub>−1</sub><sup>1</sup> (1 − *u*²) *du* / ∫<sub>−1</sub><sup>1</sup> *du* = (4/3)/2 = **2/3**.
 
 **Step 4 — products.** \|2p, ±1⟩: 30 × 4/5 = **24** *a*₀² ⇒ ⅛*B*<sub>*z*</sub>² × 24 = 3*B*<sub>*z*</sub>². \|2s, 0⟩: 42 × 2/3 = **28** *a*₀² ⇒ ⅛*B*<sub>*z*</sub>² × 28 = 3.5*B*<sub>*z*</sub>². The 2s level is pushed up by 0.5*B*<sub>*z*</sub>² more than 2p, ±1.
@@ -564,7 +564,7 @@ where *P*<sub>+1</sub>, *P*<sub>0</sub>, *P*<sub>−1</sub> are the populations 
 <details>
 <summary>Level 1 · Picture: the ladder as an arrow being tipped over</summary>
 
-Think of the three levels as three orientations of an arrow: pointing up (*m* = +1), sideways (*m* = 0), and down (*m* = −1). The σ⁺ pulse tips the arrow smoothly through the rotation angle β. Tipping by 90° leaves it sideways—half in the middle level and a quarter at each end. Tipping by 180° turns it completely upside down, putting 100% into *m* = −1. Because the same coupling drives both steps of a three-level ladder, the arrow turns √2 times more slowly than an isolated two-level pair would flip (quoted here; Chapter 5, §5.4 solves the ladder exactly). At zero tip nothing has moved; at a full 180° tip the arrow is completely reversed.
+Think of the electron's angular momentum as an arrow: pointing up the *z*-axis in the *m* = +1 level and down in the *m* = −1 level. The σ⁺ pulse tips the arrow smoothly through the rotation angle β. Tipping by 90° lays the arrow on its side. Its average *z*-component is then zero, but a sideways arrow is not the middle level on its own: it is a mixture with half in the middle level and a quarter at each end. (In the M1 case this sideways arrow is the \|2p, *m*<sub>*x*</sub> = +1⟩ state of §2.3.) Tipping by 180° turns it completely upside down, putting 100% into *m* = −1. Because the same coupling drives both steps of a three-level ladder, the arrow turns √2 times more slowly than an isolated two-level pair would flip (quoted here; Chapter 5, §5.4 solves the ladder exactly). At zero tip nothing has moved; at a full 180° tip the arrow is completely reversed.
 
 </details>
 
@@ -618,6 +618,8 @@ Just as an NMR or EPR spectrometer flips spins inside a static *B*<sub>*z*</sub>
 ---
 
 ### Quick Self-Check (Try in the Controls)
+*(Both §2.4 demos fire a pulse as soon as you load them, so before each question set the state back to \|2p, +1⟩.)*
+
 1. **[Core]** Start in **\|2p, +1⟩** with `B_z = 0.1 a.u.` (for example, right from the **Zeeman M1** demo setup) and target **`2p → 2p (m: 1→0, Zeeman M1)`** in the transition dropdown, then switch polarization from **σ⁺** to **σ⁻**. Why does the panel now report zero *resonant* M1 coupling—and physically, why is **σ⁻** strongly suppressed rather than truly zero in exact dynamics? *(Hint: for `B_z > 0`, Larmor precession is counterclockwise; compare the rotation direction of `σ⁺` vs. `σ⁻` relative to that precession and note the `2ω_Larmor` frequency mismatch!)*
 2. **[Core]** Starting from **\|2p, +1⟩** with `B_z = 0.1 a.u.` and the **Zeeman intra-shell E1** demo settings (`2p → 2s (Δm=-1, Zeeman E1)`, `σ⁺`, `13 cyc`), increase **Power** from `0.5` to `2` before firing. Just like the M1 spin-1 flip, what state takes nearly 100% of the population at `Power = 2`?
 

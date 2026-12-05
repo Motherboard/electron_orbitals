@@ -717,9 +717,9 @@ Summing gives −λ³ + 2λ = λ(2 − λ²) = 0, so λ = 0 or λ² = 2. The eig
 
 (using cos β − 1 = −2 sin²(β/2)). Full transfer (\|*c*₋₁\|² = 1) needs β = π, i.e. Θ = √2 π, exactly as stated in Chapter 5 §5.4. The middle components are √2/4, −√2/4 and 0, so *c*₀ = (√2/4)(*e*<sup>−*i*β</sup> − *e*<sup>*i*β</sup>) = −(*i*/√2) sin β. Its population ½ sin² β peaks at 50% halfway through (β = π/2), the mid-pulse bump of \|2p, 0⟩ seen in that demo. The same bookkeeping with the first components (¼, ¼, ½) gives *c*₊₁ = ½(1 + cos β) = cos²(β/2).
 
-**Step 6 — Detuning.** If the laser is detuned by Δ from resonance (Chapter 5 §5.3 writes it Δω), the 2×2 matrix in a suitable rotating frame becomes *H* = [[−Δ/2, Ω/2], [Ω/2, Δ/2]].
-1. Eigenvalues: det(*H* − λ*I*) = (−Δ/2 − λ)(Δ/2 − λ) − Ω²/4 = λ² − Δ²/4 − Ω²/4 = 0, so λ = ±*W*/2 with *W* = √(Ω² + Δ²), the **generalized Rabi frequency**.
-2. Squaring the matrix: *H*² = [[Δ²/4 + Ω²/4, 0], [0, Ω²/4 + Δ²/4]] = (*W*/2)² *I* (the off-diagonal terms −ΔΩ/4 + ΔΩ/4 cancel).
+**Step 6 — Detuning.** If the laser is detuned by Δ from resonance (Chapter 5 §5.3 writes it Δω), the 2×2 matrix in the frame that turns with the light becomes *H* = [[Δ/2, Ω/2], [Ω/2, −Δ/2]] (the frame of Chapter 5 §5.3: with Δ = light minus atom, blue detuning Δ > 0 puts \|1⟩ above \|2⟩).
+1. Eigenvalues: det(*H* − λ*I*) = (Δ/2 − λ)(−Δ/2 − λ) − Ω²/4 = λ² − Δ²/4 − Ω²/4 = 0, so λ = ±*W*/2 with *W* = √(Ω² + Δ²), the **generalized Rabi frequency**.
+2. Squaring the matrix: *H*² = [[Δ²/4 + Ω²/4, 0], [0, Ω²/4 + Δ²/4]] = (*W*/2)² *I* (the off-diagonal terms ΔΩ/4 − ΔΩ/4 cancel).
 3. Try *c*(*t*) = [cos(*Wt*/2) *I* − *i* (2/*W*) sin(*Wt*/2) *H*] *c*(0). Then *i ċ* = [−*i*(*W*/2) sin(*Wt*/2) *I* + cos(*Wt*/2) *H*] *c*(0), while *H c* = [cos(*Wt*/2) *H* − *i* (2/*W*) sin(*Wt*/2) *H*²] *c*(0) = [cos(*Wt*/2) *H* − *i* (*W*/2) sin(*Wt*/2) *I*] *c*(0) by line 2. These agree, and *c*(0) is right at *t* = 0, so this is the solution.
 4. Starting in (1, 0), the second component is *c*₂ = −*i* (2/*W*)(Ω/2) sin(*Wt*/2) = −*i* (Ω/*W*) sin(*Wt*/2), so
 
@@ -1141,7 +1141,7 @@ Full algebra: [Scaling, the flat-energy property of eigenstates, and the 1s chec
 {"kind": "polarization-decomposition", "caption": "The ellipse x̂ + 0.4iŷ is the sum of a big counterclockwise circle (weight 1.4) and a small clockwise one (weight 0.6): squared, 84% to 16%. Taking inner products with basis vectors is how every such split is found."}
 ```
 
-Three more tools are used in [Chapter 1](tut:01) and [Chapter 6](tut:06).
+Six more tools are used in [Chapter 1](tut:01), [Chapter 6](tut:06) and several other chapters.
 
 **Unitary basis change.** Switching from one orthonormal basis to another is done by a **unitary** matrix *U*: its columns are the new basis vectors written in the old basis, so they are orthonormal, which is the statement *U*<sup>†</sup>*U* = *I* (*U*<sup>†</sup>, "U-dagger", is the conjugate transpose: swap rows and columns, then conjugate every entry). A unitary change of basis keeps every length and every overlap ⟨*a*\|*b*⟩ unchanged. Example: the circular basis just used has *U* = (1/√2) [[1, 1], [*i*, −*i*]], whose columns are **ε**<sub>+</sub> and **ε**<sub>−</sub> written in (**x̂**, **ŷ**).
 

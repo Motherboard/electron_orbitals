@@ -100,7 +100,7 @@ The radial factor depends on the shell *n* and the orbital shape *l* through the
 
 > ⟨*r*²⟩ = (*n*²/2) [5*n*² + 1 − 3*l*(*l* + 1)] &nbsp;&nbsp; (a.u.)
 
-The angular factor ⟨sin²θ⟩ only ranges from 0.4 (*p* orbitals with *m* = 0, dumbbells along the axis) to about 0.93 (flat doughnuts with \|*m*\| = *l*), so the *n*⁴ growth wins: up to 4788 *a*₀² in *n* = 7. It equals 2/3, making ⟨ρ<sub>cyl</sub>²⟩ = (2/3)⟨*r*²⟩, only for spherical clouds (*s* states, or a whole subshell averaged over *m*). For spherical **1s**, ⟨*r*²⟩ = 3 *a*₀² and ⟨sin²θ⟩ = 2/3, so the first-order diamagnetic shift is
+The angular factor ⟨sin²θ⟩ only ranges from 0.4 (*p* orbitals with *m* = 0, dumbbells along the axis) to about 0.93 (flat doughnuts with \|*m*\| = *l*), so the *n*⁴ growth wins: up to 4788 *a*₀² in *n* = 7. It equals 2/3, making ⟨ρ<sub>cyl</sub>²⟩ = (2/3)⟨*r*²⟩, for every spherical cloud (*s* states, or a whole subshell averaged over *m*). Other orbitals usually differ from 2/3, though a few hit it by coincidence (the *f* orbitals with *m* = ±2). For spherical **1s**, ⟨*r*²⟩ = 3 *a*₀² and ⟨sin²θ⟩ = 2/3, so the first-order diamagnetic shift is
 
 > Δ*E*<sub>1s</sub> = (*B*²/8) × 2 = *B*²/4 &nbsp;&nbsp; (a.u.)
 
@@ -135,7 +135,7 @@ just 4.9 × 10⁻⁸ eV at 20 T. Full algebra: [Computing ⟨ρ_cyl²⟩ for 1s 
 
 </details>
 
-For 1s this gives the exact weak-field shift Δ*E* = *B*²/4 a.u. (stronger fields add smaller corrections in *B*⁴, *B*⁶, …). At 20 T (8.5 × 10⁻⁵ a.u.) that is only 5 × 10⁻⁸ eV, and even the widest *n* = 7 cloud rises by only 1.2 × 10⁻⁴ eV. That is still less than half the spread of photon energies in the app's longest (400-cycle) pulses, even on the lowest-frequency line between shells, so no such pulse can tell the difference. That is why the **Field B<sub>z</sub>** slider covers **±20 T** by default, about the field of a high-end research NMR magnet: there the linear Zeeman model is accurate.
+For 1s this gives the exact weak-field shift Δ*E* = *B*²/4 a.u. (stronger fields add smaller corrections in *B*⁴, *B*⁶, …). At 20 T (8.5 × 10⁻⁵ a.u.) that is only 5 × 10⁻⁸ eV, and even the widest *n* = 7 cloud rises by only about 1.2 × 10⁻⁴ eV (1.3 × 10⁻⁴ eV once the field also mixes that shell's states). That is about half the spread of photon energies in the app's longest (400-cycle) pulses, even on the lowest-frequency line between shells, and the line itself moves by less because its lower level shifts too, so no such pulse can tell the difference. That is why the **Field B<sub>z</sub>** slider covers **±20 T** by default, about the field of a high-end research NMR magnet: there the linear Zeeman model is accurate.
 
 <details>
 <summary>Level 1 · Picture: why a pulse cannot see the missing term at 20 T</summary>
@@ -153,7 +153,7 @@ The lowest-frequency line into shell *n* from a lower shell is (*n* − 1) → *
 
 > (*B*²/8) ⟨ρ<sub>cyl</sub>²⟩<sub>max</sub> = 4.3 × 10⁻⁶ Ha &nbsp;<&nbsp; ½ Δω = 4.6 × 10⁻⁶ Ha &nbsp;&nbsp; (a.u.)
 
-Lower shells pass with room to spare (the ratio is 0.30 for *n* = 6 and 0.014 for *n* = 4), because the shift falls as *n*⁴ while the line frequency grows. The note under the slider uses the same test with the spread of ⟨ρ<sub>cyl</sub>²⟩ inside the shell (what splits and mixes it), which is smaller still. This test covers the lines between shells; the slow Zeeman lines inside a shell (Chapter 2, §2.4) have a frequency, and so a bandwidth, that shrinks with the field itself, so for them the B² term can matter below 20 T in shells *n* ≥ 3.
+This uses the unmixed states. In the app's spinless model shell 7 is exactly degenerate, so the B² term also mixes its states; the highest mixed state (built from 7s, 7d, 7g and 7i with *m* = 0) has ⟨ρ<sub>cyl</sub>²⟩ = 5315 *a*₀² and rises by 4.8 × 10⁻⁶ Ha, just past ½ Δω (it crosses at about 19.6 T). The line still moves by less than that, because its lower level in shell 6 shifts up too: even from the least-shifted shell-6 state (⟨ρ<sub>cyl</sub>²⟩ = 417 *a*₀²) the line moves by 0.96 × ½ Δω. So 20 T is the edge of the safe range for *n* = 7 rather than a comfortable margin. Lower shells pass with room to spare (the ratio is 0.30 for *n* = 6 and 0.014 for *n* = 4), because the shift falls as *n*⁴ while the line frequency grows. The note under the slider uses the same test with the spread of ⟨ρ<sub>cyl</sub>²⟩ inside the shell (what splits and mixes it), which is smaller still. This test covers the lines between shells; the slow Zeeman lines inside a shell (Chapter 2, §2.4) have a frequency, and so a bandwidth, that shrinks with the field itself, so for them the B² term can matter below 20 T in shells *n* ≥ 3.
 
 </details>
 
@@ -436,7 +436,7 @@ With **B² term** on, **Coherent EM wave** pulses are tuned and calibrated on th
 - **Symmetry first.** The field keeps *m* and the parity (even or odd *l*) unchanged, so the Hamiltonian *H* = *H*₀ + *mB*/2 + (*B*²/8)*r*² sin²θ (where *H*₀ gives −1/(2*n*²) on each field-free state) splits into independent blocks, one per |*m*| and parity.
 - **Basis diagonalization.** In each block the app writes *H* as a matrix over the bound hydrogen states with *n* ≤ 16 and diagonalizes it, i.e. finds its eigenvectors: the combinations of hydrogen states that keep their shape in the field. The matrix elements are ⟨*n l*|*r*²|*n′ l′*⟩ (computed exactly by Gauss–Laguerre quadrature, a numerical integration rule that is exact for polynomials times *e*<sup>−*r*</sup>) times ⟨*l m*|sin²θ|*l′ m*⟩ (from the angular ladder of cos θ). Each eigenvector keeps the label of the field-free state it overlaps most. (Matrices, eigenvalues and eigenvectors: [T4](tut:08#T4) and [T7](tut:08#T7).)
 - **Continuum refinement.** Bound states alone are not a complete basis: the continuum (the unbound, ionized states) is missing, which matters for *n* ≥ 2 above about 0.05 a.u. The app therefore re-solves for each dressed energy on a fine radial grid by inverse iteration (repeatedly applying (*H* − *E*<sub>guess</sub>)⁻¹, which homes in on the state nearest the guessed energy), and Richardson-extrapolates (combines two grid spacings so that the leading grid error cancels). For the ground state at 0.1 a.u. it gives −0.4975264 a.u., matching the accurately known −0.4975265.
-- **Convergence flag.** If the bound-basis energy disagrees with the refined one by more than 2% of the shell spacing 1/*n*³, the state's shape is only qualitative and the note says **not converged**.
+- **Convergence flag.** If the radial-grid solution no longer resembles the bound-basis state (squared overlap of one half or less), or if the bound-basis energy disagrees with the refined one by more than 2% of the shell spacing 1/*n*³, the state's shape is only qualitative and the note says **not converged**.
 - **During pulses.** The radial-grid TDSE (Chapter 6, §6.5) adds the exact step exp(−*i* Δ*t* (*B*²/8)*r*² sin²θ) between the channels *l* and *l* ± 2, with a finer time step at strong fields.
 
 </details>
@@ -475,7 +475,7 @@ The atomic unit of field, 2.35 × 10⁵ T, is where the magnetic length equals t
 <summary>Answers</summary>
 
 - **1.** The shift is (*B*²/8)⟨ρ<sub>cyl</sub>²⟩ and ⟨ρ<sub>cyl</sub>²⟩ grows as *n*⁴: 2 *a*₀² for 1s against 28 *a*₀² for 2s. Fourteen times the ⟨ρ<sub>cyl</sub>²⟩ gives roughly ten times the shift once the 2s cloud has squeezed (measured: 67 meV against 732 meV).
-- **2.** Parity. sin²θ is unchanged when **r** → −**r**, so it only connects states of equal parity: *l* and *l* ± 2 ([T6](tut:08#T6)). 3p has the opposite parity to 3s.
+- **2.** Parity. sin²θ is unchanged when **r** → −**r**, so it only connects states of equal parity ([T6](tut:08#T6)), and 3p has the opposite parity to 3s. (Parity alone would allow any even change of *l*; the angular shape of sin²θ limits it further to *l* → *l* or *l* ± 2, §9.3.)
 - **3.** The term scales as *B*². At 20 T it shifts every shell *n* ≤ 7 by less than half the bandwidth of the longest (400-cycle) pulse on the lines into that shell from lower shells, so no such pulse can tell the difference. At 23.5 kT it is (23 500/20)² ≈ 1.4 million times larger and exceeds that bandwidth for every shell from *n* = 2 upward.
 - **4.** The bowl's height across the orbit, about *B*²*n*⁴/8, against the binding energy 1/(2*n*²). The field wins above *B* ~ 2/*n*³: about 0.07 a.u. for *n* = 3, already passed at 0.1 a.u., but 0.25 a.u. for *n* = 2.
 - **P1.** *B* = 20/235 050 = 8.51 × 10⁻⁵ a.u., so *B*²/4 = 1.81 × 10⁻⁹ Ha = 4.9 × 10⁻⁸ eV. The linear shift is 5.788 × 10⁻⁵ × 20 = 1.16 × 10⁻³ eV, about 24 000 times larger: at lab fields the B² term is utterly negligible next to the linear one.

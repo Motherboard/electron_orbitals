@@ -256,7 +256,7 @@ Computing spontaneous emission head-on needs the quantum theory of light, becaus
 <details>
 <summary>Level 2 · Key idea: the absorption rate from the Schrödinger equation, then A₂₁ from Einstein</summary>
 
-Shine a weak single-frequency wave ℰ₀ **ε̂** cos ω*t* (**ε̂** a real unit polarization vector) on an atom in ψ₁. While the excited probability is still small the atom is essentially still in ψ₁, so the Schrödinger equation gives the amplitude of ψ₂ in one go (**first-order perturbation theory**). Write cos ω*t* as half of *e*<sup>−*i*ω*t*</sup> plus half of *e*<sup>+*i*ω*t*</sup>: only the half that turns the same way as the atom's own phase difference *e*<sup>−*i*ω₀*t*</sup> keeps building up, while the other half averages out within an optical cycle. With the **detuning** Δ = ω₀ − ω, the excited probability after a time *t* is
+Shine a weak single-frequency wave ℰ₀ **ε̂** cos ω*t* (**ε̂** a real unit polarization vector) on an atom in ψ₁. While the excited probability is still small the atom is essentially still in ψ₁, so the Schrödinger equation gives the amplitude of ψ₂ in one go (**first-order perturbation theory**). Write cos ω*t* as half of *e*<sup>−*i*ω*t*</sup> plus half of *e*<sup>+*i*ω*t*</sup>: only the half that turns the same way as the atom's own phase difference *e*<sup>−*i*ω₀*t*</sup> keeps building up, while the other half averages out within an optical cycle. With the **detuning** Δ = ω − ω₀ (light frequency minus atomic frequency, as in Chapters 5 and 8), the excited probability after a time *t* is
 
 > *P*₂(*t*) = (*e*ℰ₀ \|**ε̂** · **d**<sub>21</sub>\| / *ħ*)² sin²(Δ*t*/2) / Δ² &nbsp;&nbsp; (SI)
 
@@ -287,11 +287,11 @@ This is the Weisskopf–Wigner rate for one final sublevel; each final sublevel 
 
 > *ċ*₂ = −[*i e* ℰ₀ (**ε̂** · **d**<sub>21</sub>)/(2*ħ*)] [ *e*<sup>*i*(ω₀ + ω)*t*</sup> + *e*<sup>*i*(ω₀ − ω)*t*</sup> ] &nbsp;&nbsp; (SI)
 
-**Step 4 — Keep the slow term.** The first exponential turns at ω₀ + ω ≈ 2ω₀; its positive and negative half-cycles cancel, so its time integral never exceeds about 1/ω₀. The second turns at the small detuning Δ = ω₀ − ω and keeps building up. Dropping the first (the **rotating-wave approximation**) and integrating from 0 to *t*:
+**Step 4 — Keep the slow term.** The first exponential turns at ω₀ + ω ≈ 2ω₀; its positive and negative half-cycles cancel, so its time integral never exceeds about 1/ω₀. The second turns at ω₀ − ω = −Δ, slow because the detuning Δ = ω − ω₀ is small, and keeps building up. Dropping the first (the **rotating-wave approximation**) and integrating from 0 to *t*:
 
-> *c*₂(*t*) = −[*i e* ℰ₀ (**ε̂** · **d**<sub>21</sub>)/(2*ħ*)] ∫₀<sup>*t*</sup> *e*<sup>*i*Δ*t*′</sup> *dt*′ = −[*i e* ℰ₀ (**ε̂** · **d**<sub>21</sub>)/(2*ħ*)] (*e*<sup>*i*Δ*t*</sup> − 1)/(*i*Δ) &nbsp;&nbsp; (SI)
+> *c*₂(*t*) = −[*i e* ℰ₀ (**ε̂** · **d**<sub>21</sub>)/(2*ħ*)] ∫₀<sup>*t*</sup> *e*<sup>−*i*Δ*t*′</sup> *dt*′ = −[*i e* ℰ₀ (**ε̂** · **d**<sub>21</sub>)/(2*ħ*)] (*e*<sup>−*i*Δ*t*</sup> − 1)/(−*i*Δ) &nbsp;&nbsp; (SI)
 
-**Step 5 — Square it.** The factors *i* have modulus 1, and by Euler's formula \|*e*<sup>*i*Δ*t*</sup> − 1\|² = (cos Δ*t* − 1)² + sin²Δ*t* = 2 − 2 cos Δ*t* = 4 sin²(Δ*t*/2) (using cos Δ*t* = 1 − 2 sin²(Δ*t*/2)). So
+**Step 5 — Square it.** The factors *i* have modulus 1, and by Euler's formula \|*e*<sup>−*i*Δ*t*</sup> − 1\|² = (cos Δ*t* − 1)² + sin²Δ*t* = 2 − 2 cos Δ*t* = 4 sin²(Δ*t*/2) (using cos Δ*t* = 1 − 2 sin²(Δ*t*/2)). So
 
 > *P*₂(*t*) = \|*c*₂\|² = [*e*²ℰ₀²\|**ε̂** · **d**<sub>21</sub>\|²/(4*ħ*²)] · 4 sin²(Δ*t*/2)/Δ² = (*e*²ℰ₀²\|**ε̂** · **d**<sub>21</sub>\|²/*ħ*²) sin²(Δ*t*/2)/Δ² &nbsp;&nbsp; (SI)
 
@@ -301,7 +301,7 @@ At exact resonance sin(Δ*t*/2) ≈ Δ*t*/2, so *P*₂ ≈ (*e*ℰ₀\|**ε̂** 
 
 > *P*₂(*t*) = (2*e*²\|**ε̂** · **d**<sub>21</sub>\|²/(ε₀*ħ*²)) ∫ ρ(ω) [sin²(Δ*t*/2)/Δ²] *d*ω &nbsp;&nbsp; (SI)
 
-**Step 7 — The narrowing window.** As a function of ω, sin²(Δ*t*/2)/Δ² has a peak of height *t*²/4 at Δ = 0 and first zeros at Δ = ±2π/*t*. Once *t* is long enough that ρ(ω) is nearly constant across this window (the light's spectrum is much wider than 2π/*t*), take ρ(ω₀) outside and extend the limits to ±∞. Since ω = ω₀ − Δ, integrating over all ω is the same as integrating over all Δ. Substitute *x* = Δ*t*/2, so Δ² = 4*x*²/*t*² and *d*Δ = (2/*t*) *dx*:
+**Step 7 — The narrowing window.** As a function of ω, sin²(Δ*t*/2)/Δ² has a peak of height *t*²/4 at Δ = 0 and first zeros at Δ = ±2π/*t*. Once *t* is long enough that ρ(ω) is nearly constant across this window (the light's spectrum is much wider than 2π/*t*), take ρ(ω₀) outside and extend the limits to ±∞. Since ω = ω₀ + Δ, integrating over all ω is the same as integrating over all Δ. Substitute *x* = Δ*t*/2, so Δ² = 4*x*²/*t*² and *d*Δ = (2/*t*) *dx*:
 
 > ∫ sin²(Δ*t*/2)/Δ² *d*Δ = ∫ [sin²*x* · *t*²/(4*x*²)] (2/*t*) *dx* = (*t*/2) ∫ sin²*x*/*x*² *dx* = π*t*/2
 
@@ -434,7 +434,7 @@ Together, every component of the angular integral can be nonzero only if \|*l*�
 
 </details>
 
-*(By contrast, in **L** = **r** × **p** both **r** and **p** flip sign under **r** → −**r**, so **L** has even parity and M1 transitions never change parity. In fact **L** only reshuffles the *m*-components of one orbital, so M1 transitions obey Δ*n* = 0, Δ*l* = 0 with *l* ≥ 1 ([T9 · Cross product & angular momentum](tut:08#T9)).)*
+(By contrast, in **L** = **r** × **p** both **r** and **p** flip sign under **r** → −**r**, so **L** has even parity and M1 transitions never change parity. In fact **L** only reshuffles the *m*-components of one orbital, so M1 transitions obey Δ*n* = 0, Δ*l* = 0 with *l* ≥ 1 ([T9 · Cross product & angular momentum](tut:08#T9)).)
 
 > **Chemistry connection — Laporte and spin rules in molecules:**
 > - **Laporte rule:** in molecules and complexes with a center of symmetry, transitions between orbitals of the same parity (g → g or u → u) are forbidden. That is why d → d bands of octahedral transition-metal complexes are weak (ε ~ 1–100 L mol⁻¹ cm⁻¹); they only appear because vibrations briefly break the symmetry.
