@@ -8,6 +8,8 @@ Everything spectroscopy measures, from UV-Vis bands and fluorescence lifetimes t
 > - Light is absorbed, causes **stimulated emission**, or is emitted **spontaneously**. Einstein's coefficients *A*<sub>21</sub>, *B*<sub>12</sub> and *B*<sub>21</sub> link the three. *A*<sub>21</sub> sets the excited-state **lifetime**; *B*<sub>12</sub> sets how strongly the line shows up in an absorption spectrum.
 > - **Selection rules:** Δ*l* = ±1 (parity plus angular momentum) and Δ*m* = 0, ±1 (angular momentum), plus Δ*S* = 0 for spin in molecules. Each photon carries one unit *ħ* of angular momentum; its component along *z* is +*ħ* for σ⁺, −*ħ* for σ⁻ and 0 for π (*z*-polarized) light.
 
+> **First read:** the main text of §4.1 (the transition dipole and the spectral series), the meaning of *A* and *B* in §4.2, the selection rules Δ*l* = ±1 and Δ*m* = 0, ±1 stated at the start of §4.3, and §4.4 on how each photon's angular momentum picks Δ*m*. The decay-rate calculation in §4.2 and the proofs in §4.3 can wait.
+
 **How to read this chapter:** the main text gives each result and what it means. Click a **Level 1 · Picture** box for the physical picture without algebra, a **Level 2 · Key idea** box inside it for the argument in a few key equations, and a **Level 3 · Full derivation** box for every algebraic step starting from the tools you need (linking to the [Math Toolkit](tut:08)). <!-- lint-ignore: level-ref -->
 
 ---
@@ -365,7 +367,7 @@ Every hydrogen orbital is either **even** or **odd** when you turn space inside 
 
 In one dimension, the signed area under an odd curve over any symmetric interval around zero is always zero: the negative area on the left exactly cancels the positive area on the right. The same happens in 3D. If the integrand at −**r** is always minus its value at **r**, every little patch has a partner on the opposite side of the nucleus that cancels it completely.
 
-For 1s → 2s, both orbitals are even (spherical), so the odd position vector **r** makes the whole product odd: the uniform field pushes the whole cloud the same way, but the energy it adds is raised on one side of the nucleus and lowered by the exact same amount on the other, so nothing is left over. For 1s → 2p, the odd 2p orbital times the odd **r** gives an even product, which survives.
+A uniform field raises the electron's energy on one side of the nucleus and lowers it by the same amount on the opposite side. For 1s → 2s, both orbitals have the **same sign** on opposite sides of the nucleus (both are spherical), so the raised side and the lowered side contribute equal and opposite amounts and cancel: a uniform push cannot make a spherical cloud breathe in and out. For 1s → 2p, the 2p lobe on one side has the **opposite sign** to the lobe on the other side. That sign flip matches the flip in the field's energy, so the two sides add up instead of cancelling: the push shifts the cloud toward one side, which is exactly what mixing in 2p does.
 
 ```figure
 {"kind": "odd-even", "fn": "x3gauss", "caption": "For an odd function the shaded positive and negative areas are mirror images and the integral is exactly zero; switch to an even function and the areas add up instead."}

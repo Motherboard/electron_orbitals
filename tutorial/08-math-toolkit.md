@@ -82,7 +82,7 @@ Think of each amplitude as a clock hand. In a stationary state the hand turns st
 Now add two clock hands turning at different speeds (two states of different energies). Their combined arrow stretches long when the hands point the same way and shrinks short when they point opposite ways. The resulting swell-and-fade is a **quantum beat** at the energy difference between the two states—the exact sloshing of the 1s + 2p cloud in [Chapter 1](tut:01) §1.3.
 
 ```figure
-{"kind": "phase-beats", "caption": "Two phase clocks spin at E1 and E2 (here E2 − E1 = 3/8 Ha, as for 1s and 2p). The interference term follows cos(Δω t): it peaks when the hands line up and dips when they point opposite ways.", "dE": 0.375, "c2": 1}
+{"kind": "phase-beats", "caption": "Two phase clocks spin at E1 and E2 (here E2 − E1 = 3/8 Ha, as for 1s and 2p). The interference term follows cos(Δω t): it peaks when the hands line up and dips when they point opposite ways.", "dE": 0.375, "c2": 0.5}
 ```
 
 <details>
@@ -790,7 +790,7 @@ The angular part sin θ *d*θ *d*φ is often abbreviated *d*Ω (the **solid-angl
 - **Shape in angles.** *Y*<sub>*l*</sub><sup>*m*</sup> is sin<sup>\|*m*\|</sup>θ, times a polynomial in cos θ of degree *l* − \|*m*\| that contains every other power, times *e*<sup>*im*φ</sup>. For example *Y*<sub>2</sub><sup>0</sup> ∝ 3cos²θ − 1 and *Y*<sub>2</sub><sup>±1</sup> ∝ sin θ cos θ *e*<sup>±*i*φ</sup>. Each *l* has 2*l* + 1 of them: 3 p, 5 d and 7 f orbitals.
 
 ```figure
-{"kind": "spherical-coords", "caption": "Move the r, θ and φ sliders and watch x, y and z change. θ is measured down from the +z axis; φ is measured round the z axis from +x. Drag to rotate the view.", "r": 2, "theta": 60, "phi": 45}
+{"kind": "spherical-coords", "caption": "Move the r, θ and φ sliders and watch x, y and z change. θ is measured down from the +z axis; φ is measured round the z axis from +x. Drag to rotate the view.", "r": 1.5, "theta": 60, "phi": 45}
 ```
 
 <details>
@@ -842,13 +842,13 @@ The first term is (1/*r*²)(2*r f*′ + *r*² *f*″) = *f*″ + (2/*r*)*f*′, 
 
 The extra *l*(*l* + 1)/(2*r*²) acts like an additional repulsive potential, the centrifugal barrier, which adds to −1/*r* to give the effective potential of [Chapter 1](tut:01) §1.1 (see the figure).
 
-**Step 4 — Azimuthal operator *L̂*<sub>*z*</sub>.** With *x* = ρ<sub>cyl</sub> cos φ and *y* = ρ<sub>cyl</sub> sin φ, the chain rule of T2 gives ∂/∂φ = −*y* ∂/∂*x* + *x* ∂/∂*y*. The *z*-component of angular momentum is the *z*-part of **r** × **p**, *L*<sub>*z*</sub> = *x p*<sub>*y*</sub> − *y p*<sub>*x*</sub>, and in quantum mechanics momentum becomes the operator **p̂** = −*i*∇ (atomic units). So *L̂*<sub>*z*</sub> = −*i*(*x* ∂/∂*y* − *y* ∂/∂*x*) = −*i* ∂/∂φ.
-
-**Check:** on *e*<sup>*im*φ</sup>, −*i* ∂(*e*<sup>*im*φ</sup>)/∂φ = −*i*(*im*)*e*<sup>*im*φ</sup> = *m e*<sup>*im*φ</sup>, eigenvalue *m*. On *f* = 1/*r*, (*r f*)″ = (1)″ = 0, so ∇²(1/*r*) = 0 for *r* > 0, matching the direct form *f*″ + (2/*r*)*f*′ = 2/*r*³ − 2/*r*³ = 0. ✓
-
 ```figure
 {"kind": "effective-potential", "caption": "V_eff = −1/r + l(l+1)/(2r²). Raise l and watch the centrifugal wall push the minimum outward, which is why p, d and f orbitals vanish at the nucleus.", "l": 1}
 ```
+
+**Step 4 — Azimuthal operator *L̂*<sub>*z*</sub>.** With *x* = ρ<sub>cyl</sub> cos φ and *y* = ρ<sub>cyl</sub> sin φ, the chain rule of T2 gives ∂/∂φ = −*y* ∂/∂*x* + *x* ∂/∂*y*. The *z*-component of angular momentum is the *z*-part of **r** × **p**, *L*<sub>*z*</sub> = *x p*<sub>*y*</sub> − *y p*<sub>*x*</sub>, and in quantum mechanics momentum becomes the operator **p̂** = −*i*∇ (atomic units). So *L̂*<sub>*z*</sub> = −*i*(*x* ∂/∂*y* − *y* ∂/∂*x*) = −*i* ∂/∂φ.
+
+**Check:** on *e*<sup>*im*φ</sup>, −*i* ∂(*e*<sup>*im*φ</sup>)/∂φ = −*i*(*im*)*e*<sup>*im*φ</sup> = *m e*<sup>*im*φ</sup>, eigenvalue *m*. On *f* = 1/*r*, (*r f*)″ = (1)″ = 0, so ∇²(1/*r*) = 0 for *r* > 0, matching the direct form *f*″ + (2/*r*)*f*′ = 2/*r*³ − 2/*r*³ = 0. ✓
 
 </details>
 
@@ -1790,7 +1790,7 @@ When the barrier top drops to the level's energy *E*<sub>*n*</sub> = −1/(2*n*�
 **Worked example.** For 1s (*n* = 1), ℰ<sub>OBI</sub> = 1/16 = 0.0625 a.u., and the barrier then sits at *z*<sub>max</sub> = 1/√(1/16) = 4 *a*₀ with height −2 · ¼ = −½ Ha = *E*₁. ✓ For *n* = 2 the threshold is 1/256 ≈ 0.0039 a.u., sixteen times lower: outer electrons are far easier to pull off.
 
 ```figure
-{"kind": "tilted-coulomb", "caption": "Raise the field and watch the right-hand wall of the Coulomb well tilt down. The slider reads the field in units of the threshold 1/(16n⁴), so the curve turns red, with the barrier top below the energy level, once the slider passes 1.", "n": 1, "field": 0.04}
+{"kind": "tilted-coulomb", "caption": "Raise the field and watch the right-hand wall of the Coulomb well tilt down. The slider reads the field in units of the threshold 1/(16n⁴), so once the slider passes 1 the barrier top drops below the energy level and the level line and the electron dot turn red.", "n": 1, "field": 0.04}
 ```
 
 <details>

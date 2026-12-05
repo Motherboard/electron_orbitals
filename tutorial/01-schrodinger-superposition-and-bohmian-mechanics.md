@@ -204,7 +204,7 @@ The first two groups depend only on *r* and θ; the last depends only on φ. Cha
 
 **Step 3 — azimuthal quantization (*m* must be an integer).** A full 2π turn around the *z*-axis returns to the exact same physical point in space, so the wavefunction must be single-valued: *e*<sup>*im*(φ+2π)</sup> = *e*<sup>*im*φ</sup>. Dividing by *e*<sup>*im*φ</sup> leaves *e*<sup>*i*2π*m*</sup> = cos(2π*m*) + *i* sin(2π*m*) = 1, which holds if and only if *m* is an integer (`0, ±1, ±2, …`).
 
-**Step 4 — verifying 1s (*n* = 1, *l* = 0) in the radial equation.** Set *u*(*r*) = *r R*<sub>10</sub>(*r*) = *r e*<sup>−*r*</sup> in the *l* = 0 radial equation above, −½*u*″ − *u*/*r* = *E u* (a.u.):
+**Step 4 — verifying 1s (*n* = 1, *l* = 0) in the radial equation.** Set *u*(*r*) = *r e*<sup>−*r*</sup> in the *l* = 0 radial equation above, −½*u*″ − *u*/*r* = *E u* (a.u.). This *u* is *r R*<sub>10</sub>(*r*) without its normalization factor 2 (*R*<sub>10</sub> = 2*e*<sup>−*r*</sup>); the equation is linear, so a constant factor cancels from both sides:
 - First derivative (product rule): *u*′ = (1 − *r*) *e*<sup>−*r*</sup>
 - Second derivative: *u*″ = −*e*<sup>−*r*</sup> − (1 − *r*) *e*<sup>−*r*</sup> = (*r* − 2) *e*<sup>−*r*</sup>
 - Substitute into the left-hand side: −½(*r* − 2)*e*<sup>−*r*</sup> − *e*<sup>−*r*</sup> = (−½*r* + 1 − 1)*e*<sup>−*r*</sup> = (−½) *r e*<sup>−*r*</sup> = (−½) *u*(*r*)
@@ -666,6 +666,15 @@ Just as *x* ± *iy* = ρ<sub>cyl</sub> *e*<sup>±*i*φ</sup> carries azimuthal p
 
 </details>
 
+</details>
+
+<details>
+<summary>Level 1 · Picture: one axis at a time, and when a p cloud is round</summary>
+
+Unlike a spinning top, an electron can have a definite amount of angular momentum about only **one** axis at a time: an orbital with a sharp value about *z* (a top-row state) has no sharp value about *x*, and making it sharp about *x* scrambles the value about *z*. That is why the grid has three separate rows (*z*, *x*, *y*) rather than one state that is labeled along all three axes at once.
+
+A single electron in a 2p orbital always points somewhere: a dumbbell along some line, or a ring around some axis. Its cloud is round only when you stop adding one electron's wave and start adding **separate clouds**. That happens when many randomly oriented atoms are averaged together, or when three electrons fill 2p<sub>*x*</sub>, 2p<sub>*y*</sub> and 2p<sub>*z*</sub> one each, as in nitrogen. The three dumbbells then stack along the three axes and fill in every direction equally. The same is true for any completely filled or evenly filled subshell (*d*, *f*, …), a rule known as **Unsöld's theorem**.
+
 <details>
 <summary>Level 2 · Key idea: non-commuting axes, mixed states & Unsöld's theorem</summary>
 
@@ -696,7 +705,7 @@ Full algebra: [Proof of Unsöld's theorem and operator structure](tut:01#box-uns
 
 > *S*(θ, φ) = ∑<sub>*m*=−*l*</sub><sup>+*l*</sup> \|*Y*<sub>*l*</sub><sup>*m*</sup>(θ, φ)\|² = (2*l* + 1) / (4π)
 
-**Check:** For *l* = 0, (2·0 + 1)/(4π) = 1/(4π) = \|*Y*₀⁰\|²; for *l* = 1, 3/(4π) matches \|2p<sub>*x*</sub>\|² + \|2p<sub>*y*</sub>\|² + \|2p<sub>*z*</sub>\|² = (3/4π)(*x*² + *y*² + *z*²)/*r*² = 3/(4π). ✓
+**Check:** For *l* = 0, (2·0 + 1)/(4π) = 1/(4π) = \|*Y*₀⁰\|²; for *l* = 1, the angular parts of 2p<sub>*x*</sub>, 2p<sub>*y*</sub> and 2p<sub>*z*</sub> are √(3/4π) times *x*/*r*, *y*/*r* and *z*/*r*, and their squares add to (3/4π)(*x*² + *y*² + *z*²)/*r*² = 3/(4π), as the formula says. (The full orbitals share the extra radial factor \|*R*<sub>21</sub>(*r*)\|², so their sum is \|*R*<sub>21</sub>\|² × 3/(4π): still the same in every direction.) ✓
 
 </details>
 

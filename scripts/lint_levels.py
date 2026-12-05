@@ -71,7 +71,13 @@ L1_LABEL_EQ_RE = re.compile(
     r"\b(?:n|l|m(?:_l|_[xyz])?|B(?:_z)?|r|t|s)\s*=\s*[±−+-]?(?:\d+(?:\.\d+)?|½)(?![A-Za-z/²³])"
 )
 STEP_RE = re.compile(r"\bStep\s+\d+\b", re.IGNORECASE)
-LEVEL_REF_RE = re.compile(r"\bLevel\s*[123]\b", re.IGNORECASE)
+# Box labels are capitalized ("Level 2"); lower-case "level 2" is physics prose
+# (an energy level, "population of level 2"). Lower case is still caught when it
+# names a box ("the level 2 box", "level 3 derivation").
+LEVEL_REF_RE = re.compile(
+    r"\bLevel\s*[123]\b"
+    r"|(?i:\blevel[\s-]*[123]\s+(?:box(?:es)?|pictures?|key\s+ideas?|derivations?)\b)"
+)
 REL_BOX_REF_RE = re.compile(
     r"\b(?:derived below|in the box below|computed in the box|proofs?\s+in\s+the\s+[^.\n]{0,30}box"
     r"|box(?:es)?\s+(?:below|above))\b",
@@ -86,6 +92,8 @@ YOUNEED_RE = re.compile(
     re.IGNORECASE,
 )
 CHECK_RE = re.compile(r"✓|\*\*Check\b[^*\n]*\*\*|^\s*Check:", re.MULTILINE)
+# Start of the closing Check paragraph: "**Check:**", "**Check —**", "**Check (n = 1):**", "Check:"
+CHECK_START_RE = re.compile(r"^\s*(?:\*\*Check\b|Check:)")
 FULL_ALGEBRA_LINK_RE = re.compile(
     r"Full algebra:\s*\[[^\]\n]+\]\(tut:(\d{2})#([A-Za-z0-9_-]+)\)"
 )
@@ -103,7 +111,9 @@ FORWARD_DEFER_RE = re.compile(
 CHAPTER_MENTION_RE = re.compile(r"\b(?:Chapter|Ch\.)\s+(\d+)\b", re.IGNORECASE)
 SECTION_REF_RE = re.compile(r"§\s*(\d+)\.(\d+)\b")
 CALLOUT_START_RE = re.compile(r"^>\s*\*\*(?:(?!\*\*).)+[:?.]\*\*(?:\s|$)")
-EQ_LINE_RE = re.compile(r"^\s*>(?!\s*(?:[-*]|\d+\.)\s).*[=≈∝]")
+# Display equation: a non-list blockquote line with a relation (=, ≈, ∝, ~, ≳, ≲, ≤, ≥).
+# Prose callouts (`> **Note:** ~10% ...`) are excluded by the callers via in_callout.
+EQ_LINE_RE = re.compile(r"^\s*>(?!\s*(?:[-*]|\d+\.)\s).*[=≈∝~≳≲≤≥]")
 SI_SYM_RE = re.compile(r"ħ|m<[sS][uU][bB]>e</[sS][uU][bB]>|\bm_e\b|mₑ|ε₀")
 UNITS_TAG_EXEMPT_RE = re.compile(
     r"\bSI\b|\(\s*a\.u\.|\(\s*atomic units|\ba\.u\.\s*[→↔]|ħ\s*=\s*(?:[^=\n]*=\s*)*1\b",
@@ -190,6 +200,9 @@ class Box:
     own_lines: List[Tuple[int, str, Set[str], bool]] = field(default_factory=list)
     total_own_lines: int = 0
     ignored_rules: Set[str] = field(default_factory=set)
+    # Opening ``` lines and truly blank lines directly in this box (block boundaries)
+    fence_lines: List[int] = field(default_factory=list)
+    blank_lines: List[int] = field(default_factory=list)
 
     def eqs(self) -> List[Tuple[int, str]]:
         """Return display equation lines belonging directly to this box (excluding prose callouts)."""
@@ -691,6 +704,8 @@ class Linter:
             # Fenced code blocks (ignored while inside an HTML comment)
             if not in_html_comment and FENCE_RE.match(raw):
                 _flush_bold()
+                if all_stack and not in_fence:
+                    all_stack[-1].fence_lines.append(line_no)
                 in_fence = not in_fence
                 in_callout = False
                 if all_stack:
@@ -735,6 +750,8 @@ class Linter:
                     pending_ignore.clear()
                 if all_stack and not all_stack[-1].awaiting_summary:
                     all_stack[-1].total_own_lines += 1
+                    if not raw.strip():
+                        all_stack[-1].blank_lines.append(line_no)
                 continue
 
             kind = block_kind(trim)
@@ -1185,17 +1202,29 @@ class Linter:
                         has_child_link = True
                         break
             if self.cfg.scheme == "new":
-                # New scheme: "Full algebra: [Title](tut:NN#child-anchor)" is required.
-                has_pointer = False
+                # New scheme: every direct Level 3 child needs its own
+                # "Full algebra: [Title](tut:NN#child-anchor)" pointer.
+                # One pointer line may name several children:
+                # "Full algebra: [A](tut:NN#a) and [B](tut:NN#b)."
+                pointed: Set[str] = set()
                 for pm in FULL_ALGEBRA_LINK_RE.finditer(own_nocode):
-                    if pm.group(2) in child_anchors and (cur_ch is None or pm.group(1) == cur_ch):
-                        has_pointer = True
-                        break
-                if not child_anchors:
-                    msg = "Level 2 box's child Level 3 box has no {#anchor}, so it cannot be linked; add one and end the Level 2 with 'Full algebra: [Title](tut:NN#anchor)'"
-                else:
-                    msg = "Level 2 box with a child Level 3 must point to it with 'Full algebra: [Level 3 title](tut:NN#anchor)'"
-                if not has_pointer:
+                    rest = own_nocode[pm.start() :].split("\n", 1)[0]
+                    for lm in TUT_LINK_RE.finditer(rest):
+                        if lm.group(3) and (cur_ch is None or lm.group(2) == cur_ch):
+                            pointed.add(lm.group(3))
+                for child in l3_children:
+                    if not child.anchor:
+                        msg = (
+                            f"Level 2 box's child Level 3 box {child.title!r} has no {{#anchor}}, so it cannot be linked; "
+                            "add one and end the Level 2 with 'Full algebra: [Title](tut:NN#anchor)'"
+                        )
+                    elif child.anchor not in pointed:
+                        msg = (
+                            f"Level 2 box must point to its child Level 3 {child.title!r} with "
+                            f"'Full algebra: [{child.title}](tut:{cur_ch or 'NN'}#{child.anchor})'"
+                        )
+                    else:
+                        continue
                     self.emit(
                         "WARN",
                         "l2-pointer",
@@ -1243,15 +1272,8 @@ class Linter:
 
         # 2. l3-check: sanity check / verification (new scheme only; legacy
         #    Toolkit/Advanced boxes were never meant to end in a check)
-        if self.cfg.scheme == "new" and not CHECK_RE.search(own_text):
-            self.emit(
-                "WARN",
-                "l3-check",
-                b.path,
-                b.summary_line or b.start_line,
-                "Level 3 box has no verification: add a '**Check:** ... ✓' paragraph",
-                b.ignored_rules,
-            )
+        if self.cfg.scheme == "new":
+            self._check_l3_closing_check(b, own_text)
 
         # 3. l3-forward: forward deferral, same-chapter forward §X.Y, or forward chapter ref (Ch 8 exempt from Ch 9)
         cur_num = chapter_num_for(b.path)
@@ -1343,6 +1365,80 @@ class Linter:
                     ):
                         break
 
+    def _check_l3_closing_check(self, b: Box, own_text: str) -> None:
+        """l3-check: the box must END with a '**Check:** ... ✓' paragraph.
+
+        The last block of the body (blank lines and comments ignored) must start
+        with **Check...** / Check: and contain ✓. A figure/demo fence or a nested
+        box after the last text line also violates the rule.
+        """
+        summary_ln = b.summary_line or b.start_line
+        body = b.own_lines
+        if not body or not CHECK_RE.search(own_text):
+            self.emit(
+                "WARN",
+                "l3-check",
+                b.path,
+                summary_ln,
+                "Level 3 box has no verification: end it with a '**Check:** ... ✓' paragraph",
+                b.ignored_rules,
+            )
+            return
+
+        last_ln = body[-1][0]
+        trailing = sorted(
+            [f for f in b.fence_lines if f > last_ln]
+            + [c.start_line for c in b.children_all if c.start_line > last_ln]
+        )
+        if trailing:
+            self.emit(
+                "WARN",
+                "l3-check",
+                b.path,
+                trailing[0],
+                "Level 3 box must end with its '**Check:** ... ✓' paragraph; move this figure/demo/box above the Check",
+                b.ignored_rules,
+            )
+            return
+
+        # Walk back to the first line of the last block: a block ends at a blank
+        # line, a fence or a nested box, and list items/quotes/headings start a
+        # new block of their own.
+        boundaries = (
+            b.blank_lines + b.fence_lines + [c.start_line for c in b.children_all]
+        )
+        i = len(body) - 1
+        while i > 0:
+            if block_kind(body[i][1].strip()) != "para":
+                break
+            prev_ln, cur_ln = body[i - 1][0], body[i][0]
+            if any(prev_ln < x < cur_ln for x in boundaries):
+                break
+            if block_kind(body[i - 1][1].strip()) not in ("para", "item"):
+                break
+            i -= 1
+        start_ln, start_text, start_ign, _ = body[i]
+        para_text = "\n".join(text for _, text, _, _ in body[i:])
+        eff_ign = b.ignored_rules | start_ign
+        if not CHECK_START_RE.match(start_text):
+            self.emit(
+                "WARN",
+                "l3-check",
+                b.path,
+                start_ln,
+                "Level 3 box must end with a '**Check:** ... ✓' paragraph; this last block is not one",
+                eff_ign,
+            )
+        elif "✓" not in para_text:
+            self.emit(
+                "WARN",
+                "l3-check",
+                b.path,
+                start_ln,
+                "Closing '**Check:**' paragraph has no ✓",
+                eff_ign,
+            )
+
     def resolve_refs(self) -> None:
         sibling_cache: Dict[Path, Set[str]] = {}
 
@@ -1366,8 +1462,11 @@ class Linter:
                 if ref.anchor:
                     title = self.box_titles.get((ref.target_ch, ref.anchor))
                     if title is not None:
+                        # Equal after normalization; only a leading "the " may be dropped.
                         lab, tit = _norm_title(ref.label), _norm_title(title)
-                        if lab and lab != tit and lab not in tit:
+                        lab_core = re.sub(r"^the\s+", "", lab)
+                        tit_core = re.sub(r"^the\s+", "", tit)
+                        if lab and lab_core != tit_core:
                             self.emit(
                                 "WARN",
                                 "box-link-label",

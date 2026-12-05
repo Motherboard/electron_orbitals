@@ -394,7 +394,7 @@ Physics has more quantities than alphabets have letters, so some letters do doub
 | σ⁺, σ⁻, π | Circular (counterclockwise / clockwise about +*z*) and linear-along-*z* light. | Ch 2–7, 9 |
 | σ<sub>NMR</sub> | NMR shielding constant. | Ch 2 |
 | τ, **τ** | Lifetime, τ = 1/Γ<sub>tot</sub>. Bold **τ** = **r** × **F** is a torque (Ch 8). | Ch 3, 4, 6–8 |
-| χ<sub>*k*</sub>, χ<sub>*j*</sub> | Phase of superposition component *k* (the Phase slider); in Ch 3, χ<sub>*j*</sub> is the phase of polarization component *j* = *x*, *y*, *z*. | Ch 1, 3, 8 |
+| χ<sub>*k*</sub>, χ<sub>*j*</sub>, χ₁, χ₂ | Phase of superposition component *k* (the Phase slider); in Ch 3, χ<sub>*j*</sub> is the phase of polarization component *j* = *x*, *y*, *z*. Unrelated: in Ch 1 §1.6, χ₁ and χ₂ are **spin-orbitals** (an orbital together with a spin direction). | Ch 1, 3, 8 |
 | ψ, Ψ | ψ(**r**) is a spatial wavefunction, Ψ(**r**, *t*) the full time-dependent one; Ψ<sub>total</sub> is a joint atom + photon state. | all |
 | ω, ω₀, ω<sub>L</sub>, ω<sub>Larmor</sub>, ω<sub>c</sub> | Angular frequency; atomic transition (Bohr) frequency; light (laser) frequency; Larmor precession frequency; cyclotron frequency (Ch 9). | Ch 1–6, 8, 9 |
 | Ω, Ω<sub>R</sub>, Ω̃, *d*Ω | Rabi frequency (rate of the population flop); Ω̃ = √(Ω<sub>R</sub>² + Δω²) is the generalized Rabi frequency. In Ch 2, bold **Ω** is the angular velocity of the turning (Larmor) frame. Unrelated: *d*Ω = sin θ *d*θ *d*φ is the solid-angle element (Ch 1, 8, 9), and ∇<sub>Ω</sub> the angular part of the gradient (Ch 6). | Ch 1–3, 5–9 |

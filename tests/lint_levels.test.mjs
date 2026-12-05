@@ -882,3 +882,194 @@ test('third-review rules: multi-line bold, units on later quote line, ***x***, �
     assert.equal(parseDiagnostics(resLegacy.stdout).filter((d) => d.rule === 'l3-check').length, 0);
   });
 });
+
+test('fourth-review rules: scaling relations as equations, l2-pointer per L3 child, exact box-link labels, capitalized level-ref, closing Check paragraph', () => {
+  const lines = [
+    '# 1. Fourth review',
+    '',
+    '## 1.1 First',
+    '',
+    '> **Note:** a callout with ~10% loss and *ħ*ω ≳ 1 is prose, not an equation.',
+    '> A continuation line with ~5% more and *ħ* ≤ 2 stays prose.',
+    '',
+    '> *ħ*ω ≳ *E*<sub>1</sub>',
+    '',
+    'The population of level 2 grows; from level 2 to level 1 the atom emits.',
+    'See the level 2 box for more.',
+    'The Level 3 derivation is linked by name instead.',
+    '',
+    'Labels: [Later](tut:01#box-later), [the later picture](tut:01#box-later), [*Later* picture](tut:01#box-later), [Magnetic length](tut:01#box-mag).',
+    '',
+    '<details>',
+    '<summary>Level 1 · Picture: scaling picture</summary>',
+    '',
+    'Words.',
+    '',
+    '<details>',
+    '<summary>Level 2 · Key idea: scaling relations only</summary>',
+    '',
+    '> *B* ≳ 2/*n*³ &nbsp;&nbsp; (a.u.)',
+    '',
+    '> Δω · *T* ~ 2π &nbsp;&nbsp; (a.u.)',
+    '',
+    '> *P* ≤ 1 &nbsp;&nbsp; (a.u.)',
+    '',
+    'Full algebra: [First child](tut:01#box-c1).',
+    '',
+    '<details>',
+    '<summary>Level 3 · Full derivation: first child {#box-c1}</summary>',
+    '',
+    '**You need:** algebra.',
+    '',
+    '**Step 1 — do it.** Algebra.',
+    '',
+    '**Check:** a limiting case',
+    'works out ✓.',
+    '',
+    '</details>',
+    '',
+    '<details>',
+    '<summary>Level 3 · Full derivation: second child {#box-c2}</summary>',
+    '',
+    '**You need:** algebra.',
+    '',
+    '**Check:** numbers agree ✓.',
+    '',
+    '**Step 1 — after the check.** More algebra.',
+    '',
+    '</details>',
+    '',
+    '</details>',
+    '',
+    '<details>',
+    '<summary>Level 2 · Key idea: combined pointer line</summary>',
+    '',
+    'Full algebra: [Third child](tut:01#box-c3) and [Fourth child](tut:01#box-c4).',
+    '',
+    '<details>',
+    '<summary>Level 3 · Full derivation: third child {#box-c3}</summary>',
+    '',
+    '**You need:** algebra.',
+    '',
+    '**Check:** fine ✓.',
+    '',
+    '```figure',
+    '{"kind": "odd-even", "caption": "After the check."}',
+    '```',
+    '',
+    '</details>',
+    '',
+    '<details>',
+    '<summary>Level 3 · Full derivation: fourth child {#box-c4}</summary>',
+    '',
+    '**You need:** algebra.',
+    '',
+    '**Check:** a numeric substitution without the tick.',
+    '',
+    '</details>',
+    '',
+    '</details>',
+    '',
+    '<details>',
+    '<summary>Level 2 · Key idea: one anchorless child</summary>',
+    '',
+    'Full algebra: [Fifth child](tut:01#box-c5).',
+    '',
+    '<details>',
+    '<summary>Level 3 · Full derivation: fifth child {#box-c5}</summary>',
+    '',
+    '**You need:** algebra.',
+    '',
+    '**Step 1 — inline tick only.** Works ✓.',
+    '',
+    '</details>',
+    '',
+    '<details>',
+    '<summary>Level 3 · Full derivation: sixth child</summary>',
+    '',
+    '**You need:** algebra.',
+    '',
+    '**Check (*n* = 1):** fine ✓.',
+    '',
+    '</details>',
+    '',
+    '</details>',
+    '',
+    '</details>',
+    '',
+    '<details>',
+    '<summary>Level 1 · Picture: later picture {#box-later}</summary>',
+    '',
+    'Words.',
+    '',
+    '</details>',
+    '',
+    '<details>',
+    '<summary>Level 1 · Picture: the magnetic length {#box-mag}</summary>',
+    '',
+    'Words.',
+    '',
+    '</details>',
+    '',
+  ];
+  const ln = (s) => {
+    const i = lines.indexOf(s);
+    assert.ok(i >= 0, `fixture line not found: ${s}`);
+    return i + 1;
+  };
+
+  withTempChapter('01-fourth.md', lines.join('\n'), (filePath) => {
+    const res = runLinter([filePath]);
+    const diags = parseDiagnostics(res.stdout);
+    const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
+
+    // 1. ≳ counts as a display relation, so the SI-constant line needs a units tag; callouts with ~/≳/≤ stay prose
+    assert.deepEqual(at('units-tag'), [ln('> *ħ*ω ≳ *E*<sub>1</sub>')], `units-tag:\n${res.stdout}`);
+    // ...and ≳, ~, ≤ lines count toward the Key idea's equation total
+    const resMin = runLinter([filePath, '--min-l2-eq', '3']);
+    const minHits = parseDiagnostics(resMin.stdout).filter((d) => d.rule === 'l2-size' && /min 3/.test(d.msg));
+    assert.equal(
+      minHits.some((d) => d.line === ln('<summary>Level 2 · Key idea: scaling relations only</summary>')),
+      false,
+      `scaling-only Key idea must count 3 equations:\n${resMin.stdout}`
+    );
+    const outline = runLinter([filePath, '--outline']).stdout;
+    assert.match(outline, /Key idea: scaling relations only\s+\[eq:3 /, `outline eq count:\n${outline}`);
+
+    // 2. l2-pointer: one warning per unlinked or anchorless Level 3 child
+    const l2p = diags.filter((d) => d.rule === 'l2-pointer');
+    assert.equal(l2p.length, 2, `l2-pointer:\n${res.stdout}`);
+    assert.ok(l2p.some((d) => d.line === ln('<summary>Level 2 · Key idea: scaling relations only</summary>') && /second child/.test(d.msg) && /#box-c2/.test(d.msg)));
+    assert.ok(l2p.some((d) => d.line === ln('<summary>Level 2 · Key idea: one anchorless child</summary>') && /sixth child/.test(d.msg) && /no \{#anchor\}/.test(d.msg)));
+
+    // 3. box-link-label: a substring label fails; dropped "the", formatting and case differences pass
+    const bll = diags.filter((d) => d.rule === 'box-link-label');
+    assert.equal(bll.length, 1, `box-link-label:\n${res.stdout}`);
+    assert.match(bll[0].msg, /'Later'/);
+
+    // 4. level-ref: physics "level 2" is fine; capitalized Level N and "the level 2 box" fire
+    assert.deepEqual(
+      at('level-ref'),
+      [ln('See the level 2 box for more.'), ln('The Level 3 derivation is linked by name instead.')],
+      `level-ref:\n${res.stdout}`
+    );
+
+    // 5. l3-check: the box must END with a Check paragraph that contains ✓
+    assert.deepEqual(
+      at('l3-check'),
+      [
+        ln('**Step 1 — after the check.** More algebra.'),
+        ln('```figure'),
+        ln('**Check:** a numeric substitution without the tick.'),
+        ln('**Step 1 — inline tick only.** Works ✓.'),
+      ],
+      `l3-check:\n${res.stdout}`
+    );
+    const noTick = diags.find((d) => d.rule === 'l3-check' && d.line === ln('**Check:** a numeric substitution without the tick.'));
+    assert.match(noTick.msg, /no ✓/);
+
+    // Legacy scheme still skips l3-check
+    const resLegacy = runLinter([filePath, '--scheme', 'legacy']);
+    assert.equal(parseDiagnostics(resLegacy.stdout).filter((d) => d.rule === 'l3-check').length, 0);
+  });
+});

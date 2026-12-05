@@ -10,6 +10,8 @@ To understand how laser pulses and single photons drive chemical spectroscopy an
 > - **Polarization** is the direction in which the field oscillates: along a line (linear), or rotating in a circle (circular σ⁺/σ⁻). Circular light carries angular momentum and picks out which *m* the atom ends up in (Chapter 4).
 > - Brighter light means a larger field. The **population** of the target orbital (the probability of finding the electron there) moves at a rate set by the field **amplitude**, which grows only as the **square root** of intensity.
 
+> **First read:** §3.0 if electric fields are new to you, then the main text of §3.1 (why the field is uniform across the atom), §3.3 (circular light and why linear light is a sum of σ⁺ and σ⁻) and "Pulse Area, Intensity & the Power Slider" in §3.4. §3.2's complex-polarization algebra and the bandwidth details of §3.4 can wait.
+
 ---
 
 ## 3.0 Electricity & Light Primer (What You Need from Physics) {#light-primer}
@@ -640,7 +642,7 @@ because sin 2π = sin 0 = 0 (the cosine runs through one full period, so its pos
 
 **Step 5 — the cycle average, for any polarization.** The squared field is ℰ² = ℰ<sub>*x*</sub>² + ℰ<sub>*y*</sub>² + ℰ<sub>*z*</sub>² = ℰ₀² Σ<sub>*j*</sub> \|ε<sub>*j*</sub>\|² cos²(ω<sub>L</sub>*t* − χ<sub>*j*</sub>). Over one cycle each cos² averages to ½ (Step 1), whatever its phase χ<sub>*j*</sub>, and the weights \|ε<sub>*j*</sub>\|² add to 1, so the cycle-averaged energy density is ⟨*u*⟩ = ½ε₀ℰ₀².
 
-**Step 6 — energy flow.** This energy moves at speed *c*, so the power crossing a unit area each second is *I* = *c*⟨*u*⟩ = ½*c*ε₀ℰ₀².
+**Step 6 — energy flow.** This energy moves at speed *c*, so the energy crossing a unit area each second (the power per unit area) is *I* = *c*⟨*u*⟩ = ½*c*ε₀ℰ₀².
 
 **Step 7 — the numerical factor.** For ℰ₀ = 1 a.u. = 5.14221 × 10¹¹ V/m: *I* = ½ × (2.998 × 10⁸ m/s) × (8.854 × 10⁻¹² F/m) × (5.14221 × 10¹¹ V/m)² ≈ 3.509 × 10²⁰ W/m² = 3.509 × 10¹⁶ W/cm² (1 m² = 10⁴ cm²).
 
