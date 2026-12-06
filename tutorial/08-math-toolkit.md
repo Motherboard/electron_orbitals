@@ -4,7 +4,9 @@ This appendix collects every piece of mathematics the other chapters use but a f
 
 You do **not** need to read this chapter from start to finish. The other chapters link straight to the section you need (for example [T3 · First-order linear ODEs](tut:08#T3)). Jump in, read what you need, and jump back.
 
-**What you should already know:** algebra, trigonometry (sin, cos, angles in radians), derivatives and integrals of one variable (including the product and chain rules), and vectors in 3D (components and the dot product). Integration by parts is recalled where it is used. Complex numbers, matrices, and everything else are built up from scratch below.
+**What you should already know:** algebra, trigonometry (sin, cos, angles in radians), derivatives and integrals of one variable (including the product and chain rules), and vectors in 3D (components and the dot product). Integration by parts, ∫ *u dv* = *uv* − ∫ *v du*, and natural logarithms (ln, the inverse of *e*<sup>*x*</sup>) are assumed. Taylor series of *e*<sup>*x*</sup>, sin and cos appear only inside the full-derivation boxes, whose *You need* lines say so. Complex numbers, matrices, and everything else are built up from scratch below.
+
+**Notation you may meet before T7:** Dirac kets such as \|2p, +1⟩, averages ⟨…⟩, the Hamiltonian, and words like eigenstate and stationary state are defined in [T7 · Operators, eigenvalues & Dirac notation](tut:08#T7). Skim its Vocabulary list first if they are new.
 
 **Units:** like the rest of the tutorial, formulas here use **Hartree atomic units** (*ħ* = *m*<sub>e</sub> = *e* = 4πε₀ = 1) unless they say otherwise. Lengths are then measured in Bohr radii *a*₀ and energies in Hartree (1 Ha ≈ 27.211 eV). The full symbol table is in [Chapter 7 §7.5](tut:07#symbols).
 
@@ -13,7 +15,7 @@ You do **not** need to read this chapter from start to finish. The other chapter
 > 2. **A worked example** with numbers you can check by hand.
 > 3. **An interactive figure.** Drag, scrub or press play to see the idea move.
 > 4. **Deeper boxes** (closed until you open them): *Level 1 · Picture* (intuition and analogies without algebra), then *Level 2 · Key idea* inside it (the core argument in a few key equations), then *Level 3 · Full derivation* inside that (starting with what you need and working through the full proof or deeper calculation). <!-- lint-ignore: level-ref -->
-> 5. **Try it:** one or two short exercises with hidden answers.
+> 5. **Try it:** a few short exercises with hidden answers.
 
 | Section | Tool | Where the tutorial uses it |
 | :--- | :--- | :--- |
@@ -68,7 +70,7 @@ and, for dividing, 1/*z* = *z*\* / \|*z*\|² (multiply top and bottom by *z*\*).
 
 **Worked example 1 (polar form).** *z* = 1 + *i*. Length \|*z*\| = √(1² + 1²) = √2. Angle: cos θ = sin θ = 1/√2, so θ = 45° = π/4. Hence *z* = √2 *e*<sup>*i*π/4</sup>. Squaring in polar form: *z*² = (√2)² *e*<sup>*i*π/2</sup> = 2*i*. Check the slow way: (1 + *i*)² = 1 + 2*i* + *i*² = 2*i*. ✓
 
-**Worked example 2 (interference).** Add two equal arrows with relative phase χ: \|1 + *e*<sup>*i*χ</sup>\|² = (1 + *e*<sup>−*i*χ</sup>)(1 + *e*<sup>*i*χ</sup>) = 1 + *e*<sup>*i*χ</sup> + *e*<sup>−*i*χ</sup> + 1 = **2 + 2 cos χ**. At χ = 0° the result is 4 (constructive: double the amplitude, four times the probability). At χ = 180° it is 0 (destructive: the arrows cancel). The same arithmetic decides, in Chapter 1 §1.2, where two superposed orbitals reinforce and where they cancel: \|2p, +1⟩ and \|2p, −1⟩ at a relative phase of `180°` give the 2p<sub>*x*</sub> lobes, at `0°` the 2p<sub>*y*</sub> lobes.
+**Worked example 2 (interference).** Add two equal arrows with relative phase χ: \|1 + *e*<sup>*i*χ</sup>\|² = (1 + *e*<sup>−*i*χ</sup>)(1 + *e*<sup>*i*χ</sup>) = 1 + *e*<sup>*i*χ</sup> + *e*<sup>−*i*χ</sup> + 1 = **2 + 2 cos χ**. At χ = 0° the result is 4 (constructive: double the amplitude, four times the probability). At χ = 180° it is 0 (destructive: the arrows cancel). The same arithmetic decides, in Chapter 1 §1.2, where two superposed orbitals reinforce and where they cancel: \|2p, +1⟩ and \|2p, −1⟩ (a **ket** \|…⟩ is just a label for a state, see [T7](tut:08#T7)) at a relative phase of `180°` give the 2p<sub>*x*</sub> lobes, at `0°` the 2p<sub>*y*</sub> lobes. (The reason is that the two orbitals carry the azimuthal factors *e*<sup>+*i*φ</sup> and *e*<sup>−*i*φ</sup>, so at different angles φ round the *z* axis the two arrows differ in phase by an amount that changes with φ as well as with the Phase slider. The lobes are the directions where the arrows line up; changing the slider rotates that pattern, which is how `180°` gives 2p<sub>*x*</sub> and `0°` gives 2p<sub>*y*</sub>. The signs are fixed by the Condon–Shortley convention of [Chapter 1](tut:01) §1.2.)
 
 ```figure
 {"kind": "euler-phasor", "caption": "Watch the arrow e^(iθ) go round the unit circle: its horizontal shadow is cos θ and its vertical shadow is sin θ. Pause at θ = 90° and read off e^(iπ/2) = i.", "omega": 1}
@@ -77,7 +79,7 @@ and, for dividing, 1/*z* = *z*\* / \|*z*\|² (multiply top and bottom by *z*\*).
 <details>
 <summary>Level 1 · Picture: phases as clock hands, and why two clocks beat</summary>
 
-Think of each amplitude as a clock hand. In a stationary state the hand turns steadily at a rate set by the energy: its length never changes, so probability density never changes. Nothing you can measure in a single stationary state sees the turning.
+Think of each amplitude as a clock hand. In a **stationary state** (a state of one definite energy, see [T7](tut:08#T7)) the hand turns steadily at a rate set by the energy: its length never changes, so probability density never changes. Nothing you can measure in a single stationary state sees the turning.
 
 Now add two clock hands turning at different speeds (two states of different energies). Their combined arrow stretches long when the hands point the same way and shrinks short when they point opposite ways. The resulting swell-and-fade is a **quantum beat** at the energy difference between the two states—the exact sloshing of the 1s + 2p cloud in [Chapter 1](tut:01) §1.3.
 
@@ -216,7 +218,7 @@ This is the **total** (or **material**) derivative, the rate of change felt by s
 
 **Worked example 1 (gradient).** The "bowl" *f*(*x*, *y*) = *x*² + *y*² has ∇*f* = (2*x*, 2*y*). At the point (1, 2) the gradient is (2, 4): it points straight away from the bottom of the bowl (uphill) and is perpendicular to the circular contour through that point. Its length √(4 + 16) = √20 ≈ 4.47 is the slope in the steepest direction.
 
-**Flat points: minimum, maximum or saddle.** Where ∇*f* = 0 the surface is momentarily flat. The second derivatives tell what kind of flat point it is (when the mixed ones vanish there, as at every flat point in this tutorial): if ∂²*f*/∂*x*², ∂²*f*/∂*y*², … are all positive it is a minimum, all negative a maximum, and mixed signs make a **saddle**, uphill along one axis and downhill along another, like a mountain pass. The bowl above has ∇*f* = 0 at the origin with ∂²*f*/∂*x*² = ∂²*f*/∂*y*² = 2 > 0: a minimum. The surface *f* = *x*² − *y*² has ∇*f* = (2*x*, −2*y*) = 0 at the origin too, but with second derivatives +2 and −2: a saddle. [T10](tut:08#T10) finds exactly such a saddle where an electric field tips the Coulomb well.
+**Flat points: minimum, maximum or saddle.** Where ∇*f* = 0 the surface is momentarily flat. The second derivatives tell what kind of flat point it is (look at the second derivative along each axis; this is valid when the mixed second derivatives vanish at the point, as in the two examples below and in [T10](tut:08#T10)): if ∂²*f*/∂*x*², ∂²*f*/∂*y*², … are all positive it is a minimum, all negative a maximum, and mixed signs make a **saddle**, uphill along one axis and downhill along another, like a mountain pass. The bowl above has ∇*f* = 0 at the origin with ∂²*f*/∂*x*² = ∂²*f*/∂*y*² = 2 > 0: a minimum. The surface *f* = *x*² − *y*² has ∇*f* = (2*x*, −2*y*) = 0 at the origin too, but with second derivatives +2 and −2: a saddle. T10 finds exactly such a saddle where an electric field tips the Coulomb well.
 
 **Worked example 2 (divergence).** The 2D field **J** = (*x*, *y*) points away from the origin and gets stronger further out. Its divergence is ∂*x*/∂*x* + ∂*y*/∂*y* = 1 + 1 = **2** everywhere: every little region is a source. Check with the unit square 0 ≤ *x* ≤ 1, 0 ≤ *y* ≤ 1 by counting flow through each side (flow out = outward component × side length):
 - right side (*x* = 1): *J*<sub>*x*</sub> = 1, outward, so +1;
@@ -224,7 +226,7 @@ This is the **total** (or **material**) derivative, the rate of change felt by s
 - top side (*y* = 1): *J*<sub>*y*</sub> = 1, outward, so +1;
 - bottom side (*y* = 0): *J*<sub>*y*</sub> = 0, so 0.
 
-Net outflow = 2 = (∇ · **J**) × area = 2 × 1. ✓ By contrast the swirl **J** = (−*y*, *x*) has ∇ · **J** = 0 + 0 = 0 (whatever flows in flows out) but curl *z*-component ∂*J*<sub>*y*</sub>/∂*x* − ∂*J*<sub>*x*</sub>/∂*y* = 1 − (−1) = **2**. A second way to read the curl, as the push of the flow around a small loop divided by the loop's area, is in [Curl as circulation around a small loop](tut:08#box-t2-stokes).
+Net outflow = 2 = (∇ · **J**) × area = 2 × 1. ✓ By contrast the swirl **J** = (−*y*, *x*) has ∇ · **J** = 0 + 0 = 0 (whatever flows in flows out) but curl *z*-component ∂*J*<sub>*y*</sub>/∂*x* − ∂*J*<sub>*x*</sub>/∂*y* = 1 − (−1) = **2**. The symmetric-gauge vector potential of Chapter 2 is this swirl times *B*/2, so it too is divergence-free. A second way to read the curl, as the push of the flow around a small loop divided by the loop's area, is in [Curl as circulation around a small loop](tut:08#box-t2-stokes).
 
 **Worked example 3 (Laplacian).** For *f* = *x*² + *y*² + *z*² = *r*², each second derivative is 2, so ∇²*f* = 6. Positive: the centre of a bowl lies below the average of its neighbours.
 
@@ -259,11 +261,11 @@ Net outflow = 2 = (∇ · **J**) × area = 2 × 1. ✓ By contrast the swirl **J
 <details>
 <summary>Level 2 · Key idea: divergence from a tiny box, and the product rules</summary>
 
-Let ρ<sub>prob</sub> = \|Ψ\|² be the probability density and **J** the probability current (probability flowing per unit area per unit time). Across a tiny box of volume *dV* = *dx dy dz*, the flow leaving one face minus the flow entering the opposite face is (∂*J*<sub>*x*</sub>/∂*x*) *dV* along *x*, and likewise along *y* and *z*. The three pairs add up to the net outflow (∇ · **J**) *dV*. If probability is never created or destroyed, that outflow must equal the drop of probability inside the box, which is the **continuity equation** of [Chapter 1](tut:01) §1.4:
+Let ρ<sub>prob</sub> = \|Ψ\|² be the probability density (Ψ(**r**, *t*) is the full time-dependent wavefunction, [T7](tut:08#T7)) and **J** the probability current (probability flowing per unit area per unit time). Across a tiny box of volume *dV* = *dx dy dz*, the flow leaving one face minus the flow entering the opposite face is (∂*J*<sub>*x*</sub>/∂*x*) *dV* along *x*, and likewise along *y* and *z*. The three pairs add up to the net outflow (∇ · **J**) *dV*. If probability is never created or destroyed, that outflow must equal the drop of probability inside the box, which is the **continuity equation** of [Chapter 1](tut:01) §1.4:
 
 > ∂ρ<sub>prob</sub>/∂*t* + ∇ · **J** = 0
 
-The ordinary product rule, applied to one component at a time, gives ∇ · (*f* **A**) = ∇*f* · **A** + *f* ∇ · **A** for any number field *f* and vector field **A**. With **A** = ∇*g* (and ∇ · ∇ = ∇²) it becomes ∇ · (*f* ∇*g*) = ∇*f* · ∇*g* + *f* ∇²*g*. Using that twice, with *f* and *g* set to the wavefunction Ψ and its conjugate Ψ\*, the cross terms ∇Ψ\* · ∇Ψ cancel and the Schrödinger Laplacians turn into a divergence:
+The ordinary product rule, applied to one component at a time, gives ∇ · (*f* **A**) = ∇*f* · **A** + *f* ∇ · **A** for any number field *f* and vector field **A**. With **A** = ∇*g* (and ∇ · ∇ = ∇²) it becomes ∇ · (*f* ∇*g*) = ∇*f* · ∇*g* + *f* ∇²*g*. Applying the rule twice (once to Ψ\*∇Ψ, once to Ψ∇Ψ\*) and subtracting, the cross terms ∇Ψ\* · ∇Ψ cancel, leaving the Laplacians ∇²Ψ of the Schrödinger equation inside a single divergence:
 
 > ∇ · (Ψ\* ∇Ψ − Ψ ∇Ψ\*) = Ψ\* ∇²Ψ − Ψ ∇²Ψ\*
 
@@ -309,7 +311,7 @@ So ∇²*f* is proportional to how far the neighbours' average sits above *f*. T
 
 **Step 6 — Zero divergence of the Coulomb field, and the divergence theorem.** Take **E** = **r**/*r*³ = (*x*, *y*, *z*)/*r*³ with *r* = √(*x*² + *y*² + *z*²). Differentiating *r*² = *x*² + *y*² + *z*² with respect to *x* gives 2*r* ∂*r*/∂*x* = 2*x*, so ∂*r*/∂*x* = *x*/*r*. The quotient rule then gives ∂(*x*/*r*³)/∂*x* = 1/*r*³ − 3*x*²/*r*⁵. Adding the *y* and *z* versions gives 3/*r*³ − 3(*x*² + *y*² + *z*²)/*r*⁵ = 3/*r*³ − 3/*r*³ = 0 for *r* ≠ 0: all the "source" sits at *r* = 0, where the charge is (Gauss's law). Gluing many tiny boxes together cancels every interior face in pairs, giving the **divergence theorem**: the total outflow through a closed surface equals ∫ (∇ · **J**) *dV* over the volume inside. It is the 3D version of the fundamental theorem of calculus.
 
-**Step 7 — The curl of a gradient vanishes.** Put **A** = ∇*f* into the curl formula of the main-text table. The *x*-component is ∂*A*<sub>*z*</sub>/∂*y* − ∂*A*<sub>*y*</sub>/∂*z* = ∂(∂*f*/∂*z*)/∂*y* − ∂(∂*f*/∂*y*)/∂*z* = ∂²*f*/∂*y*∂*z* − ∂²*f*/∂*z*∂*y* = 0, because mixed derivatives do not depend on their order; the *y*- and *z*-components vanish the same way. So ∇ × ∇*f* = 0 wherever *f* is smooth. Example: Chapter 1's vortex velocity for *m* = +1 (atomic units), **v** = **φ̂**/ρ<sub>cyl</sub> = (−*y*, *x*, 0)/(*x*² + *y*²), is the gradient of the angle φ. Its curl *z*-component is ∂[*x*/(*x*² + *y*²)]/∂*x* + ∂[*y*/(*x*² + *y*²)]/∂*y* = [1/ρ<sub>cyl</sub>² − 2*x*²/ρ<sub>cyl</sub>⁴] + [1/ρ<sub>cyl</sub>² − 2*y*²/ρ<sub>cyl</sub>⁴] = 2/ρ<sub>cyl</sub>² − 2/ρ<sub>cyl</sub>² = 0 everywhere off the *z* axis. The swirl lives only on the axis itself, where φ is undefined and the wavefunction has its nodal line.
+**Step 7 — The curl of a gradient vanishes.** Put **A** = ∇*f* into the curl formula of the main-text table. The *x*-component is ∂*A*<sub>*z*</sub>/∂*y* − ∂*A*<sub>*y*</sub>/∂*z* = ∂(∂*f*/∂*z*)/∂*y* − ∂(∂*f*/∂*y*)/∂*z* = ∂²*f*/∂*y*∂*z* − ∂²*f*/∂*z*∂*y* = 0, because mixed derivatives do not depend on their order; the *y*- and *z*-components vanish the same way. So ∇ × ∇*f* = 0 wherever *f* is smooth. Example: Chapter 1's vortex velocity for *m* = +1 (atomic units), **v** = **φ̂**/ρ<sub>cyl</sub> = (−*y*, *x*, 0)/(*x*² + *y*²), is the gradient of the angle φ. Here *v*<sub>*x*</sub> = −*y*/ρ<sub>cyl</sub>² and *v*<sub>*y*</sub> = *x*/ρ<sub>cyl</sub>², so ∂*v*<sub>*y*</sub>/∂*x* − ∂*v*<sub>*x*</sub>/∂*y* = ∂(*x*/ρ<sub>cyl</sub>²)/∂*x* + ∂(*y*/ρ<sub>cyl</sub>²)/∂*y* (the two minus signs cancel). Its curl *z*-component is therefore ∂[*x*/(*x*² + *y*²)]/∂*x* + ∂[*y*/(*x*² + *y*²)]/∂*y* = [1/ρ<sub>cyl</sub>² − 2*x*²/ρ<sub>cyl</sub>⁴] + [1/ρ<sub>cyl</sub>² − 2*y*²/ρ<sub>cyl</sub>⁴] = 2/ρ<sub>cyl</sub>² − 2/ρ<sub>cyl</sub>² = 0 everywhere off the *z* axis. The swirl lives only on the axis itself, where φ is undefined and the wavefunction has its nodal line.
 
 **Check:** Test Step 5 on *f* = *x*² + *y*² + *z*² at the origin (where *f*(0) = 0 and ∇²*f* = 6): all six neighbours at (±*h*, 0, 0), (0, ±*h*, 0), (0, 0, ±*h*) have *f* = *h*², so (average of 6 neighbours) − *f*(0) = *h*² = (*h*²/6) · 6. ✓
 
@@ -423,13 +425,13 @@ Full algebra: [The chain rule along a moving point, step by step](tut:08#box-t2-
 **Try it**
 
 1. For *f*(*x*, *y*, *z*) = *x*²*y* + *z*, find ∇*f* and ∇²*f*.
-2. Show that **r** = (*x*, *y*, *z*) has ∇ · **r** = 3, and that the symmetric vector potential **A** = ½*B*(−*y*, *x*, 0) of Chapter 2 has ∇ × **A** = (0, 0, *B*).
+2. Show that **r** = (*x*, *y*, *z*) has ∇ · **r** = 3, and that the symmetric vector potential **A** = ½*B*(−*y*, *x*, 0) of Chapter 2 has ∇ × **A** = (0, 0, *B*) and ∇ · **A** = 0.
 
 <details>
 <summary>Answer</summary>
 
 1. ∇*f* = (2*xy*, *x*², 1). For the Laplacian: ∂²*f*/∂*x*² = 2*y*, ∂²*f*/∂*y*² = 0 (*x*²*y* is linear in *y*), ∂²*f*/∂*z*² = 0 (*z* is linear in *z*), so ∇²*f* = 2*y*.
-2. ∇ · **r** = ∂*x*/∂*x* + ∂*y*/∂*y* + ∂*z*/∂*z* = 1 + 1 + 1 = 3. For **A**: *A*<sub>*z*</sub> = 0 and nothing depends on *z*, so the *x*- and *y*-components of the curl vanish; the *z*-component is ∂*A*<sub>*y*</sub>/∂*x* − ∂*A*<sub>*x*</sub>/∂*y* = ½*B* − (−½*B*) = *B*.
+2. ∇ · **r** = ∂*x*/∂*x* + ∂*y*/∂*y* + ∂*z*/∂*z* = 1 + 1 + 1 = 3. For **A**: *A*<sub>*z*</sub> = 0 and nothing depends on *z*, so the *x*- and *y*-components of the curl vanish; the *z*-component is ∂*A*<sub>*y*</sub>/∂*x* − ∂*A*<sub>*x*</sub>/∂*y* = ½*B* − (−½*B*) = *B*. For the divergence: ∂*A*<sub>*x*</sub>/∂*x* + ∂*A*<sub>*y*</sub>/∂*y* + ∂*A*<sub>*z*</sub>/∂*z* = ∂(−½*By*)/∂*x* + ∂(½*Bx*)/∂*y* + 0 = 0 + 0 + 0 = 0.
 
 </details>
 
@@ -439,7 +441,7 @@ Full algebra: [The chain rule along a moving point, step by step](tut:08#box-t2-
 
 *Used in:* [Chapter 1](tut:01) §1.1 (*df*/*dt* = −*iEf* gives the stationary-state phase *e*<sup>−*iEt*</sup>) and §1.5 (why Bohmian paths never cross), [Chapter 4](tut:04) §4.2 (exponential decay of an excited state at rate Γ = *A*<sub>21</sub>), [Chapter 5](tut:05) §5.1 (each level's phase clock *e*<sup>−*iE*<sub>*k*</sub>*t*</sup>), [Chapter 6](tut:06) §6.1 (the photon-absorption equation and the 99.3% at Γ*T* = 5) and §6.2 (the detuned photon's line shape).
 
-**The idea.** An **ordinary differential equation (ODE)** links a function to its own derivative. "First-order linear" means only the first derivative appears and the unknown appears to the first power. Two shapes cover everything in this tutorial.
+**The idea.** An **ordinary differential equation (ODE)** links a function to its own derivative. "First-order linear" means only the first derivative appears and the unknown appears to the first power. Two shapes cover the linear equations in this tutorial.
 
 **Shape 1: the rate is proportional to the amount.**
 
@@ -449,11 +451,13 @@ Full algebra: [The chain rule along a moving point, step by step](tut:08#box-t2-
 - Imaginary *k* = −*iE*: **rotation**. *df*/*dt* = −*iEf* gives *f*(*t*) = *e*<sup>−*iEt*</sup>, an arrow of fixed length 1 turning at angular frequency *E* (clockwise when *E* > 0; [T1](tut:08#T1)). This is the stationary-state phase: \|*f*\|² = 1 for all time.
 - Complex *k* = −*iE* − Γ/2: **both at once**. *f*(*t*) = *e*<sup>−*iEt*</sup> *e*<sup>−Γ*t*/2</sup> spirals inward. This is a decaying, oscillating amplitude, the starting point of the Lorentzian line shape in [T8](tut:08#T8).
 
+Shape 1 with *k* = −Γ is the first-order rate law of chemical kinetics, with Γ playing the role of the rate constant. The lifetime τ = 1/Γ is the time for the amount to fall to 1/*e*, and the half-life is *t*<sub>½</sub> = ln 2/Γ ≈ 0.69 τ.
+
 **Shape 2: filling while leaking.** A bucket filled at constant rate *R* leaks through a hole at a rate proportional to its contents:
 
 > *dy*/*dt* = *R* − Γ*y*, &nbsp; *y*(0) = 0 &nbsp;&nbsp; ⇒ &nbsp;&nbsp; *y*(*t*) = (*R*/Γ)(1 − *e*<sup>−Γ*t*</sup>)
 
-The level rises toward the steady value *R*/Γ (where filling and leaking balance). The method that solves it is the **integrating factor**: multiply the whole equation by a growing exponential, chosen so that the left side becomes the derivative of a single product, and then simply integrate both sides. It is worked out in [The exponential solution, complex rates, and the integrating factor](tut:08#box-t3-ode).
+Shape 2 describes a species made at a constant rate and removed by a first-order step; it levels off at the steady-state value *R*/Γ, where filling and leaking balance. The level rises toward that value. The method that solves it is the **integrating factor**: multiply the whole equation by a growing exponential, chosen so that the left side becomes the derivative of a single product, and then simply integrate both sides. It is worked out in [The exponential solution, complex rates, and the integrating factor](tut:08#box-t3-ode).
 
 **Worked example.** How full is the bucket after Γ*t* = 1, and after Γ*t* = 5?
 - Γ*t* = 1: 1 − *e*<sup>−1</sup> = 1 − 0.368 = 0.632, so **63.2%** of the steady level (one "time constant").
@@ -467,7 +471,9 @@ The level rises toward the steady value *R*/Γ (where filling and leaking balanc
 {"kind": "leaky-bucket", "caption": "Decay mode: turn the hose off and the level falls as e^(−Γt), dropping to 37% after one lifetime τ = 1/Γ. This is spontaneous emission emptying an excited state.", "mode": "decay"}
 ```
 
-**One start, one path.** Chapter 1's Bohmian dots move by the rule "the velocity at each point is given", *d***r**/*dt* = **v**(**r**, *t*): a first-order equation for the three coordinates of a dot. If the velocity field **v** is **smooth**, meaning it changes gradually from point to point and never becomes infinite, then a starting point and a starting time fix exactly one path, forwards and backwards in time. So two different paths can never be at the same point at the same moment: that shared point would be a common start, and the two paths would be one. If **v** does not change in time, paths never cross or merge at all; if it does, two paths can pass through the same point at different times. The guarantee can fail only where **v** is not smooth. For Bohmian dots that means the nodes of Ψ, where the velocity is undefined and, around a whirlpool, grows without limit. See [One start, one path](tut:08#box-t3-unique-picture).
+**One start, one path.** A third, non-linear first-order equation also matters here: the Bohmian dot rule of Chapter 1, *d***r**/*dt* = **v**(**r**, *t*), where the velocity at each point is given. We do not solve it. We only ask whether two solutions can ever meet. If the velocity field **v** is **smooth**, meaning it changes gradually from point to point and never becomes infinite, then a starting point and a starting time fix exactly one path, forwards and backwards in time. So two different paths are never at the same point at the same moment: that shared point would be a common start, and the two paths would be one.
+
+If **v** does not change in time, paths never cross or merge at all; if it does, two paths can pass through the same point at different times. The guarantee can fail only where **v** is not smooth. For Bohmian dots that means the nodes of Ψ, where the velocity is undefined and, around a whirlpool, grows without limit. See [One start, one path](tut:08#box-t3-unique-picture).
 
 <details>
 <summary>Level 1 · Picture: buckets, interest rates and spinning clocks</summary>
@@ -599,13 +605,13 @@ Full algebra: [Uniqueness from a growth bound, and where it fails](tut:08#box-t3
 
 **Try it**
 
-1. Solve *dy*/*dt* = −3*y* with *y*(0) = 2. After what time has *y* halved?
+1. Solve *dy*/*dt* = −3*y* with *y*(0) = 2. After what time has *y* halved (the half-life)?
 2. In the leaky bucket, after how many time constants (what value of Γ*t*) is the level at 90% of *R*/Γ?
 
 <details>
 <summary>Answer</summary>
 
-1. *y*(*t*) = 2*e*<sup>−3*t*</sup>. Halving means *e*<sup>−3*t*</sup> = ½, so 3*t* = ln 2 and *t* = ln 2 / 3 ≈ 0.231.
+1. *y*(*t*) = 2*e*<sup>−3*t*</sup>. Halving means *e*<sup>−3*t*</sup> = ½, so 3*t* = ln 2 and *t* = ln 2 / 3 ≈ 0.231; this is the half-life ln 2/3.
 2. 1 − *e*<sup>−Γ*t*</sup> = 0.9 ⇒ *e*<sup>−Γ*t*</sup> = 0.1 ⇒ Γ*t* = ln 10 ≈ 2.30.
 
 </details>
@@ -616,7 +622,7 @@ Full algebra: [Uniqueness from a growth bound, and where it fails](tut:08#box-t3
 
 *Used in:* [Chapter 5](tut:05) §5.1 (Rabi oscillations *P*₂ = sin²(Θ/2)), §5.3 (detuning), §5.4 (the three-level ladder and why the full flip needs Θ = √2 π); [Chapter 2](tut:02) §2.4 (the same √2 for the E1 ladder); [Chapter 9](tut:09) §9.3 (2×2 mixing of 3s and 3d) and §9.5 (diagonalizing the field-dressed Hamiltonian).
 
-**The idea.** When light drives a transition between two levels \|1⟩ and \|2⟩, each amplitude feeds the other. Two numbers describe the drive. The **Rabi frequency** Ω (written Ω<sub>R</sub> in Chapter 5) measures how strongly the light couples the two levels; it is proportional to the light's electric-field amplitude. The **detuning** Δ is the light's frequency minus the atom's transition frequency. At exact resonance (Δ = 0), for constant Ω, and in the **rotating-wave approximation** of [Chapter 5](tut:05) §5.1 (which keeps only the part of the light's push that turns along with the atom's own phase), the two amplitudes obey:
+**The idea.** When light drives a transition between two levels \|1⟩ and \|2⟩ (a ket \|…⟩ is just a label for a state, see [T7](tut:08#T7)), each amplitude feeds the other. Two numbers describe the drive. The **Rabi frequency** Ω (written Ω<sub>R</sub> in Chapter 5) measures how strongly the light couples the two levels; it is proportional to the light's electric-field amplitude. The **detuning** Δ = ω<sub>L</sub> − ω₀ is the light minus the atom: ω₀ is the atom's transition angular frequency and ω<sub>L</sub> is the laser's angular frequency. At exact resonance (Δ = 0), for constant Ω, and in the **rotating-wave approximation** of [Chapter 5](tut:05) §5.1 (which keeps only the part of the light's push that turns along with the atom's own phase), the two amplitudes obey:
 
 > *ċ*₁ = −*i* (Ω/2) *c*₂, &nbsp;&nbsp; *ċ*₂ = −*i* (Ω/2) *c*₁ &nbsp;&nbsp; (a dot means *d*/*dt*)
 
@@ -632,9 +638,15 @@ This is the equation of a **harmonic oscillator** (a mass on a spring obeys *ẍ
 
 Population flows back and forth: the **Rabi oscillation**. With the **pulse area** Θ = Ω*t* this is Chapter 5's *P*₂ = sin²(Θ/2): Θ = π moves everything to \|2⟩, Θ = 2π brings it back.
 
+**Detuned drive.** With detuning Δ ≠ 0 the population still oscillates, but at the faster rate *W* = √(Ω² + Δ²), and the largest population ever reached in \|2⟩ is Ω²/(Ω² + Δ²), so it never reaches 100%:
+
+> *P*₂(*t*) = [Ω²/(Ω² + Δ²)] sin²(*W t*/2)
+
+For example, Δ = Ω gives a peak of ½ and a rate √2 Ω. The reasoning is in [The eigenvector strategy, pulse area, and the three-level ladder](tut:08#box-t4-det), and the full algebra in [Oscillator check, three-level ladder, and detuning](tut:08#box-t4-ladder).
+
 **Matrices in brief.** A **matrix** is a table of numbers, written here row by row: [[*p*, *q*], [*r*, *s*]] has first row (*p*, *q*) and second row (*r*, *s*). A matrix times a column gives a new column: multiply each row's entries by the column's entries one by one and add, so [[*p*, *q*], [*r*, *s*]] times (*x*, *y*) is (*px* + *qy*, *rx* + *sy*). The **identity matrix** *I* has 1s down the diagonal and 0s elsewhere, so *I v* = *v* for every column *v*.
 
-**Matrix form and eigenvalues.** Collect the amplitudes in a column *c* = (*c*₁, *c*₂). The two equations become *i ċ* = *H c* with the 2×2 matrix
+**Matrix form and eigenvalues.** Collect the amplitudes in a column *c* = (*c*₁, *c*₂). The two equations become *i ċ* = *H c* with the 2×2 **Hamiltonian** (energy) matrix *H* ([T7](tut:08#T7)):
 
 > *H* = [[0, Ω/2], [Ω/2, 0]]
 
@@ -653,6 +665,8 @@ Expanding det(*M* − λ*I*) along the first row with this rule:
 > det(*M* − λ*I*) = −λ[(−λ)(−λ) − 1·1] − 1·[1·(−λ) − 1·0] + 0 = −λ³ + λ + λ = −λ³ + 2λ
 
 Setting −λ³ + 2λ = λ(2 − λ²) = 0 gives λ = 0, +√2, −√2. The √2 here is the √2 in Chapter 5's Θ = √2 π.
+
+The state of a two-level atom can be drawn as an arrow on a sphere, the **Bloch sphere**: the ground state at the north pole, the excited state at the south pole, and a resonant pulse turns the arrow about a horizontal axis. In the first figure below, Γ is the spontaneous-decay rate of [T3](tut:08#T3).
 
 ```figure
 {"kind": "two-level-diagram", "caption": "The two-level model: ground |1⟩ and excited |2⟩ separated by ω0, a laser at ω_L detuned by Δ, and spontaneous decay at rate Γ."}
@@ -739,12 +753,14 @@ The populations oscillate faster, at √(Ω² + Δ²), and the largest populatio
 
 1. Starting in \|1⟩ on resonance, what pulse area Θ = Ω*t* leaves a 50/50 superposition? What are *c*₁ and *c*₂ then?
 2. Find the eigenvalues and eigenvectors of [[1, 2], [2, 1]].
+3. For Δ = 2Ω, what is the largest population reached in \|2⟩, and how fast does it oscillate?
 
 <details>
 <summary>Answer</summary>
 
 1. sin²(Θ/2) = ½ needs Θ/2 = π/4, so Θ = π/2 (a "π/2 pulse"). Then *c*₁ = cos(π/4) = 1/√2 and *c*₂ = −*i* sin(π/4) = −*i*/√2.
 2. det [[1 − λ, 2], [2, 1 − λ]] = (1 − λ)² − 4 = 0 ⇒ 1 − λ = ±2 ⇒ λ = 3 or λ = −1. Eigenvectors: (1, 1) for λ = 3 (since [[1, 2], [2, 1]] times (1, 1) is (3, 3)) and (1, −1) for λ = −1.
+3. The peak is Ω²/(Ω² + 4Ω²) = 1/5, and the oscillation rate is *W* = √(Ω² + 4Ω²) = √5 Ω.
 
 </details>
 
@@ -785,9 +801,13 @@ The angular part sin θ *d*θ *d*φ is often abbreviated *d*Ω (the **solid-angl
 *Ĥ*₀ gives back the same function times a number, so *e*<sup>−*r*</sup> is an **eigenfunction** with energy *E*₁ = −½ Ha = −13.6 eV, the hydrogen ground state. ✓ (The 1/*r* terms cancel exactly; this is the "quantum potential" balance of [Chapter 1](tut:01) §1.5.)
 
 **Orbital shapes and the angular eigenvalue.** The labels chemists give the p and d orbitals are more than names. The p shapes are *x*, *y*, *z*; the d shapes are *xy*, *xz*, *yz*, *x*² − *y*² and 3*z*² − *r*². Each is a polynomial whose terms all contain exactly *l* factors of *x*, *y* or *z*, divided by *r*<sup>*l*</sup> so that only the direction matters. Every spherical harmonic *Y*<sub>*l*</sub><sup>*m*</sup> is built this way from a polynomial with one special property: its Laplacian ([T2](tut:08#T2)) is zero everywhere, so it is perfectly balanced, never above or below the average of its neighbours. For example ∇²(*x*² − *y*²) = 2 − 2 = 0 and ∇²(3*z*² − *r*²) = 6 − 6 = 0. Three facts follow ([Orbital shapes as balanced polynomials](tut:08#box-t5-shapes)):
-- **Angular eigenvalue.** The angular part of ∇² multiplies *Y*<sub>*l*</sub><sup>*m*</sup> by −*l*(*l* + 1)/*r*². In the kinetic energy −½∇² this becomes the centrifugal barrier *l*(*l* + 1)/(2*r*²) of the effective potential: 1/*r*² for a p orbital, 3/*r*² for a d orbital.
+- **Angular eigenvalue.** In spherical coordinates ∇² splits into the radial part above plus a second part, divided by *r*², that measures bending in the θ and φ directions only. This angular part multiplies *Y*<sub>*l*</sub><sup>*m*</sup> by −*l*(*l* + 1)/*r*² ([Harmonic polynomials, the angular eigenvalue, and parity](tut:08#box-t5-angular)). In the kinetic energy −½∇² this becomes the centrifugal barrier *l*(*l* + 1)/(2*r*²) of the effective potential: 1/*r*² for a p orbital, 3/*r*² for a d orbital. This wall keeps p, d and f electrons away from the nucleus, as the figure below shows.
 - **Parity.** Sending every point through the nucleus to the opposite side, **r** → −**r**, flips the sign of each of the *l* factors, so *Y*<sub>*l*</sub><sup>*m*</sup> is multiplied by (−1)<sup>*l*</sup>: s and d orbitals are even, p and f orbitals odd.
 - **Shape in angles.** *Y*<sub>*l*</sub><sup>*m*</sup> is sin<sup>\|*m*\|</sup>θ, times a polynomial in cos θ of degree *l* − \|*m*\| that contains every other power, times *e*<sup>*im*φ</sup>. For example *Y*<sub>2</sub><sup>0</sup> ∝ 3cos²θ − 1 and *Y*<sub>2</sub><sup>±1</sup> ∝ sin θ cos θ *e*<sup>±*i*φ</sup>. Each *l* has 2*l* + 1 of them: 3 p, 5 d and 7 f orbitals.
+
+```figure
+{"kind": "effective-potential", "caption": "V_eff = −1/r + l(l+1)/(2r²). Raise l and watch the centrifugal wall push the minimum outward, which is why p, d and f orbitals vanish at the nucleus.", "l": 1}
+```
 
 ```figure
 {"kind": "spherical-coords", "caption": "Move the r, θ and φ sliders and watch x, y and z change. θ is measured down from the +z axis; φ is measured round the z axis from +x. Drag to rotate the view.", "r": 1.5, "theta": 60, "phi": 45}
@@ -840,11 +860,7 @@ The first term is (1/*r*²)(2*r f*′ + *r*² *f*″) = *f*″ + (2/*r*)*f*′, 
 
 > −½ ∇²ψ = [ −½ (*R*″ + (2/*r*) *R*′) + *l*(*l* + 1)/(2*r*²) *R* ] *Y*<sub>*l*</sub><sup>*m*</sup> &nbsp;&nbsp; (a.u.)
 
-The extra *l*(*l* + 1)/(2*r*²) acts like an additional repulsive potential, the centrifugal barrier, which adds to −1/*r* to give the effective potential of [Chapter 1](tut:01) §1.1 (see the figure).
-
-```figure
-{"kind": "effective-potential", "caption": "V_eff = −1/r + l(l+1)/(2r²). Raise l and watch the centrifugal wall push the minimum outward, which is why p, d and f orbitals vanish at the nucleus.", "l": 1}
-```
+The extra *l*(*l* + 1)/(2*r*²) acts like an additional repulsive potential, the centrifugal barrier, which adds to −1/*r* to give the effective potential of [Chapter 1](tut:01) §1.1 (see the effective-potential figure in the main text of this section).
 
 **Step 4 — Azimuthal operator *L̂*<sub>*z*</sub>.** With *x* = ρ<sub>cyl</sub> cos φ and *y* = ρ<sub>cyl</sub> sin φ, the chain rule of T2 gives ∂/∂φ = −*y* ∂/∂*x* + *x* ∂/∂*y*. The *z*-component of angular momentum is the *z*-part of **r** × **p**, *L*<sub>*z*</sub> = *x p*<sub>*y*</sub> − *y p*<sub>*x*</sub>, and in quantum mechanics momentum becomes the operator **p̂** = −*i*∇ (atomic units). So *L̂*<sub>*z*</sub> = −*i*(*x* ∂/∂*y* − *y* ∂/∂*x*) = −*i* ∂/∂φ.
 
@@ -954,7 +970,7 @@ Dividing by *r*<sup>*l*−2</sup> gives Λ*Y* = −*l*(*l* + 1)*Y*. So ∇²*Y* 
 
 > *N*² · 4π ∫₀<sup>∞</sup> *r*² *e*<sup>−2*r*</sup> *dr* = *N*² · 4π · 2!/2³ = *N*² · 4π · ¼ = *N*² π = 1 &nbsp;&nbsp; ⇒ &nbsp;&nbsp; *N* = 1/√π &nbsp;&nbsp; (a.u.)
 
-so ψ₁ₛ = π<sup>−1/2</sup> *e*<sup>−*r*</sup>, as in Chapter 1. The radial distribution is *P*(*r*) = 4π*r*²\|ψ₁ₛ\|² = 4*r*² *e*<sup>−2*r*</sup>; it peaks where *d*(*r*²*e*<sup>−2*r*</sup>)/*dr* = (2*r* − 2*r*²)*e*<sup>−2*r*</sup> = 0, i.e. at *r* = 1 *a*₀. The mean distance is
+so ψ₁ₛ = π<sup>−1/2</sup> *e*<sup>−*r*</sup>, as in Chapter 1. The radial distribution is *P*(*r*) = 4π*r*²\|ψ₁ₛ\|² = 4*r*² *e*<sup>−2*r*</sup>. For an s orbital 4π\|ψ\|² = \|*R*\|², so this is the same *P*(*r*) = *r*²\|*R*\|² as in [T5](tut:08#T5) (here *R* = 2*e*<sup>−*r*</sup>). It peaks where *d*(*r*²*e*<sup>−2*r*</sup>)/*dr* = (2*r* − 2*r*²)*e*<sup>−2*r*</sup> = 0, i.e. at *r* = 1 *a*₀. The mean distance is
 
 > ⟨*r*⟩ = ∫₀<sup>∞</sup> *r* · 4*r*² *e*<sup>−2*r*</sup> *dr* = 4 · 3!/2⁴ = 24/16 = 1.5 *a*₀ &nbsp;&nbsp; (a.u.)
 
@@ -972,7 +988,7 @@ The same relation holds in SI units, since it relates energies to energies. So t
 
 Products follow sign rules: even × even = even, odd × odd = even, odd × even = odd. In 3D the same idea uses the **inversion** **r** → −**r**. A hydrogen orbital has **parity** (−1)<sup>*l*</sup>: s and d orbitals are even, p and f orbitals are odd.
 
-**Worked example 3 (⟨1s\|*z*\|1s⟩ = 0).** The average of *z* in the 1s state is ∫ *z* \|ψ₁ₛ\|² *d*³*r* (written ⟨1s\|*z*\|1s⟩ in the bra-ket shorthand of [T7](tut:08#T7)). \|ψ₁ₛ\|² is even and *z* is odd, so the integrand is odd and the integral is **zero**: the cloud is as much above the nucleus as below. Directly: *z* = *r* cos θ and the angular integral contains ∫₀<sup>π</sup> cos θ sin θ *d*θ = [½ sin² θ]₀<sup>π</sup> = 0. The same argument shows that *any* single orbital of definite parity has its average position ⟨**r**⟩ exactly at the nucleus, so it has no permanent electric dipole; Chapter 5 §5.1 uses this.
+**Worked example 3 (⟨1s\|*z*\|1s⟩ = 0).** The average of *z* in the 1s state is ∫ *z* \|ψ₁ₛ\|² *d*³*r* (written ⟨1s\|*z*\|1s⟩ in the bra-ket shorthand of [T7](tut:08#T7)). \|ψ₁ₛ\|² is even and *z* is odd, so the integrand is odd and the integral is **zero**: the cloud is as much above the nucleus as below. Directly: *z* = *r* cos θ and the angular integral contains ∫₀<sup>π</sup> cos θ sin θ *d*θ = [½ sin² θ]₀<sup>π</sup> = 0. The same argument shows that *any* single orbital of definite parity has its average position ⟨**r**⟩ exactly at the nucleus, so it has no permanent electric dipole; Chapter 5 §5.1 uses this. A mixture of opposite parities, such as an sp hybrid, can have ⟨*z*⟩ ≠ 0 (see [T7](tut:08#T7)).
 
 ```figure
 {"kind": "radial-distribution", "caption": "P(r) = r²R² for 1s peaks at r = 1 a0 even though |ψ|² is largest at the nucleus: the r² shell factor wins near the centre. Switch states to see the peaks and nodes move.", "state": "1s"}
@@ -987,7 +1003,7 @@ Products follow sign rules: even × even = even, odd × odd = even, odd × even 
 
 - **The radial integral.** Near the nucleus a rising power of distance pushes the curve upward, while further out the exponential fall-off pulls it down. The exponential always wins in the end, so the curve rises to a single hump and dies smoothly to zero—making the total area out to infinity finite. A more tightly bound orbital decays faster, squeezing the hump inward and shrinking the total area steeply.
 - **Odd integrands.** An odd function is a mirror image with a sign flip: every patch of positive area on one side of the origin has a matching patch of negative area on the opposite side. Add them up and they cancel to zero, no calculation needed.
-- **Selection rules from symmetry.** Across an atom, a light wave's field is uniform and pushes the whole cloud the same way, but the energy it adds is raised on one side of the nucleus and lowered by exactly the same amount on the opposite side. So the dipole transition integrand flips sign unless the starting and ending orbitals have *opposite* inversion symmetry (one even, one odd). That is the Laporte rule of [Chapter 4](tut:04) §4.3: 1s → 2p is allowed, while 1s → 2s is forbidden.
+- **Selection rules from symmetry.** The light's push enters the transition integral as the factor *z*, which is odd under **r** → −**r**. For 1s → 2s the product (even)(odd)(even) is odd, so contributions from opposite sides of the nucleus cancel and the integral is zero. For 1s → 2p it is (even)(odd)(odd), which is even, so the integral survives. This is the Laporte rule of [Chapter 4](tut:04) §4.3: 1s → 2p is allowed, 1s → 2s is forbidden.
 
 ```figure
 {"kind": "odd-even", "caption": "x²e^(−x²) is even: both halves are positive and equal, so the integral is twice the right half (√π/2 ≈ 0.886 over the whole line).", "fn": "x2gauss"}
@@ -1114,6 +1130,8 @@ Full algebra: [Scaling, the flat-energy property of eigenstates, and the 1s chec
 
 **The idea.** Quantum mechanics describes a state by a wavefunction and every measurable quantity by an **operator**, a rule that turns one function into another. The special functions that an operator only *stretches* are its **eigenfunctions**, and the stretch factors are the possible measured values.
 
+Think of ⟨*a*\|*b*⟩ as the dot product of two arrows, see [Functions as arrows](tut:08#box-t7-arrows).
+
 **Vocabulary**
 
 - **Operator** *Ô*: a rule acting on functions. Examples: "differentiate with respect to *x*" (*d*/*dx*); "multiply by *x*"; momentum **p̂** = −*i*∇ (atomic units; −*iħ*∇ in SI); *L̂*<sub>*z*</sub> = −*i* ∂/∂φ ([T5](tut:08#T5)). Operators in quantum mechanics are **linear**: *Ô*(*a f* + *b g*) = *a Ôf* + *b Ôg*.
@@ -1141,7 +1159,7 @@ Full algebra: [Scaling, the flat-energy property of eigenstates, and the 1s chec
 {"kind": "polarization-decomposition", "caption": "The ellipse x̂ + 0.4iŷ is the sum of a big counterclockwise circle (weight 1.4) and a small clockwise one (weight 0.6): squared, 84% to 16%. Taking inner products with basis vectors is how every such split is found."}
 ```
 
-Six more tools are used in [Chapter 1](tut:01), [Chapter 6](tut:06) and several other chapters.
+Six more tools follow, each under its own bold heading: the unitary basis change, the commutator, the Cauchy–Schwarz inequality, the triangle inequality, the orthogonality of the spherical harmonics, and first-order perturbation theory. Jump straight to the one a *You need* line points to.
 
 **Unitary basis change.** Switching from one orthonormal basis to another is done by a **unitary** matrix *U*: its columns are the new basis vectors written in the old basis, so they are orthonormal, which is the statement *U*<sup>†</sup>*U* = *I* (*U*<sup>†</sup>, "U-dagger", is the conjugate transpose: swap rows and columns, then conjugate every entry). A unitary change of basis keeps every length and every overlap ⟨*a*\|*b*⟩ unchanged. Example: the circular basis just used has *U* = (1/√2) [[1, 1], [*i*, −*i*]], whose columns are **ε**<sub>+</sub> and **ε**<sub>−</sub> written in (**x̂**, **ŷ**).
 
@@ -1169,10 +1187,14 @@ No integral has to be done to see this. The operators of measurable quantities a
 
 > *E* ≈ *E*⁽⁰⁾ + ⟨ψ⁽⁰⁾\|*V*\|ψ⁽⁰⁾⟩ &nbsp;&nbsp; (a.u.)
 
-The orbital also changes a little, but that alters the energy only at the next order. The rule works while the shift is small compared with the gap to any level that *V* can mix in. When several orbitals share one energy (a degenerate level), first find the combinations of them that *V* does not mix; each shifts by its own average. In an electric field of strength ℰ along *z*, for example, hydrogen's *n* = 2 level picks the two sp hybrids (\|2s⟩ ± \|2p₀⟩)/√2: one moves down by 3ℰ and its mirror image up by 3ℰ (atomic units), while 2p₊₁ and 2p₋₁ stay put. Chapter 9 uses the same rule for the diamagnetic shift. See [Nudging an energy level](tut:08#box-t7-perturb-picture).
+The orbital also changes a little, but that alters the energy only at the next order. The rule works while the shift is small compared with the gap to any level that *V* can mix in.
+
+When several orbitals share one energy (a degenerate level), first find the combinations of them that *V* does not mix; each shifts by its own average. In an electric field of strength ℰ along *z*, for example, hydrogen's *n* = 2 level picks the two sp hybrids (\|2s⟩ ± \|2p₀⟩)/√2: one moves down by 3ℰ and its mirror image up by 3ℰ (atomic units), while 2p₊₁ and 2p₋₁ stay put.
+
+The field mixes 2s and 2p₀, which have opposite parity, so the mixtures (\|2s⟩ ± \|2p₀⟩)/√2 are not of definite parity. They do have a dipole (⟨*z*⟩ = ∓3 *a*₀), and they shift linearly in the field, by ∓3ℰ: the **linear Stark effect**. Chapter 9 uses the same rule for the diamagnetic shift. See [Nudging an energy level](tut:08#box-t7-perturb-picture).
 
 <details>
-<summary>Level 1 · Picture: functions as arrows</summary>
+<summary>Level 1 · Picture: functions as arrows {#box-t7-arrows}</summary>
 
 Think of a wavefunction as an arrow in a space with very many directions, one for each point **r**. Then:
 - the bra-ket ⟨*a*\|*b*⟩ is the **dot product** of two arrows (including a complex conjugate on the first arrow so every arrow's squared length is real and non-negative);
@@ -1364,7 +1386,7 @@ The boundary term vanishes because *f* and *g* return to their starting values a
 
 Λ has real coefficients, so this says ⟨*f*\|Λ*g*⟩ = ⟨Λ*f*\|*g*⟩, and *L̂*² = −Λ is Hermitian too.
 
-**Step 3 — Orthogonality.** By Step 5 of the box in You need, eigenfunctions of a Hermitian operator with different eigenvalues are orthogonal. *L̂*² has eigenvalue *l*(*l* + 1), which grows with *l* (0, 2, 6, 12, …), so *l*′ ≠ *l* gives ⟨*Y*<sub>*l*′</sub><sup>*m*′</sup>\|*Y*<sub>*l*</sub><sup>*m*</sup>⟩ = 0. *L̂*<sub>*z*</sub> does the same for *m*′ ≠ *m*. Choosing the constant in front of each *Y* so that ∫\|*Y*\|² *d*Ω = 1 completes ⟨*Y*<sub>*l*′</sub><sup>*m*′</sup>\|*Y*<sub>*l*</sub><sup>*m*</sup>⟩ = δ<sub>*l*′*l*</sub>δ<sub>*m*′*m*</sub>. For whole orbitals ψ<sub>*nlm*</sub> = *R*<sub>*nl*</sub>*Y*<sub>*l*</sub><sup>*m*</sup>, *d*³*r* = *r*² *dr d*Ω splits the overlap into a radial integral times this angular one, so orbitals with different *l* or *m* are orthogonal whatever their radial parts.
+**Step 3 — Orthogonality.** By Step 5 of [Orthonormal expansions, azimuthal orthogonality, and Hermitian operators](tut:08#box-t7-hermitian), eigenfunctions of a Hermitian operator with different eigenvalues are orthogonal. *L̂*² has eigenvalue *l*(*l* + 1), which grows with *l* (0, 2, 6, 12, …), so *l*′ ≠ *l* gives ⟨*Y*<sub>*l*′</sub><sup>*m*′</sup>\|*Y*<sub>*l*</sub><sup>*m*</sup>⟩ = 0. *L̂*<sub>*z*</sub> does the same for *m*′ ≠ *m*. Choosing the constant in front of each *Y* so that ∫\|*Y*\|² *d*Ω = 1 completes ⟨*Y*<sub>*l*′</sub><sup>*m*′</sup>\|*Y*<sub>*l*</sub><sup>*m*</sup>⟩ = δ<sub>*l*′*l*</sub>δ<sub>*m*′*m*</sub>. For whole orbitals ψ<sub>*nlm*</sub> = *R*<sub>*nl*</sub>*Y*<sub>*l*</sub><sup>*m*</sup>, *d*³*r* = *r*² *dr d*Ω splits the overlap into a radial integral times this angular one, so orbitals with different *l* or *m* are orthogonal whatever their radial parts.
 
 **Step 4 — Exact degree.** Fix *m* and put *u* = cos θ, so sin θ *d*θ = −*du* and sin<sup>2\|*m*\|</sup>θ = (1 − *u*²)<sup>\|*m*\|</sup>. With *Y*<sub>*l*</sub><sup>*m*</sup> = sin<sup>\|*m*\|</sup>θ · *P*<sub>*l*</sub>(*u*) · *e*<sup>*im*φ</sup>, Step 3 reads
 
@@ -1372,7 +1394,7 @@ The boundary term vanishes because *f* and *g* return to their starting values a
 
 *P*<sub>\|*m*\|</sub>, …, *P*<sub>\|*m*\|+*k*</sub> are *k* + 1 nonzero, mutually orthogonal polynomials of degree at most *k*, so they build every polynomial of degree at most *k*. If *P*<sub>\|*m*\|+*k*</sub> had degree below *k*, it would be built from the *k* earlier ones alone, yet be orthogonal to each of them, and so orthogonal to itself: it would be zero. Hence *P*<sub>*l*</sub> has degree exactly *l* − \|*m*\|.
 
-**Step 5 — Only *l* ± 1 survive.** cos θ *Y*<sub>*l*</sub><sup>*m*</sup> = sin<sup>\|*m*\|</sup>θ · [*u P*<sub>*l*</sub>(*u*)] · *e*<sup>*im*φ</sup>, and *u P*<sub>*l*</sub> has degree *l* + 1 − \|*m*\|. By Step 4 it is a combination of the *Y*<sub>*l*′</sub><sup>*m*</sup> with \|*m*\| ≤ *l*′ ≤ *l* + 1, whose coefficients are *c*<sub>*l*′</sub> = ⟨*Y*<sub>*l*′</sub><sup>*m*</sup>\|cos θ\|*Y*<sub>*l*</sub><sup>*m*</sup>⟩ (Step 3 of the box in You need).
+**Step 5 — Only *l* ± 1 survive.** cos θ *Y*<sub>*l*</sub><sup>*m*</sup> = sin<sup>\|*m*\|</sup>θ · [*u P*<sub>*l*</sub>(*u*)] · *e*<sup>*im*φ</sup>, and *u P*<sub>*l*</sub> has degree *l* + 1 − \|*m*\|. By Step 4 it is a combination of the *Y*<sub>*l*′</sub><sup>*m*</sup> with \|*m*\| ≤ *l*′ ≤ *l* + 1, whose coefficients are *c*<sub>*l*′</sub> = ⟨*Y*<sub>*l*′</sub><sup>*m*</sup>\|cos θ\|*Y*<sub>*l*</sub><sup>*m*</sup>⟩ (Step 3 of [Orthonormal expansions, azimuthal orthogonality, and Hermitian operators](tut:08#box-t7-hermitian)).
 1. cos θ is real, so *c*<sub>*l*′</sub> = ⟨cos θ *Y*<sub>*l*′</sub><sup>*m*</sup>\|*Y*<sub>*l*</sub><sup>*m*</sup>⟩. By the same reasoning cos θ *Y*<sub>*l*′</sub><sup>*m*</sup> contains only harmonics up to *l*′ + 1, all orthogonal to *Y*<sub>*l*</sub><sup>*m*</sup> when *l*′ + 1 < *l*. So *c*<sub>*l*′</sub> = 0 for *l*′ < *l* − 1.
 2. For *l*′ = *l* the integrand [*Y*<sub>*l*</sub><sup>*m*</sup>]\* cos θ *Y*<sub>*l*</sub><sup>*m*</sup> picks up (−1)<sup>*l*</sup>(−1)(−1)<sup>*l*</sup> = −1 under **r** → −**r**: it is odd, and its integral over the sphere is zero.
 
@@ -1448,12 +1470,16 @@ So *V* has only the block ℰ [[0, −3], [−3, 0]] for (2s, 2p₀), and 2p₊�
 
 1. Ψ = (√3/2) \|1s⟩ + (*i*/2) \|2p₀⟩. Is it normalized? What is the probability of finding 2p₀, and what is ⟨*Ĥ*₀⟩?
 2. Which of these are eigenfunctions of *d*²/*dx*², and with what eigenvalue? (a) *e*<sup>2*x*</sup>, (b) cos 3*x*, (c) *x*².
+3. Compute [*x*, *p̂*<sub>*x*</sub>] *f* for *f* = *e*<sup>*ikx*</sup> in atomic units, with *p̂*<sub>*x*</sub> = −*i d*/*dx*.
+4. A toy perturbation is *V* = 0.01 *r* (atomic units, *r* the distance from the nucleus). Use ⟨*r*⟩ = 1.5 *a*₀ for 1s from [T6](tut:08#T6) to find the first-order shift of the 1s level. Is it small compared with the gap to *n* = 2?
 
 <details>
 <summary>Answer</summary>
 
 1. \|√3/2\|² + \|*i*/2\|² = ¾ + ¼ = 1, so yes. The probability of 2p₀ is ¼ (the factor *i* is a phase and does not change it). ⟨*Ĥ*₀⟩ = ¾(−½) + ¼(−⅛) = −3/8 − 1/32 = −13/32 Ha.
 2. (a) yes, eigenvalue 4 (*d*²/*dx*² *e*<sup>2*x*</sup> = 4*e*<sup>2*x*</sup>). (b) yes, eigenvalue −9. (c) no: *d*²(*x*²)/*dx*² = 2, which is not a multiple of *x*².
+3. *x p̂*<sub>*x*</sub> *f* = *x*(−*i*)(*ik*) *e*<sup>*ikx*</sup> = *kx e*<sup>*ikx*</sup>, and *p̂*<sub>*x*</sub>(*x f*) = −*i*(1 + *ikx*) *e*<sup>*ikx*</sup> = (−*i* + *kx*) *e*<sup>*ikx*</sup>. Subtracting, [*x*, *p̂*<sub>*x*</sub>] *f* = *i f*, consistent with [*x*, *p̂*<sub>*x*</sub>] = *i* in atomic units.
+4. The first-order shift is ⟨*V*⟩ = 0.01 × 1.5 = 0.015 Ha ≈ 0.41 eV. This is small compared with the 0.375 Ha gap between *n* = 1 and *n* = 2 (−½ to −⅛ Ha), so first-order theory is reasonable.
 
 </details>
 
@@ -1500,6 +1526,8 @@ Because the area grows in step with *t*, light with a broad spectrum drives a tr
 A longer lifetime means a narrower line: **linewidth × lifetime = 1** (in angular frequency). In ordinary frequency the FWHM is Δν = Γ/(2π).
 
 **Worked example.** Lyman-α (2p → 1s) has Γ = 6.268 × 10⁸ s⁻¹ (lifetime τ = 1.595 ns, [Chapter 4](tut:04) §4.2). Its natural linewidth is Δν = Γ/(2π) = 6.268 × 10⁸ / 6.283 ≈ 9.98 × 10⁷ Hz ≈ **99.8 MHz**, tiny compared with the line's frequency of about 2.47 × 10¹⁵ Hz. At a detuning δ = Γ, the Lorentzian has fallen to (Γ²/4)/(Γ² + Γ²/4) = 1/5 = 20% of its peak.
+
+The same Lorentzian describes liquid-state NMR and EPR lines. There the signal amplitude decays as *e*<sup>−*t*/τ<sub>rel</sub></sup>, with τ<sub>rel</sub> the transverse relaxation time (the NMR quantity, not this appendix's section T2). That is Rule 2 with Γ/2 = 1/τ<sub>rel</sub>, so the FWHM is 1/(π τ<sub>rel</sub>) in Hz. In gas-phase UV-Vis or IR spectra the natural width is usually hidden by Doppler and collision broadening, so the Lorentzian is the minimum width.
 
 ```figure
 {"kind": "fourier-pulse", "caption": "A smooth sin² pulse (top) and its spectrum (bottom). Shorten the pulse with the slider and watch the spectrum widen: width × duration stays roughly constant.", "cycles": 10, "envelope": "sin2"}
@@ -1679,7 +1707,7 @@ For a circular orbit of radius *r* at speed *v*, **r** ⊥ **p**, so \|**L**\| =
 
 The minus sign is the electron's negative charge. In a field **B** = *B*<sub>*z*</sub>**ẑ**, the energy *U* = −**μ** · **B** = +½ *B*<sub>*z*</sub> *L*<sub>*z*</sub> = *m B*<sub>*z*</sub>/2: the orbital Zeeman shift of [Chapter 2](tut:02) §2.2.
 
-**Torque and precession.** A force **F** applied at position **r** has the turning effect (**torque**) **τ** = **r** × **F**, and torque changes angular momentum, *d***L**/*dt* = **τ**, just as force changes momentum. A magnetic moment in a field feels the torque **μ** × **B**. Because **μ** is parallel (here antiparallel) to **L**, this torque is always perpendicular to **L**: it swings **L** around the field direction without changing its length. This is **Larmor precession**, at the Larmor frequency ω<sub>Larmor</sub> = *eB*/(2*m*<sub>e</sub>) (*B*/2 in atomic units; about 14 GHz per tesla as an ordinary frequency), derived in [Component proofs, Larmor precession, and parity of L](tut:08#box-t9-larmor).
+**Torque and precession.** A force **F** applied at position **r** has the turning effect (**torque**) **τ** = **r** × **F**, and torque changes angular momentum, *d***L**/*dt* = **τ**, just as force changes momentum. A magnetic moment in a field feels the torque **μ** × **B**. Because **μ** is parallel (here antiparallel) to **L**, this torque is always perpendicular to **L**: it swings **L** around the field direction without changing its length. This is **Larmor precession**, at the Larmor frequency ω<sub>Larmor</sub> = *eB*/(2*m*<sub>e</sub>) (*B*/2 in atomic units; about 14 GHz per tesla as an ordinary frequency), derived in [Component proofs, Larmor precession, and parity of L](tut:08#box-t9-larmor). EPR and NMR spectrometers detect a precession of this kind. For the electron spin the frequency is about twice the orbital value (about 28 GHz per tesla), because the spin *g*-factor is about 2.
 
 **Worked example.** **a** = (1, 2, 0), **b** = (3, 1, 0):
 
@@ -1775,7 +1803,7 @@ This coupled pair is solved like the T4 oscillator: differentiating the first an
 
 *Used in:* [Chapter 6](tut:06) §6.4 (over-the-barrier ionization threshold ℰ<sub>OBI</sub> = 1/(16*n*⁴)).
 
-**The idea.** A static electric field of strength ℰ adds a straight-line ramp to the electron's potential energy. Along the field axis (atomic units, choosing the field direction so that the ramp runs **downhill toward +*z***; for the negatively charged electron that is a field pointing along −*z*):
+**The idea.** A static electric field of strength ℰ adds a straight-line ramp to the electron's potential energy. Along the field axis (atomic units) we choose the field so that the electron's potential energy falls toward +*z*, a ramp that runs **downhill toward +*z***. Because the electron is negative, that means the field points toward −*z* (compare [T7](tut:08#T7), where a field along +*z* gives *V* = +ℰ*z*). The potential energy is then
 
 > *V*(*z*) = −1/\|*z*\| − ℰ*z* &nbsp;&nbsp; (a.u.)
 
@@ -1787,7 +1815,7 @@ When the barrier top drops to the level's energy *E*<sub>*n*</sub> = −1/(2*n*�
 
 > −2√ℰ = −1/(2*n*²) &nbsp;&nbsp; ⇒ &nbsp;&nbsp; ℰ<sub>OBI</sub> = 1/(16*n*⁴) &nbsp;&nbsp; (a.u.)
 
-**Worked example.** For 1s (*n* = 1), ℰ<sub>OBI</sub> = 1/16 = 0.0625 a.u., and the barrier then sits at *z*<sub>max</sub> = 1/√(1/16) = 4 *a*₀ with height −2 · ¼ = −½ Ha = *E*₁. ✓ For *n* = 2 the threshold is 1/256 ≈ 0.0039 a.u., sixteen times lower: outer electrons are far easier to pull off.
+**Worked example.** For 1s (*n* = 1), ℰ<sub>OBI</sub> = 1/16 = 0.0625 a.u. (about 3.2 V/Å in SI units, see the unit table in [Chapter 7](tut:07)), and the barrier then sits at *z*<sub>max</sub> = 1/√(1/16) = 4 *a*₀ with height −2 · ¼ = −½ Ha = *E*₁. ✓ For *n* = 2 the threshold is 1/256 ≈ 0.0039 a.u., sixteen times lower: outer electrons are far easier to pull off.
 
 ```figure
 {"kind": "tilted-coulomb", "caption": "Raise the field and watch the right-hand wall of the Coulomb well tilt down. The slider reads the field in units of the threshold 1/(16n⁴), so once the slider passes 1 the barrier top drops below the energy level and the level line and the electron dot turn red.", "n": 1, "field": 0.04}

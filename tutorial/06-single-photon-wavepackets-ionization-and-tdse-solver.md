@@ -1,34 +1,51 @@
 # 6. Single-Photon Wavepackets, Entanglement, Ionization & the TDSE Solver
 
 Three key physics and numerical ideas behind `electron_orbitals.html` deserve closer inspection:
-1. Why does **Single photon** mode use an exponentially growing wavepacket *e*<sup>+Γ*t*/2</sup> with an abrupt cutoff?
-2. Why does the animation always show the photon being absorbed, while the note reports odds well below 100% (branching ratios, detuning, Raman scattering)? And when a polarization or initial electron superposition only partially couples to a transition, why do we project onto the **interacting branch** (`Branch match`), and what does atom–photon entanglement mean for mixtures vs. coherent superpositions?
-3. Why does the readout sometimes report **`continuum / higher n`** during strong pulses, and how does the browser solve the full 3D quantum dynamics on the fly?
+1. Why does **Single photon** mode use a wavepacket whose amplitude grows exponentially, as *e*<sup>+Γ*t*/2</sup>, and then stops abruptly?
+2. Why does the animation always show the photon being absorbed, while the note reports odds that can be well below 100%?
+3. Why does the readout sometimes report **`continuum / higher n`** in strong pulses, and how does the app follow the electron's motion on the fly by solving the **time-dependent Schrödinger equation (TDSE)**, the equation that tells how the electron's wave changes in time?
 
 > **In a Nutshell:**
 > - A real atom absorbs a single photon perfectly only if the photon's shape is the **time-reverse of spontaneous emission**: a pulse that rises exponentially and then stops.
 > - Real photons from atoms last millions to hundreds of millions of optical cycles. The app squeezes them into 24 cycles so you can watch, while still printing the true lifetime.
+> - The **Single photon** animation shows only the case in which the photon is absorbed. The real odds, limited by the branching ratio (about 12% for `2s → 3p`, for example), are printed in the note below the controls.
+> - **Coherent EM wave** mode is a different mode and is not post-selected: at Power ≤ 1 (and with the **1π** button) the pulse is ionization-safe, while Power above 1 can ionize the electron.
 > - A strong enough laser field can pull the electron right out of the atom (**field ionization**). The threshold field drops steeply for larger orbitals, as 1/*n*⁴ (a classical estimate).
 >
-> **First read:** §6.1, §6.2, the main text of §6.4 and the demos. §6.3 (entanglement, mixed states) and §6.5 (how the solvers work) are advanced and optional: read them if you are curious about quantum optics or numerical methods.
+> **First read:** §6.1, §6.2, the first parts of §6.3 (what the animation shows versus the odds, and what **Branch match** means), the main text of §6.4 and the demos. The entanglement part of §6.3 and §6.5 (how the solvers work) are optional: read them if you are curious about quantum optics or numerical methods.
 
 ---
 
 ## 6.1 Time-Reversed Spontaneous Emission (*e*<sup>+Γ*t*/2</sup>)
 
-When an excited hydrogen atom undergoes **spontaneous emission** in free space, the probability that it is still excited falls exponentially, as *e*<sup>−Γ*t*</sup>. Here Γ is the **spontaneous decay rate** of Chapter 4, §4.2 (Γ = *A*<sub>21</sub>, lifetime τ = 1/Γ). The emitted photon leaves in the electric-dipole pattern, spreading over all directions, and its field amplitude starts with a sharp front at *t* = 0 and then fades as *e*<sup>−Γ*t*/2</sup>: half the rate, because probability goes as amplitude squared. Such a finite burst of light is a **wavepacket**, and its slowly changing amplitude is its **envelope** (§3.4).
+When an excited hydrogen atom undergoes **spontaneous emission** in free space, the probability that it is still excited falls exponentially, as *e*<sup>−Γ*t*</sup>. Here Γ is the **spontaneous decay rate** of [§4.2](tut:04#einstein-coefficients) (Γ = *A*<sub>21</sub>, lifetime τ = 1/Γ). The emitted photon leaves in the electric-dipole pattern, spreading over all directions, and its field amplitude starts with a sharp front at *t* = 0 and then fades as *e*<sup>−Γ*t*/2</sup>: half the rate, because probability goes as amplitude squared. Such a finite burst of light is a **wavepacket**, and its slowly changing amplitude, the slowly varying outline of the wave, is its **envelope** ([Chapter 3, §3.4](tut:03)).
 
 The laws behind this, Maxwell's equations and the Schrödinger equation, are **time-reversal symmetric**: the movie of the process run backwards obeys the same laws (in the absence of a magnetic field, which would have to be reversed too). Running the emission movie backwards answers a subtle question in quantum optics: *what single-photon pulse shape is absorbed best by a free-space atom?*
 
-The answer is the **time-reversed replica** of spontaneous emission: an incoming dipole wave that converges on the atom from all directions and whose envelope **grows exponentially**, as *e*<sup>+Γ(*t*−*T*)/2</sup> on (0, *T*), and **cuts off abruptly** at *t* = *T*. Forwards, emission turns an excited atom into a ground-state atom plus an outgoing photon with certainty; backwards, the converging photon turns a ground-state atom into an excited one. For this ideal photon (with an endless rising tail), while the photon arrives, the wave the atom radiates back out exactly cancels the part of the photon that would otherwise sweep past, so nothing escapes.
+The answer is the **time-reversed replica** of spontaneous emission: an incoming dipole wave that converges on the atom from all directions and whose envelope **grows exponentially**, as *e*<sup>+Γ(*t*−*T*)/2</sup> on (0, *T*), and **cuts off abruptly** at *t* = *T*. Forwards, emission turns an excited atom into a ground-state atom plus an outgoing photon with certainty; backwards, the converging photon turns a ground-state atom into an excited one.
 
-A single photon carries exactly one quantum, so there is no pulse area to tune. Instead, absorption follows the **cascaded (input–output) model** of quantum optics: the photon feeds the atom's upper level through one input channel, while the upper level leaks back out through all of its decay channels. That model is quoted here (quantum-optics textbooks derive it from the atom's coupling to the light field's modes). For a resonant photon, with the fast optical phases removed, it gives the upper-level amplitude *c*<sub>*e*</sub> directly:
+Why is this the best shape? While the photon arrives, the atom also radiates a wave of its own. For the time-reversed shape, this re-radiated wave cancels the photon's continuing wave by **destructive interference**, so almost no light passes by and almost the whole photon is taken up. The cancellation is perfect only for an infinitely long rising tail; a photon of finite duration *T* leaves a small leftover, made quantitative just below by 1 − *e*<sup>−Γ*T*</sup>.
+
+A single photon carries exactly one quantum, so there is no pulse area to tune. How much of it can the atom absorb? Absorption follows the **cascaded (input–output) model** of quantum optics: the photon feeds the atom's upper level through one input channel, while the upper level leaks back out through all of its decay channels. A **channel** is one way the level can decay: one lower level plus one photon pattern (direction and polarization).
+
+The result, in words and with an example: the 3p level can decay to 1s or to 2s. A photon coming from 1s can fill 3p only through the 1s channel, while 3p drains through both. So the best the photon can do is to be absorbed with the fraction of 3p's decays that go to 1s, about 88%.
+
+The model is quoted here (quantum-optics textbooks derive it from the atom's coupling to the light field's modes). For a resonant photon, with the fast optical phases removed, it gives the upper-level amplitude *c*<sub>*e*</sub> directly:
 
 > *dc*<sub>*e*</sub>/*dt* = −(Γ<sub>tot</sub>/2) *c*<sub>*e*</sub> − √Γ<sub>*b*</sub> ξ(*t*), &nbsp;&nbsp; *c*<sub>*e*</sub>(0) = 0 &nbsp;&nbsp; (SI)
 
-Here *c*<sub>*e*</sub>(*t*) is the complex amplitude of the upper (excited) level, so \|*c*<sub>*e*</sub>\|² is the probability that the atom is excited. ξ(*t*) is the photon's envelope, scaled so that \|ξ(*t*)\|² is the photon's arrival rate: the probability per second that it arrives at time *t*, which adds up to 1 over all times (exactly one photon). *T* is the photon's duration. Γ<sub>*b*</sub> is the decay rate of the upper level back through the photon's own channel (down to the initial level, emitting into the photon's pattern and polarization), and Γ<sub>tot</sub> is the upper level's **total** decay rate (it leaks out through every channel while it fills). Their ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub> is the **branching ratio** of Chapter 4: the fraction of the upper level's decays that go back through that channel. The ideal photon is the time-reverse of the upper level's emission, so its envelope rises at the upper level's total rate, as *e*<sup>+Γ<sub>tot</sub>*t*/2</sup>. Then:
-- For a **two-level atom** (Γ<sub>*b*</sub> = Γ<sub>tot</sub> = Γ, e.g. `1s → 2p`, because 2p can decay only to 1s), absorption reaches 1 − *e*<sup>−Γ*T*</sup> (99.3% for the simulated Γ*T* = 5). A photon with a longer rising tail gets ever closer to 100%.
-- For any other photon shape, or when the upper level has several decay channels, absorption is lower. It can never exceed the branching ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub> (values in §6.3; reasons in [Integrating factor and the branching-ratio bound](tut:06#box-cascade-key)): the photon can fill the level only through its own channel, while the level drains through all of them.
+The symbols, in the order they appear:
+- *c*<sub>*e*</sub>(*t*) is the complex amplitude of the upper (excited) level, so \|*c*<sub>*e*</sub>\|² is the probability that the atom is excited.
+- ξ(*t*) is the photon's envelope, scaled so that \|ξ(*t*)\|² is the photon's arrival rate: the probability per second that it arrives at time *t*, which adds up to 1 over all times (exactly one photon). *T* is the photon's duration.
+- Γ<sub>tot</sub> is the upper level's **total** decay rate (it leaks out through every channel while it fills).
+- Γ<sub>*b*</sub> is the decay rate of the upper level back through the photon's own channel (down to the initial level, emitting into the photon's pattern and polarization).
+- Their ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub> is the **branching ratio** of [Chapter 4](tut:04): the fraction of the upper level's decays that go back through that channel.
+
+The ideal photon is the time-reverse of the upper level's emission, so its envelope rises at the upper level's total rate, as *e*<sup>+Γ<sub>tot</sub>*t*/2</sup>. Then:
+- For a **two-level atom** (Γ<sub>*b*</sub> = Γ<sub>tot</sub> = Γ, e.g. `1s → 2p`, because 2p can decay only to 1s), absorption reaches 1 − *e*<sup>−Γ*T*</sup>: for a photon lasting five lifetimes, Γ*T* = 5, which is the value the app uses (see [§6.2](tut:06#time-compression)), that is 99.3%. A photon with a longer rising tail gets ever closer to 100%.
+- For any other photon shape, or when the upper level has several decay channels, absorption is lower. It can never exceed the branching ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub> (values in the table of the subsection "Conditioned on Absorption" in [§6.3](tut:06#conditioned-on-absorption); reasons in [Integrating factor and the branching-ratio bound](tut:06#box-cascade-key)): the photon can fill the level only through its own channel, while the level drains through all of them.
+
+For contrast, a symmetric bell-shaped single-photon pulse (a Gaussian or sin² envelope) is partly scattered back out instead of absorbed: a two-level atom absorbs at most about 80% of it. This is a numerical result quoted here without derivation; compare 99.3% for the time-reversed photon at Γ*T* = 5.
 
 The model assumes perfect **mode matching**: the photon arrives in exactly the pattern the atom would emit into (the full converging dipole wave). That makes the problem effectively one-dimensional, the same as for an atom that emits only into a single one-dimensional waveguide. A beam aimed at the atom from one side overlaps only part of that pattern and is absorbed less. The app assumes perfect mode matching.
 
@@ -38,15 +55,24 @@ The model assumes perfect **mode matching**: the photon arrives in exactly the p
 Think of the upper level as a **bucket with a hole in the bottom**:
 - The **hose** is the incoming photon. It pours in at a rate set by the photon's shape and by how strongly the photon's channel couples to the atom.
 - The **hole** is spontaneous emission. The fuller the bucket, the faster it leaks out.
-- With a **steady** hose the level rises and then flattens where outflow balances inflow (figure below).
 
-The time-reversed photon is a clever hose schedule: it starts as a gentle trickle and ramps up faster and faster toward the end so most of the water arrives when there is almost no time left to leak out, then shuts off at the exact moment the bucket is fullest. Any other schedule wastes some water through the hole.
+Turn the hose off and only the hole acts: the bucket drains, quickly at first and then ever more slowly. That is spontaneous emission, the excited level emptying exponentially (first figure).
 
-*(This picture is an analogy: in the quantum equation the "water level" is the excited-state amplitude, whose squared size gives the excited-state probability.)*
+```figure
+{"kind": "leaky-bucket", "mode": "decay", "caption": "A bucket with a hole and no hose drains: the amount N(t) falls as e^(−Γt), steeply at first and then more slowly, and after a time 1/Γ only 36.8% is left. Spontaneous emission empties an excited level in the same way. The slider sets the leak rate Γ."}
+```
+
+With a **steady** hose the level instead rises and then flattens where outflow balances inflow (second figure).
 
 ```figure
 {"kind": "leaky-bucket", "mode": "fill", "caption": "A steady hose fills a leaky bucket: the level climbs quickly at first, then levels off at fill rate divided by leak rate, reaching 99.33% of that after a time 5/Γ."}
 ```
+
+The time-reversed photon is a clever hose schedule: it starts as a gentle trickle and ramps up faster and faster toward the end so most of the water arrives when there is almost no time left to leak out, then shuts off at the exact moment the bucket is fullest. Any other schedule wastes some water through the hole.
+
+The figures show the draining bucket and the steady hose; the time-reversed hose schedule is only described in words here.
+
+*(This picture is an analogy: in the quantum equation the "water level" is the excited-state amplitude, whose squared size gives the excited-state probability.)*
 
 <details>
 <summary>Level 2 · Key idea: integrating factor and the branching-ratio bound {#box-cascade-key}</summary>
@@ -126,32 +152,58 @@ A quadratic in λ that is never negative cannot have two different real roots, s
 
 Equality holds only when ξ has the same shape as *f* (and one constant phase), i.e. for the time-reversed photon.
 
-**Check:** at Γ<sub>tot</sub>*T* = 5 the bound gives 99.33% for a two-level line, and, with 3p's clamped-nucleus branching ratios Γ<sub>3p→1s</sub>/Γ<sub>tot</sub> = 1.6734/1.8980 = 88.17% and Γ<sub>3p→2s</sub>/Γ<sub>tot</sub> = 0.2246/1.8980 = 11.83% (rates in 10⁸ s⁻¹), 88.17% × 0.9933 ≈ 87.6% for `1s → 3p` and 11.83% × 0.9933 ≈ 11.75% (shown as 11.8%) for `2s → 3p`, matching the note. ✓
+**Check:** at Γ<sub>tot</sub>*T* = 5 the bound gives 99.33% for a two-level line, and, with 3p's branching ratios (computed with the nucleus held fixed) Γ<sub>3p→1s</sub>/Γ<sub>tot</sub> = 1.6734/1.8980 = 88.17% and Γ<sub>3p→2s</sub>/Γ<sub>tot</sub> = 0.2246/1.8980 = 11.83% (rates in 10⁸ s⁻¹), 88.17% × 0.9933 ≈ 87.6% for `1s → 3p` and 11.83% × 0.9933 ≈ 11.75% (shown as 11.8%) for `2s → 3p`, matching the note. ✓
 
 </details>
 
 </details>
 
 </details>
-
-*(A symmetric Gaussian or sin² single-photon pulse is partly scattered back out instead of absorbed: even the best Gaussian tops out near 80% for a two-level atom.)*
 
 ---
 
 ## 6.2 Time Compression (10⁶–10⁹ Cycles vs. 24 Simulated Cycles) & Lorentzian Lineshape {#time-compression}
 
-Because electromagnetic coupling is weak (α ≈ 1/137), an excited atom rings for a very long time before it has emitted its photon, so real atomic photons last millions of optical cycles or more. The number of optical cycles in one lifetime is *N* = ω₀/(2πΓ<sub>tot</sub>) (transition frequency over 2π times the upper level's total decay rate). For **Lyman-α (1s → 2p)**, τ = 1.595 ns spans *N* ≈ **3.94 × 10⁶ cycles**. At the same H<sub>α</sub> energy, a photon driving **2p → 3s** lasts τ(3s) = 158.3 ns (**~7.23 × 10⁷ cycles**), while one driving **2s → 3p** lasts only τ(3p) = 5.27 ns (**~2.41 × 10⁶ cycles**), because 3p empties mostly into 1s. Across all the optical lines the app offers (shells *n* = 1 to 7), *N* runs from about 1.6 × 10⁶ (e.g. `6s → 7p`) to about 6 × 10⁸ (`2p → 7s`, whose 7s upper level lives about 0.8 μs).
+Because electromagnetic coupling is weak (α ≈ 1/137), an excited atom rings for a very long time before it has emitted its photon, so real atomic photons last millions of optical cycles or more. The photon's duration is set by the **lifetime** of the upper level of the transition (not by the photon's energy), and the number of optical cycles in one lifetime is *N* = ω₀/(2πΓ<sub>tot</sub>): the number of optical cycles per second (ω₀/2π, the transition frequency) times the lifetime 1/Γ<sub>tot</sub>, where Γ<sub>tot</sub> is the upper level's total decay rate.
+
+A worked example is **Lyman-α**, the name of the `1s → 2p` line (the first line of the ultraviolet Lyman series): τ = 1.595 ns spans *N* ≈ **3.94 × 10⁶ cycles**. **H<sub>α</sub>** is the name of the red *n* = 2 ↔ 3 line (the first line of the Balmer series). At the same H<sub>α</sub> energy, two different transitions give very different photon durations, because they have different upper levels:
+
+| Transition | Upper level and its lifetime | Cycles *N* |
+| :--- | :--- | :--- |
+| `1s → 2p` (Lyman-α) | 2p, τ = 1.595 ns | ≈ 3.94 × 10⁶ |
+| `2p → 3s` (H<sub>α</sub> energy) | 3s, τ(3s) = 158.3 ns | ~7.23 × 10⁷ |
+| `2s → 3p` (H<sub>α</sub> energy) | 3p, τ(3p) = 5.27 ns | ~2.41 × 10⁶ |
+
+3p empties mostly into 1s, which is why its lifetime is short. Across all the optical lines the app offers (shells *n* = 1 to 7), *N* runs from about 1.6 × 10⁶ (e.g. `6s → 7p`) to about 6 × 10⁸ (`2p → 7s`, whose 7s upper level lives about 0.8 μs).
 
 Simulating millions of cycles cycle-by-cycle in real time would take hours. To keep individual light oscillations and Bohmian trajectories clearly visible, `electron_orbitals.html`:
-1. Computes and reports the **exact physical Weisskopf–Wigner quantities** of the upper level: total rate Γ<sub>tot</sub>, linewidth Γ<sub>tot</sub>/2π, lifetime τ = 1/Γ<sub>tot</sub> (which sets the photon's real duration), and natural cycles *N*, plus the branching ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub>.
-2. Renders the pulse **time-compressed** with Γ<sub>sim</sub> = 5/*T* over *N*<sub>sim</sub> = 24 cycles, so the compressed photon spans five simulated lifetimes. At *t* = 0, the envelope begins at *e*<sup>−2.5</sup> ≈ 8.2% of its peak field ℰ₀ and surges rapidly in the final quarter before snapping off at *t* = *T*.
+1. Computes and reports the **exact decay-based quantities** of the upper level (the theory behind them is due to Weisskopf and Wigner): total rate Γ<sub>tot</sub> (in s⁻¹), linewidth Γ<sub>tot</sub>/2π (in Hz), lifetime τ = 1/Γ<sub>tot</sub> (in ns, which sets the photon's real duration), and natural cycles *N*, plus the branching ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub>.
+2. Renders the pulse **time-compressed** with Γ<sub>sim</sub> = 5/*T* over *N*<sub>sim</sub> = 24 cycles (the same shape, but with the decay rate raised until the photon lasts five lifetimes in 24 cycles), so the compressed photon spans five simulated lifetimes. At *t* = 0, the envelope begins at *e*<sup>−2.5</sup> ≈ 8.2% of its peak field ℰ₀, the pulse's peak electric-field strength, and surges rapidly in the final quarter before snapping off at *t* = *T*.
 
 ### Natural Lorentzian Lineshape & Spectroscopy Broadening
-A wave that fades as *e*<sup>−Γ*t*/2</sup> has a **Lorentzian** spectrum (§3.4): a sharp peak with long wings, whose full width at half maximum is Γ. The atom's own absorption line has exactly this shape and width, its **natural linewidth**. The matched single photon has the same spectrum, because it is the atom's emission run backwards. Now detune the photon: its carrier frequency ω<sub>L</sub> differs from the atom's transition frequency ω₀ by the **detuning** Δω = ω<sub>L</sub> − ω₀. Solving the cascade equation shows that the absorption probability again falls off as a Lorentzian in Δω, but twice as wide: it drops to half at Δω = ±Γ<sub>tot</sub>, so its full width at half maximum is 2Γ<sub>tot</sub> (half-width Γ<sub>tot</sub>), because the photon's width and the atom's width add. The app's **Detuning** setting `det` counts Δω in units of `bw` = Γ<sub>tot</sub>/2, the photon's spectral half-width (Γ<sub>sim</sub>/2 in the compressed animation):
+A wave that fades as *e*<sup>−Γ*t*/2</sup> has a **Lorentzian** spectrum ([Chapter 3, §3.4](tut:03)): a sharp peak with long wings, whose full width at half maximum is Γ. The atom's own absorption line has exactly this shape and width, its **natural linewidth**. The matched single photon has the same spectrum, because it is the atom's emission run backwards.
+
+Now detune the photon: its carrier frequency ω<sub>L</sub> differs from the atom's transition frequency ω₀ by the **detuning** Δω = ω<sub>L</sub> − ω₀. The photon is **red-detuned** when its frequency lies below the atom's (Δω < 0) and blue-detuned when it lies above (Δω > 0).
+
+The app's **Detuning** setting `det` (slider range −2.5 to +2.5) measures Δω in units of Γ<sub>tot</sub>/2, half the natural linewidth: `det = 1` means the photon is detuned by Γ<sub>tot</sub>/2. (In the compressed animation the unit is Γ<sub>sim</sub>/2, because the animated photon has the decay rate Γ<sub>sim</sub> instead of Γ<sub>tot</sub>.)
+
+Solving the cascade equation shows that the absorption probability again falls off as a Lorentzian in Δω, but twice as wide as the natural line: it drops to half at Δω = ±Γ<sub>tot</sub>, so its full width at half maximum is 2Γ<sub>tot</sub> (half-width Γ<sub>tot</sub>), because the photon's width and the atom's width add. In the app's units:
 
 > *P*<sub>abs</sub>(Δω) = (Γ<sub>*b*</sub>/Γ<sub>tot</sub>) / [ 1 + (Δω / Γ<sub>tot</sub>)² ] = (Γ<sub>*b*</sub>/Γ<sub>tot</sub>) / (1 + `det`²/4) &nbsp;&nbsp; (SI)
 
-At `det = −1.5` (red-detuned, away from the higher *n* = 3 levels), this predicts 1 / (1 + 0.5625) ≈ **64%** for `1s → 2p,+1`, and the exact truncated photon (Γ*T* = 5) gives the **65.1%** shown in the note. A classical Θ = π pulse with the same envelope would leave only ~41% in 2p at this detuning: it rotates the atom by a fixed angle, and detuning tilts that rotation off course (§5.3). A single photon carries just one quantum, so there is no angle to over- or under-rotate. *(In warm gas-phase spectra, thermal velocity spreads also add Gaussian **Doppler broadening** on top of this intrinsic **natural linewidth**.)*
+For a long photon this gives the following fractions of the best-case absorption (multiply each by the branching ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub>), for the whole range of the slider:
+
+| `det` (Δω in units of Γ<sub>tot</sub>/2) | Relative absorption 1 / (1 + `det`²/4) |
+| :--- | :--- |
+| 0 | 100% |
+| ±1 | 80% |
+| ±1.5 | 64% |
+| ±2 | 50% |
+| ±2.5 | 39% |
+
+The numbers are symmetric because the formula depends only on `det`². The app's photon is truncated (Γ*T* = 5), and that changes them slightly: it gives 81.4% at `det = 1` and 65.1% at `det = −1.5`.
+
+At `det = −1.5` (red-detuned, away from the higher *n* = 3 levels), the formula predicts about **64%** for `1s → 2p,+1`, and the exact truncated photon gives the **65.1%** shown in the note. Compare the two demos below by reading the note: 99.3% at `Detuning = 0` against about 65% at `Detuning = −1.5`. A classical Θ = π pulse (the pulse area Θ of [Chapter 5](tut:05)) with the same envelope would leave only ~41% in 2p at this detuning: it rotates the atom by a fixed angle, and detuning tilts that rotation off course. A single photon carries just one quantum, so there is no angle to over- or under-rotate. *(In warm gas-phase spectra, thermal velocity spreads also add Gaussian **Doppler broadening** on top of this intrinsic **natural linewidth**.)*
 
 <details>
 <summary>Level 1 · Picture: why a fading wave has a Lorentzian spectrum</summary>
@@ -167,7 +219,7 @@ Absorbing the photon needs two things to line up: the photon's own blend of freq
 <details>
 <summary>Level 2 · Key idea: the Γ²/(Γ² + Δω²) line for a long photon</summary>
 
-Take a two-level atom (Γ<sub>*b*</sub> = Γ<sub>tot</sub> = Γ) and the time-reversed photon ξ = *C e*<sup>−Γ*u*/2</sup>, where *u* = *T* − *t* is "how long before the end" and *C* is its normalization constant. With detuning Δω = ω<sub>L</sub> − ω₀, the atom's own phase clock (frequency ω₀) and the photon's carrier (frequency ω<sub>L</sub>) drift out of step at the rate Δω. Watched from a frame that turns with the photon's carrier (as in Chapter 5's rotating frame), the excited amplitude therefore keeps turning at the rate Δω while it leaks, so the leak rate in the cascade equation becomes the complex number Γ/2 − *i*Δω. The same integrating factor as in (★) of [Integrating factor and the branching-ratio bound](tut:06#box-cascade-key) then gives
+Take a two-level atom (Γ<sub>*b*</sub> = Γ<sub>tot</sub> = Γ) and the time-reversed photon ξ = *C e*<sup>−Γ*u*/2</sup>, where *u* = *T* − *t* is "how long before the end" and *C* is its normalization constant. With detuning Δω = ω<sub>L</sub> − ω₀, the atom's own phase clock (frequency ω₀) and the photon's carrier (frequency ω<sub>L</sub>) drift out of step at the rate Δω. Watched from a frame that turns with the photon's carrier (as in the rotating frame of [Chapter 5](tut:05)), the excited amplitude therefore keeps turning at the rate Δω while it leaks, so the leak rate in the cascade equation becomes the complex number Γ/2 − *i*Δω. The same integrating factor as in (★) of [Integrating factor and the branching-ratio bound](tut:06#box-cascade-key) then gives
 
 > *c*<sub>*e*</sub>(*T*) = −√Γ *C* ∫₀<sup>*T*</sup> *e*<sup>−(Γ − *i*Δω)*u*</sup> *du* &nbsp;&nbsp; (SI)
 
@@ -221,6 +273,8 @@ Because \|*e*<sup>−*i*ω<sub>L</sub>*t*</sup>\| = 1, \|*c*<sub>*e*</sub>\|² =
 
 </details>
 
+Load the two demos below and read the note under the controls after each run. The animation always shows the case in which the photon is absorbed; the odds of that case appear in the note, and [§6.3](tut:06#entanglement) explains how to read them.
+
 ```demo
 {
   "label": "Single-photon time-reversed wavepacket (1s → 2p,+1)",
@@ -244,7 +298,7 @@ Because \|*e*<sup>−*i*ω<sub>L</sub>*t*</sup>\| = 1, \|*c*<sub>*e*</sub>\|² =
 ```demo
 {
   "label": "Red-detuned single photon (Detuning = −1.5 Γ/2)",
-  "caption": "Red-detuning by −1.5 (in Γ_sim/2 units) lowers the odds to ~65% (see the note). The animation shows the absorbed branch, which still ends in |2p,+1⟩.",
+  "caption": "Red-detuning by −1.5 (in Γ_sim/2 units) lowers the odds to ~65% (see the note), compared with 99.3% in the Detuning = 0 demo above. The animation shows the absorbed branch, which still ends in |2p,+1⟩.",
   "states": [{"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0,
   "tilt": 50,
@@ -263,24 +317,64 @@ Because \|*e*<sup>−*i*ω<sub>L</sub>*t*</sup>\| = 1, \|*c*<sub>*e*</sub>\|² =
 
 ---
 
-## 6.3 Branch Projection, Atom–Photon Entanglement & Mixed States (Advanced) {#entanglement}
+## 6.3 Branch Projection, Atom–Photon Entanglement & Mixed States {#entanglement}
 
-This section explains what the **Branch match** readout and the "conditioned" animation mean. It needs four words from quantum optics:
-- A **Fock state** has a definite number of photons: \|1⟩ is exactly one photon, \|0⟩ is no photon at all (the **vacuum**). A single photon is a Fock state, and it has no definite wave phase.
-- A **coherent state** is what a laser makes: a superposition of many different photon numbers with a well-defined wave phase. It behaves like the classical wave of Chapters 3 and 5, and taking one photon out of it leaves it practically unchanged, so it keeps no record of whether the atom absorbed.
-- Two systems are **entangled** when their joint state cannot be written as "a state of the atom" combined with "a state of the photon": what the atom is doing is tied to what the photon is doing.
-- **Post-selection** means keeping only the runs with a particular outcome (here: the photon was absorbed) and describing the atom within that subset.
+This section explains what the **Branch match** readout and the "conditioned" animation mean. **Branch match** is the fraction of your chosen starting state and polarization that can actually take part in the chosen transition: it reads 100% when everything you set up can couple, and less when part of the state or of the polarization cannot (because of selection rules, an orbital far from resonance, or Zeeman splitting that separates the lines). The animation shows only the part that can take part, and it is **post-selected**: we keep only the runs in which the photon was absorbed (the outcome we are interested in) and show what the atom does within that subset. The real odds of that outcome are printed in the note.
 
-In **Single photon** mode, only **one** photon quantum is exchanged with the atom (**initial ↔ target**). This rules out 2-photon cascades and double excitations across degenerate or equally spaced Zeeman levels. You are still free to choose *any* initial superposition and *any* polarization vector **ε** manually—even when selection rules, non-resonant spectator orbitals, or Zeeman splitting couple only a fraction of the joint atom–photon state. Look at the **Branch match** readout beneath **Wavepacket** (and click **Match** beside the polarization chips whenever you want to snap **ε** to the transition's valid dipole polarization).
+### Conditioned on Absorption: What the Animation Shows vs. What the Note Reports {#conditioned-on-absorption}
+The animation answers one question: *what does the electron do during this transition, given that it happened?* So it always ends 100% in the target state, and the real odds appear in the note below the controls. Those odds are computed from the cascade equation (§6.1) for the actual photon, detuning, and polarization:
+- **Branching ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub>.** The photon couples only through the channel back to your initial state, but the upper level drains through all of its channels while filling. Most hydrogen levels above *n* = 2 have several channels, so even a perfect resonant photon is absorbed only partly.
+- **Inelastic (Raman) scattering.** While excited, the atom can decay to a *different* lower level, emitting a different photon. This is the idea of Raman spectroscopy in chemistry: a photon goes in, a photon of different energy comes out, and the sample is left in a different state. The note lists each level the atom can end in this way, with its probability.
+- **Elastic outcome.** Otherwise the photon passes or is re-emitted, and the atom ends back where it started.
+
+| Transition (resonant, matched ε) | Absorbed | Best case Γ<sub>*b*</sub>/Γ<sub>tot</sub> | Raman (atom ends elsewhere) |
+| :--- | :--- | :--- | :--- |
+| `1s → 2p,+1` | 99.3% | 100% | — |
+| `1s → 3p,+1` | 87.6% | 88.2% | 20.2% in 2s (via 3p → 2s, H<sub>α</sub>) |
+| `1s → 4p,+1` | 83.3% | 83.9% | 19.3% in 2s, 6.1% in 3s, 0.7% in 3d |
+| `2s → 3p,0` | 11.8% | 11.8% | 20.2% in 1s (via 3p → 1s, Lyman-β) |
+| `2p,+1 → 3d,0` (σ⁻) | 16.6% | 16.7% | 26.8% in other 2p sublevels |
+
+(Lyman-β and H<sub>α</sub> in the table are names of spectral lines: Lyman-β is the ultraviolet 3p → 1s line, and H<sub>α</sub> is the red *n* = 3 → 2 line.)
+
+"Absorbed" is the upper-level population when the photon has fully arrived; the Raman column counts every decay into another level, both after that moment and *while* the photon is still arriving. That is why the two columns can add up to more than 100%, and why the Raman numbers can exceed the shortfall in absorption. Notice that `1s → 3p` ends in 2s exactly as often as `2s → 3p` ends in 1s (both 20.2%): that is microscopic **reciprocity**. The Raman process from 1s to 2s and its reverse from 2s to 1s go through the same two couplings (1s–3p and 2s–3p), so they are equally likely.
+
+**Worked example, `1s → 3p`.** When the photon has fully arrived, 3p holds 87.6% of the probability. That number is a snapshot, not the final state: an excited atom decays on its own afterwards, and about 12% of 3p's decays go to 2s (the rest go back to 1s). The Raman column asks a different question: how likely is it that the atom *ever* ends in 2s, counting the decays that happen while the photon is still arriving as well as the later decay of the excited atom? That probability is 20.2%. The two columns answer different questions, so they need not add up to 100% (here 87.6% + 20.2% = 107.8%).
+
+```demo
+{
+  "label": "Branching ratio and Raman scattering (1s → 3p,+1)",
+  "caption": "Load it and read the note below the controls: about 87.6% absorbed into 3p (at most the branching ratio, about 88%), and about 20% of the runs end in 2s. The animation shows only the absorbed branch. Compare with the 99.3% of the 1s → 2p demo.",
+  "states": [{"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
+  "B": 0,
+  "tilt": 50,
+  "speed": 0.8,
+  "trails": true,
+  "overlay": true,
+  "interaction": {
+    "mode": "photon",
+    "transition": "1|0|3|1",
+    "pol": "sp",
+    "detuning": 0,
+    "fire": true
+  }
+}
+```
+
+The displayed branch is drawn as a **coherent** superposition (with dipole beats), timed by the cascade model: the target weight follows \|*c*<sub>*e*</sub>(*t*)\|² normalized to its peak. A single photon (a one-photon Fock state, explained in the optional part at the end of this section) has no definite carrier phase, so the beat phase in the animation is one arbitrary choice; averaging the animation over all choices would cancel the beats and leave the mixture described next.
 
 ### How the Simulator Projects the Interacting Branch (Bandwidth-Aware Branching)
-Around the chosen transition energy ω₀, the simulated wavepacket has spectral half-width `bw` = Γ<sub>sim</sub>/2. The simulator computes two independent overlaps inside `bw`:
-- **Active electron overlap (`elecMatch`):** Any part of the initial state whose energy lies outside `bw` of the chosen line does not interact. For example, in `0.98 |1s⟩ + 0.20 |2p⟩` driven on `1s → 3p`, the `0.20 |2p⟩` part (like an off-resonance Zeeman sublevel at large *B*<sub>*z*</sub>) simply sits there while the photon passes by, still in \|1⟩. In the runs where the photon is absorbed, the atom must have been in 1s (weight `0.98² ≈ 96%`), so **Single photon** keeps only the active orbital (`|1s⟩ → |3p⟩`). A laser's coherent state (`Coherent EM wave`) keeps no record of the photon number, so it preserves the coherent `0.20 |2p⟩` spectator.
-- **Unresolved polarization (e.g., *B*<sub>*z*</sub> = 0, or weak fields where Zeeman splitting ≪ `bw`):** All magnetic sublevels (*m* = −1, 0, +1) overlap in energy within the photon spectrum. Linear **x̂** = (σ⁺ + σ⁻)/√2 (§3.3) matches **100%** and excites a genuine coherent `2p_x` superposition (which Larmor-precesses when *B*<sub>*z*</sub> ≠ 0) without over-rotating.
-- **Resolved Zeeman sublevels or handed stimulated emission (e.g., `1s → 2p, Δm = −1` at *B*<sub>*z*</sub> = 0.05 a.u. with `pol = x`, or `2p,+1 → 1s · stim. emit` with `pol = x`):** Because the σ⁺ line lies well outside `bw` (or is forbidden: going from 2p,+1 to 1s the atom must give up one unit of angular momentum, so only σ⁺ light can stimulate the emission, never σ⁻), the transition couples *only* to σ⁻ (or to σ⁺ on the way down). The orthogonal **ε** shows **0% match (blocked)**; linear **x̂** gives **Branch match = 50%** (if part of the electron state is also a non-interacting spectator, the total is `elecMatch × polMatch`).
-- So instead of quietly boosting the photon, or drawing coherences that would vanish once the photon is ignored (see below), `electron_orbitals.html` **keeps only the active part of the electron state and ε<sub>int</sub>** (the part of **ε** that couples) and animates only the **post-selected branch**: the runs in which the transition happened.
+In **Single photon** mode, only **one** photon quantum is exchanged with the atom (**initial ↔ target**). This rules out 2-photon cascades and double excitations across degenerate or equally spaced Zeeman levels. You are still free to choose *any* initial superposition and *any* polarization vector **ε** manually—even when selection rules, non-resonant spectator orbitals, or Zeeman splitting couple only a fraction of the joint atom–photon state. Look at the **Branch match** readout beneath **Wavepacket** (and click **Match** beside the polarization chips whenever you want to snap **ε** to the transition's valid dipole polarization).
 
-Both demos below use fields above the 20 T lab range, so they switch the *B*<sub>*z*</sub> slider's Toy range on (11.8 kT and 94 T; Chapter 9 explains what fields that strong really do to the atom).
+Around the chosen transition energy ω₀, the simulated wavepacket has spectral half-width `bw` = Γ<sub>sim</sub>/2 (Γ<sub>sim</sub> is the compressed decay rate of [§6.2](tut:06#time-compression)). The simulator checks, inside this band, which parts of your starting state and of your polarization can take part, and Branch match is the product of the two fractions. Four cases show how it works:
+- **A spectator orbital.** A **spectator** is a part of the state that does not take part in the transition. Any part of the initial state whose energy lies outside `bw` of the chosen line does not interact. For example, in `0.98 |1s⟩ + 0.20 |2p⟩` driven on `1s → 3p`, the `0.20 |2p⟩` part (like an off-resonance Zeeman sublevel at large *B*<sub>*z*</sub>) simply sits there while the photon passes by unabsorbed. In the runs where the photon is absorbed, the atom must have been in 1s (weight `0.98² ≈ 96%`), so **Single photon** keeps only the active orbital (`|1s⟩ → |3p⟩`) and Branch match is about 96%. A laser's **coherent state** (`Coherent EM wave`, explained in the optional part at the end of this section) keeps no record of the photon number, so it preserves the coherent `0.20 |2p⟩` spectator.
+- **Unresolved Zeeman levels** (*B*<sub>*z*</sub> = 0, or a weak field whose Zeeman splitting is much smaller than `bw`). All magnetic sublevels (*m* = −1, 0, +1) overlap in energy within the photon spectrum. Linear **x̂** = (σ⁺ + σ⁻)/√2 ([Chapter 3](tut:03)) matches **100%** and excites a genuine coherent `2p_x` superposition without over-rotating. When *B*<sub>*z*</sub> ≠ 0, this superposition **precesses** (its orientation turns around the field axis, the Larmor precession of [Chapter 2](tut:02)).
+- **Resolved Zeeman levels** (splitting well above `bw`, e.g. `1s → 2p, Δm = −1` at *B*<sub>*z*</sub> = 0.05 a.u. with `pol = x`). The σ⁺ line lies well outside `bw`, so the transition couples *only* to σ⁻. The orthogonal **ε** (σ⁺ here) shows **0% match (blocked)**; linear **x̂** gives **Branch match = 50%** (if part of the electron state is also a non-interacting spectator, the two fractions multiply).
+- **Handed stimulated emission** (e.g. `2p,+1 → 1s · stim. emit` with `pol = x`). Going from 2p,+1 to 1s the atom must give up one unit of angular momentum ([Chapter 4](tut:04)), so only σ⁺ light can stimulate the emission, never σ⁻: the transition couples only to σ⁺ on the way down.
+
+So instead of quietly boosting the photon, or drawing coherences that would vanish once the photon is ignored (see the optional part at the end of this section), `electron_orbitals.html` **keeps only the active part of the electron state and ε<sub>int</sub>** (the part of **ε** that couples) and animates only the **post-selected branch**: the runs in which the transition happened.
+
+The next two demos use fields above the 20 T lab range, so they switch the *B*<sub>*z*</sub> slider's Toy range on (11.8 kT and 94 T; [Chapter 9](tut:09) explains what fields that strong really do to the atom). These fields look huge next to a laboratory magnet, but the compressed 24-cycle photon is very broad in frequency (`bw` ≈ 6 × 10⁻³ a.u.): the 94 T field (*B*<sub>*z*</sub> = 0.0004 a.u.) separates the σ⁺ and σ⁻ lines by only about 6% of `bw`, while the 11.8 kT field (*B*<sub>*z*</sub> = 0.05 a.u.) separates them by about eight times `bw`. A real photon lasting millions of cycles is far narrower in frequency and would resolve a far smaller splitting.
 
 ```demo
 {
@@ -304,7 +398,7 @@ Both demos below use fields above the 20 T lab range, so they switch the *B*<sub
 
 ```demo
 {
-  "label": "Weak B_z = 0.0004 a.u.: unresolved 100% match → precessing 2p_x",
+  "label": "Zeeman splitting smaller than the photon bandwidth (B_z = 0.0004 a.u.): unresolved 100% match → precessing 2p_x",
   "caption": "Here B_z ≈ 94 T gives a Zeeman splitting far smaller than bw: both σ⁺ and σ⁻ overlap, Branch match = 100%, and x-pol excites a real Larmor-precessing 2p_x superposition!",
   "states": [{"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0.0004,
@@ -322,51 +416,100 @@ Both demos below use fields above the 20 T lab range, so they switch the *B*<sub
 }
 ```
 
-### Conditioned on Absorption: What the Animation Shows vs. What the Note Reports
-The animation answers one question: *what does the electron do during this transition, given that it happened?* So it always ends 100% in the target state, and the real odds appear in the note below the controls. Those odds are computed from the cascade equation (§6.1) for the actual photon, detuning, and polarization:
-- **Branching ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub>.** The photon couples only through the channel back to your initial state, but the upper level drains through all of its channels while filling. Most hydrogen levels above *n* = 2 have several channels, so even a perfect resonant photon is absorbed only partly.
-- **Inelastic (Raman) scattering.** While excited, the atom can decay to a *different* lower level, emitting a different photon. The note lists each such immediate decay and its probability.
-- **Elastic outcome.** Otherwise the photon passes or is re-emitted, and the atom ends back where it started.
+### Advanced (optional): Atom–Photon Entanglement vs. Mixed States, or Why We Display Just One Branch
+This part is optional on a first read. It needs four words from quantum optics:
+- A **Fock state** has a definite number of photons: \|1⟩ is exactly one photon, \|0⟩ is no photon at all (the **vacuum**). A single photon is a Fock state, and it has no definite wave phase.
+- A **coherent state** is what a laser makes: a superposition of many different photon numbers with a well-defined wave phase. It behaves like the classical wave of [Chapter 3](tut:03) and [Chapter 5](tut:05), and taking one photon out of it leaves it practically unchanged, so it keeps no record of whether the atom absorbed.
+- Two systems are **entangled** when their joint state cannot be written as "a state of the atom" combined with "a state of the photon": what the atom is doing is tied to what the photon is doing.
+- **Post-selection** means keeping only the runs with a particular outcome (here: the photon was absorbed) and describing the atom within that subset.
 
-| Transition (resonant, matched ε) | Absorbed | Best case Γ<sub>*b*</sub>/Γ<sub>tot</sub> | Raman (atom ends elsewhere) |
-| :--- | :--- | :--- | :--- |
-| `1s → 2p,+1` | 99.3% | 100% | — |
-| `1s → 3p,+1` | 87.6% | 88.2% | 20.2% in 2s (via 3p → 2s, H<sub>α</sub>) |
-| `1s → 4p,+1` | 83.3% | 83.9% | 19.3% in 2s, 6.1% in 3s, 0.7% in 3d |
-| `2s → 3p,0` | 11.8% | 11.8% | 20.2% in 1s (via 3p → 1s, Lyman-β) |
-| `2p,+1 → 3d,0` (σ⁻) | 16.6% | 16.7% | 26.8% in other 2p sublevels |
-
-"Absorbed" is the upper-level population when the photon has fully arrived; the Raman column counts every decay into another level, both after that moment and *while* the photon is still arriving. That is why the two columns can add up to more than 100%, and why the Raman numbers can exceed the shortfall in absorption. Notice that `1s → 3p` ends in 2s exactly as often as `2s → 3p` ends in 1s: that is microscopic **reciprocity**.
-
-The displayed branch is drawn as a **coherent** superposition (with dipole beats), timed by the cascade model: the target weight follows \|*c*<sub>*e*</sub>(*t*)\|² normalized to its peak. A one-photon Fock state has no definite carrier phase, so the beat phase in the animation is one arbitrary choice; averaging the animation over all choices would cancel the beats and leave the mixture described next.
-
-### Why We Display Just One Branch: Atom–Photon Entanglement vs. Mixed States
 Why doesn't sending one **x̂**-polarized photon onto a Zeeman-resolved atom put the **atom alone** into a coherent superposition `a|2p, −1⟩ + b|1s, 0⟩`? Because in quantum electrodynamics (QED) the photon itself is a quantum object, and the atom becomes entangled with it.
 
-Start with a 1-photon Fock state polarized along **x̂**: \|1<sub>*x*</sub>⟩ = (1/√2)(\|1<sub>σ⁻</sub>⟩ + \|1<sub>σ⁺</sub>⟩) hitting \|1s, 0⟩. Suppose, for simplicity, that the σ⁻ piece is absorbed completely (\|1<sub>σ⁻</sub>⟩\|1s⟩ → \|0⟩\|2p, −1⟩), while the σ⁺ piece passes unabsorbed (\|1<sub>σ⁺</sub>⟩\|1s⟩ → \|1<sub>σ⁺</sub>⟩\|1s⟩), leaving the **joint atom + photon state**:
+In words: after the photon has interacted with the atom, the atom and the photon share one joint state. In the Zeeman-resolved example, the σ⁻ half of an **x̂**-polarized photon is absorbed (taken as complete, for simplicity: the atom ends in 2p,−1 and no photon is left), while the σ⁺ half passes by (the atom stays in 1s and a photon is still there). What the atom is doing is therefore tied to what the photon is doing.
+
+If we ignore the photon, the atom alone is no longer in a coherent superposition but in a **mixture**: excited with some probability, or in its starting state with some probability, with no definite relative phase and so no quantum beats. If instead we keep only the runs in which the photon was found in a particular way, the interference comes back (**quantum erasure**). The animation shows one coherent branch, the analogue of such a post-selected set.
+
+<details>
+<summary>Level 1 · Picture: a which-way label on every path</summary>
+
+Think of water waves leaving two gaps in a barrier. When the two waves keep a fixed phase relation, they overlap into stripes of high and low water (interference). Now attach a small **label** to each wave that says which gap it came from. As soon as such a label exists, the stripes disappear, even if nobody ever reads the label: it is a record of which path was taken, and records of different paths cannot overlap.
+
+In the atom the photon is the label. In one outcome the atom has absorbed the photon (no photon is left); in the other it has not (a photon is still there). "No photon" and "one photon" are different, non-overlapping states, so they tag the two atomic states like labels on the two paths. If we ignore the photon, the atom is left in a **mixture**, with no stripes (no quantum beats). Now read the label in a cleverer way, as a sum or a difference of "no photon" and "one photon", and sort the runs by what you read: within each sorted set the stripes come back. That is quantum erasure.
+
+*(For a geometric preview of this same contrast, see [§1.2](tut:01#axis-eigenstates) and [Rotating 2p states onto the x and y axes](tut:01#box-xy-key), where a coherent sum of 2p<sub>*x*</sub>, 2p<sub>*y*</sub>, 2p<sub>*z*</sub> is a tilted dumbbell while an incoherent mixture is spherical.)*
+
+```figure
+{"kind": "phase-beats", "caption": "Left: the phase clocks of two states in a coherent superposition, drawn as two arrows laid tip to tail, with their sum as the third arrow. Right: the probability density at a point where both orbitals have the same value. It beats around the dashed line, which is the constant level that a mixture of the same two states would give (no beats). The sliders set the energy gap and the weight of the second state."}
+```
+
+<details>
+<summary>Level 2 · Key idea: the joint state, the mixture and the partial trace {#box-entangle-key}</summary>
+
+Write \|*g*⟩ for the atom's starting state (1s in the example), \|*e*⟩ for its excited target state (\|2p, −1⟩ in the Zeeman-resolved example) and *a*, *b* for amplitudes with \|*a*\|² + \|*b*\|² = 1. After the interaction the atom and the photon share one joint state, with \|0⟩ meaning "no photon left" (absorbed) and \|1⟩ meaning "photon still there":
+
+> \|Ψ<sub>total</sub>⟩ = *a* \|0⟩<sub>field</sub> \|*e*⟩<sub>atom</sub> + *b* \|1⟩<sub>field</sub> \|*g*⟩<sub>atom</sub>
+
+(Even with a 100% matching polarization, the same happens part-way through the pulse or with partial detuning such as §6.2's `det = −1.5`: quantized single-photon evolution produces *a* \|0⟩\|*e*⟩ + *b* \|1⟩\|*g*⟩, so the atom's state is tied to the photon number, \|0⟩ or \|1⟩.)
+
+One object describes both a coherent superposition and a mixture: the **density matrix** (or density operator) ρ̂, a small table with one row and one column per state. Its diagonal entries are the probabilities of each state (the **populations**); its off-diagonal entries, the **coherences**, record a definite relative phase between two states. In Dirac notation, \|*e*⟩⟨*g*\| marks the entry in row *e*, column *g* ([T7 · Operators, eigenvalues & Dirac notation](tut:08#T7)). The atom alone in a **pure coherent superposition** *a* \|*e*⟩ + *b* \|*g*⟩ has a density with an oscillating **interference cross-term** (Bohr quantum beats and time-varying Bohmian trajectories), with Δ*E* = *E*<sub>*e*</sub> − *E*<sub>*g*</sub> > 0, and its density matrix has non-zero coherences:
+
+> \|ψ(**r**, *t*)\|² = \|*a*\|²\|ψ<sub>*e*</sub>\|² + \|*b*\|²\|ψ<sub>*g*</sub>\|² + 2 Re(*a*<sup>∗</sup> *b* *e*<sup>+*i*Δ*E t*</sup> ψ<sub>*e*</sub><sup>∗</sup> ψ<sub>*g*</sub>) &nbsp;&nbsp; (a.u.)
+
+> ρ̂<sub>coh</sub> = \|ψ⟩⟨ψ\| = \|*a*\|² \|*e*⟩⟨*e*\| + \|*b*\|² \|*g*⟩⟨*g*\| + *ab*<sup>∗</sup> \|*e*⟩⟨*g*\| + *a*<sup>∗</sup>*b* \|*g*⟩⟨*e*\|
+
+A **statistical mixture** ("excited state *e* with probability \|*a*\|², **or** ground state *g* with probability \|*b*\|²") has all coherences equal to zero, so there is no interference and no dipole beats. A single electron wavefunction cannot represent it:
+
+> ρ̂<sub>mix</sub> = \|*a*\|² \|*e*⟩⟨*e*\| + \|*b*\|² \|*g*⟩⟨*g*\|
+
+Ignoring the photon means adding up the atom's description over every possible photon state, the **partial trace** Tr<sub>field</sub>. Every cross-term between \|*e*⟩ and \|*g*⟩ is multiplied by ⟨0\|1⟩ = 0 because the two photon states are orthogonal, so the atom alone is in the mixture:
+
+> ρ̂<sub>atom</sub> = Tr<sub>field</sub>(\|Ψ<sub>total</sub>⟩⟨Ψ<sub>total</sub>\|) = \|*a*\|² \|*e*⟩⟨*e*\| + \|*b*\|² \|*g*⟩⟨*g*\| = ρ̂<sub>mix</sub>
+
+Full algebra: [Entanglement, the partial trace and quantum erasure](tut:06#box-entangle-erasure).
+
+<details>
+<summary>Level 3 · Full derivation: entanglement, the partial trace and quantum erasure {#box-entangle-erasure}</summary>
+
+**You need:** [T7 · Operators, eigenvalues & Dirac notation](tut:08#T7) (kets, bras, the inner product ⟨*a*\|*b*⟩ and orthonormal states, so ⟨0\|1⟩ = 0 and ⟨0\|0⟩ = ⟨1\|1⟩ = 1), [T1 · Complex numbers & Euler's formula](tut:08#T1) (the cross-term 2 Re(*z*) of a complex number *z*), and two facts stated here because that page does not cover them: the density operator of a pure state \|ψ⟩ is ρ̂ = \|ψ⟩⟨ψ\|, and the partial trace over the photon sums over an orthonormal set of photon states, Tr<sub>field</sub>(*X̂*) = ⟨0\|*X̂*\|0⟩ + ⟨1\|*X̂*\|1⟩, which leaves an operator that acts on the atom only.
+
+**Step 1 — The joint state of the example.** Start with a 1-photon Fock state polarized along **x̂**: \|1<sub>*x*</sub>⟩ = (1/√2)(\|1<sub>σ⁻</sub>⟩ + \|1<sub>σ⁺</sub>⟩) hitting \|1s, 0⟩. Suppose, for simplicity, that the σ⁻ piece is absorbed completely (\|1<sub>σ⁻</sub>⟩\|1s⟩ → \|0⟩\|2p, −1⟩), while the σ⁺ piece passes unabsorbed (\|1<sub>σ⁺</sub>⟩\|1s⟩ → \|1<sub>σ⁺</sub>⟩\|1s⟩), leaving the **joint atom + photon state**:
 
 > \|Ψ<sub>total</sub>⟩ = (1/√2) ( \|0⟩<sub>field</sub> \|2p, −1⟩<sub>atom</sub> + \|1<sub>σ⁺</sub>⟩<sub>field</sub> \|1s, 0⟩<sub>atom</sub> )
 
-Notice the crucial distinction: **only the combined atom + photon system is in a coherent superposition**—the atom by itself is *entangled* with orthogonal photon states (\|0⟩ vs. \|1<sub>σ⁺</sub>⟩). (Even with a 100% matching polarization, the same happens part-way through the pulse or with partial detuning such as §6.2's `det = −1.5`: quantized single-photon evolution produces *a* \|0⟩\|*e*⟩ + *b* \|1⟩\|*g*⟩, where \|*e*⟩ is the excited (target) state and \|*g*⟩ the initial state, so the atom's state is tied to the photon number, \|0⟩ or \|1⟩.)
+Notice the crucial distinction: **only the combined atom + photon system is in a coherent superposition**—the atom by itself is *entangled* with orthogonal photon states (\|0⟩ vs. \|1<sub>σ⁺</sub>⟩). With \|*e*⟩ = \|2p, −1⟩, \|*g*⟩ = \|1s, 0⟩, *a* = *b* = 1/√2 and \|1⟩ standing for \|1<sub>σ⁺</sub>⟩, this is the general form *a* \|0⟩\|*e*⟩ + *b* \|1⟩\|*g*⟩ of the Key idea.
 
-How does a **mixture of states** differ from a **coherent superposition**? *(For a geometric preview of this same contrast, see [§1.2](tut:01#axis-eigenstates) and [Rotating 2p states onto the x and y axes](tut:01#box-xy-key), where a coherent sum of 2p<sub>*x*</sub>, 2p<sub>*y*</sub>, 2p<sub>*z*</sub> is a tilted dumbbell while an incoherent mixture is spherical.)* One object describes both cases: the **density matrix** (or density operator) ρ̂, a small table with one row and one column per state. Its diagonal entries are the probabilities of each state (the **populations**); its off-diagonal entries, the **coherences**, record a definite relative phase between two states. In Dirac notation, \|*e*⟩⟨*g*\| marks the entry in row *e*, column *g*.
-1. **Pure coherent superposition** \|ψ⟩ = *a* \|*e*⟩ + *b* \|*g*⟩: Has a definite relative phase between \|*e*⟩ and \|*g*⟩. Its spatial probability density \|ψ(**r**, *t*)\|² = \|*a*\|²\|ψ<sub>*e*</sub>\|² + \|*b*\|²\|ψ<sub>*g*</sub>\|² + 2 Re(*a*<sup>∗</sup> *b* *e*<sup>+*i*Δ*E t*</sup> ψ<sub>*e*</sub><sup>∗</sup> ψ<sub>*g*</sub>) includes the oscillating **interference cross-term**, with Δ*E* = *E*<sub>*e*</sub> − *E*<sub>*g*</sub> > 0 (Bohr quantum beats and time-varying Bohmian trajectories). Its density matrix ρ̂<sub>coh</sub> = \|ψ⟩⟨ψ\| has non-zero off-diagonal coherences *ab*<sup>∗</sup> \|*e*⟩⟨*g*\| + *a*<sup>∗</sup>*b* \|*g*⟩⟨*e*\|.
-2. **Statistical mixture of states** ρ̂<sub>mix</sub> = \|*a*\|² \|*e*⟩⟨*e*\| + \|*b*\|² \|*g*⟩⟨*g*\|: Describes classical uncertainty ("excited state *e* with probability \|*a*\|², **or** ground state *g* with probability \|*b*\|²"). All off-diagonal coherences are **zero**, so spatial density is simply ρ<sub>prob</sub>(**r**, *t*) = \|*a*\|²\|ψ<sub>*e*</sub>\|² + \|*b*\|²\|ψ<sub>*g*</sub>\|²—**no interference, no dipole beats**. A single electron wavefunction ψ(**r**, *t*) cannot represent a mixed state!
-3. **Why ignoring the photon yields a mixture:** If we look only at the atom and discard/ignore the photon (mathematically the **partial trace** ρ̂<sub>atom</sub> = Tr<sub>field</sub>(\|Ψ<sub>total</sub>⟩⟨Ψ<sub>total</sub>\|): add up the atom's description over every possible photon state, which is what not looking at the photon amounts to), every cross-term between \|*e*⟩ and \|*g*⟩ is multiplied by the inner product ⟨0\|1<sub>σ⁺</sub>⟩ = 0 (or ⟨0\|1⟩ = 0). Because the photon states are **orthogonal** ("which-way" information: *zero* escaping photons tells you the atom absorbed and sits in \|*e*⟩; *one* escaping photon tells you it stayed in \|*g*⟩), all coherences vanish and the atom reduces to the **mixed state** ρ̂<sub>atom</sub> = \|*a*\|² \|*e*⟩⟨*e*\| + \|*b*\|² \|*g*⟩⟨*g*\|!
+**Step 2 — Coherent superposition versus mixture.** For the atom alone in the **pure coherent superposition** \|ψ⟩ = *a* \|*e*⟩ + *b* \|*g*⟩ there is a definite relative phase between \|*e*⟩ and \|*g*⟩. Its spatial probability density contains the oscillating interference cross-term, and its density matrix ρ̂<sub>coh</sub> = \|ψ⟩⟨ψ\| has the non-zero off-diagonal coherences *ab*<sup>∗</sup> \|*e*⟩⟨*g*\| + *a*<sup>∗</sup>*b* \|*g*⟩⟨*e*\| (multiply out (*a* \|*e*⟩ + *b* \|*g*⟩)(*a*<sup>∗</sup> ⟨*e*\| + *b*<sup>∗</sup> ⟨*g*\|)). The **statistical mixture** ρ̂<sub>mix</sub> = \|*a*\|² \|*e*⟩⟨*e*\| + \|*b*\|² \|*g*⟩⟨*g*\| describes classical uncertainty: all off-diagonal coherences are **zero**, so the spatial density is simply
 
-### Why Complementary Branches Cancel Interference (and How Quantum Erasure Restores It)
-Even though \|Ψ<sub>total</sub>⟩ is a genuine quantum superposition of the combined system, **looking only at the atom reveals zero interference between \|*e*⟩ and \|*g*⟩**. Why? Rewrite the general entangled state \|Ψ<sub>total</sub>⟩ = *a* \|0⟩\|*e*⟩ + *b* \|1⟩\|*g*⟩ (where \|0⟩ and \|1⟩ are the orthogonal photon states—vacuum vs. unabsorbed/orthogonal photon) using two new photon states, their equal-weight sum and difference \|±⟩ = (\|0⟩ ± \|1⟩)/√2 (so \|0⟩ = (\|+⟩ + \|−⟩)/√2 and \|1⟩ = (\|+⟩ − \|−⟩)/√2):
+> ρ<sub>prob</sub>(**r**, *t*) = \|*a*\|²\|ψ<sub>*e*</sub>\|² + \|*b*\|²\|ψ<sub>*g*</sub>\|² &nbsp;&nbsp; (a.u.)
+
+with **no interference and no dipole beats**. A single electron wavefunction ψ(**r**, *t*) cannot represent a mixed state.
+
+**Step 3 — Ignore the photon: the partial trace.** Ignoring the photon means adding up the atom's description over every possible photon state. Write the joint density operator out: \|Ψ<sub>total</sub>⟩⟨Ψ<sub>total</sub>\| = \|*a*\|² \|0⟩⟨0\| ⊗ \|*e*⟩⟨*e*\| + \|*b*\|² \|1⟩⟨1\| ⊗ \|*g*⟩⟨*g*\| + *ab*<sup>∗</sup> \|0⟩⟨1\| ⊗ \|*e*⟩⟨*g*\| + *a*<sup>∗</sup>*b* \|1⟩⟨0\| ⊗ \|*g*⟩⟨*e*\|, where ⊗ pairs the photon part with the atom part. Taking Tr<sub>field</sub> acts only on the photon factors: Tr(\|0⟩⟨0\|) = Tr(\|1⟩⟨1\|) = 1, but Tr(\|0⟩⟨1\|) = ⟨1\|0⟩ = 0 and Tr(\|1⟩⟨0\|) = ⟨0\|1⟩ = 0. Every cross-term between \|*e*⟩ and \|*g*⟩ is multiplied by such an inner product, because the photon states are **orthogonal** ("which-way" information: *zero* escaping photons tells you the atom absorbed and sits in \|*e*⟩; *one* escaping photon tells you it stayed in \|*g*⟩). All coherences vanish and the atom reduces to the **mixed state**
+
+> ρ̂<sub>atom</sub> = \|*a*\|² \|*e*⟩⟨*e*\| + \|*b*\|² \|*g*⟩⟨*g*\|
+
+**Step 4 — Rewrite the photon in the \|±⟩ basis.** Even though \|Ψ<sub>total</sub>⟩ is a genuine quantum superposition of the combined system, **looking only at the atom reveals zero interference between \|*e*⟩ and \|*g*⟩**. Why? Rewrite the general entangled state \|Ψ<sub>total</sub>⟩ = *a* \|0⟩\|*e*⟩ + *b* \|1⟩\|*g*⟩ (where \|0⟩ and \|1⟩ are the orthogonal photon states—vacuum vs. unabsorbed/orthogonal photon) using two new photon states, their equal-weight sum and difference \|±⟩ = (\|0⟩ ± \|1⟩)/√2 (so \|0⟩ = (\|+⟩ + \|−⟩)/√2 and \|1⟩ = (\|+⟩ − \|−⟩)/√2). Substituting and collecting the terms that share \|+⟩ or \|−⟩:
 
 > \|Ψ<sub>total</sub>⟩ = (1/√2) \|+⟩ (*a* \|*e*⟩ + *b* \|*g*⟩) + (1/√2) \|−⟩ (*a* \|*e*⟩ − *b* \|*g*⟩)
 
-Look closely at those two terms: the joint superposition contains **two complementary atomic superpositions**—*a*\|*e*⟩ + *b*\|*g*⟩ paired with \|+⟩, and its opposite-phase twin *a*\|*e*⟩ − *b*\|*g*⟩ paired with \|−⟩!
+The joint superposition contains **two complementary atomic superpositions**: *a* \|*e*⟩ + *b* \|*g*⟩ paired with \|+⟩, and its opposite-phase twin *a* \|*e*⟩ − *b* \|*g*⟩ paired with \|−⟩.
+
+**Step 5 — The cross-terms cancel when the photon is ignored.**
 - The \|+⟩ branch carries positive interference +2 Re(*a*<sup>∗</sup> *b* *e*<sup>+*i*Δ*E t*</sup> ψ<sub>*e*</sub><sup>∗</sup> ψ<sub>*g*</sub>).
 - The \|−⟩ branch carries the opposite-sign interference term −2 Re(*a*<sup>∗</sup> *b* *e*<sup>+*i*Δ*E t*</sup> ψ<sub>*e*</sub><sup>∗</sup> ψ<sub>*g*</sub>).
-- Whenever you trace over (ignore) the photon, you sum both complementary branches equally—and their opposite-sign interference terms **cancel each other out**, destroying all atomic interference!
+- Whenever you trace over (ignore) the photon, you sum both complementary branches equally, and their opposite-sign interference terms **cancel each other out**, destroying all atomic interference.
 
-**Restoring interference (quantum erasure):** Interference comes back only if we **measure the outgoing photon in the \|±⟩ states** and sort the atomic measurements by the photon's result (**coincidence counting**: recording atom and photon together, run by run). Keeping only the runs where the photon was found in \|+⟩ (or only \|−⟩) erases the which-way record, and the full interference fringes reappear within that subset. (In the laboratory, measuring in sums and differences of two one-photon polarization or path states, (\|1<sub>*A*</sub>⟩ ± \|1<sub>*B*</sub>⟩)/√2, takes a polarizer or a 50/50 beam splitter; measuring in \|0⟩ ± \|1⟩ of photon *number* needs **homodyne detection**, which mixes the light with a strong reference laser of fixed phase, the local oscillator.)
+**Step 6 — Restoring interference (quantum erasure).** Interference comes back only if we **measure the outgoing photon in the \|±⟩ states** and sort the atomic measurements by the photon's result (**coincidence counting**: recording atom and photon together, run by run). Keeping only the runs where the photon was found in \|+⟩ (or only \|−⟩) erases the which-way record, and the full interference fringes reappear within that subset. In the laboratory, measuring in sums and differences of two one-photon polarization or path states, (\|1<sub>*A*</sub>⟩ ± \|1<sub>*B*</sub>⟩)/√2, takes a polarizer or a 50/50 beam splitter; measuring in \|0⟩ ± \|1⟩ of photon *number* needs **homodyne detection**, which mixes the light with a strong reference laser of fixed phase, the local oscillator.
 
-> **Simulation Summary:** **Branch match** (`elecMatch × polMatch`) selects the interacting electron channel and **ε**<sub>int</sub>; within it, the animation shows the **absorbed branch** (100% by construction), drawn coherently and timed by the cascade model. The note reports how often that branch actually happens (**Branch match** × cascade absorption, ≤ Γ<sub>*b*</sub>/Γ<sub>tot</sub>) and where the atom ends otherwise. The coherent initial + target superposition drawn mid-pulse is the analogue of what the quantum-eraser (\|+⟩) runs would show; ignoring the photon instead would give the beat-free mixture. Stimulated emission (two photons) is shown the same way, without odds.
+**Check:** take *a* = *b* = 1/√2 and, at one instant and one point, the beat phase *e*<sup>+*i*Δ*E t*</sup> = 1 with ψ<sub>*e*</sub> = ψ<sub>*g*</sub> = 1 (arbitrary units). The \|+⟩ branch atom *a* \|*e*⟩ + *b* \|*g*⟩ has density (1/√2 + 1/√2)² = 2, and the \|−⟩ branch (1/√2 − 1/√2)² = 0. The photon is found in \|+⟩ or \|−⟩ with probability ½ each, so ignoring the photon gives ½ · 2 + ½ · 0 = 1, which equals \|*a*\|² + \|*b*\|² = ½ + ½ = 1, the beat-free mixture value, while the \|+⟩ runs alone show the full interference (density 2, twice the mixture value). ✓
+
+</details>
+
+</details>
+
+</details>
+
+> **Simulation Summary:** **Branch match** (the electron-state fraction times the polarization fraction) selects the interacting electron channel and **ε**<sub>int</sub>; within it, the animation shows the **absorbed branch** (100% by construction), drawn coherently and timed by the cascade model. The note reports how often that branch actually happens (**Branch match** × cascade absorption, ≤ Γ<sub>*b*</sub>/Γ<sub>tot</sub>) and where the atom ends otherwise. The coherent initial + target superposition drawn mid-pulse is the analogue of what the quantum-eraser (\|+⟩) runs would show; ignoring the photon instead would give the beat-free mixture. Stimulated emission (two photons) is shown the same way, without odds.
 
 ---
 
@@ -376,11 +519,11 @@ In **Coherent EM wave** mode, why does cranking **Power** up—or squeezing a pu
 
 **Ionization** removes the electron from the atom (13.6 eV for 1s, the ionization energy from general chemistry). The freed electron is in the **continuum**: unbound states with energy above zero, whose energies form a continuous range instead of discrete levels. The readout `continuum / higher n` reports the probability that is no longer in any of the bound orbitals the app tracks: mostly ionized electron, plus a little in shells too high to list. Light can ionize in two ways: by absorbing photons whose total energy exceeds the ionization energy (**photoionization**; with several photons, **multiphoton ionization**), or, in a strong enough field, by the field itself pulling the electron out (**field ionization**), which is the subject of this section.
 
-*Notation:* ℰ₀ is the peak electric-field amplitude of the pulse (printed as E₀ in the app's readouts and in a few places below), and *E*<sub>*n*</sub> = −1/(2*n*²) is always the **energy** of shell *n* (atomic units, clamped nucleus). The result (see [Finding the barrier top and classical caveats](tut:06#box-obi-derivation)) is the **over-the-barrier ionization (OBI)** threshold field:
+*Notation:* ℰ₀ is the peak electric-field amplitude of the pulse (printed as E₀ in the app's readouts and in a few places below), and *E*<sub>*n*</sub> = −1/(2*n*²) is always the **energy** of shell *n*, in **atomic units** (the system of [Chapter 7](tut:07): 1 hartree = 27.2 eV, so *E*<sub>1</sub> = −½ hartree = −13.6 eV), with the nucleus held fixed. The result (see [Finding the barrier top and classical caveats](tut:06#box-obi-derivation)) is the **over-the-barrier ionization (OBI)** threshold field:
 
 > ℰ<sub>OBI</sub>(*n*) = 1 / (16 *n*⁴) &nbsp;&nbsp; (a.u.)
 
-The field is in atomic units: 1 a.u. of field = 5.142 × 10¹¹ V/m. For the ground state (*n* = 1) the threshold is 1/16 a.u. ≈ 3.2 × 10¹⁰ V/m, the peak field of a laser of intensity about 1.4 × 10¹⁴ W/cm² (using *I* = ½*c*ε₀ℰ₀², §3.4). Below this field the electron can still escape slowly by **tunnelling**, the quantum leak through a barrier it does not have the energy to climb; above it, it no longer has to tunnel: it can spill straight over the lowered barrier.
+The field is in atomic units: 1 a.u. of field = 5.142 × 10¹¹ V/m. For the ground state (*n* = 1) the threshold is 1/16 a.u. ≈ 3.2 × 10¹⁰ V/m, the peak field of a laser of intensity about 1.4 × 10¹⁴ W/cm² (using *I* = ½*c*ε₀ℰ₀², [Chapter 3, §3.4](tut:03)). Below this field the electron can still escape slowly by **tunnelling**, the quantum leak through a barrier it does not have the energy to climb; above it, it no longer has to tunnel: it can spill straight over the lowered barrier.
 
 This is a classical estimate. It uses the field-free energy *E*<sub>*n*</sub> and so ignores the **Stark shift**, the shift of the level's own energy caused by the field (the Stark effect of [§1.2](tut:01#condon-shortley)), and it ignores tunnelling. It marks roughly where ionization becomes easy, not a sharp cutoff.
 
@@ -418,7 +561,7 @@ This classical 1D estimate omits the Stark shift of the level, tunnelling, and t
 
 **You need:** single-variable derivatives (power rule *d*(*z*<sup>−1</sup>)/*dz* = −*z*<sup>−2</sup>; a point where the first derivative vanishes and the second is negative is a maximum), [T2 · Partial derivatives & ∇](tut:08#T2) (the gradient ∇*U* and saddle points in 3D), and [T10 · Field-tilted potentials](tut:08#T10) (the same tilted Coulomb well).
 
-**Step 1 — Set up the tilted potential.** We derive this threshold with **first-year calculus**. Let the field point along −*z*. The electron's charge is negative, so the force on it points along +*z*, and its potential energy in the field is *U*<sub>field</sub> = −ℰ₀*z* (Chapter 3 writes *U* = +*e*ℰ*z* for a field along +*z*; flipping the field flips the sign). Along the +*z* axis (*z* > 0, atomic units), the total potential energy is Coulomb attraction plus this downhill ramp:
+**Step 1 — Set up the tilted potential.** We derive this threshold with **first-year calculus**. Let the field point along −*z*. The electron's charge is negative, so the force on it points along +*z*, and its potential energy in the field is *U*<sub>field</sub> = −ℰ₀*z* ([Chapter 3](tut:03) writes *U* = +*e*ℰ*z* for a field along +*z*; flipping the field flips the sign). Along the +*z* axis (*z* > 0, atomic units), the total potential energy is Coulomb attraction plus this downhill ramp:
 
 > *U*(*z*) = −1/*z* − ℰ₀ *z* &nbsp;(*z* > 0) &nbsp;&nbsp; (a.u.)
 
@@ -452,9 +595,13 @@ This classical 1D estimate omits the Stark shift of the level, tunnelling, and t
 
 </details>
 
-Notice the steep 1/*n*⁴ scaling! For *n* = 1, ℰ<sub>OBI</sub> = 1/16 ≈ 0.0625 a.u.; for *n* = 3, ℰ<sub>OBI</sub> = 1/1296 ≈ 7.72 × 10⁻⁴ a.u.—over 80 times lower!
-- In **Single photon** mode, a true weak-field photon takes 10⁶–10⁹ cycles and never reaches ℰ<sub>OBI</sub>; compressing into 24 visual cycles would exceed ℰ<sub>OBI</sub> if fed to a strong-field solver, so **Single photon** mode instead uses the **single-photon cascade + shell-local multipole continuity solver** (§6.5). An absorbed bound–bound photon has less energy than the ionization energy of the level it starts from, and there is no second photon to carry the electron further, so the model keeps *every* transition *n* = 1..7 bound, with no spurious ionization from the time compression.
-- In **Coherent EM wave** mode (the full radial-grid TDSE, which includes the continuum), `Power = 1` at the reference Duration *T*<sub>ref</sub> is the **shortest ionization-safe π-pulse** (estimated continuum loss below ~0.6%; see Chapter 5; at *B*<sub>*z*</sub> ≠ 0 each Δ*m* = *q* component counts with its Zeeman-shifted photon energy ω − *qB*<sub>*z*</sub>/2), and the **`1π`** button keeps Power ≤ 1, stretching the Duration when needed. Cranking **Power** above 1 pushes ℰ₀ past that safe field and drives real **photoionization** into **`continuum / higher n`**, with an inline loss estimate. Notice in the **Strong-field ionization** demo below (`1s → 2p` at 10.204 eV, `Duration = 54`, `Power = 16`): ℰ₀ reaches ~10× ℰ<sub>OBI</sub>(2), and once amplitude reaches *n* = 2 (binding energy 3.401 eV), each further 10.204 eV photon exceeds its ionization threshold (just like the **photoelectric effect**!)—two photons from 1s cross the 13.6 eV threshold through the real 2p resonance (**resonance-enhanced multiphoton ionization, REMPI**).
+Notice the steep 1/*n*⁴ scaling! For *n* = 1, ℰ<sub>OBI</sub> = 1/16 ≈ 0.0625 a.u.; for *n* = 3, ℰ<sub>OBI</sub> = 1/1296 ≈ 7.72 × 10⁻⁴ a.u.—over 80 times lower! This is why highly excited **Rydberg** atoms (very large *n*) are field-ionized by very weak fields: for *n* = 30 the classical threshold 1/(16 × 30⁴) ≈ 7.7 × 10⁻⁸ a.u. is only about 4 × 10⁴ V/m, some 800,000 (30⁴) times weaker than for the ground state.
+
+**Single photon mode.** A true weak-field photon takes 10⁶–10⁹ cycles and never reaches ℰ<sub>OBI</sub>; compressing it into 24 visual cycles would exceed ℰ<sub>OBI</sub> if fed to a strong-field solver, so **Single photon** mode instead uses the **single-photon cascade + shell-local multipole continuity solver** (§6.5). An absorbed bound–bound photon has less energy than the ionization energy of the level it starts from, and there is no second photon to carry the electron further, so the model keeps *every* transition *n* = 1..7 bound, with no spurious ionization from the time compression.
+
+**Coherent EM wave mode at Power 1 or below.** This mode uses the full radial-grid TDSE, which includes the continuum. `Power = 1` at the reference Duration for the transition (the shortest Duration at which a π-pulse stays ionization-safe, 54 cycles for `1s → 2p` at zero field) is the **shortest ionization-safe π-pulse** of [Chapter 5](tut:05), with an estimated continuum loss below about 0.6%. The **`1π`** button keeps Power at or below 1 by stretching the Duration when needed (the Duration slider runs from 4 to 400 cycles). In a magnetic field, each Δ*m* component of the light counts with its Zeeman-shifted photon energy.
+
+**Coherent EM wave mode above Power 1.** Cranking **Power** above 1 pushes ℰ₀ past that safe field and drives real **photoionization** into **`continuum / higher n`**, with an inline loss estimate in the note. In the **Strong-field ionization** demo below (`1s → 2p` at 10.204 eV, `Duration = 54`, `Power = 16`), ℰ₀ reaches ~10× ℰ<sub>OBI</sub>(2), and once amplitude reaches *n* = 2 (binding energy 3.401 eV), each further 10.204 eV photon exceeds its ionization threshold (just like the **photoelectric effect**!): two photons from 1s cross the 13.6 eV threshold through the real 2p resonance (**resonance-enhanced multiphoton ionization, REMPI**). Load the **Power = 1** demo first and then the **Power = 16** demo, and watch the `continuum / higher n` readout rise.
 
 ```demo
 {
@@ -471,6 +618,28 @@ Notice the steep 1/*n*⁴ scaling! For *n* = 1, ℰ<sub>OBI</sub> = 1/16 ≈ 0.0
     "transition": "2|1|3|2",
     "pol": "sp",
     "detuning": 0,
+    "fire": true
+  }
+}
+```
+
+```demo
+{
+  "label": "Ionization-safe π-pulse (1s,0 → 2p, Power = 1)",
+  "caption": "The same 1s → 2p pulse and Duration = 54 as the Power = 16 demo below, but at Power = 1: a Θ = π pulse at the ionization-safe field, with the continuum / higher n readout staying small (the app's estimate is about 0.6% or less).",
+  "states": [{"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
+  "B": 0,
+  "tilt": 0,
+  "speed": 1.5,
+  "trails": true,
+  "overlay": true,
+  "interaction": {
+    "mode": "wave",
+    "transition": "1|0|2|1",
+    "pol": "z",
+    "duration": 54,
+    "detuning": 0,
+    "power": 1,
     "fire": true
   }
 }
@@ -502,35 +671,60 @@ Notice the steep 1/*n*⁴ scaling! For *n* = 1, ℰ<sub>OBI</sub> = 1/16 ≈ 0.0
 
 ## 6.5 Under the Hood: Two Solvers (Optional, for the Curious) {#solvers}
 
-`electron_orbitals.html` solves the time-dependent Schrödinger equation (TDSE) in two different ways, one for each mode:
-- A **basis expansion** writes the electron's state as a sum of a few known hydrogen orbitals (the superposition of §1.2) and follows only their complex weights over time. It is fast and exact as long as the electron stays in those few orbitals, which is the case for one weak photon.
+`electron_orbitals.html` solves the TDSE in two different ways, one for each mode:
+- A **basis expansion** writes the electron's state as a sum of a few known hydrogen orbitals (the superposition of [§1.2](tut:01#axis-eigenstates)) and follows only their complex weights over time. It is fast and exact as long as the electron stays in those few orbitals, which is the case for one weak photon.
 - A **grid solver** stores the wavefunction's values at many points in space and steps the TDSE forward in tiny time steps. It is slower, but it can follow anything the field does to the electron, including ionization into the continuum, which no sum of a few bound orbitals can describe.
 
+The first approach is the same idea as the basis sets of computational chemistry (a few well-chosen orbitals); the second is the idea behind real-space grid methods.
+
 ### A. `Single photon` Mode: Single-Photon Cascade + Shell-Local Multipole Continuity Flow
-This mode is a basis expansion. A real 1-photon wavepacket is extremely weak (ℰ₀ ≪ ℰ<sub>OBI</sub>), so the off-resonant parts of the coupling (the counter-rotating terms dropped by Chapter 5's rotating-wave approximation, and couplings to other shells) barely shift or mix the levels during absorption or stimulated emission (they do not "dress" them), and only the initial and target orbitals need to be kept:
+In words: a single photon is so weak that only the initial and the target orbital matter, so the app follows just their amplitudes, using the closed-form cascade result of §6.1 (no time-stepping needed). The Bohmian dots then need a probability flow that adds up: probability cannot simply appear in one place and vanish in another, it has to flow between them. Dropping all the other orbitals leaves a small mismatch in that bookkeeping, so the app adds a correcting flow that restores exact probability conservation, and it builds that flow shell by shell so the dots stay well behaved.
+
+<details>
+<summary>Single-photon cascade and continuity flow (app details) {#box-app-cascade-flow}</summary>
+
+This mode is a basis expansion. A real 1-photon wavepacket is extremely weak (ℰ₀ ≪ ℰ<sub>OBI</sub>), so the off-resonant parts of the coupling (the counter-rotating terms, the part of the coupling that oscillates at the sum of the two frequencies and averages away, dropped by the rotating-wave approximation of [Chapter 5](tut:05), and couplings to other shells) barely shift or mix the levels during absorption or stimulated emission (they do not "dress" them, that is, shift the levels by mixing in other levels), and only the initial and target orbitals need to be kept:
 1. **Closed-form cascade amplitudes (at most one quantum shared by atom and photon; initial → target only):** For the time-reversed photon on (0, *T*), the cascade equation of §6.1 integrates exactly, separately for every coupled sublevel pair with its own detuning δ = ω₀ − ω<sub>L</sub> = −Δω. In the frame that removes each level's own phase clock, *c*<sub>*e*</sub>(*t*) ∝ *e*<sup>−Γ(*t*+*T*)/2</sup>(*e*<sup>(Γ+*i*δ)*t*</sup> − 1)/(Γ + *i*δ). The displayed branch normalizes this to its peak (target weight → 100%) and shrinks the initial amplitude to keep the state normalized. No time-stepping of the amplitudes is needed, and there is no compression OBI ionization, multi-photon cascade, or off-resonant dressing for any *n* = 1..7.
-2. **Shell-local multipole continuity flow** (∇·δ**J** = −*s*): The Bohmian dots need a probability current **J** whose flow exactly accounts for how \|ψ\|² changes (the continuity equation of §1.4). Dropping off-resonant couplings makes the projected interaction mildly non-local in **r**, adding a local source term to Schrödinger probability conservation: ∂\|ψ\|²/∂*t* + ∇·**J**₀ = +*s*(**r**, *t*), where the **source term** *s* = 2 Re ∑<sub>*a*,*b*</sub> *c*<sub>*a*</sub><sup>∗</sup> *ċ*<sub>*b*</sub><sup>int</sup> ψ<sub>*a*</sub><sup>∗</sup> ψ<sub>*b*</sub> is set by the interaction-driven change *ċ*<sup>int</sup> of the amplitudes. The solver splits *s* into multipoles (pieces *s*<sub>*LM*</sub> *Y*<sub>*LM*</sub> with spherical harmonics *Y*<sub>*LM*</sub>; ∇<sub>Ω</sub> is the angular part of the gradient): the monopole (*L* = 0) carries the Gauss-law radial flux δ*J*<sub>*r*</sub> = −(1/*r*²)∫₀<sup>*r*</sup> *s*₀ *r*′² d*r*′, while every *L* ≥ 1 part is balanced tangentially on its own sphere (δ**J**<sub>⊥</sub> = (1/*r*) ∇<sub>Ω</sub>[*r*² *s*<sub>*LM*</sub> *Y*<sub>*LM*</sub> / *L*(*L*+1)]). Adding δ**J** to **J**₀ makes ∂\|ψ\|²/∂*t* + ∇·**J**<sub>eff</sub> = 0 hold **identically**. Because δ**J** is built only from the source inside each sphere (monopole) or on it (*L* ≥ 1), electrons in the exponentially thin outer tail are never flung outward by long-range multipole fields, and Bohmian electrons move smoothly between shells (e.g., ⟨*r*⟩ = 1.5 ↔ 23 *a*₀ for `1s ↔ 4p`) with zero teleportation!
+2. **Shell-local multipole continuity flow** (∇·δ**J** = −*s*): The Bohmian dots need a probability current **J** whose flow exactly accounts for how \|ψ\|² changes (the continuity equation of [§1.4](tut:01#probability-current)). Dropping off-resonant couplings makes the projected interaction mildly non-local in **r**, adding a local source term to Schrödinger probability conservation: ∂\|ψ\|²/∂*t* + ∇·**J**₀ = +*s*(**r**, *t*), where the **source term** *s* = 2 Re ∑<sub>*a*,*b*</sub> *c*<sub>*a*</sub><sup>∗</sup> *ċ*<sub>*b*</sub><sup>int</sup> ψ<sub>*a*</sub><sup>∗</sup> ψ<sub>*b*</sub> is set by the interaction-driven change *ċ*<sup>int</sup> of the amplitudes. The solver splits *s* into multipoles (pieces *s*<sub>*LM*</sub> *Y*<sub>*LM*</sub> with spherical harmonics *Y*<sub>*LM*</sub>; ∇<sub>Ω</sub> is the angular part of the gradient): the monopole (*L* = 0) carries the Gauss-law radial flux δ*J*<sub>*r*</sub> = −(1/*r*²)∫₀<sup>*r*</sup> *s*₀ *r*′² d*r*′, while every *L* ≥ 1 part is balanced tangentially on its own sphere (δ**J**<sub>⊥</sub> = (1/*r*) ∇<sub>Ω</sub>[*r*² *s*<sub>*LM*</sub> *Y*<sub>*LM*</sub> / *L*(*L*+1)]). Adding δ**J** to **J**₀ makes ∂\|ψ\|²/∂*t* + ∇·**J**<sub>eff</sub> = 0 hold **identically**. Because δ**J** is built only from the source inside each sphere (monopole) or on it (*L* ≥ 1), electrons in the exponentially thin outer tail are never flung outward by long-range multipole fields, and Bohmian electrons move smoothly between shells (e.g., ⟨*r*⟩ = 1.5 ↔ 23 *a*₀ for `1s ↔ 4p`) with zero teleportation!
+
+Why the flow must adjust: probability inside a small box can change only through the net current through its faces (see the figure), so if \|ψ\|² grows in one place and shrinks in another, a current must carry the difference between them.
+
+```figure
+{"kind": "flux-box-diagram", "caption": "A small box with sides dx, dy, dz. Current J_x enters through the left face and leaves through the right face; the net outflow through that pair of faces is the difference of the two currents times the face area, and adding the y and z faces gives (∇·J) times the volume. Probability inside the box changes only through this net outflow."}
+```
+
+</details>
 
 ### B. `Coherent EM wave` Mode: Continuous 3D Radial-Grid TDSE
+In words: the app stores the electron's wavefunction at many points along the distance *r* from the nucleus (the angular shape is handled by a sum of spherical harmonics) and advances it through many tiny time steps, applying the laser field at every step. At the outer edge of the grid a smooth absorbing mask removes outgoing probability, so ionized waves leave instead of bouncing back. The Bohmian dots ride on the flow read directly from the grid.
+
+<details>
+<summary>Coherent-wave grid solver (app details) {#box-app-grid-solver}</summary>
+
 This mode is a grid solver. During strong laser/RF pulses, `electron_orbitals.html` solves the genuine **full-spectrum TDSE** on the fly:
-1. **Radial-grid spherical-harmonic expansion:** The grid is in distance *r* only; the angular shape is handled by a sum over spherical harmonics. The wavefunction is written as ψ(*r*, θ, φ, *t*) = ∑<sub>*l*≤*L*<sub>max</sub>,*m*</sub> [*u*<sub>*lm*</sub>(*r*, *t*)/*r*] *Y*<sub>*l*</sub><sup>*m*</sup>(θ, φ) on a continuous radial mesh (167–380 points depending on *n* and transition, *L*<sub>max</sub> ≤ 7 so even *n* = 7, *l* = 6 orbitals couple to their *l* = 7 continuum; up to 11 when the optional *B*² term of Chapter 9 is on), capturing **all** bound shells, AC Stark shifts (level shifts caused by the oscillating field), multi-photon transitions, and continuum ionization simultaneously.
+1. **Radial-grid spherical-harmonic expansion:** The grid is in distance *r* only; the angular shape is handled by a sum over spherical harmonics. The wavefunction is written as ψ(*r*, θ, φ, *t*) = ∑<sub>*l*≤*L*<sub>max</sub>,*m*</sub> [*u*<sub>*lm*</sub>(*r*, *t*)/*r*] *Y*<sub>*l*</sub><sup>*m*</sup>(θ, φ) on a continuous radial mesh (167–380 points depending on *n* and transition, *L*<sub>max</sub> ≤ 7 so even *n* = 7, *l* = 6 orbitals couple to their *l* = 7 continuum; up to 11 when the optional *B*² term of [Chapter 9](tut:09) is on), capturing **all** bound shells, AC Stark shifts (level shifts caused by the oscillating field), multi-photon transitions, and continuum ionization simultaneously.
 2. **Strang-split propagation:** Each small time step Δ*t* is split into pieces that each handle one part of the Hamiltonian (the energy operator), applied in a symmetric half–full–half order (**Strang splitting**), which keeps the splitting error small. Numerov, Crank–Nicolson and Runge–Kutta are standard recipes for stepping differential equations forward accurately. The pieces are (a) a 4th-order **Numerov + Crank–Nicolson** tridiagonal matrix solver for the radial kinetic + Coulomb operator *Ĥ*₀ = −½ ∂²/∂*r*² + *l*(*l*+1)/(2*r*²) − 1/*r*, (b) an adaptive **Runge–Kutta** step (2nd order when the per-step dipole phase is below 0.004 rad, 4th order otherwise, and an exact unitary eigenbasis rotation for strong fields) for the **r**·**ℰ**(*t*) (electric field) or ½**B**₁(*t*)·**L** coupling across (*l*, *m*) channels, and (c) exact Zeeman *e*<sup>−*imB*<sub>*z*</sub>Δ*t*/2</sup> phase rotation. The Crank–Nicolson and phase steps are exactly **unitary** (they conserve the total probability, the norm), and the Runge–Kutta step is kept small enough that the norm stays conserved to high accuracy.
 3. **Complex Absorbing Potential (CAP):** The grid has to end somewhere. In the outer 14% of the radial grid, a smooth damping mask absorbs outgoing ionized probability (and attenuates outward radial drift) so unbound continuum waves leave cleanly instead of bouncing artificially off the simulation wall.
-4. **Live Bohmian tracking & post-pulse projection:** At every substep, each 3D electron dot moves its Bohmian position **X**(*t*) with the velocity **v** = Im(∇ψ/ψ) + **A**, evaluated directly from the radial grid by six-point (quintic) interpolation, falling back to four-point cubic interpolation within three grid cells of the nucleus. When the pulse ends (or **Stop pulse** is pressed), bound eigenstate components above the \|*c*\| > 0.14 amplitude cutoff (~2% population threshold) form the continuing analytical superposition, keeping all bound electron positions and trails intact while re-homing only escaped continuum outliers beyond 1.25 *R*<sub>box</sub> (*R*<sub>box</sub> is the view-box radius that encloses 99.5% of the orbital density, §7.1).
+4. **Live Bohmian tracking & post-pulse projection:** At every substep, each 3D electron dot moves its Bohmian position **X**(*t*) with the velocity **v** = Im(∇ψ/ψ) + **A**, evaluated directly from the radial grid by six-point (quintic) interpolation, falling back to four-point cubic interpolation within three grid cells of the nucleus. When the pulse ends (or **Stop pulse** is pressed), bound eigenstate components above the \|*c*\| > 0.14 amplitude cutoff (~2% population threshold) form the continuing analytical superposition, keeping all bound electron positions and trails intact while re-homing only escaped continuum outliers beyond 1.25 *R*<sub>box</sub> (*R*<sub>box</sub> is the view-box radius that encloses 99.5% of the orbital density, [§7.1](tut:07)).
+
+</details>
 
 ---
 
 ### Quick Self-Check (Try in the Controls)
-*(**Core** = answerable from the main text and **Picture** boxes; **Stretch** = uses a **Key idea** or **Full derivation** box, or one of the optional sections §6.3 and §6.5.)*
+*(**Core** = answerable from the main text and **Picture** boxes; **Stretch** = uses a **Key idea** or **Full derivation** box, or one of the optional parts, the entanglement part of §6.3 and §6.5.)*
 
 1. **[Core]** Load **Single-photon time-reversed wavepacket (1s → 2p,+1)** and watch the **E(t)** gizmo and the 2p weight. In which part of the pulse does most of the absorption happen, and why does the photon stop abruptly instead of fading out?
 2. **[Core]** Load **Red-detuned single photon (Detuning = −1.5 Γ/2)**. The animation still ends 100% in \|2p, +1⟩, but the note reports about 65%. Which number is the probability that the photon is absorbed, and what does the animation show instead?
 3. **[Stretch]** After **Stop pulse** or pulse completion in **Coherent EM wave** mode, why do bound trajectories seamlessly continue without teleporting, whereas trajectories past 1.25 *R*<sub>box</sub> get resampled?
 4. **[Stretch]** When linear `x`-polarized light hits a Zeeman-resolved `1s → 2p, Δm = −1` transition in **Single photon** mode, why do **\|2p, −1⟩** and **\|1s, 0⟩** fail to interfere if you ignore the outgoing photon—and how do coincidence measurements in the (\|0⟩ ± \|1⟩)/√2 basis restore that interference? *(Conceptual — coincidence sorting is not in the controls.)*
+5. **[Core]** Real Lyman-α photons last about 4 × 10⁶ optical cycles. Why does the app animate only 24 cycles, and which numbers in the note are still the true physical ones?
+6. **[Core]** Load **Branching ratio and Raman scattering (1s → 3p,+1)** (§6.3). Why can the photon be absorbed at most about 88% of the time, and what does the note's roughly 20% for 2s mean?
+7. **[Core]** Load **Ionization-safe π-pulse (1s,0 → 2p, Power = 1)** and then **Strong-field ionization (1s,0 → 2p, Power = 16)** in **Coherent EM wave** mode. What does the `continuum / higher n` readout show in each, and why do they differ?
 
 ### Pen-and-Paper Practice
 - **P1 [Core].** Using ℰ<sub>OBI</sub>(*n*) = 1/(16*n*⁴), compute ℰ<sub>OBI</sub> for *n* = 1, 2, 3, and 4 in atomic units and in V/m (1 a.u. = 5.142 × 10¹¹ V/m). Why is the excited *n* = 4 shell stripped ~256× more easily than the ground state *n* = 1?
-- **P2 [Core].** Why does a detuning of `det = 1.0` in **Single photon** mode leave absorption odds near 80% (1/(1 + 1²/4)), even though `det` is measured in units of the photon's half-width Γ/2? And why can `2s → 3p` never exceed ~12% absorption, even with a perfectly shaped resonant photon?
+- **P2 [Core].** (a) Why does a detuning of `det = 1.0` in **Single photon** mode leave absorption odds near 80% (1/(1 + 1²/4)), even though `det` is measured in units of half the natural linewidth, Γ/2? (b) Why can `2s → 3p` never exceed ~12% absorption, even with a perfectly shaped resonant photon?
 - **P3 [Stretch].** Insert the time-reversed photon ξ(*t*) = *C e*<sup>+Γ(*t*−*T*)/2</sup> into (★) of [Integrating factor and the branching-ratio bound](tut:06#box-cascade-key) for a two-level atom and show that *P*<sub>abs</sub> = 1 − *e*<sup>−Γ*T*</sup>. Evaluate it for Γ*T* = 3 and Γ*T* = 5. Why can no other photon shape of the same duration do better?
 - **P4 [Stretch].** A static field ℰ₀ = 0.0025 a.u. points along −*z*. Where along the +*z* axis is the barrier top, how high is it (in Ha and eV), and which shells *n* lie above it classically? What is the field in V/m?
 
@@ -541,8 +735,11 @@ This mode is a grid solver. During strong laser/RF pulses, `electron_orbitals.ht
 - **2.** The note's ~65% is the real absorption probability: the detuned line 1/(1 + `det`²/4) ≈ 64%, or 65.1% for the app's finite photon. The animation is post-selected: it shows what the electron does in the runs where the photon *was* absorbed, so it always ends in the target. In the other ~35% of runs the photon passes or is re-emitted and the atom stays in 1s.
 - **3.** Bound amplitudes above \|*c*\| > 0.14 become the new analytic superposition, and the dots keep their positions, so nothing jumps. A dot beyond 1.25 *R*<sub>box</sub> has followed probability that left the atom (ionization) and is no longer described by any bound orbital, so it is redrawn from the remaining bound density.
 - **4.** The full state is (1/√2)(\|0⟩\|2p, −1⟩ + \|1<sub>σ⁺</sub>⟩\|1s, 0⟩). The two atomic states are tagged by orthogonal photon states, so ignoring the photon (tracing it out) multiplies every interference term by ⟨0\|1<sub>σ⁺</sub>⟩ = 0: the atom alone is a 50/50 mixture with no beats. Measuring the photon in the (\|0⟩ ± \|1⟩)/√2 basis and keeping only the "+" (or only the "−") outcomes erases the which-path tag, and the beats reappear within that subset.
+- **5.** Simulating millions of cycles one by one in real time would take hours, so the app compresses the photon: the same shape, with the decay rate raised until the photon lasts five lifetimes in 24 cycles, which keeps single light oscillations and Bohmian trajectories visible. The note still prints the true physical quantities of the upper level: the lifetime τ = 1.595 ns, the natural number of cycles (about 3.94 × 10⁶), the linewidth and the branching ratio.
+- **6.** 3p can decay to 1s or to 2s. A photon coming from 1s can fill 3p only through the 1s channel, while 3p drains through both, so the absorption cannot exceed the fraction of 3p's decays that go to 1s, about 88% (the note shows 87.6% for the app's finite photon). The roughly 20% for 2s is the chance that the atom ever ends in 2s, counting decays during the photon's arrival and the later decay of the excited atom. It is a different question from the 87.6% snapshot, so the two numbers need not add up to 100%.
+- **7.** At Power = 1 the readout stays small: this is the shortest ionization-safe π-pulse, with an estimated continuum loss below about 0.6%. At Power = 16 the field is 4 times the safe field (ℰ₀ ≈ 10× ℰ<sub>OBI</sub>(2)), the electron cycles through 2p, and a second 10.204 eV photon lifts it above the ionization threshold (REMPI), so the readout rises to several percent. The only change between the two demos is the Power, which sets the peak field.
 - **P1.** ℰ<sub>OBI</sub> = 1/16, 1/256, 1/1296, 1/4096 a.u. for *n* = 1–4, i.e. about 3.2 × 10¹⁰, 2.0 × 10⁹, 4.0 × 10⁸, and 1.3 × 10⁸ V/m. The ratio between *n* = 1 and *n* = 4 is 4⁴ = **256**: a larger orbital is both less tightly bound (13.6 eV for 1s, only 0.85 eV for *n* = 4) and reaches farther out, where a given field lowers the barrier more.
-- **P2.** The note reports the true single-photon odds from the cascade model (§§6.1–6.3). A photon in the matched, time-reversed mode has the same Lorentzian half-width Γ/2 as the atom, and the two widths add, so absorption falls off as Γ²/(Γ² + Δω²) = 1/(1 + `det`²/4) = **80%** at `det = 1` (the app's truncated photon gives 81.4%). That curve is twice as wide as the atom's natural line, which a weak steady laser would trace out as 1/(1 + `det`²): only 50% at `det = 1`. For `2s → 3p`, the photon can fill 3p only through the channel back to 2s, while 3p drains through both of its channels, mostly into 1s. So its absorption can never exceed the branching ratio Γ<sub>3p→2s</sub>/Γ<sub>tot</sub> ≈ 0.22/1.90 ≈ **12%** (§6.3's branching-ratio table; rates in 10⁸ s⁻¹, and the note shows 11.8%).
+- **P2.** (a) The note reports the true single-photon odds from the cascade model (§§6.1–6.3). A photon in the matched, time-reversed mode has the same Lorentzian half-width Γ/2 as the atom, and the two widths add, so absorption falls off as Γ²/(Γ² + Δω²) = 1/(1 + `det`²/4) = **80%** at `det = 1` (the app's truncated photon gives 81.4%), as in the table of §6.2. That curve is twice as wide as the atom's natural line. **[Stretch aside]** A weak steady laser would trace out only the natural line, 1/(1 + `det`²), which is just 50% at `det = 1`. (b) For `2s → 3p`, the photon can fill 3p only through the channel back to 2s, while 3p drains through both of its channels, mostly into 1s. So its absorption can never exceed the branching ratio Γ<sub>3p→2s</sub>/Γ<sub>tot</sub> ≈ 0.22/1.90 ≈ **12%** (the branching-ratio table in [§6.3](tut:06#conditioned-on-absorption); rates in 10⁸ s⁻¹, and the note shows 11.8%).
 - **P3.** With Γ<sub>*b*</sub> = Γ<sub>tot</sub> = Γ, (★) reads *c*<sub>*e*</sub>(*T*) = −√Γ *C* ∫₀<sup>*T*</sup> *e*<sup>−Γ(*T*−*t*)/2</sup> *e*<sup>+Γ(*t*−*T*)/2</sup> *dt* = −√Γ *C* ∫₀<sup>*T*</sup> *e*<sup>−Γ(*T*−*t*)</sup> *dt* = −√Γ *C* (1 − *e*<sup>−Γ*T*</sup>)/Γ. Squaring and inserting *C*² = Γ/(1 − *e*<sup>−Γ*T*</sup>) gives *P*<sub>abs</sub> = 1 − *e*<sup>−Γ*T*</sup>: **95.0%** for Γ*T* = 3 and **99.3%** for Γ*T* = 5. By the Cauchy–Schwarz inequality every photon of duration *T* obeys *P*<sub>abs</sub> ≤ 1 − *e*<sup>−Γ*T*</sup>, with equality only when ξ has the same shape as the listening weight *e*<sup>−Γ(*T*−*t*)/2</sup>, i.e. for the time-reversed photon.
 - **P4.** The barrier top is at *z*<sub>top</sub> = 1/√ℰ₀ = 1/0.05 = **20 *a*₀**, with height *U*<sub>max</sub> = −2√ℰ₀ = **−0.1 Ha ≈ −2.7 eV**. Shell energies *E*<sub>*n*</sub> = −1/(2*n*²) are −0.5 Ha (*n* = 1) and −0.125 Ha (*n* = 2), both below the top, so those shells stay bound classically; *E*₃ = −0.056 Ha and every higher shell lie above it and can spill over. The same follows from the thresholds: ℰ<sub>OBI</sub>(2) = 0.0039 > 0.0025 > ℰ<sub>OBI</sub>(3) = 0.00077 a.u. In SI the field is 0.0025 × 5.142 × 10¹¹ ≈ **1.3 × 10⁹ V/m**.
 

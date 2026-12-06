@@ -37,22 +37,31 @@ To understand how laser pulses and single photons drive chemical spectroscopy an
 ## 3.1 Electromagnetic Waves & the Electric Dipole Approximation {#dipole-approximation}
 
 ### Classical EM Wave Essentials
-Light is a coupled electromagnetic wave characterized by frequency ν (Hz), angular frequency ω<sub>L</sub> = 2πν, wavelength λ, spectroscopic wavenumber ν̃ = 1/λ (in cm⁻¹ for IR/UV spectroscopy—convert λ to cm first using 1 cm = 10⁷ nm, so ν̃ = 10⁷/λ<sub>nm</sub>), and angular wavenumber *k* = 2π/λ (radians per unit length, distinct from cycles-per-cm ν̃). These obey *c* = λν and photon energy *E*<sub>photon</sub> = *h*ν = *hc*/λ ≈ 1239.84 eV·nm / λ<sub>nm</sub>.
+Light is a coupled electromagnetic wave. The quantities used from here on are:
+
+- **Frequency** ν (in Hz) and **angular frequency** ω<sub>L</sub> = 2πν (radians per second): how fast the field swings at a fixed point.
+- **Wavelength** λ: the distance between neighboring crests.
+- **Spectroscopic wavenumber** ν̃ = 1/λ, in cm⁻¹ for IR and UV spectroscopy: convert λ to cm first using 1 cm = 10⁷ nm, so ν̃ = 10⁷/λ<sub>nm</sub>.
+- **Angular wavenumber** *k* = 2π/λ (radians per unit length): the phase the wave advances per unit distance, distinct from the cycles-per-cm ν̃.
+
+These obey *c* = λν and the photon energy *E*<sub>photon</sub> = *h*ν = *hc*/λ ≈ 1239.84 eV·nm / λ<sub>nm</sub> (§3.0).
+
+*(Units: the equations below are in SI units where marked, and otherwise in **Hartree atomic units**, a system in which *ħ* = *m*<sub>e</sub> = *e* = 4πε₀ = 1, so that 1 Ha ≈ 27.2 eV is the unit of energy; see [Chapter 7](tut:07) and [Where the bohr and the hartree come from](tut:07#box-ch7-units). The app also treats the nucleus as infinitely heavy, the **clamped-nucleus** approximation, so its energy levels differ from real hydrogen by about one part in two thousand.)*
 
 > **Notation & Bookkeeping Alerts:**
 > - **ω<sub>L</sub> means light/laser frequency here:** Subscript **L** stands for *light/laser* (ω<sub>L</sub> = 2πν), kept distinct from Chapter 2's Larmor precession frequency **ω<sub>Larmor</sub>** = *B*<sub>*z*</sub>/2 (atomic units).
-> - **Real fields vs. complex wavefunctions:** For the quantum wavefunction Ψ(**r**, *t*), the complex phase is essential physics: it is what drives probability flow (Chapter 1). The classical electric field **ℰ** and its companion magnetic field **B**₁, by contrast, are purely **real** physical vectors. We write complex exponentials *e*<sup>*i*(**k**·**r** − ω<sub>L</sub>*t*)</sup> only as an algebraic bookkeeping trick to bundle amplitudes and phase delays together, taking the real part `Re[...]` at the end.
+> - **Real fields vs. complex wavefunctions:** For the quantum wavefunction Ψ(**r**, *t*), the complex phase is essential physics: it is what drives probability flow (Chapter 1). The classical electric field **ℰ** and its companion magnetic field **B**₁, by contrast, are purely **real** physical vectors. We write complex exponentials *e*<sup>*i*(**k**·**r** − ω<sub>L</sub>*t*)</sup> only as an algebraic bookkeeping trick to bundle amplitudes and phase delays together, taking the real part `Re[...]` at the end. If complex exponentials are new to you: *e*<sup>*i*θ</sup> is a unit arrow turning in a plane by angle θ, and its horizontal shadow, written Re[...], is cos θ (see [T1 · Complex numbers & Euler's formula](tut:08#T1); the turning-arrow picture is in §3.2).
 
 Before writing the wave equations, note the three symbols that describe the beam:
 - **Wavevector** **k** = *k* **k̂**: Points along the wave's unit propagation direction **k̂**, with magnitude *k* = 2π/λ.
-- **Complex polarization vector** **ε**: A unit vector (\|**ε**\|² = 1) specifying the direction and relative phases of **ℰ**'s oscillation (explained in §3.2).
+- **Complex polarization vector** **ε**: three complex numbers, one each for *x*, *y*, *z*, giving the direction and relative timing of the field along each axis; it has unit length, \|**ε**\|² = 1 (explained in §3.2).
 - **Pulse envelope ℰ(*t*) ≥ 0:** The non-negative, time-varying amplitude curve (plain ℰ, not bold) shaping the pulse on and off over duration *T*, peaking at amplitude ℰ₀ (§3.4).
 
 Three rules from classical electrodynamics govern how light acts on an atom:
 
 **1. Transverse fields** (**k** · **ε** = 0): Both **ℰ** and its companion magnetic field **B**₁ oscillate perpendicular to the wave's propagation direction **k̂** and perpendicular to each other.
 
-**2. Wave representation:** A plane-wave pulse traveling along **k** takes the form:
+**2. Wave representation:** A **plane-wave** pulse (a wave whose crests are flat sheets moving in one direction, here along **k**) takes the form:
 
 > **ℰ**(**r**, *t*) = ℰ(*t*) Re[ **ε** *e*<sup>*i*(**k**·**r** − ω<sub>L</sub>*t*)</sup> ]
 
@@ -101,7 +110,11 @@ A plus sign, cos(*kx* + ω<sub>L</sub>*t*), gives a wave moving toward −*x* in
 
 </details>
 
-**3. Companion magnetic field** (**B**₁ = (**k̂** × **ℰ**) / *c*): In vacuum, *B*₁ = ℰ/*c*. On a bound electron of charge −*e* moving at speed *v*, the magnetic Lorentz force (Chapter 2) has magnitude at most *evB*₁ = (*v*/*c*)(*e*ℰ), so the magnetic-to-electric force ratio is at most *vB*₁/ℰ = *v*/*c*. For hydrogen's electron, *v*/*c* ≈ α ≈ 1/137 (where α = *e*²/(4πε₀*ħc*) ≈ 1/137.036 is the dimensionless **fine-structure constant**): the Bohr-model speed is *v*₁ = α*c*, about 0.7% of light speed, and the 1s root-mean-square speed has the same value. Because this ratio does not depend on the light's frequency, **electric-dipole (E1)** transitions (driven by **ℰ**) beat **magnetic-dipole (M1)** transitions (driven by **B**₁) by orders of magnitude whenever E1 is allowed—including low-frequency Zeeman E1 transitions such as 2p ↔ 2s in Chapter 2. M1 takes over only for **intra-orbital Zeeman transitions** inside one (*n*, *l*) subshell (Δ*n* = 0, Δ*l* = 0, e.g., 2p,+1 ↔ 2p,0 when *B*<sub>*z*</sub> ≠ 0), because **E1 needs Δ*l* = ±1, a change of parity, which is impossible inside one subshell** (Chapter 4). An orbital's **parity** says whether it keeps its sign (*s*, *d*: even) or flips it (*p*, *f*: odd) when every point is reflected through the nucleus to the opposite side. In NMR/EPR spectrometers, an RF coil or microwave cavity applies such an oscillating **B**₁(*t*) directly.
+**3. Companion magnetic field** (**B**₁ = (**k̂** × **ℰ**) / *c*): In vacuum, *B*₁ = ℰ/*c*. On a bound electron of charge −*e* moving at speed *v*, the magnetic Lorentz force (Chapter 2) has magnitude at most *evB*₁ = (*v*/*c*)(*e*ℰ), so the magnetic-to-electric force ratio is at most *vB*₁/ℰ = *v*/*c*. For hydrogen's electron, *v*/*c* ≈ α ≈ 1/137, where α = *e*²/(4πε₀*ħc*) ≈ 1/137.036 is the dimensionless **fine-structure constant**: the Bohr-model speed is *v*₁ = α*c*, about 0.7% of light speed, and the 1s root-mean-square speed has the same value. So the magnetic push of the light is about 137 times weaker than its electric push, whatever the light's frequency.
+
+A transition's rate goes as the *square* of the coupling, so the weaker push matters even more for rates: transitions driven by the magnetic field, called **magnetic-dipole (M1)** transitions, are very roughly 1/α² ~ 10⁴–10⁵ times slower than **electric-dipole (E1)** transitions, those driven by **ℰ**. This is how the Nutshell's "137 times weaker" push becomes "orders of magnitude" for rates: E1 beats M1 by orders of magnitude whenever E1 is allowed, including low-frequency Zeeman E1 transitions such as 2p ↔ 2s in Chapter 2.
+
+M1 takes over only where E1 is impossible. An orbital's **parity** says whether it keeps its sign (*s*, *d*: even) or flips it (*p*, *f*: odd) when every point is reflected through the nucleus to the opposite side. E1 needs Δ*l* = ±1, a change of parity, which is impossible inside one subshell (all orbitals sharing the same *n* and *l*; Chapter 4). So M1 matters only for **intra-orbital Zeeman transitions** inside one (*n*, *l*) subshell (Δ*n* = 0, Δ*l* = 0, e.g., 2p,+1 ↔ 2p,0 when *B*<sub>*z*</sub> ≠ 0). In NMR/EPR spectrometers, an RF coil or microwave cavity applies such an oscillating **B**₁(*t*) directly.
 
 <details>
 <summary>Level 1 · Picture: how fast does the electron move?</summary>
@@ -115,7 +128,7 @@ In the Bohr model the lowest orbit (radius *r*, speed *v*, electron mass *m*<sub
 
 > *e*²/(4πε₀*r*²) = *m*<sub>e</sub>*v*²/*r*, &nbsp;&nbsp; *m*<sub>e</sub>*vr* = *ħ* &nbsp;&nbsp; (SI)
 
-Dividing one by the other cancels both *m*<sub>e</sub> and *r*, and comparing with the fine-structure constant α = *e*²/(4πε₀*ħc*) gives
+Multiplying the force balance by *r*² gives *m*<sub>e</sub>*v*²*r* = *e*²/(4πε₀); dividing that by *m*<sub>e</sub>*vr* = *ħ* cancels both *m*<sub>e</sub> and *r*, and comparing with the fine-structure constant α = *e*²/(4πε₀*ħc*) gives
 
 > *v*₁ = *e*²/(4πε₀*ħ*) = α*c* ≈ 2.19 × 10⁶ m/s &nbsp;&nbsp; (SI)
 
@@ -128,7 +141,7 @@ In atomic units *v*₁ = 1 and *c* = 1/α ≈ 137, and the quantum 1s state has 
 
 Use the Bohr model for the lowest orbit (radius *r*, speed *v*), SI units.
 
-**Step 1 — force balance.** Coulomb force = mass × centripetal acceleration: *e*²/(4πε₀*r*²) = *m*<sub>e</sub>*v*²/*r*. Multiplying by *r* gives *m*<sub>e</sub>*v*²*r* = *e*²/(4πε₀).
+**Step 1 — force balance.** Coulomb force = mass × centripetal acceleration: *e*²/(4πε₀*r*²) = *m*<sub>e</sub>*v*²/*r*. Multiplying both sides by *r*² gives *m*<sub>e</sub>*v*²*r* = *e*²/(4πε₀).
 
 **Step 2 — quantized angular momentum.** Angular momentum is one quantum: *m*<sub>e</sub>*vr* = *ħ*.
 
@@ -152,6 +165,8 @@ Use the Bohr model for the lowest orbit (radius *r*, speed *v*), SI units.
 > **ℰ**(*t*) = ℰ(*t*) Re( **ε** *e*<sup>−*i*ω<sub>L</sub>*t*</sup> )
 
 and an electron of charge −*e* at displacement **r** from the nucleus has **electric dipole moment** **d** = −*e***r** and potential energy *U* = −**d** · **ℰ**(*t*) = +*e* **r** · **ℰ**(*t*)—which is why this long-wavelength limit is called the **electric dipole approximation**. For a field along *z* this is just §3.0's tilted potential +*e*ℰ*z*, now rocking back and forth at the light's frequency.
+
+The same reasoning covers molecules: they are a few nm across at most, still far smaller than UV-Vis wavelengths (200–700 nm), so the dipole approximation also covers UV-Vis spectroscopy. It fails for X-rays and for objects comparable in size to the wavelength.
 
 <details>
 <summary>Level 1 · Picture: a cork on a long ocean swell</summary>
@@ -199,8 +214,6 @@ At first glance, a field that depends on position **r** (measured from the origi
 </details>
 
 </details>
-
-Whenever a pulse runs, watch the vector gizmo in the bottom-left corner of the canvas—it plots the normalized 3D field **ℰ**(*t*)/ℰ₀ (or **B**₁(*t*)/*B*₁,₀ during an intra-orbital M1 Zeeman pulse), so the arrow shrinks and grows with ℰ(*t*)/ℰ₀! Because it uses the same **Tilt** viewing projection as the orbital, at `Tilt = 0°` the *y*-axis points directly into and out of the screen—so circular σ⁺/σ⁻ motion in the *xy*-plane looks purely flat left–right until you tilt up toward `Tilt = 90°`.
 
 ---
 
@@ -261,18 +274,31 @@ Full algebra: [Taking the real part step by step](tut:03#box-real-part).
 
 </details>
 
-</details>
+<details>
+<summary>Level 2 · Key idea: two counter-rotating halves and the factor ½ {#box-two-halves}</summary>
 
-**Convention: the factor ½.** Because the real part of a complex number is half of it plus its conjugate, Re *z* = (*z* + *z*\*)/2, the same real field can be written as two counter-rotating halves:
+The real part of any complex number *z* is half of it plus its complex conjugate,
+
+> Re *z* = (*z* + *z*\*)/2
+
+so the same real field can be written as two counter-rotating halves, one turning with *e*<sup>−*i*ω<sub>L</sub>*t*</sup> and one with *e*<sup>+*i*ω<sub>L</sub>*t*</sup>:
 
 > **ℰ**(*t*) = ½ ℰ(*t*) [ **ε** *e*<sup>−*i*ω<sub>L</sub>*t*</sup> + **ε**\* *e*<sup>+*i*ω<sub>L</sub>*t*</sup> ] &nbsp;&nbsp; (a.u.)
 
-often abbreviated "+ c.c." (complex conjugate). Chapter 5 uses exactly this split: near resonance only the **ε** *e*<sup>−*i*ω<sub>L</sub>*t*</sup> half drives absorption. In this tutorial ℰ₀ is the peak of the envelope, which is the **peak** field of linearly polarized light (circular light with the same ℰ₀ and the same intensity turns at constant length ℰ₀/√2, §3.3). Some textbooks write the field as ℰ₀(**ε** *e*<sup>−*i*ω<sub>L</sub>*t*</sup> + c.c.) without the ½, so their ℰ₀ is half of ours; check which is meant before comparing field strengths, intensities, or Rabi frequencies between sources.
+This is often abbreviated "+ c.c." (complex conjugate), and it is where the ½ in the convention above comes from: each half carries half of the peak field. Chapter 5 uses exactly this split: near resonance only the **ε** *e*<sup>−*i*ω<sub>L</sub>*t*</sup> half drives absorption.
+
+</details>
+
+</details>
+
+**Convention: the factor ½.** In this tutorial ℰ₀ is the peak of the envelope, which is the **peak** field of linearly polarized light (circular light with the same ℰ₀ and the same intensity turns at constant length ℰ₀/√2, §3.3). Some textbooks define ℰ₀ with a factor ½, writing the field as ℰ₀(**ε** *e*<sup>−*i*ω<sub>L</sub>*t*</sup> + c.c.), where "c.c." means *complex conjugate* of the first term, so their ℰ₀ is half of ours; check which is meant before comparing field strengths, intensities, or Rabi frequencies between sources. The origin of the ½ is in [Two counter-rotating halves and the factor ½](tut:03#box-two-halves).
 
 ### Linear Polarization (*x*, *y*, *z*)
 Suppose all active components have phase 0°, or a mix of 0° and 180°. A 180° phase simply flips the sign of that axis, because cos(ω<sub>L</sub>*t* − 180°) = −cos(ω<sub>L</sub>*t*); this allows tilted mixtures like (−**x̂** + **ẑ**)/√2. Then every axis oscillates in lockstep: **ℰ**(*t*) = ℰ(*t*) cos(ω<sub>L</sub>*t*) **n̂**. The field vector simply oscillates back and forth along the straight unit vector **n̂** (**linear polarization**):
-- **z (π-polarization):** **ℰ**(*t*) points along the quantization axis **ẑ** (requiring **k** · **ẑ** = 0, so the wave travels in the *xy*-plane, perpendicular to *z*; in spectroscopy π stands for *parallel* to the *z* quantization axis, unrelated to π molecular orbitals).
+- **z (π-polarization):** **ℰ**(*t*) points along the quantization axis **ẑ**, the atom's chosen *z*-direction, which defines *m* ([§1.2](tut:01#axis-eigenstates), Chapter 1) and is the direction a magnetic field points (Chapter 2). Requiring **k** · **ẑ** = 0 means the wave travels in the *xy*-plane, perpendicular to *z*. (In spectroscopy π stands for *parallel* to the *z* quantization axis, unrelated to π molecular orbitals.)
 - **x or y (σ-type linear polarization, transverse to *z*):** **ℰ**(*t*) oscillates in the *xy*-plane (σ comes from the German *senkrecht*, meaning *perpendicular* to *z*—unrelated to σ molecular orbitals). Remember from Rule 1 that *all* vacuum EM waves (including *z*-polarized light) are transverse to **k** (**k** · **ε** = 0): an *x*-polarized beam only needs **k** · **x̂** = 0, so it can travel along ±*z*, ±*y*, or any direction in the *yz*-plane (whereas circular σ⁺/σ⁻ light in the *xy*-plane must travel parallel to ±*z*).
+
+When a pulse runs in the demos below, watch the **vector gizmo** (a small 3D arrow plot) in the bottom-left corner of the canvas. It plots the normalized 3D field **ℰ**(*t*)/ℰ₀ (or **B**₁(*t*)/*B*₁,₀ during an intra-orbital M1 Zeeman pulse), so the arrow shrinks and grows with ℰ(*t*)/ℰ₀. It uses the same **Tilt** viewing control as the orbital: `Tilt = 0°` is an edge-on view of the *xz*-plane, with the *y*-axis pointing directly into and out of the screen, and `Tilt = 90°` looks down the *z*-axis. So circular σ⁺/σ⁻ motion in the *xy*-plane (§3.3) looks purely flat left–right until you tilt up toward `Tilt = 90°`. The canvas controls are described in [Chapter 7](tut:07).
 
 ```demo
 {
@@ -318,6 +344,8 @@ Suppose all active components have phase 0°, or a mix of 0° and 180°. A 180°
 }
 ```
 
+Starting from 1s, linear *x* light excites 2p<sub>*x*</sub>, which is a 50:50 combination of \|2p, +1⟩ and \|2p, −1⟩, consistent with the σ⁺ + σ⁻ identity of §3.3 (see [§1.2](tut:01#condon-shortley) for how *p*<sub>*x*</sub> is built from *m* = ±1). Polarization matters to chemists because of the dipole energy *U* = −**d** · **ℰ**: polarized-light spectroscopy exploits it, since a molecule absorbs most when the field is parallel to its transition dipole (the charge shift that accompanies the transition, Chapter 4) and least when the field is perpendicular to it.
+
 ---
 
 ## 3.3 Circular (σ⁺, σ⁻) & Elliptical Polarization
@@ -338,14 +366,30 @@ At ω<sub>L</sub>*t* = 0 it points along +**x̂**; a quarter-cycle later at ω<s
 
 Since cos(ω<sub>L</sub>*t* − 270°) = −sin(ω<sub>L</sub>*t*), **ℰ**(*t*) sweeps from +**x̂** toward −**ŷ**—**clockwise** as viewed from +*z* (`Tilt = 90°`)!
 
-**Convention: σ⁺/σ⁻ versus "left" and "right".** Here **σ⁺** and **σ⁻** are defined by the atom's fixed +*z* quantization axis (counterclockwise vs. clockwise as seen from +*z*), whichever way the beam travels; this is the label that decides whether *m* goes up or down on absorption (Chapter 4). Optics and circular-dichroism texts instead name the handedness relative to the beam's direction of travel **k̂**, and two opposite conventions are in use. Take a beam travelling along +*z*, so that looking down from +*z* means facing the oncoming light. Its σ⁺ light has **positive helicity**: the field turns counterclockwise to the receiver, and its angular momentum (+*ħ* per photon) points along the beam. The traditional optics convention (handedness judged by a receiver facing the source, with clockwise called "right") calls this light **left-circularly polarized**; the engineering (IEEE) and particle-physics convention (right-hand thumb along the beam) calls it **right-handed**. For a beam travelling along −*z*, the same σ⁺ rotation has negative helicity and both labels swap. Always check which convention a source uses. (Many quantum textbooks also write the σ⁺ unit vector as −(**x̂** + *i***ŷ**)/√2. The extra minus sign is an overall phase that changes no rotation sense and no probability.)
+**Convention: σ⁺/σ⁻ versus "left" and "right".** σ⁺ and σ⁻ are fixed by the atom's +*z* quantization axis (counterclockwise vs. clockwise as seen from +*z*), not by the direction the beam travels. This is the label that decides whether *m* goes up or down on absorption: a σ⁺ photon carries +*ħ* of angular momentum along *z*, so absorbing it raises *m* by 1, and σ⁻ lowers it by 1 (Chapter 4 gives the rule). The words "left" and "right" in optics and circular-dichroism books depend on convention, and two opposite conventions are in use, so check which one a source uses before comparing signs. For a beam travelling along +*z*, σ⁺ light has **positive helicity**, where helicity means the sense of rotation of the field about the direction of travel: the field turns counterclockwise as seen by a receiver facing the oncoming light, and its angular momentum (+*ħ* per photon) points along the beam. The two conventions then name that same light as follows:
+
+| Beam direction | σ⁺ helicity | Traditional optics (receiver facing the source, clockwise = "right") | IEEE and particle physics (right-hand thumb along the beam) |
+| :--- | :--- | :--- | :--- |
+| along +*z* | positive | left-circularly polarized | right-handed |
+| along −*z* | negative | both labels swap: right-circularly polarized | both labels swap: left-handed |
+
+Many quantum textbooks also write the σ⁺ unit vector as −(**x̂** + *i***ŷ**)/√2; the extra minus sign is an overall phase that changes no rotation sense and no probability.
 
 ### Linear Light Is a Superposition of Opposite Circular Polarizations
 **The result.** Adding and subtracting **ε**<sub>+</sub> and **ε**<sub>−</sub> gives an exact algebraic identity:
 
 > **x̂** = (1/√2)(**ε**<sub>+</sub> + **ε**<sub>−</sub>), &nbsp;&nbsp; **ŷ** = (1/*i*√2)(**ε**<sub>+</sub> − **ε**<sub>−</sub>)
 
-So for a beam travelling along *z*, linearly polarized light literally behaves as a 50/50 coherent superposition of opposite circular **helicities** (senses of rotation about the direction of travel). This is the starting point of **circular dichroism (CD)** spectroscopy, where chiral molecules absorb the left- and right-circular halves of the light differently. Unequal amplitudes with a ±90° delay, or any delay other than 0°, ±90°, or 180°, give **elliptical polarization**: the field's tip traces an ellipse, and **ε**<sub>+</sub> and **ε**<sub>−</sub> get unequal weights. Adding `z amp` tilts the oscillation line (for linear light) or the polarization ellipse into 3D space. For example, setting `x = 1 at 0°` and `y = 0.4 at 90°` gives
+So for a beam travelling along *z*, linearly polarized light literally behaves as a 50/50 coherent superposition of opposite circular helicities (senses of rotation about the direction of travel, as defined above). This is the starting point of **circular dichroism (CD)** spectroscopy, where chiral molecules absorb the left- and right-circular halves of the light differently.
+
+The *x* and *y* slider settings decide the shape of the field's path:
+- equal *x* and *y* amplitudes with a ±90° delay give a circle (σ⁺ or σ⁻);
+- any amplitudes with a delay of 0° or 180° (or with one component equal to zero) give a straight line, the linear polarization of §3.2;
+- everything else, including unequal amplitudes with a ±90° delay, gives **elliptical polarization**: the field's tip traces an ellipse, and **ε**<sub>+</sub> and **ε**<sub>−</sub> get unequal weights.
+
+The *z* amplitude slider adds a third component and tilts the line or ellipse out of the *xy*-plane.
+
+For example, setting `x = 1 at 0°` and `y = 0.4 at 90°` gives an ellipse. Each circular component carries a share of the light equal to the square of its coefficient (here 1.4 and 0.6, from 1 ± 0.4, each also divided by √2), and the shares are then rescaled to add to 100%:
 
 > **x̂** + 0.4*i* **ŷ** = (1.4 **ε**<sub>+</sub> + 0.6 **ε**<sub>−</sub>)/√2 &nbsp; ⇒ &nbsp; σ⁺ : σ⁻ = 0.98 : 0.18 ≈ **84.5% : 15.5%**
 
@@ -447,7 +491,7 @@ so the light is about **84% σ⁺ and 16% σ⁻**. Because σ⁺ drives 1s → \
 ```demo
 {
   "label": "Elliptical polarization (x = 1, y = 0.4 at 90°)",
-  "caption": "The ℰ(t) tip traces an ellipse counterclockwise, producing ~84% |2p,+1⟩ / ~15% |2p,-1⟩ (the 84% : 16% helicity split) with only ~0.4% lost to the continuum.",
+  "caption": "The ℰ(t) tip traces an ellipse counterclockwise, producing ~84% |2p,+1⟩ / ~15% |2p,-1⟩ (the 84% : 16% helicity split) with only ~0.4% lost to the continuum (free-electron states above the ionization limit).",
   "states": [{"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0,
   "tilt": 90,
@@ -466,7 +510,11 @@ so the light is about **84% σ⁺ and 16% σ⁻**. Because σ⁺ drives 1s → \
 }
 ```
 
-Whereas the first five demos run in **Coherent EM wave** mode, the final demo below previews **Single photon** mode (§3.4) to excite a clean 45°-tilted *p* orbital with **ε** = (−**x̂** + **ẑ**)/√2. Why does that produce 0.5\|2p,+1⟩ − 0.5\|2p,−1⟩ + (1/√2)\|2p,0⟩? Recall from [Chapter 1 (§1.2)](tut:01#condon-shortley) that under the Condon–Shortley sign convention, −\|2p<sub>*x*</sub>⟩ = (\|2p,+1⟩ − \|2p,−1⟩)/√2 corresponds to spatial lobe −*x*, so adding \|2p,0⟩ (+*z*) aligns the excited orbital along −**x̂** + **ẑ** (transition selection rules are derived in Chapter 4). Notice also that after the pulse, the UI readout shows a common 270° (`−i`) global phase from resonant excitation, which cannot be observed: **270°** on \|2p,+1⟩ and \|2p,0⟩, and **90°** on \|2p,−1⟩, which preserves the 180° relative sign flip.
+Light polarized along any 3D direction excites the *p* orbital pointing along that direction. The final demo shows this for **ε** = (−**x̂** + **ẑ**)/√2, a direction tilted 45° out of the *z*-axis. The first five demos run in **Coherent EM wave** mode; this last one previews **Single photon** mode (full description in §3.4), in which one photon is simulated and the animation shows the branch where that photon is absorbed.
+
+Why does that produce 0.5\|2p,+1⟩ − 0.5\|2p,−1⟩ + (1/√2)\|2p,0⟩? Recall from [Chapter 1 (§1.2)](tut:01#condon-shortley) that under the Condon–Shortley sign convention, −\|2p<sub>*x*</sub>⟩ = (\|2p,+1⟩ − \|2p,−1⟩)/√2 corresponds to spatial lobe −*x*, so adding \|2p,0⟩ (+*z*) aligns the excited orbital along −**x̂** + **ẑ** (transition selection rules are derived in Chapter 4).
+
+*(Optional aside, can be skipped on a first read: after the pulse, the UI readout shows a common 270° (`−i`) global phase from resonant excitation, which cannot be observed: **270°** on \|2p,+1⟩ and \|2p,0⟩, and **90°** on \|2p,−1⟩, which preserves the 180° relative sign flip.)*
 
 ```demo
 {
@@ -492,11 +540,19 @@ Whereas the first five demos run in **Coherent EM wave** mode, the final demo be
 
 ## 3.4 Envelopes, Spectral Bandwidth & Intensity
 
-**The result (time–bandwidth rule, quoted).** A finite pulse of duration *T* cannot be purely monochromatic (single-frequency): the shorter the pulse, the wider its spread of frequencies, its **bandwidth** Δω. Roughly,
+**The result (time–bandwidth rule, quoted).** A finite pulse of duration *T* cannot be purely monochromatic (single-frequency): the shorter the pulse, the wider its spread of frequencies, its **bandwidth** Δω. (The pulse is a fast oscillation at the carrier frequency ω<sub>L</sub> inside a slow **envelope**, the smooth curve that outlines the pulse; the bandwidth is the spread of frequencies around ω<sub>L</sub>.) Roughly,
 
 > Δω · *T* ~ 2π &nbsp;&nbsp; (equivalently Δν · *T* ~ 1), &nbsp;&nbsp; so a pulse of *N* optical cycles has Δω/ω<sub>L</sub> ~ 1/*N*
 
-A 10-cycle pulse has a spectral width of about 10% of its center frequency. Multiplying by *ħ* (Δ*E* = *ħ*Δω) gives Δ*E* · *T* ~ 2π*ħ* = *h*, the energy–time relation, often quoted as Δ*E* · Δ*t* ≳ *ħ*. *(The exact constant—1, ½, 2π—depends on how "width" is defined, e.g. full width vs. standard deviation; Heisenberg's ħ/2 uses standard deviations. Read all of these as order-of-magnitude rules.)* Laser data sheets use a precise version: with both widths measured as the **full width at half maximum (FWHM)** of the intensity, a smooth Gaussian pulse has Δν · Δ*t* = 2 ln 2/π ≈ 0.441, and the app's sin² pulse of total length *T* has a spectral FWHM of about 1.44/*T* (so a 10-cycle sin² pulse is about 14% wide). A second quoted result: a wave whose amplitude **decays exponentially**, *e*<sup>−Γ*t*/2</sup> (so its intensity decays at the rate Γ), has a **Lorentzian** spectrum ∝ 1/[(ω − ω₀)² + (Γ/2)²], with full width Γ at half maximum. Both come from Fourier analysis ([T8 · Fourier, time–bandwidth & Lorentzian](tut:08#T8)).
+A 10-cycle pulse has a spectral width of about 10% of its center frequency.
+
+This is why femtosecond laser pulses are necessarily broadband: a 10 fs pulse at 800 nm spans roughly 100 nm of wavelengths (see P2 below). Read backwards, the same relation says that a short-lived excited state gives a broad, lifetime-broadened spectral line, whose **Lorentzian** shape (given below) is that of natural and pressure-broadened lines.
+
+Multiplying by *ħ* (Δ*E* = *ħ*Δω) gives Δ*E* · *T* ~ 2π*ħ* = *h*, the energy–time relation, often quoted as Δ*E* · Δ*t* ≳ *ħ*. *(The exact constant—1, ½, 2π—depends on how "width" is defined, e.g. full width vs. standard deviation; Heisenberg's ħ/2 uses standard deviations. Read all of these as order-of-magnitude rules.)*
+
+**Precise versions (can be skipped on a first read).** Laser data sheets use a precise version: with both widths measured as the **full width at half maximum (FWHM)** of the intensity, a smooth Gaussian pulse has Δν · Δ*t* = 2 ln 2/π ≈ 0.441, and the app's sin² pulse of total length *T* has a spectral FWHM of about 1.44/*T* (so a 10-cycle sin² pulse is about 14% wide). The 10% above is the rough rule; the 14% is the same rule with the stricter half-maximum definition of width.
+
+A second quoted result: a wave whose amplitude **decays exponentially**, *e*<sup>−Γ*t*/2</sup> (so its intensity decays at the rate Γ), has a **Lorentzian** spectrum ∝ 1/[(ω − ω₀)² + (Γ/2)²], with full width Γ at half maximum. Both results come from Fourier analysis ([T8 · Fourier, time–bandwidth & Lorentzian](tut:08#T8)).
 
 <details>
 <summary>Level 1 · Picture: short pulses need many frequencies</summary>
@@ -580,6 +636,8 @@ the Lorentzian.
 
 </details>
 
+The app drives the atom in two modes. **Coherent EM wave** simulates a classical light wave: a smooth pulse of chosen duration and power, whose effect on the electron is not post-selected, so a small fraction may leak into the **continuum** (the free-electron states above the ionization limit). **Single photon** simulates one photon. One photon is either absorbed or not, so the animation shows only the branch in which it is absorbed (at 100%) and a text note reports the real odds of absorption. The table below gives the pulse shape of each mode and the unit `bw` in which each mode measures detuning (defined just after the table).
+
 In both modes below, ℰ₀ denotes the **peak electric-field amplitude** (reached at *t* = *T* for **Single photon**, or at *t* = *T*/2 for **Coherent EM wave**).
 
 | Mode | Field envelope ℰ(*t*) on (0, *T*) | Detuning unit `bw` (angular frequency) |
@@ -587,17 +645,41 @@ In both modes below, ℰ₀ denotes the **peak electric-field amplitude** (reach
 | **Single photon** | ℰ₀ *e*<sup>+Γ<sub>sim</sub>(*t*−*T*)/2</sup> (cuts off abruptly at *t* = *T*) | Γ<sub>sim</sub>/2: the half width at half maximum of the photon's Lorentzian spectrum |
 | **Coherent EM wave** | ℰ₀ sin²(π*t*/*T*) (smooth turn-on and turn-off) | 2π/*T*: a rough scale, from Δω · *T* ~ 2π; the exact FWHM of the power spectrum is ≈ 1.44 `bw` ≈ 9.05/*T* (Δν ≈ 1.44/*T* in ordinary frequency, [T8](tut:08#T8)) |
 
-- **Why the Single photon envelope rises exponentially and why Γ<sub>sim</sub> ≠ physical Γ:** When an atom emits spontaneously, the field amplitude of the emitted light decays exponentially as *e*<sup>−Γ*t*/2</sup>. Reversing that decay in time gives the rising *e*<sup>+Γ(*t*−*T*)/2</sup> shape with an abrupt cutoff at *t* = *T*, which is the ideal pulse shape for absorption in free space, provided the photon also converges on the atom from all directions like a time-reversed emitted wave (100% for a two-level line like Lyman-α; capped by the **branching ratio**, the fraction of the upper level's decays that return to the starting level, when it has several decay channels; Chapter 6). Because real atomic lifetimes span millions of optical cycles (e.g., for Lyman-α the UI **Wavepacket** row prints the physical spontaneous-emission rate from Weisskopf–Wigner theory, Γ<sub>tot</sub> = 6.27 × 10⁸ s⁻¹, linewidth 99.8 MHz, τ = 1/Γ = 1.60 ns, *N* ≈ 3.94 × 10⁶ cycles), animating every real cycle would take hours. Instead, the simulator computes and prints the exact physical Γ, τ, and *N*, while rendering the wavepacket **time-compressed** with Γ<sub>sim</sub> = 5/*T* over a wavepacket of *T* = 24 cycles (~8.2 × 10⁵× broader than physical Γ for Lyman-α, and up to ~10⁸× across higher-shell transitions). Both the plotted envelope and the detuning scale `bw` = Γ<sub>sim</sub>/2 use **Γ<sub>sim</sub>**, *not* the physical Γ displayed in **Wavepacket**.
-- **Detuning & mode controls:** The **detuning** is how far the light's **carrier frequency** ω<sub>L</sub> (the fast oscillation inside the envelope) sits from the atom's resonance. The dimensionless **Detuning** slider multiplier `det` (from `−2.5` to `+2.5`) shifts the carrier frequency ω<sub>L</sub> = ω₀ + (`det`) · `bw` in multiples of `bw` around the Bohr resonance ω₀ = \|*E*₂ − *E*₁\|/*ħ* **(SI units)**—or \|*E*₂ − *E*₁\| in **Hartree atomic units** (*ħ* = 1, Chapter 7)—while the UI readout beside the slider shows the resulting energy shift *ħ*(ω<sub>L</sub> − ω₀) in eV or meV. Notice that the **Duration** and **Power** (`0.01–16`, with a **`1π`** shortcut that sets `Power` for Θ = π, never above 1; if the chosen Duration is too short for an ionization-safe π-pulse, it also lengthens the Duration) sliders appear only when **Coherent EM wave** is selected; in **Single photon** mode, one photon carries exactly one quantum, so there is nothing to set: the animation shows the branch where the photon is absorbed, the note reports the real odds, and the two sliders are replaced by **Wavepacket** and **Branch match** (and you can click **Match** beside the polarization chips to auto-set the polarization matching the selected transition).
+- **Why the Single photon envelope rises exponentially:** When an atom emits spontaneously, the field amplitude of the emitted light decays exponentially as *e*<sup>−Γ*t*/2</sup>. Reversing that decay in time gives the rising *e*<sup>+Γ(*t*−*T*)/2</sup> shape with an abrupt cutoff at *t* = *T*, which is the ideal pulse shape for absorption in free space, provided the photon also converges on the atom from all directions like a time-reversed emitted wave (100% for a two-level line like Lyman-α; capped by the **branching ratio**, the fraction of the upper level's decays that return to the starting level, when it has several decay channels; Chapter 6). In the app the decay rate used in this envelope, Γ<sub>sim</sub>, is an enlarged one, chosen so that the animation is watchable; it is *not* the physical Γ of the transition (the numbers are in [Wavepacket, Duration and Power controls (app details)](tut:03#box-app-controls)).
+
+**Detuning.** The atom has a resonance (Bohr) frequency ω₀ = \|*E*₂ − *E*₁\|/*ħ* **(SI units)**, or \|*E*₂ − *E*₁\| in **Hartree atomic units** (*ħ* = 1, Chapter 7). The light's **carrier frequency** ω<sub>L</sub> (the fast oscillation inside the envelope) need not equal it: the **detuning** is Δ = ω<sub>L</sub> − ω₀, how far the carrier sits from the atom's resonance (positive for light bluer than resonance, negative for redder). The dimensionless **Detuning** slider multiplier `det` (from `−2.5` to `+2.5`) shifts the carrier frequency to ω<sub>L</sub> = ω₀ + (`det`) · `bw`, in multiples of the unit `bw` from the table above around the Bohr resonance ω₀, while the UI readout beside the slider shows the resulting energy shift *ħ*(ω<sub>L</sub> − ω₀) in eV or meV.
+
+<details>
+<summary>Level 1 · Picture: detuning on an energy-level sketch {#box-detuning-picture}</summary>
+
+Draw the atom's two orbitals as two energy levels, the lower \|1⟩ and the upper \|2⟩, a gap *ħ*ω₀ apart. Light drives the electron upward when the energy *ħ*ω<sub>L</sub> of its photons matches that gap. When it does not, the light is **detuned**: it misses the gap by Δ. In the sketch below the laser sits below the gap, so Δ is negative and the light is called **red-detuned**. The decay rate Γ of the upper level is drawn too, but it is ignored for the short pulses of this chapter.
+
+```figure
+{"kind": "two-level-diagram", "caption": "Two levels |1⟩ and |2⟩ separated by ħω₀. The laser photon ħω_L misses the gap by the detuning Δ = ω_L − ω₀; in the drawn case Δ < 0, so the laser is red-detuned (below resonance). The decay Γ of the upper level is ignored for short pulses."}
+```
+
+</details>
+
+<details>
+<summary>Wavepacket, Duration and Power controls (app details) {#box-app-controls}</summary>
+
+- **Time compression and the Wavepacket row:** Because real atomic lifetimes span millions of optical cycles (e.g., for Lyman-α the UI **Wavepacket** row prints the physical spontaneous-emission rate from Weisskopf–Wigner theory, Γ<sub>tot</sub> = 6.27 × 10⁸ s⁻¹, linewidth 99.8 MHz, τ = 1/Γ = 1.60 ns, *N* ≈ 3.94 × 10⁶ cycles), animating every real cycle would take hours. Instead, the simulator computes and prints the exact physical Γ, τ, and *N*, while rendering the wavepacket **time-compressed** with Γ<sub>sim</sub> = 5/*T* over a wavepacket of *T* = 24 cycles (~8.2 × 10⁵× broader than physical Γ for Lyman-α, and up to ~10⁸× across higher-shell transitions). Both the plotted envelope and the detuning scale `bw` = Γ<sub>sim</sub>/2 use **Γ<sub>sim</sub>**, *not* the physical Γ displayed in **Wavepacket**.
+- **Duration, Power and mode controls:** Notice that the **Duration** and **Power** (`0.01–16`, with a **`1π`** shortcut that sets `Power` for Θ = π, never above 1; if the chosen Duration is too short for an ionization-safe π-pulse (one that keeps the loss to the continuum below about 1%, defined under Pulse Area below), it also lengthens the Duration) sliders appear only when **Coherent EM wave** is selected; in **Single photon** mode, one photon carries exactly one quantum, so there is nothing to set: the animation shows the branch where the photon is absorbed, the note reports the real odds, and the two sliders are replaced by **Wavepacket** and **Branch match** (and you can click **Match** beside the polarization chips to auto-set the polarization matching the selected transition).
+
+</details>
 
 ### Pulse Area, Intensity & the Power Slider
 **The result.** In Chapter 5 we derive the **Rabi flip angle (pulse area)** Θ, which measures how far a coherent pulse rotates the electron between initial and target orbitals (Θ = π transfers 100% population in an ideal two-level atom; Θ = 2π drives a full round-trip back to the initial state with a −1 phase flip). For a sin²(π*t*/*T*) pulse,
 
-> Θ = ½ Ω<sub>R</sub> *T* ∝ ℰ₀ *T*, &nbsp;&nbsp; *I* = ½ *c* ε₀ ℰ<sub>0,SI</sub>² = ℰ<sub>0,a.u.</sub>² × 3.50945 × 10¹⁶ W/cm²
+> Θ = ½ Ω<sub>R</sub> *T* ∝ ℰ₀ *T* &nbsp;&nbsp; (a.u.)
 
-where Ω<sub>R</sub> ∝ ℰ₀ is the peak **Rabi frequency** (the rate, in radians per unit time, at which resonant light at the pulse's peak swings the electron between the two orbitals) and *I* is the cycle-averaged irradiance (intensity). The same formula holds for linear, circular, and elliptical light, because \|**ε**\|² = 1 shares the envelope among the components. The intensity is displayed next to the **Power** slider (`Power` scales *I* linearly). The field in atomic units is ℰ<sub>0,a.u.</sub> = ℰ<sub>0,SI</sub> / (5.14221 × 10¹¹ V/m), since 1 a.u. of field = *E*<sub>h</sub>/(*ea*₀) ≈ 5.14221 × 10¹¹ V/m (Chapter 7), the proton's own field at one Bohr radius. For scale, noon sunlight (about 0.1 W/cm²) corresponds to a field of roughly 1 kV/m, about 5 × 10⁸ times weaker: ordinary light only gently rocks an atom, and fields near 1 a.u. need intense laser pulses near 10¹⁶ W/cm².
+and the intensity, with the field in SI units (V/m) in the middle form and in atomic units on the right,
 
-A field is **ionization-safe** if it keeps the estimated loss of the electron to the continuum (ionization) below about 1%. A shorter π-pulse (Θ = π) needs a stronger field, so each line has a **reference Duration** *T*<sub>ref</sub>: the shortest π-pulse whose peak field is still ionization-safe (54 cycles for `1s → 2p`).
+> *I* = ½ *c* ε₀ ℰ<sub>0,SI</sub>² = ℰ<sub>0,a.u.</sub>² × 3.50945 × 10¹⁶ W/cm²
+
+where Ω<sub>R</sub> ∝ ℰ₀ is the peak **Rabi frequency** (the rate, in radians per unit time, at which resonant light at the pulse's peak swings the electron between the two orbitals) and *I* is the cycle-averaged irradiance (intensity). The same formula holds for linear, circular, and elliptical light, because \|**ε**\|² = 1 shares the envelope among the components. The intensity is displayed next to the **Power** slider (`Power` scales *I* linearly). The field in atomic units is ℰ<sub>0,a.u.</sub> = ℰ<sub>0,SI</sub> / (5.14221 × 10¹¹ V/m), since 1 a.u. of field = *E*<sub>h</sub>/(*ea*₀) ≈ 5.14221 × 10¹¹ V/m (Chapter 7), the proton's own field at one Bohr radius. For scale, noon sunlight (about 0.1 W/cm²) corresponds to a field of roughly 0.9 kV/m, about 6 × 10⁸ times weaker: ordinary light only gently rocks an atom, and fields near 1 a.u. need intense laser pulses near 10¹⁶ W/cm².
+
+A field is **ionization-safe** if it keeps the estimated loss of the electron to the **continuum** (the free-electron states above the ionization limit, i.e. ionization) below about 1%. A shorter π-pulse (Θ = π) needs a stronger field, so each line has a **reference Duration** *T*<sub>ref</sub>: the shortest π-pulse whose peak field is still ionization-safe (54 cycles for `1s → 2p`).
 
 Because the Schrödinger dipole interaction +*e* **r** · **ℰ**(*t*) couples directly to electric-field **amplitude** ℰ₀ ∝ √*I* ∝ √`Power` rather than intensity *I*:
 - Doubling the **coherent oscillation rate** (Rabi frequency Ω<sub>R</sub> ∝ ℰ₀) takes **4× the Power**. Changing **Duration** *T* leaves ℰ₀ and Ω<sub>R</sub> unchanged only up to *T*<sub>ref</sub>; beyond *T*<sub>ref</sub> the app clamps ℰ₀ to the ionization-safe field, which falls as the pulse gets longer (Chapter 5).
@@ -607,6 +689,10 @@ Because the Schrödinger dipole interaction +*e* **r** · **ℰ**(*t*) couples d
 <summary>Level 1 · Picture: pulse area is the area under the Rabi-rate curve</summary>
 
 While the pulse is on, the population turns at a rate proportional to the field envelope at each moment. The total angle turned, the **pulse area**, is simply the **area under that curve**. A smooth sin² bump is symmetric about its half-height: the crest sticking up above half-height exactly fills the dips below it, so its average height is half the peak and its area is half the peak rate times the pulse duration.
+
+```figure
+{"kind": "rabi-bloch", "caption": "The curve is the upper-orbital population for a constant Rabi rate (a flat pulse, simpler than the app's sin² pulse). Press play and watch it rise to 100% when the readout's pulse area reaches π, and fall back to 0% at 2π. The sphere and the detuning slider are explained in Chapter 5 and can be ignored here; leave the detuning at 0.", "detuning": 0}
+```
 
 Intensity is energy delivered per second per unit area. Because the energy stored in an electric field grows as the field strength **squared** (just as the energy of a stretched spring grows as the stretch squared), doubling the field requires four times the intensity—4× the Power.
 
@@ -656,10 +742,16 @@ because sin 2π = sin 0 = 0 (the cosine runs through one full period, so its pos
 
 ---
 
-### Quick Self-Check
+### Quick Self-Check (Try in the Controls)
 1. **[Core]** Using *ka*₀ = 2π*a*₀/λ, explain why infrared vibrational radiation (λ ≈ 3000 nm) satisfies the electric-dipole approximation even better than UV Lyman-α (~121.5 nm), while hard X-rays (λ ~ 0.1 nm) break it.
 2. **[Core]** With `x = 1 at 0°` and `y = 1 at 270°`, plug χ<sub>*y*</sub> = 270° into cos(ω<sub>L</sub>*t* − χ<sub>*y*</sub>) to verify which direction **ℰ**(*t*) points at ω<sub>L</sub>*t* = 90° and 180°. *(Recall that the envelope ℰ(*t*) > 0 throughout the pulse, so the signs of the cosines directly give the direction of the field.)*
 3. **[Core]** If a 54-cycle coherent `1s → 2p` pulse gives Θ = π at `Power = 1`, what **Power** gives Θ = 2π in the same 54 cycles?
+4. **[Core]** What fractions of σ⁺ and σ⁻ are in linear *x*-polarized light, and which 2p orbital does it excite from 1s?
+5. **[Core]** In the app, load the "Linear x oscillation" demo (1s start, `Tilt = 90°`) and then the "Observe σ⁺ circular field" demo. Which \|2p, *m*⟩ state does each pulse produce?
+6. **[Core]** In which of the two modes (**Coherent EM wave** or **Single photon**) does the animation show only the branch where the light is absorbed?
+7. **[Stretch]** Noon sunlight has an intensity of about 0.1 W/cm². Use *I* = ½*c*ε₀ℰ₀² to find its peak electric field in V/m.
+8. **[Stretch]** For a 20-cycle pulse, what is Δω/ω<sub>L</sub>? If the carrier photon has energy 2 eV, roughly how closely spaced can two absorption lines be before the pulse can no longer tell them apart?
+9. **[Stretch]** For `x = 1 at 0°` and `y = 0.2 at 90°`, find the σ⁺ : σ⁻ ratio as percentages.
 
 ### Pen-and-Paper Practice
 - **P1 [Core].** A UV-Vis spectrometer reports an absorption at 254 nm. What is the photon energy in eV, and the wavenumber in cm⁻¹?
@@ -671,6 +763,12 @@ because sin 2π = sin 0 = 0 (the cosine runs through one full period, so its pos
 - **1.** *ka*₀ = 2π*a*₀/λ: for λ = 3000 nm, *ka*₀ ≈ 1.1 × 10⁻⁴, about 25 times smaller than for Lyman-α (2.7 × 10⁻³), so the field is even more uniform across the atom. For hard X-rays (λ ≈ 0.1 nm), *ka*₀ ≈ 3: the field changes sign *within* the atom, so it cannot be treated as uniform.
 - **2.** At ω<sub>L</sub>*t* = 90°: ℰ<sub>*x*</sub> ∝ cos 90° = 0 and ℰ<sub>*y*</sub> ∝ cos(90° − 270°) = cos(−180°) = −1, so **ℰ** points along **−y**. At 180°: ℰ<sub>*x*</sub> ∝ −1 and ℰ<sub>*y*</sub> ∝ cos(−90°) = 0, so **ℰ** points along **−x**. Going +*x* → −*y* → −*x* is **clockwise** viewed from +*z*: σ⁻.
 - **3.** **Power = 4.** Θ ∝ ℰ₀ *T* and ℰ₀ ∝ √Power, so doubling Θ at fixed duration needs twice the field, i.e. four times the power. Power above 1 exceeds the ionization-safe field, so the readout warns about continuum loss; alternatively keep Power = 1 and stretch the Duration (to about 4 × 54 ≈ 216 cycles, because beyond *T*<sub>ref</sub> Θ grows only as √Duration; Chapter 5).
+- **4.** Linear *x* light is a 50 : 50 mix of σ⁺ and σ⁻ (**x̂** = (**ε**<sub>+</sub> + **ε**<sub>−</sub>)/√2). It excites 2p<sub>*x*</sub> = (−\|2p, +1⟩ + \|2p, −1⟩)/√2, an equal-weight combination of *m* = +1 and *m* = −1.
+- **5.** The linear *x* demo gives 2p<sub>*x*</sub>, the 50 : 50 mixture of \|2p, +1⟩ and \|2p, −1⟩ (the dumbbell along *x*). The σ⁺ demo gives \|2p, +1⟩ alone, because a σ⁺ photon raises *m* by 1.
+- **6.** **Single photon** mode: it shows the absorbed (post-selected) branch at 100% and reports the real odds in text. **Coherent EM wave** mode is not post-selected.
+- **7.** *I* = 0.1 W/cm² = 1000 W/m², so ℰ₀ = √(2*I*/(*c*ε₀)) = √(2000 / (2.998 × 10⁸ × 8.854 × 10⁻¹²)) ≈ **870 V/m** (about 0.9 kV/m).
+- **8.** Δω/ω<sub>L</sub> ~ 1/*N* = 1/20 = **5%**. For a 2 eV photon that is about 0.1 eV, so the pulse cannot resolve two lines closer than roughly 0.1 eV (about 800 cm⁻¹); a short pulse is a poor tool for selecting one resonance among close ones.
+- **9.** The coefficients are 1 + 0.2 = 1.2 for σ⁺ and 1 − 0.2 = 0.8 for σ⁻, so (with the common factor 1/√2 squared, a divide-by-2) the weights are 1.2²/2 : 0.8²/2 = 0.72 : 0.32, which add to 1.04 = 1² + 0.2². Dividing by that total gives 0.72/1.04 : 0.32/1.04 ≈ **69% : 31%**.
 - **P1.** *E* = 1239.84/254 ≈ **4.88 eV**; ν̃ = 10⁷/254 ≈ **39,400 cm⁻¹**.
 - **P2.** One cycle at 800 nm lasts λ/*c* = 800 × 10⁻⁹ / 2.998 × 10⁸ ≈ 2.67 fs, so 10 fs is about **3.7 cycles**. Using Δν · *T* ~ 1 (a pulse of *N* cycles has relative width ~1/*N*), the spectral width is about 1/3.7 ≈ **25–30%** of the center frequency: a very broadband pulse. (Laser makers quote 10 fs as an intensity FWHM; for a Gaussian pulse the precise rule Δν · Δ*t* ≈ 0.441 gives Δν ≈ 44 THz, about 12% of the 375 THz carrier, or roughly 94 nm. Same order of magnitude, as promised; the rough rule overestimates because the FWHM is shorter than the pulse's full length.)
 
