@@ -468,7 +468,7 @@ Physics has more quantities than alphabets have letters, so some letters do doub
 | **A** | Vector potential (a helper field with **B** = ∇ × **A**). Always bold (in the product rules of Ch 1 and Ch 8, **A** is any vector field). | Ch 1–3, 6–9 |
 | *A*<sub>21</sub> | Einstein coefficient for spontaneous emission from level 2 to level 1 (a rate; equals Γ when 2 has only one decay channel). Always subscripted. | Ch 4–8 | <!-- lint-ignore: level-ref -->
 | Abs | Absorbance in the Beer–Lambert law, Abs = ε *c* ℓ. | Ch 4 |
-| 𝒜 | Area (of a current loop or a surface). | Ch 2, 8 |
+| 𝒜 | Area (of a current loop or a surface). | Ch 1, 2, 8 |
 | **B**, *B*<sub>*z*</sub> | Static magnetic field; *B*<sub>*z*</sub> is its *z* component (the **Field B<sub>z</sub>** slider; Ch 9 writes it simply as *B*). | Ch 2–9 |
 | **B**₁(*t*) | Oscillating magnetic field: the RF field that drives M1 transitions, or the magnetic part of a light wave (Ch 3). | Ch 3–7 |
 | *B*<sub>12</sub>, *B*<sub>21</sub> | Einstein coefficients for absorption (1 → 2) and stimulated emission (2 → 1). Always subscripted. | Ch 4, 5, 7 |
@@ -490,7 +490,7 @@ Physics has more quantities than alphabets have letters, so some letters do doub
 | \|bright⟩, \|dark⟩ | The combination of orbitals that the light couples to, and the one it cannot couple to. | Ch 5 |
 | *Ĥ*, *Ĥ*₀, *H* | Hamiltonian (total-energy operator); *Ĥ*₀ is the atom without light (or without the magnetic field, Ch 2). Without the hat, *H* is the same operator written as a small matrix (Ch 8, T4). | Ch 1, 2, 4–6, 8, 9 |
 | *h*, *ħ* | Planck's constant and *ħ* = *h*/2π (= 1 a.u.). | all |
-| *I* | Light intensity (W/cm²). In the current-loop picture of Ch 2, the electric current. *I*<sub>*n*</sub> is a radial integral in Ch 4; in det(*M* − λ*I*) (Ch 5, 8) *I* is the identity matrix. | Ch 2–8 |
+| *I* | Light intensity (W/cm²). In the current-loop pictures of Ch 1 and 2, the electric current. *I*<sub>*n*</sub> is a radial integral in Ch 4; in det(*M* − λ*I*) (Ch 5, 8) *I* is the identity matrix. | Ch 1–8 |
 | **J**, δ**J**, **J**<sub>elec</sub>, **J**<sub>spin</sub> | Probability current density (where probability flows); δ**J** is the single-photon solver's correction current; **J**<sub>elec</sub> = −*e***J** is the electric current density; **J**<sub>spin</sub> is the spin part of the current (Ch 1). | Ch 1, 2, 6–8 |
 | *K*, ⟨*K*⟩ | Kinetic energy and its average. (Not *T*.) | Ch 1, 3, 8 |
 | *k*, **k** | Wavenumber 2π/λ and wavevector of light (in Ch 1, of a matter plane wave); *k*<sub>B</sub> is Boltzmann's constant; *k* is also a counting index (*c*<sub>*k*</sub>). | Ch 1, 3, 4 |
