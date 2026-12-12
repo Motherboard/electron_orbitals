@@ -175,7 +175,7 @@ A pulse that lasts a fixed number of wave cycles contains a spread of photon ene
 <details>
 <summary>Level 2 · Key idea: the 20 T check, shell by shell</summary>
 
-A pulse of *N* cycles at angular frequency ω lasts *T* = 2π*N*/ω, so Chapter 3's time–bandwidth rule Δω · *T* ~ 2π gives a spread
+A pulse of *N* cycles at angular frequency ω lasts *T* = 2π*N*/ω, so Chapter 3's time–bandwidth rule Δω · *T* ~ 2π (here Δω is the pulse's bandwidth, not the detuning of Chapter 5) gives a spread
 
 > Δω ≈ ω / *N* &nbsp;&nbsp; (a.u.)
 

@@ -521,7 +521,7 @@ Physics has more quantities than alphabets have letters, so some letters do doub
 | β | Rotation angle of the spin-1 ladder for Zeeman M1 flips (β = Θ/√2). In Ch 1, β(*t*) is a global phase; in Ch 8 (T1), an angle. | Ch 1, 5, 8 |
 | γ<sub>p</sub> | Proton gyromagnetic ratio (NMR). | Ch 2 |
 | Γ, Γ<sub>tot</sub>, Γ<sub>*b*</sub>, Γ<sub>sim</sub> | Decay rate (an excited population falls as *e*<sup>−Γ*t*</sup>); total rate through all channels; rate back into the photon's channel; time-compressed rate 5/*T* used on screen. Unrelated: Γ(*s*) is the Gamma function in Ch 8 T6. | Ch 3–8 |
-| Δ, Δω, δ | Detuning: light frequency minus atomic frequency (Δ, Δω, and δ in Ch 8 T8). Exception: Ch 6 §6.4 writes δ = ω₀ − ω<sub>L</sub> = −Δω. The units of the app's `det` slider are explained in the glossary entry **Detuning**. | Ch 2–9 |
+| Δ, Δω, δ | Detuning: light frequency minus atomic frequency (Ch 5–6 write Δω; Ch 8 T4 and T8 write Δ or δ). Exception: Ch 6 §6.4 writes δ = ω₀ − ω<sub>L</sub> = −Δω. The units of the app's `det` slider are explained in the glossary entry **Detuning**. **Δω has a second meaning:** in Ch 3 §3.4, Ch 8 T8 and Ch 9 §9.2 it is a frequency spread (a pulse's bandwidth, or the gap between two beating frequencies), not a detuning. | Ch 2–9 |
 | Δ | "Change in": Δ*E*, Δ*m*; Δ*E*<sub>dia</sub> and Δ*E*<sub>fs</sub> are the diamagnetic shift and the fine-structure gap. | all |
 | δ<sub>*jk*</sub> | Kronecker delta (1 if *j* = *k*, else 0). | Ch 1, 4, 8 |
 | ε, **ε**, ε₀ | **ε** is the light's polarization vector (**ε**<sub>±</sub>, **ε**<sub>int</sub>); ε₀ the vacuum permittivity; plain ε in Beer–Lambert the molar absorptivity (and in Ch 8 T7 a small perturbation parameter). | Ch 1–8 |
