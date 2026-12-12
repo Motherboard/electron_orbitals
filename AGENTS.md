@@ -180,9 +180,9 @@ State these wherever they matter, and keep them consistent across chapters:
    - `--min-l2-eq 3` flags Key ideas with fewer than 3 displayed equations.
 5. **Rebuild the embedded bundle** so `electron_orbitals.html` matches the Markdown:
    ```bash
-   node -e "const fs=require('fs');const p='electron_orbitals.html';const h=fs.readFileSync(p,'utf8');const re=/(<script type=\"application\/json\" id=\"tut-bundle\">)([\s\S]*?)(<\/script>)/;const b=JSON.parse(h.match(re)[2]);for(const c of b)c.md=fs.readFileSync('tutorial/'+c.file,'utf8');fs.writeFileSync(p,h.replace(re,(_,a,_m,z)=>a+JSON.stringify(b).replace(/<\//g,'<\\\\/')+z));"
+   node scripts/rebuild_bundle.mjs
    ```
-   This keeps the bundle's `<\/` escaping. Only chapter `md` fields change.
+   The script rebuilds every chapter's `file`, `title` (from its `# N. Title` heading) and `md`, in file-name order, and keeps the bundle's `<\/` escaping. `node scripts/rebuild_bundle.mjs --check` only reports whether the bundle is up to date.
 6. **Tests.** For text-only changes to the chapters, the linter is the only required check. When renderer, app or test code changes, also run `node --test tests/physics.test.mjs tests/renderer.test.mjs tests/lint_levels.test.mjs`; `physics.test.mjs` also checks that the bundle matches `tutorial/*.md`.
 
 ## 9. App facts the text must agree with
