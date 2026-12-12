@@ -1078,12 +1078,27 @@ class Linter:
         words: Dict[int, int] = {}
         equals: Dict[int, int] = {}
         sections: Dict[int, Tuple[int, str, Set[str]]] = {}
+        # In the exercise sections a list item may wrap onto continuation lines; they
+        # inherit the item's [Core]/[Stretch] status until the next list item, a blank
+        # line, or anything that is not main text (a heading, box or fence).
+        item_is_core = False
+        prev_line = None
         for ml in mlines:
+            contiguous = prev_line is not None and ml.line == prev_line + 1
+            prev_line = ml.line
             if ml.mode == "refs":
                 continue
             trim = ml.text.strip()
-            if ml.mode == "exercise" and "[Core]" not in trim:
-                continue
+            if ml.mode == "exercise":
+                if not trim or not contiguous:
+                    item_is_core = False
+                if LIST_ITEM_RE.match(trim):
+                    item_is_core = "[Core]" in trim
+                    is_core = item_is_core
+                else:
+                    is_core = item_is_core or "[Core]" in trim
+                if not is_core:
+                    continue
             nocode = strip_code_placeholder(ml.text)
             # Links into deeper boxes are named by the box title; don't judge the title here
             no_box_links = TUT_LINK_RE.sub("LINK", nocode)

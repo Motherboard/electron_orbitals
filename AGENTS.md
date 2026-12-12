@@ -32,7 +32,7 @@ The text is written for chemistry students and is layered so each reader can sto
 
 Consequences for writers:
 
-- **The main text must stand alone for tier 1.** State each result and what it means in words; put the reasoning in boxes. Never make the main text depend on something only derived inside a box.
+- **The main text must stand alone for tier 1.** State each result and what it means in words; put the reasoning in boxes. Never make the main text depend on something only derived inside a box, or on a term defined only inside a box: a reader who opens no box at all must still meet every term before it is used. Level 1 boxes give tier 1 pictures and examples; they are never the only place where a term the main text uses is defined (see "Definitions stay in the spine" in [§3 Main text](#main-text--tier-1-spine)).
 - **The main text is short, and the math lives in boxes.** Most of a chapter's text belongs inside boxes. The main text is a spine a first-year student can read straight through without being put off; it follows the rules in [§3 Main text](#main-text--tier-1-spine).
 - **Chemistry first.** Tie physics to what chemists use: orbitals and nodes, *P*(*r*), shielding, hybrids, spectra, NMR/EPR, UV-Vis, crystal fields. Point out where hydrogen is special (2s/2p degeneracy, one electron) and what changes in many-electron atoms and molecules.
 - **Self-check tags.** **[Core]** questions are answerable from the main text and Level 1 pictures, and are written without calculus, operators or complex exponentials; **[Stretch]** questions need a Level 2 or 3 box. Every question gets an answer in the chapter's `Answers` box.
@@ -54,11 +54,12 @@ The summary must match `Level N · Label: Title` exactly: the word `Level`, a sp
 
 ### Main text — tier 1 spine
 
-"Main text" is everything outside a `<details>` box: framing paragraphs, callouts (including **In a Nutshell** and **First read**), section prose, tables and **[Core]** questions. Demo and figure fences, the exercise sections' **[Stretch]** items and the References list are not counted.
+"Main text" is everything outside a `<details>` box: framing paragraphs, callouts (including **In a Nutshell** and **First read**), section prose, tables and **[Core]** questions (including the continuation lines of a wrapped **[Core]** item). Demo and figure fences, the exercise sections' **[Stretch]** items and the References list are not counted.
 
 - **Contains:** what the section is about, each result stated in words (with a number where a chemist would want one), why it matters for chemistry, the demos to try, and links to the boxes that explain more.
 - **Must not contain:** the Level 1 ban list (calculus symbols ∇ ∂ ∫ ∑ Σ and d/dx, hatted operators, complex exponentials, "Step N"), and no displayed equations at all. Inline general-chemistry formulas are fine in moderation (*E*<sub>*n*</sub> = −13.6 eV/*n*², Δ*E* = *hν*, the Rydberg formula), up to about three `=` signs per `##` section.
-- **Length:** about 350 words of main text per `##` section (and for the chapter introduction before the first section). Everything else goes into a box: pictures, analogies, worked numbers and caveats into **Level 1 · Picture** boxes, and the argument and its equations into Level 2 and 3 boxes. Tier 1 still reads the Level 1 boxes, so a Level 1 box is the right home for tier-1 material that would make the main text long.
+- **Length:** about 350 words of main text per `##` section (and for the chapter introduction before the first section). Everything else goes into a box: pictures, analogies, worked numbers and caveats into **Level 1 · Picture** boxes, and the argument and its equations into Level 2 and 3 boxes. Tier 1 still reads the Level 1 boxes, so a Level 1 box is the right home for tier-1 material that would make the main text long, but not for definitions (next bullet).
+- **Definitions stay in the spine.** Every term, symbol or app control that the main text uses must be defined in the main text of this chapter or of an earlier one. A Level 1 box may picture, illustrate or qualify a term, but it must never be the only place where a term used by this or a later chapter's main text is defined. When the budget is tight, move an example or a caveat out, not a definition.
 - **Moving equations out.** When a displayed equation leaves the main text, keep the result in a sentence of words there, and put the equation in a Level 2 box that sits inside a Level 1 box (write the Level 1 box if there is none). Never drop an equation: move it.
 - **Links to deeper boxes** use the box's title as their label, so a title with symbols is allowed in a link. Prefer box titles in words where a main-text link names them.
 - Chapters 7 (reference) and 8 (the Math Toolkit) are exempt.
@@ -69,6 +70,7 @@ The linter checks these rules in its default run (rules `main-math`, `main-eq`, 
 
 - **Contains:** an analogy, a picture, a figure, the result in words.
 - **Must not contain:** calculus symbols (∇ ∂ ∫ ∑ Σ, d/dx), operators with hats (Ĥ, L̂), complex exponentials (e<sup>iθ</sup>), "Step N", displayed equations, more than about two `=` signs. Use only symbols already defined in the main text (*n*, *l*, *m*, *r*, …).
+- **Length:** about 250 words of the box's own text. A box much longer than that, or longer than its section's main text, usually holds a Level 2 argument that belongs in a Key idea box, an "(app details)" note, or a second picture that deserves its own box.
 - Interactive ```` ```figure ```` blocks are welcome here.
 
 ### Level 2 · Key idea — tier 2
