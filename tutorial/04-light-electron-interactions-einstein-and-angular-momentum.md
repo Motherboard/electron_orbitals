@@ -34,7 +34,7 @@ The coupling strength is the **transition dipole matrix element** **d**<sub>21</
 
 (The electron's actual dipole moment is −*e* times this; the sign never matters, because every rate depends on \|**d**<sub>21</sub>\|².)
 
-**Meaning:** **d**<sub>21</sub> sets the size of the charge oscillation that a mixture of ψ₁ and ψ₂ makes. Chapter 1 §1.3 showed that 1s + 2p₀ sloshes up and down along *z* at the Lyman-α frequency, a little oscillating dipole, while 1s + 2s only breathes in and out. An oscillating dipole is exactly what an oscillating electric field can grab: light can drive ψ₁ → ψ₂ only if the mixture sloshes. If **d**<sub>21</sub> = **0**, light of any polarization cannot drive the transition in the E1 approximation.
+**Meaning:** **d**<sub>21</sub> sets the size of the charge oscillation that a superposition of ψ₁ and ψ₂ makes. Chapter 1 §1.3 showed that 1s + 2p₀ sloshes up and down along *z* at the Lyman-α frequency, a little oscillating dipole, while 1s + 2s only breathes in and out. An oscillating dipole is exactly what an oscillating electric field can grab: light can drive ψ₁ → ψ₂ only if the superposition sloshes. If **d**<sub>21</sub> = **0**, light of any polarization cannot drive the transition in the E1 approximation.
 
 Each hydrogen orbital is a radial part times an angular shape, as in Chapter 1: ψ<sub>*nlm*</sub> = *R*<sub>*nl*</sub>(*r*) *Y*<sub>*l*</sub><sup>*m*</sup>(θ, φ). In spherical coordinates a small volume is *d*³*r* = *r*² sin θ *dr* *d*θ *d*φ. So this 3D integral separates cleanly into two pieces:
 
@@ -45,7 +45,7 @@ Each hydrogen orbital is a radial part times an angular shape, as in Chapter 1: 
 
 **Example.** For 1s → 2p₀ with *z*-polarized light, ⟨2p₀\|*z*\|1s⟩ = 1.2903 *a*₀/√3 = 128√2/243 *a*₀ ≈ **0.745 *a*₀**. Times the electron's charge, that is a dipole of about 1.9 debye (1 *e a*₀ = 2.54 D), close to the permanent dipole moment of a water molecule (1.85 D).
 
-Compare the two mixtures in the simulator: the first has a nonzero dipole, the second has none.
+Compare the two superpositions in the simulator: the first has a nonzero dipole, the second has none.
 
 ```demo
 {
@@ -585,7 +585,7 @@ because Euler's formula gives *e*<sup>*i*2π*k*</sup> = cos 2π*k* + *i* sin 2π
 >
 > - **Parity never changes:** in **L** = **r** × **p** both **r** and **p** flip sign under **r** → −**r**, so **L** has even parity and M1 transitions never change parity. In fact **L** only reshuffles the *m*-components of one orbital, so M1 transitions obey Δ*n* = 0, Δ*l* = 0 with *l* ≥ 1 ([T9 · Cross product & angular momentum](tut:08#T9)).
 > - **Much slower:** for Zeeman M1 transitions, the rate carries α⁵ instead of α³. That extra α² ≈ 5 × 10⁻⁵, together with differences in the matrix elements, makes spontaneous M1 decay typically 10⁴–10⁶ times slower than an E1 transition of the same energy.
-> - **Where to read more:** [Chapter 2](tut:02) collects the Zeeman-unlocked intra-shell E1 and M1 transitions.
+> - **Where to read more:** §2.4 of [Chapter 2](tut:02) covers the new E1 and M1 transitions inside one shell that a magnetic field opens up.
 
 ---
 
@@ -776,7 +776,7 @@ In hydrogen, levels with the same *n* but different *l* share one energy (§4.1)
 - **4.** *f* = 0.416 means Lyman-α is a strong, fully allowed line. Because the oscillator strengths of all transitions out of the ground state add up to 1, this one line carries about 42% of hydrogen's total absorption. Weak, partly forbidden bands have *f* ~ 10⁻³–10⁻⁵, so Lyman-α is hundreds to tens of thousands of times stronger.
 - **5.** **3s** can only decay to 2p (*A* = 6.317 × 10⁶ s⁻¹), so its lifetime is 1/*A* = 158 ns. **3p** has the same kind of route to 2s (*A* = 2.246 × 10⁷ s⁻¹) but also a much faster one to 1s (*A* = 1.673 × 10⁸ s⁻¹), so Γ<sub>tot</sub> ≈ 1.90 × 10⁸ s⁻¹ and τ(3p) ≈ 5.3 ns, about 30 times shorter than τ(3s).
 - **6.** Even for *B*<sub>*z*</sub> ≠ 0, both *m* = 0 levels get zero linear Zeeman shift (0 · *B*<sub>*z*</sub>/2) and stay exactly degenerate with the app's default linear Zeeman term. The much smaller diamagnetic *B*<sub>*z*</sub>² term (sized in Chapter 2 §2.2 and treated fully in Chapter 9; off by default in the app) shifts the two differently and would split them slightly. By contrast, 2p,+1 + σ⁺ → 3d,+2 shifts by +*B*<sub>*z*</sub>/2 and has no *m* = +2 *s*-orbital partner.
-- **7.** *x* = *r* sin θ cos φ = *r* sin θ (*e*<sup>*i*φ</sup> + *e*<sup>−*i*φ</sup>)/2 contains the turn numbers *m*<sub>γ</sub> = +1 and −1 with equal weight, so the light is an equal mixture of σ⁺ and σ⁻ and drives Δ*m* = +1 and −1 equally. The result is the standing orbital 2p<sub>*x*</sub> = (−\|2p, +1⟩ + \|2p, −1⟩)/√2, whose ⟨*L*<sub>*z*</sub>⟩ = ½(+1) + ½(−1) = 0 in units of *ħ*.
+- **7.** *x* = *r* sin θ cos φ = *r* sin θ (*e*<sup>*i*φ</sup> + *e*<sup>−*i*φ</sup>)/2 contains the turn numbers *m*<sub>γ</sub> = +1 and −1 with equal weight, so the light is an equal superposition of σ⁺ and σ⁻ and drives Δ*m* = +1 and −1 equally. The result is the standing orbital 2p<sub>*x*</sub> = (−\|2p, +1⟩ + \|2p, −1⟩)/√2, whose ⟨*L*<sub>*z*</sub>⟩ = ½(+1) + ½(−1) = 0 in units of *ħ*.
 - **8.** ⟨2p₀\|*z*\|1s⟩ = 1.2903/√3 *a*₀ ≈ 0.745 *a*₀, so \|*d*\|² ≈ 0.5549 *a*₀² (this is the 1/3 times 1.2903²). Then *A* = (4/3)(1/137.036)³(3/8)³(0.5549) ≈ 1.516 × 10⁻⁸ atomic units of rate; dividing by the atomic unit of time, 2.4189 × 10⁻¹⁷ s, gives Γ ≈ 6.27 × 10⁸ s⁻¹ (τ ≈ 1.6 ns).
 - **P1.** 1/λ = 109,737 × (1/4 − 1/16) ≈ 20,576 cm⁻¹, so λ ≈ **486 nm** (blue-green).
 - **P2.** Allowed (Δ*l* = ±1): **2p → 1s, 3d → 2p, 4f → 3d**. Forbidden: 3d → 1s (Δ*l* = 2) and 3s → 2s (Δ*l* = 0).
