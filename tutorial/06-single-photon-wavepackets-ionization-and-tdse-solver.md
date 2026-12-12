@@ -587,6 +587,8 @@ This mode is a grid solver. During strong laser/RF pulses, `electron_orbitals.ht
 
 </details>
 
+> **Next in the story:** this ends the physics chapters on light. [Chapter 7](tut:07) is a reference to keep beside the app: unit conversions, how the 3D atom is drawn, what the model leaves out, a roadmap and a glossary. [Chapter 8](tut:08) is the math appendix behind the derivations, and [Chapter 9](tut:09) returns to magnetic fields so strong that the diamagnetic *B*² term matters.
+
 ---
 
 ### Quick Self-Check (Try in the Controls)

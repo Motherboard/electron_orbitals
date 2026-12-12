@@ -8,6 +8,8 @@ This reference chapter collects what you may want to look up while using `electr
 - §7.4: a chapter roadmap;
 - [§7.5](tut:07#glossary): a glossary and a symbol table.
 
+> **Next in the story:** Chapters 1–6 built the physics, from orbitals and fields to light pulses and single photons. This chapter pauses for reference; [Chapter 8](tut:08) collects the math tools, and [Chapter 9](tut:09) takes up very strong magnetic fields.
+
 ---
 
 ## 7.1 Why Chemists Use Hartree Atomic Units
