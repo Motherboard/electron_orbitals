@@ -10,9 +10,9 @@ Laser pulses and single photons drive the electronic transitions that spectrosco
 > - Light is an oscillating **electric field** (plus a companion magnetic field whose push on the electron is about 137 times weaker) traveling at *c*. Its photon energy is *E* = *hν* = *hc*/λ.
 > - An atom is thousands of times smaller than a UV or visible wavelength, so across the atom the light's field is just a **uniform field that oscillates in time**. This is the **electric dipole approximation**.
 > - **Polarization** is the direction in which the field oscillates: along a line (linear), or rotating in a circle (circular σ⁺/σ⁻). Circular light carries angular momentum and picks out which *m* the atom ends up in (Chapter 4).
-> - Brighter light means a larger field. The **population** of the target orbital (the probability of finding the electron there) moves at a rate set by the field **amplitude**, which grows only as the **square root** of intensity.
+> - Brighter light means a larger field. The **population** of the target orbital (the probability of finding the electron there) moves at a rate set by the field **amplitude**, which grows only as the **square root** of intensity (Chapter 5).
 
-> **First read:** §3.0 if electric fields are new to you, then the main text of §3.1 (why the field is uniform across the atom), "Linear Polarization" in §3.2, §3.3 (circular light and why linear light is a sum of σ⁺ and σ⁻), and in §3.4 the opening time–bandwidth rule and "Pulse Area, Intensity & the Power Slider". §3.2's complex-polarization algebra and the bandwidth derivations in §3.4 can wait.
+> **First read:** §3.0 if electric fields are new to you, then the main text of §3.1 (why the field is uniform across the atom), "Linear Polarization" in §3.2, §3.3 (circular light and why linear light is a sum of σ⁺ and σ⁻), and in §3.4 the opening time–bandwidth rule and "Intensity & the Power Slider". §3.2's complex-polarization algebra and the bandwidth derivations in §3.4 can wait.
 
 ---
 
@@ -642,107 +642,51 @@ the Lorentzian.
 
 </details>
 
-The table below gives the pulse shape of each light mode (§3.2) and the unit `bw` in which each mode measures detuning (defined just after the table).
-
-In both modes below, ℰ₀ denotes the **peak electric-field amplitude** (reached at *t* = *T* for **Single photon**, or at *t* = *T*/2 for **Coherent EM wave**).
-
-| Mode | Field envelope ℰ(*t*) on (0, *T*) | Detuning unit `bw` (angular frequency) |
-| :--- | :--- | :--- |
-| **Single photon** | ℰ₀ *e*<sup>+Γ<sub>sim</sub>(*t*−*T*)/2</sup> (cuts off abruptly at *t* = *T*) | Γ<sub>sim</sub>/2: the half width at half maximum of the photon's Lorentzian spectrum |
-| **Coherent EM wave** | ℰ₀ sin²(π*t*/*T*) (smooth turn-on and turn-off) | 2π/*T*: a rough scale, from Δω · *T* ~ 2π; the exact FWHM of the spectrum (intensity at each frequency) is ≈ 1.44 `bw` ≈ 9.05/*T* (Δν ≈ 1.44/*T* in ordinary frequency, [T8](tut:08#T8)) |
-
-- **Why the Single photon envelope rises exponentially:** An excited atom left alone emits a photon on its own (**spontaneous emission**). The field amplitude of that emitted light decays exponentially as *e*<sup>−Γ*t*/2</sup>, where Γ is the decay rate of the upper level. Reversing that decay in time gives the rising shape *e*<sup>+Γ(*t*−*T*)/2</sup>, which stops abruptly at *t* = *T*. This is the ideal pulse shape for absorption in free space, provided the photon also converges on the atom from all directions, like an emitted wave run backwards. Such a photon is absorbed with 100% probability on a two-level line like Lyman-α. When the upper level can decay in several ways, the odds are capped by the **branching ratio**, the fraction of its decays that return to the starting level (Chapter 6). In the app, the decay rate Γ<sub>sim</sub> used in this envelope is enlarged so that the animation is watchable. It is *not* the physical Γ of the transition; the numbers are in [Wavepacket, Duration and Power controls (app details)](tut:03#box-app-controls).
-
-**Detuning.** The atom has a resonance (Bohr) frequency ω₀ = \|*E*₂ − *E*₁\|/*ħ* **(SI units)**, or \|*E*₂ − *E*₁\| in **Hartree atomic units** (*ħ* = 1, Chapter 7). The light's carrier frequency ω<sub>L</sub> need not equal it. The **detuning** Δ = ω<sub>L</sub> − ω₀ says how far the carrier sits from the atom's resonance. It is positive for light bluer than resonance and negative for redder light. The **Detuning** slider sets a dimensionless number `det` from −2.5 to +2.5, and the app uses ω<sub>L</sub> = ω₀ + `det` · `bw`, with the unit `bw` from the table above. The readout beside the slider shows the resulting energy shift *ħ*(ω<sub>L</sub> − ω₀) in eV or meV.
-
-<details>
-<summary>Level 1 · Picture: detuning on an energy-level sketch {#box-detuning-picture}</summary>
-
-Draw the atom's two orbitals as two energy levels, the lower \|1⟩ and the upper \|2⟩, a gap *ħ*ω₀ apart. Light drives the electron upward when the energy *ħ*ω<sub>L</sub> of its photons matches that gap. When it does not, the light is **detuned**: it misses the gap by Δ. In the sketch below the laser sits below the gap, so Δ is negative and the light is called **red-detuned**. The decay rate Γ of the upper level is drawn too, but it is ignored for the short pulses of this chapter.
-
-```figure
-{"kind": "two-level-diagram", "caption": "Two levels |1⟩ and |2⟩ separated by ħω₀. The laser photon ħω_L misses the gap by the detuning Δ = ω_L − ω₀; in the drawn case Δ < 0, so the laser is red-detuned (below resonance). The decay Γ of the upper level is ignored for short pulses."}
-```
-
-</details>
-
-### Pulse Area, Intensity & the Power Slider
-**The result.** Resonant light does not lift the electron up in one jump. It swings the electron smoothly back and forth between the starting orbital and the target orbital. The rate of this swing at the pulse's peak is the **Rabi frequency** Ω<sub>R</sub>, in radians per unit time, and it is proportional to the field: Ω<sub>R</sub> ∝ ℰ₀. The total angle swung through during the pulse is the **pulse area** Θ, also called the Rabi flip angle (Chapter 5 derives it). In an ideal **two-level atom**, one with only these two orbitals, Θ = π moves 100% of the population to the target orbital. Θ = 2π brings it all the way back to the start, with an overall sign flip (a factor −1). For a sin²(π*t*/*T*) pulse,
-
-> Θ = ½ Ω<sub>R</sub> *T* ∝ ℰ₀ *T* &nbsp;&nbsp; (a.u.)
-
-and the intensity, with the field in SI units (V/m) in the middle form and in atomic units on the right,
+### Intensity & the Power Slider
+Brighter light means a stronger field. The **intensity** *I* is the energy the light delivers per second through a unit area. It grows as the square of the peak field ℰ₀. With the field in SI units (V/m) in the middle form and in atomic units on the right,
 
 > *I* = ½ *c* ε₀ ℰ<sub>0,SI</sub>² = ℰ<sub>0,a.u.</sub>² × 3.50945 × 10¹⁶ W/cm²
 
 Here *I* is the intensity averaged over one optical cycle (also called the irradiance). The same formula holds for linear, circular, and elliptical light, because \|**ε**\|² = 1 shares the envelope among the components. The intensity is displayed next to the **Power** slider (`Power` scales *I* linearly). The field in atomic units is ℰ<sub>0,a.u.</sub> = ℰ<sub>0,SI</sub> / (5.14221 × 10¹¹ V/m), since 1 a.u. of field = *E*<sub>h</sub>/(*ea*₀) ≈ 5.14221 × 10¹¹ V/m (*E*<sub>h</sub> is the hartree, Chapter 7), the proton's own field at one Bohr radius. For scale, noon sunlight (about 0.1 W/cm²) corresponds to a field of roughly 0.9 kV/m, about 6 × 10⁸ times weaker: ordinary light only gently rocks an atom, and fields near 1 a.u. need intense laser pulses near 10¹⁶ W/cm².
 
-A field is **ionization-safe** if it keeps the estimated loss of the electron to the continuum (that is, ionization) below about 0.6%, well under 1%. A shorter π-pulse (Θ = π) needs a stronger field. So each line has a **reference Duration** *T*<sub>ref</sub>: the shortest π-pulse whose peak field is still ionization-safe (54 cycles for `1s → 2p`).
-
-The dipole energy +*e* **r** · **ℰ**(*t*) depends on the field amplitude ℰ₀, not on the intensity *I*. Since ℰ₀ ∝ √*I* ∝ √`Power`:
-- Doubling the Rabi frequency Ω<sub>R</sub> ∝ ℰ₀ takes **4× the Power**. Changing the **Duration** *T* leaves ℰ₀ and Ω<sub>R</sub> unchanged, but only up to *T*<sub>ref</sub>. Beyond *T*<sub>ref</sub> the app caps ℰ₀ at the ionization-safe field, which falls as the pulse gets longer (Chapter 5).
-- Doubling the pulse area Θ ∝ ℰ₀ *T* takes **4× the Power** at fixed Duration. At fixed Power it takes **2× the Duration** for pulses up to *T*<sub>ref</sub>, but about **4× the Duration** beyond *T*<sub>ref</sub>, where Θ grows only about as √Duration (Chapter 5).
+The atom responds to the field amplitude ℰ₀, not to the intensity: the dipole energy +*e* **r** · **ℰ**(*t*) (Chapter 4) grows in proportion to the field. Since ℰ₀ ∝ √*I* ∝ √`Power`, doubling the field takes **4× the Power**. [Chapter 5](tut:05) shows what a resonant pulse of a given field and duration does to the atom, and how the app's Θ readout and **1π** button use the Power and Duration sliders.
 
 <details>
-<summary>Level 1 · Picture: pulse area is the area under the Rabi-rate curve</summary>
-
-While the pulse is on, the swing between the two orbitals advances at a rate proportional to the field envelope at each moment. The total angle turned, the **pulse area**, is simply the **area under that curve**. A smooth sin² bump is symmetric about its half-height: the crest sticking up above half-height exactly fills the dips below it, so its average height is half the peak and its area is half the peak rate times the pulse duration.
-
-```figure
-{"kind": "rabi-bloch", "caption": "The curve is the upper-orbital population for a constant Rabi rate (a flat pulse, simpler than the app's sin² pulse). Press play and watch it rise to 100% when the readout's pulse area reaches π, and fall back to 0% at 2π. The sphere and the detuning slider are explained in Chapter 5 and can be ignored here; leave the detuning at 0.", "detuning": 0}
-```
+<summary>Level 1 · Picture: why doubling the field takes four times the power</summary>
 
 Intensity is energy delivered per second per unit area. Because the energy stored in an electric field grows as the field strength **squared** (just as the energy of a stretched spring grows as the stretch squared), doubling the field requires four times the intensity—4× the Power.
 
 <details>
-<summary>Level 2 · Key idea: pulse area Θ = ½ Ω<sub>R</sub>T and intensity I = ½cε₀ℰ₀²</summary>
-
-Because sin²(π*t*/*T*) = ½[1 − cos(2π*t*/*T*)] runs through one full cosine cycle whose positive and negative halves cancel, its average over (0, *T*) is exactly ½:
-
-> Θ = ∫₀<sup>*T*</sup> Ω<sub>R</sub> sin²(π*t*/*T*) *dt* = ½ Ω<sub>R</sub> *T*
+<summary>Level 2 · Key idea: intensity I = ½cε₀ℰ₀²</summary>
 
 The energy stored per unit volume in an electric field ℰ is ½ε₀ℰ². In a vacuum EM wave (*B* = ℰ/*c*) the magnetic field stores an equal amount, so *u* = ε₀ℰ² in total. Cycle-averaging cos² gives ⟨*u*⟩ = ½ε₀ℰ₀² (for any polarization, since \|**ε**\|² = 1), and multiplying by light speed *c* gives the energy crossing unit area per second, the irradiance:
 
 > *I* = *c* ⟨*u*⟩ = ½ *c* ε₀ ℰ₀² &nbsp;&nbsp; (SI)
 
-Full algebra: [Evaluating ∫ sin² = T/2 and I = ½cε₀ℰ₀²](tut:03#box-area-intensity).
+Full algebra: [Evaluating I = ½cε₀ℰ₀²](tut:03#box-area-intensity).
 
 <details>
-<summary>Level 3 · Full derivation: evaluating ∫ sin² = T/2 and I = ½cε₀ℰ₀² {#box-area-intensity}</summary>
+<summary>Level 3 · Full derivation: evaluating I = ½cε₀ℰ₀² {#box-area-intensity}</summary>
 
-**You need:** [T1 · Complex numbers & Euler's formula](tut:08#T1) (*e*<sup>*i*θ</sup> = cos θ + *i* sin θ and *e*<sup>*iA*</sup>*e*<sup>*iB*</sup> = *e*<sup>*i*(*A*+*B*)</sup>), sin²*x* + cos²*x* = 1, the integral ∫ cos(*at*) *dt* = sin(*at*)/*a*, the real field components ℰ<sub>*j*</sub> = ℰ₀ \|ε<sub>*j*</sub>\| cos(ω<sub>L</sub>*t* − χ<sub>*j*</sub>) with \|ε<sub>*x*</sub>\|² + \|ε<sub>*y*</sub>\|² + \|ε<sub>*z*</sub>\|² = 1 from §3.2, and two facts from electromagnetism: the field energy per unit volume *u* = ½ε₀ℰ² + *B*²/(2μ₀) and *c*² = 1/(ε₀μ₀), with μ₀ the magnetic constant.
+**You need:** [T1 · Complex numbers & Euler's formula](tut:08#T1) (*e*<sup>*i*θ</sup> = cos θ + *i* sin θ and *e*<sup>*iA*</sup>*e*<sup>*iB*</sup> = *e*<sup>*i*(*A*+*B*)</sup>), sin²*x* + cos²*x* = 1, the real field components ℰ<sub>*j*</sub> = ℰ₀ \|ε<sub>*j*</sub>\| cos(ω<sub>L</sub>*t* − χ<sub>*j*</sub>) with \|ε<sub>*x*</sub>\|² + \|ε<sub>*y*</sub>\|² + \|ε<sub>*z*</sub>\|² = 1 from §3.2, and two facts from electromagnetism: the field energy per unit volume *u* = ½ε₀ℰ² + *B*²/(2μ₀) and *c*² = 1/(ε₀μ₀), with μ₀ the magnetic constant.
 
-**Step 1 — the double-angle identities.** Square Euler's formula: *e*<sup>*i*2*x*</sup> = (cos *x* + *i* sin *x*)² = cos²*x* − sin²*x* + 2*i* sin *x* cos *x*. The real part gives cos 2*x* = cos²*x* − sin²*x* = (1 − sin²*x*) − sin²*x* = 1 − 2 sin²*x*, so sin²*x* = (1 − cos 2*x*)/2 and likewise cos²*x* = (1 + cos 2*x*)/2. Averaged over a full period cos 2*x* gives zero, so both sin² and cos² average to ½.
+**Step 1 — the double-angle identities.** Square Euler's formula: *e*<sup>*i*2*x*</sup> = (cos *x* + *i* sin *x*)² = cos²*x* − sin²*x* + 2*i* sin *x* cos *x*. The real part gives cos 2*x* = cos²*x* − sin²*x* = (1 − sin²*x*) − sin²*x* = 1 − 2 sin²*x*, so cos²*x* = (1 + cos 2*x*)/2 (and likewise sin²*x* = (1 − cos 2*x*)/2). Averaged over a full period cos 2*x* gives zero, so both cos² and sin² average to ½.
 
-**Step 2 — the pulse area.** Θ = ∫₀<sup>*T*</sup> Ω<sub>R</sub> sin²(π*t*/*T*) *dt*. Substitute sin²*x* = (1 − cos 2*x*)/2 with *x* = π*t*/*T*:
+**Step 2 — field energy (SI units).** The energy stored per unit volume in the fields is *u* = ½ε₀ℰ² + *B*²/(2μ₀).
 
-> ∫₀<sup>*T*</sup> sin²(π*t*/*T*) *dt* = ½ ∫₀<sup>*T*</sup> 1 *dt* − ½ ∫₀<sup>*T*</sup> cos(2π*t*/*T*) *dt* = *T*/2 − ½ [ (*T*/2π) sin(2π*t*/*T*) ]₀<sup>*T*</sup> = *T*/2 − 0
+**Step 3 — the magnetic half equals the electric half.** In a light wave *B* = ℰ/*c*, and *c*² = 1/(ε₀μ₀), so *B*²/(2μ₀) = ℰ²/(2μ₀*c*²) = ½ε₀ℰ². Hence *u* = ε₀ℰ².
 
-because sin 2π = sin 0 = 0 (the cosine runs through one full period, so its positive and negative parts cancel). Hence Θ = Ω<sub>R</sub>*T*/2.
+**Step 4 — the cycle average, for any polarization.** The squared field is ℰ² = ℰ<sub>*x*</sub>² + ℰ<sub>*y*</sub>² + ℰ<sub>*z*</sub>² = ℰ₀² Σ<sub>*j*</sub> \|ε<sub>*j*</sub>\|² cos²(ω<sub>L</sub>*t* − χ<sub>*j*</sub>). Over one cycle each cos² averages to ½ (Step 1), whatever its phase χ<sub>*j*</sub>, and the weights \|ε<sub>*j*</sub>\|² add to 1, so the cycle-averaged energy density is ⟨*u*⟩ = ½ε₀ℰ₀².
 
-**Step 3 — field energy (SI units).** The energy stored per unit volume in the fields is *u* = ½ε₀ℰ² + *B*²/(2μ₀).
+**Step 5 — energy flow.** This energy moves at speed *c*, so the energy crossing a unit area each second (the power per unit area) is *I* = *c*⟨*u*⟩ = ½*c*ε₀ℰ₀².
 
-**Step 4 — the magnetic half equals the electric half.** In a light wave *B* = ℰ/*c*, and *c*² = 1/(ε₀μ₀), so *B*²/(2μ₀) = ℰ²/(2μ₀*c*²) = ½ε₀ℰ². Hence *u* = ε₀ℰ².
+**Step 6 — the numerical factor.** For ℰ₀ = 1 a.u. = 5.14221 × 10¹¹ V/m: *I* = ½ × (2.998 × 10⁸ m/s) × (8.854 × 10⁻¹² F/m) × (5.14221 × 10¹¹ V/m)² ≈ 3.509 × 10²⁰ W/m² = 3.509 × 10¹⁶ W/cm² (1 m² = 10⁴ cm²).
 
-**Step 5 — the cycle average, for any polarization.** The squared field is ℰ² = ℰ<sub>*x*</sub>² + ℰ<sub>*y*</sub>² + ℰ<sub>*z*</sub>² = ℰ₀² Σ<sub>*j*</sub> \|ε<sub>*j*</sub>\|² cos²(ω<sub>L</sub>*t* − χ<sub>*j*</sub>). Over one cycle each cos² averages to ½ (Step 1), whatever its phase χ<sub>*j*</sub>, and the weights \|ε<sub>*j*</sub>\|² add to 1, so the cycle-averaged energy density is ⟨*u*⟩ = ½ε₀ℰ₀².
-
-**Step 6 — energy flow.** This energy moves at speed *c*, so the energy crossing a unit area each second (the power per unit area) is *I* = *c*⟨*u*⟩ = ½*c*ε₀ℰ₀².
-
-**Step 7 — the numerical factor.** For ℰ₀ = 1 a.u. = 5.14221 × 10¹¹ V/m: *I* = ½ × (2.998 × 10⁸ m/s) × (8.854 × 10⁻¹² F/m) × (5.14221 × 10¹¹ V/m)² ≈ 3.509 × 10²⁰ W/m² = 3.509 × 10¹⁶ W/cm² (1 m² = 10⁴ cm²).
-
-**Check:** the factor matches the 3.50945 × 10¹⁶ W/cm² quoted with the Power slider, and doubling ℰ₀ quadruples *I*, matching `Power` ∝ ℰ₀². For the pulse area, a sin² pulse of peak rate Ω<sub>R</sub> turns exactly half as far as a flat pulse of the same peak and length (Ω<sub>R</sub>*T*), as the half-height picture says. ✓
+**Check:** the factor matches the 3.50945 × 10¹⁶ W/cm² quoted with the Power slider, and doubling ℰ₀ quadruples *I*, matching `Power` ∝ ℰ₀². ✓
 
 </details>
 
 </details>
-
-</details>
-
-<details>
-<summary>Wavepacket, Duration and Power controls (app details) {#box-app-controls}</summary>
-
-- **Time compression and the Wavepacket row:** Real atomic lifetimes span millions of optical cycles, so animating every real cycle would take hours. For Lyman-α, the UI **Wavepacket** row prints the physical spontaneous-emission rate from Weisskopf–Wigner theory (the standard theory of spontaneous emission): Γ<sub>tot</sub> = 6.27 × 10⁸ s⁻¹, linewidth 99.8 MHz, τ = 1/Γ = 1.60 ns, *N* ≈ 3.94 × 10⁶ cycles. The simulator computes and prints these exact physical values. It renders the wavepacket **time-compressed**, though, with Γ<sub>sim</sub> = 5/*T* over a wavepacket of *T* = 24 cycles. That is ~8.2 × 10⁵ times broader than the physical Γ for Lyman-α, and up to ~10⁸ times for higher-shell transitions. Both the plotted envelope and the detuning unit `bw` = Γ<sub>sim</sub>/2 use **Γ<sub>sim</sub>**, *not* the physical Γ shown in **Wavepacket**.
-- **Duration, Power and mode controls:** The **Duration** and **Power** sliders appear only in **Coherent EM wave** mode. Power runs from 0.01 to 16. The **`1π`** button sets Power for a pulse area Θ = π, never above 1. If the chosen Duration is too short for an ionization-safe π-pulse (continuum loss below about 0.6%, well under 1%; see "Pulse Area, Intensity & the Power Slider"), the button also lengthens the Duration. In **Single photon** mode one photon carries exactly one quantum, so there is nothing to set. The animation shows the outcome where the photon is absorbed, and the note reports the real odds. The two sliders are replaced by **Wavepacket** and **Branch match**. You can also click **Match** beside the polarization chips to set the polarization that matches the selected transition.
 
 </details>
 
@@ -751,13 +695,12 @@ because sin 2π = sin 0 = 0 (the cosine runs through one full period, so its pos
 ### Quick Self-Check (Try in the Controls)
 1. **[Core]** Using *ka*₀ = 2π*a*₀/λ, explain why infrared vibrational radiation (λ ≈ 3000 nm) satisfies the electric-dipole approximation even better than UV Lyman-α (~121.5 nm), while hard X-rays (λ ~ 0.1 nm) break it.
 2. **[Core]** With `x = 1 at 0°` and `y = 1 at 270°`, plug χ<sub>*y*</sub> = 270° into cos(ω<sub>L</sub>*t* − χ<sub>*y*</sub>) to verify which direction **ℰ**(*t*) points at ω<sub>L</sub>*t* = 90° and 180°. *(Recall that the envelope ℰ(*t*) > 0 throughout the pulse, so the signs of the cosines directly give the direction of the field.)*
-3. **[Core]** If a 54-cycle coherent `1s → 2p` pulse gives Θ = π at `Power = 1`, what **Power** gives Θ = 2π in the same 54 cycles?
-4. **[Core]** What fractions of σ⁺ and σ⁻ are in linear *x*-polarized light, and which 2p orbital does it excite from 1s?
-5. **[Core]** In the app, load the "Linear x oscillation" demo (1s start, `Tilt = 90°`) and then the "Observe σ⁺ circular field" demo. Which \|2p, *m*⟩ state does each pulse produce?
-6. **[Core]** In which of the two modes (**Coherent EM wave** or **Single photon**) does the animation show only the branch where the light is absorbed?
-7. **[Stretch]** Noon sunlight has an intensity of about 0.1 W/cm². Use *I* = ½*c*ε₀ℰ₀² to find its peak electric field in V/m.
-8. **[Stretch]** For a 20-cycle pulse, what is Δω/ω<sub>L</sub>? If the carrier photon has energy 2 eV, roughly how closely spaced can two absorption lines be before the pulse can no longer tell them apart?
-9. **[Stretch]** For `x = 1 at 0°` and `y = 0.2 at 90°`, find the σ⁺ : σ⁻ ratio as percentages.
+3. **[Core]** What fractions of σ⁺ and σ⁻ are in linear *x*-polarized light, and which 2p orbital does it excite from 1s?
+4. **[Core]** In the app, load the "Linear x oscillation" demo (1s start, `Tilt = 90°`) and then the "Observe σ⁺ circular field" demo. Which \|2p, *m*⟩ state does each pulse produce?
+5. **[Core]** In which of the two modes (**Coherent EM wave** or **Single photon**) does the animation show only the branch where the light is absorbed?
+6. **[Stretch]** Noon sunlight has an intensity of about 0.1 W/cm². Use *I* = ½*c*ε₀ℰ₀² to find its peak electric field in V/m.
+7. **[Stretch]** For a 20-cycle pulse, what is Δω/ω<sub>L</sub>? If the carrier photon has energy 2 eV, roughly how closely spaced can two absorption lines be before the pulse can no longer tell them apart?
+8. **[Stretch]** For `x = 1 at 0°` and `y = 0.2 at 90°`, find the σ⁺ : σ⁻ ratio as percentages.
 
 ### Pen-and-Paper Practice
 - **P1 [Core].** A UV-Vis spectrometer reports an absorption at 254 nm. What is the photon energy in eV, and the wavenumber in cm⁻¹?
@@ -768,13 +711,12 @@ because sin 2π = sin 0 = 0 (the cosine runs through one full period, so its pos
 
 - **1.** *ka*₀ = 2π*a*₀/λ: for λ = 3000 nm, *ka*₀ ≈ 1.1 × 10⁻⁴, about 25 times smaller than for Lyman-α (2.7 × 10⁻³), so the field is even more uniform across the atom. For hard X-rays (λ ≈ 0.1 nm), *ka*₀ ≈ 3: the field changes sign *within* the atom, so it cannot be treated as uniform.
 - **2.** At ω<sub>L</sub>*t* = 90°: ℰ<sub>*x*</sub> ∝ cos 90° = 0 and ℰ<sub>*y*</sub> ∝ cos(90° − 270°) = cos(−180°) = −1, so **ℰ** points along **−y**. At 180°: ℰ<sub>*x*</sub> ∝ −1 and ℰ<sub>*y*</sub> ∝ cos(−90°) = 0, so **ℰ** points along **−x**. Going +*x* → −*y* → −*x* is **clockwise** viewed from +*z*: σ⁻.
-- **3.** **Power = 4.** Θ ∝ ℰ₀ *T* and ℰ₀ ∝ √Power, so doubling Θ at fixed duration needs twice the field, i.e. four times the power. Power above 1 exceeds the ionization-safe field, so the readout warns about continuum loss; alternatively keep Power = 1 and stretch the Duration (to about 4 × 54 ≈ 216 cycles, because beyond *T*<sub>ref</sub> Θ grows only as √Duration; Chapter 5).
-- **4.** Linear *x* light is a 50 : 50 mix of σ⁺ and σ⁻ (**x̂** = (**ε**<sub>+</sub> + **ε**<sub>−</sub>)/√2). It excites 2p<sub>*x*</sub> = (−\|2p, +1⟩ + \|2p, −1⟩)/√2, an equal-weight combination of *m* = +1 and *m* = −1.
-- **5.** The linear *x* demo gives 2p<sub>*x*</sub>, the 50 : 50 superposition of \|2p, +1⟩ and \|2p, −1⟩ (the dumbbell along *x*). The σ⁺ demo gives \|2p, +1⟩ alone, because a σ⁺ photon raises *m* by 1.
-- **6.** **Single photon** mode: it shows the absorbed (post-selected) branch at 100% and reports the real odds in text. **Coherent EM wave** mode is not post-selected.
-- **7.** *I* = 0.1 W/cm² = 1000 W/m², so ℰ₀ = √(2*I*/(*c*ε₀)) = √(2000 / (2.998 × 10⁸ × 8.854 × 10⁻¹²)) ≈ **870 V/m** (about 0.9 kV/m).
-- **8.** Δω/ω<sub>L</sub> ~ 1/*N* = 1/20 = **5%**. For a 2 eV photon that is about 0.1 eV, so the pulse cannot resolve two lines closer than roughly 0.1 eV (about 800 cm⁻¹); a short pulse is a poor tool for selecting one resonance among close ones.
-- **9.** The coefficients are 1 + 0.2 = 1.2 for σ⁺ and 1 − 0.2 = 0.8 for σ⁻, so (with the common factor 1/√2 squared, a divide-by-2) the weights are 1.2²/2 : 0.8²/2 = 0.72 : 0.32, which add to 1.04 = 1² + 0.2². Dividing by that total gives 0.72/1.04 : 0.32/1.04 ≈ **69% : 31%**.
+- **3.** Linear *x* light is a 50 : 50 mix of σ⁺ and σ⁻ (**x̂** = (**ε**<sub>+</sub> + **ε**<sub>−</sub>)/√2). It excites 2p<sub>*x*</sub> = (−\|2p, +1⟩ + \|2p, −1⟩)/√2, an equal-weight combination of *m* = +1 and *m* = −1.
+- **4.** The linear *x* demo gives 2p<sub>*x*</sub>, the 50 : 50 superposition of \|2p, +1⟩ and \|2p, −1⟩ (the dumbbell along *x*). The σ⁺ demo gives \|2p, +1⟩ alone, because a σ⁺ photon raises *m* by 1.
+- **5.** **Single photon** mode: it shows the absorbed (post-selected) branch at 100% and reports the real odds in text. **Coherent EM wave** mode is not post-selected.
+- **6.** *I* = 0.1 W/cm² = 1000 W/m², so ℰ₀ = √(2*I*/(*c*ε₀)) = √(2000 / (2.998 × 10⁸ × 8.854 × 10⁻¹²)) ≈ **870 V/m** (about 0.9 kV/m).
+- **7.** Δω/ω<sub>L</sub> ~ 1/*N* = 1/20 = **5%**. For a 2 eV photon that is about 0.1 eV, so the pulse cannot resolve two lines closer than roughly 0.1 eV (about 800 cm⁻¹); a short pulse is a poor tool for selecting one resonance among close ones.
+- **8.** The coefficients are 1 + 0.2 = 1.2 for σ⁺ and 1 − 0.2 = 0.8 for σ⁻, so (with the common factor 1/√2 squared, a divide-by-2) the weights are 1.2²/2 : 0.8²/2 = 0.72 : 0.32, which add to 1.04 = 1² + 0.2². Dividing by that total gives 0.72/1.04 : 0.32/1.04 ≈ **69% : 31%**.
 - **P1.** *E* = 1239.84/254 ≈ **4.88 eV**; ν̃ = 10⁷/254 ≈ **39,400 cm⁻¹**.
 - **P2.** One cycle at 800 nm lasts λ/*c* = 800 × 10⁻⁹ / 2.998 × 10⁸ ≈ 2.67 fs, so 10 fs is about **3.7 cycles**. Using Δν · *T* ~ 1 (a pulse of *N* cycles has relative width ~1/*N*), the spectral width is about 1/3.7 ≈ **25–30%** of the center frequency: a very broadband pulse. (Laser makers quote 10 fs as an intensity FWHM; for a Gaussian pulse the precise rule Δν · Δ*t* ≈ 0.441 gives Δν ≈ 44 THz, about 12% of the 375 THz carrier, or roughly 94 nm. Same order of magnitude, as promised; the rough rule overestimates because the FWHM is shorter than the pulse's full length.)
 

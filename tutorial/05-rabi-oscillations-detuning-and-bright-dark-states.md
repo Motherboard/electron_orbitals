@@ -16,7 +16,7 @@ Einstein's rate equations (coefficients *A*<sub>21</sub>, *B*<sub>12</sub>, *B*<
 
 ## 5.1 Two-Level Rabi Oscillations & Pulse Area Θ
 
-**Controls used in this chapter:** set the mode to **Coherent EM wave**. Then choose a Transition, a Polarization, a Duration (in optical cycles), a Power and a Detuning. The Θ readout beside the Power slider shows the pulse area Θ (defined below), and the **1π** button sets it to π. [Chapter 3, §3.4](tut:03) explains Duration, Power and Detuning, and the [Chapter 7 canvas guide](tut:07) maps every control.
+**Controls used in this chapter:** set the mode to **Coherent EM wave**. Then choose a Transition, a Polarization, a Duration (in optical cycles), a Power and a Detuning. The Θ readout beside the Power slider shows the pulse area Θ (defined below), and the **1π** button sets it to π. [How the App Sets Θ](tut:05#ch5-app-theta) explains Duration and Power, [Pulse Shapes and the Detuning Control](tut:05#ch5-detuning-control) explains Detuning, and the [Chapter 7 canvas guide](tut:07) maps every control.
 
 Hydrogen has infinitely many levels. A laser tuned to one spectral line, however, drives only the two levels whose energy gap matches its photon energy. Every other level is far off resonance and barely responds. So we keep just two levels, a **two-level system**: \|1⟩ and \|2⟩ (orbitals ψ₁, ψ₂), with energies *E*₁ < *E*₂. Their **Bohr frequency** is ω₀ = *E*₂ − *E*₁ (atomic units, *ħ* = 1). It is the angular frequency of light whose photon energy matches the gap, and also the beat frequency of a \|1⟩ + \|2⟩ superposition (§1.3). The laser has angular frequency ω<sub>L</sub> and polarization vector **ε**. Its field strength rises and falls smoothly with the envelope ℰ(*t*), whose peak value is ℰ₀ (Chapter 3). **Resonance** means ω<sub>L</sub> = ω₀. Write the electron's state as Chapter 1's superposition, but with coefficients *c*₁(*t*) and *c*₂(*t*) that the light can change:
 
@@ -32,7 +32,46 @@ Here the dot means *d*/*dt*. Each equation says that one amplitude changes at a 
 
 **Meaning:** population swings smoothly between the two levels, and on resonance only the accumulated area Θ matters, not the detailed pulse shape. (The factor −*i* is a quarter-turn phase: the upper amplitude grows 90° out of step with the lower one.) Pulses are named after their area: a **π-pulse** (Θ = π) moves all of the population from \|1⟩ to \|2⟩ (or back), and a **2π-pulse** completes the round trip.
 
-For the sin²(π*t*/*T*) envelope, whose average over [0, *T*] is ½, the total area at a **fixed** peak field ℰ₀ is Θ = ½ *d* ℰ₀ *T* (Chapter 3, §3.4). One **optical cycle** is one oscillation of the light, so a pulse of *N* cycles lasts *T* = 2π*N*/ω₀, and a π-pulse needs a peak Rabi frequency of 2π/*T* = ω₀/*N*. For a 54-cycle π-pulse on 1s → 2p (the app's standard π-pulse for this line), that is under 2% of ω₀. It needs a peak field of about 5 × 10⁹ V/m, an intensity of about 3 × 10¹² W/cm². That field is only about 1% of the atomic unit of field (5.1 × 10¹¹ V/m, [Chapter 7](tut:07)). The intensity, though, is some 10¹³ times that of sunlight (about 0.1 W/cm²). How the app chooses ℰ₀ for each Duration is explained in [How the App Sets Θ](tut:05#ch5-app-theta).
+For the sin²(π*t*/*T*) envelope, whose average over [0, *T*] is ½, the total area at a **fixed** peak field ℰ₀ is Θ = ½ *d* ℰ₀ *T* ([Pulse area is the area under the Rabi-rate curve](tut:05#box-area-picture)). One **optical cycle** is one oscillation of the light, so a pulse of *N* cycles lasts *T* = 2π*N*/ω₀, and a π-pulse needs a peak Rabi frequency of 2π/*T* = ω₀/*N*. For a 54-cycle π-pulse on 1s → 2p (the app's standard π-pulse for this line), that is under 2% of ω₀. It needs a peak field of about 5 × 10⁹ V/m, an intensity of about 3 × 10¹² W/cm². That field is only about 1% of the atomic unit of field (5.1 × 10¹¹ V/m, [Chapter 7](tut:07)). The intensity, though, is some 10¹³ times that of sunlight (about 0.1 W/cm²). How the app chooses ℰ₀ for each Duration is explained in [How the App Sets Θ](tut:05#ch5-app-theta).
+
+<details>
+<summary>Level 1 · Picture: pulse area is the area under the Rabi-rate curve {#box-area-picture}</summary>
+
+While the pulse is on, the swing between the two levels advances at a rate proportional to the field envelope at each moment. The total angle turned, the **pulse area**, is simply the **area under that curve**. A smooth sin² bump is symmetric about its half-height: the crest sticking up above half-height exactly fills the dips below it, so its average height is half the peak and its area is half the peak rate times the pulse duration.
+
+<details>
+<summary>Level 2 · Key idea: pulse area Θ = ½ Ω<sub>R</sub>T for a sin² pulse</summary>
+
+With the envelope ℰ(*t*) = ℰ₀ sin²(π*t*/*T*), the Rabi frequency at time *t* is Ω<sub>R</sub> sin²(π*t*/*T*), where Ω<sub>R</sub> = *d* ℰ₀ is its peak value. The identity below splits the sin² bump into a constant half-height plus a cosine that runs through exactly one full cycle during the pulse:
+
+> sin²(π*t*/*T*) = ½ [1 − cos(2π*t*/*T*)]
+
+The cosine's positive and negative halves cancel over the pulse, so only the constant half survives in the running total:
+
+> Θ = ∫₀<sup>*T*</sup> Ω<sub>R</sub> sin²(π*t*/*T*) *dt* = ½ Ω<sub>R</sub> *T* &nbsp;&nbsp; (a.u.)
+
+Full algebra: [Evaluating ∫ sin² = T/2](tut:05#box-area-sin2).
+
+<details>
+<summary>Level 3 · Full derivation: evaluating ∫ sin² = T/2 {#box-area-sin2}</summary>
+
+**You need:** [T1 · Complex numbers & Euler's formula](tut:08#T1) (*e*<sup>*i*θ</sup> = cos θ + *i* sin θ), sin²*x* + cos²*x* = 1, and the integral ∫ cos(*at*) *dt* = sin(*at*)/*a*.
+
+**Step 1 — the double-angle identity.** Square Euler's formula: *e*<sup>*i*2*x*</sup> = (cos *x* + *i* sin *x*)² = cos²*x* − sin²*x* + 2*i* sin *x* cos *x*. The real part gives cos 2*x* = cos²*x* − sin²*x* = (1 − sin²*x*) − sin²*x* = 1 − 2 sin²*x*, so sin²*x* = (1 − cos 2*x*)/2. Averaged over a full period cos 2*x* gives zero, so sin² averages to ½.
+
+**Step 2 — the pulse area.** Θ = ∫₀<sup>*T*</sup> Ω<sub>R</sub> sin²(π*t*/*T*) *dt*. Substitute sin²*x* = (1 − cos 2*x*)/2 with *x* = π*t*/*T*:
+
+> ∫₀<sup>*T*</sup> sin²(π*t*/*T*) *dt* = ½ ∫₀<sup>*T*</sup> 1 *dt* − ½ ∫₀<sup>*T*</sup> cos(2π*t*/*T*) *dt* = *T*/2 − ½ [ (*T*/2π) sin(2π*t*/*T*) ]₀<sup>*T*</sup> = *T*/2 − 0
+
+because sin 2π = sin 0 = 0 (the cosine runs through one full period, so its positive and negative parts cancel). Hence Θ = Ω<sub>R</sub>*T*/2.
+
+**Check:** with *T* = 1, sample sin²(π*t*) at the midpoints *t* = 1/8, 3/8, 5/8, 7/8 of four equal slices: 0.1464, 0.8536, 0.8536, 0.1464. Their average is exactly 0.5000, so the area is *T*/2. A flat pulse of the same peak would turn twice as far, Ω<sub>R</sub>*T*, as the half-height picture says. ✓
+
+</details>
+
+</details>
+
+</details>
 
 > **The Bloch Sphere Picture (NMR & Quantum Optics Intuition):** Draw the two-level state as an arrow on a unit sphere, pointing **North** for \|1⟩ and **South** for \|2⟩. The arrow's latitude sets the populations (50/50 on the equator) and its longitude the relative phase of *c*₁ and *c*₂ (how far the phase of one amplitude runs ahead of the other). A resonant pulse turns the arrow steadily about a horizontal axis, and Θ is the angle turned. Θ = π/2 stops on the equator: an equal superposition whose charge cloud oscillates most strongly. This is the NMR 90° pulse, which tips nuclear spins sideways. The tipped spins then precess and give the signal an NMR spectrometer records. Θ = π flips the arrow to the South Pole (\|2⟩). Θ = 2π completes a full 360° turn back North. The arrow looks unchanged, but the state has picked up an overall minus sign (*c*₁ = cos π = −1). An electron or proton spin (spin ½) picks up the same sign when it is rotated by 360°. On its own this sign is invisible; §5.2 shows how to see it. To watch the arrow turn, open the figure in [Two levels, one laser, and a turning arrow](tut:05#box-two-level-picture).
 
@@ -154,11 +193,15 @@ These have constant coefficients, with Θ in the place of Ω<sub>R</sub>*t*. Rep
 </details>
 
 ### The Rotating-Wave Approximation (RWA) {#rwa}
-A linearly polarized field ℰ(*t*) cos(ω<sub>L</sub>*t*) can be split with Euler's formula, cos *x* = (*e*<sup>*ix*</sup> + *e*<sup>−*ix*</sup>)/2 ([T1 · Complex numbers & Euler's formula](tut:08#T1)), into two halves of equal size that rotate in opposite directions in the complex plane. The relative phase of the atom's two amplitudes turns at the Bohr frequency ω₀. One half of the field turns along with it. Seen from the atom, that half changes only slowly, at the difference between the two frequencies. This difference is the **detuning** Δω = ω<sub>L</sub> − ω₀ (Chapter 3, §3.4, wrote it as Δ and used Δω for the bandwidth; from here on Δω means the detuning). The other half turns against the atom's phase, at the fast sum ω₀ + ω<sub>L</sub> ≈ 2ω₀. Its pushes average to nearly zero over every optical cycle. Dropping that fast **counter-rotating** half is the **Rotating-Wave Approximation (RWA)**. It works very well when two conditions hold (≪ means "much smaller than"). The laser must be near resonance, \|Δω\| ≪ ω₀, and the drive must be weak, Ω<sub>R</sub> ≪ ω₀. The corrections are then of order Ω<sub>R</sub>/ω₀ or smaller: under 2% for the 54-cycle π-pulse above. The simulator itself does not need the RWA, since it integrates the full oscillating field; the RWA formulas of this chapter are the model that explains what it shows.
+A linearly polarized field ℰ(*t*) cos(ω<sub>L</sub>*t*) can be split with Euler's formula, cos *x* = (*e*<sup>*ix*</sup> + *e*<sup>−*ix*</sup>)/2 ([T1 · Complex numbers & Euler's formula](tut:08#T1)), into two halves of equal size that rotate in opposite directions in the complex plane. The relative phase of the atom's two amplitudes turns at the Bohr frequency ω₀. One half of the field turns along with it. Seen from the atom, that half changes only slowly, at the difference between the two frequencies. This difference is the **detuning** Δω = ω<sub>L</sub> − ω₀ (Chapter 3 uses Δω for a pulse's bandwidth; in this chapter Δω means the detuning). The other half turns against the atom's phase, at the fast sum ω₀ + ω<sub>L</sub> ≈ 2ω₀. Its pushes average to nearly zero over every optical cycle. Dropping that fast **counter-rotating** half is the **Rotating-Wave Approximation (RWA)**. It works very well when two conditions hold (≪ means "much smaller than"). The laser must be near resonance, \|Δω\| ≪ ω₀, and the drive must be weak, Ω<sub>R</sub> ≪ ω₀. The corrections are then of order Ω<sub>R</sub>/ω₀ or smaller: under 2% for the 54-cycle π-pulse above. The simulator itself does not need the RWA, since it integrates the full oscillating field; the RWA formulas of this chapter are the model that explains what it shows.
 
 ### How the App Sets Θ {#ch5-app-theta}
 
 The Θ readout beside the Power slider shows the pulse area Θ = ½ *d* ℰ₀ *T* from the result above. It grows as √Power: Power sets the intensity, and the field grows as the square root of the intensity (Chapter 3). Every transition has a **reference duration** *T*<sub>ref</sub>. It is the shortest π-pulse that stays **ionization-safe**: the estimated chance of knocking the electron out of the atom stays below about 0.6%. For `1s → 2p`, *T*<sub>ref</sub> = 54 cycles. At Power = 1, Θ grows in step with Duration up to *T*<sub>ref</sub>, where it reaches π. Beyond *T*<sub>ref</sub> the app lowers the field, because a longer pulse has more time to ionize the atom. Θ then grows more slowly, and doubling it takes about 4× the Duration. Power > 1 can ionize the atom, freeing the electron into the **continuum** of unbound states above the ionization energy; the readout warns when this happens. The **1π** button picks a safe Power and lengthens the Duration if needed.
+
+Because Θ ∝ ℰ₀ *T* and ℰ₀ ∝ √Power (the intensity, and so the Power, grows as the field squared, [§3.4](tut:03#bandwidth)):
+- Doubling the Rabi frequency Ω<sub>R</sub> ∝ ℰ₀ takes **4× the Power**. Changing the **Duration** *T* leaves ℰ₀ and Ω<sub>R</sub> unchanged, but only up to *T*<sub>ref</sub>. Beyond *T*<sub>ref</sub> the app caps ℰ₀ at the ionization-safe field, which falls as the pulse gets longer.
+- Doubling the pulse area Θ ∝ ℰ₀ *T* takes **4× the Power** at fixed Duration. At fixed Power it takes **2× the Duration** for pulses up to *T*<sub>ref</sub>, but about **4× the Duration** beyond *T*<sub>ref</sub>, where Θ grows only about as √Duration.
 
 <details>
 <summary>How the unit field and the reference duration are chosen (app details) {#box-app-theta-details}</summary>
@@ -169,6 +212,14 @@ The Θ readout is the pulse area Θ = ½ *d* ℰ₀ *T* of the result above, wit
 - Longer than *T*<sub>ref</sub>, ℰ<sub>unit</sub> is clamped to the ionization-safe field ℰ<sub>safe</sub>, and that safe level itself **falls** (roughly as 1/√Duration, because a longer pulse has more time to ionize). So Θ ∝ field × Duration grows only about as √Duration, and doubling Θ at fixed Power takes about **4×** the Duration (2π near 4 *T*<sub>ref</sub>, around 199 cycles for `1s → 2p`).
 
 In one formula, for a polarization that matches the transition, Θ = π √Power · (Duration / *T*<sub>ref</sub>) · (ℰ<sub>unit</sub> / ℰ<sub>π,ref</sub>) with ℰ<sub>unit</sub> = min(ℰ<sub>π,ref</sub>, ℰ<sub>safe</sub>). Power > 1 exceeds the safe level, and the readout warns about continuum loss. The **1π** button always picks Power ≤ 1 and stretches the Duration when needed.
+
+</details>
+
+<details>
+<summary>Wavepacket, Duration and Power controls (app details) {#box-app-controls}</summary>
+
+- **Time compression and the Wavepacket row:** Real atomic lifetimes span millions of optical cycles, so animating every real cycle would take hours. For Lyman-α, the UI **Wavepacket** row prints the physical spontaneous-emission rate from Weisskopf–Wigner theory (the standard theory of spontaneous emission): Γ<sub>tot</sub> = 6.27 × 10⁸ s⁻¹, linewidth 99.8 MHz, τ = 1/Γ = 1.60 ns, *N* ≈ 3.94 × 10⁶ cycles. The simulator computes and prints these exact physical values. It renders the wavepacket **time-compressed**, though, with Γ<sub>sim</sub> = 5/*T* over a wavepacket of *T* = 24 cycles. That is ~8.2 × 10⁵ times broader than the physical Γ for Lyman-α, and up to ~10⁸ times for higher-shell transitions. Both the plotted envelope and the detuning unit `bw` = Γ<sub>sim</sub>/2 use **Γ<sub>sim</sub>**, *not* the physical Γ shown in **Wavepacket**.
+- **Duration, Power and mode controls:** The **Duration** and **Power** sliders appear only in **Coherent EM wave** mode. Power runs from 0.01 to 16. The **`1π`** button sets Power for a pulse area Θ = π, never above 1. If the chosen Duration is too short for an ionization-safe π-pulse (continuum loss below about 0.6%, well under 1%), the button also lengthens the Duration. In **Single photon** mode one photon carries exactly one quantum, so there is nothing to set. The animation shows the outcome where the photon is absorbed, and the note reports the real odds. The two sliders are replaced by **Wavepacket** and **Branch match**. You can also click **Match** beside the polarization chips to set the polarization that matches the selected transition.
 
 </details>
 
@@ -242,6 +293,32 @@ Three milestone pulse areas stand out:
   }
 }
 ```
+
+### Pulse Shapes and the Detuning Control {#ch5-detuning-control}
+
+The app's two light modes ([Chapter 3](tut:03), §3.2) use different pulse shapes, and each measures the detuning in its own unit `bw`.
+
+In both modes, ℰ₀ denotes the **peak electric-field amplitude** (reached at *t* = *T* for **Single photon**, or at *t* = *T*/2 for **Coherent EM wave**).
+
+| Mode | Field envelope ℰ(*t*) on (0, *T*) | Detuning unit `bw` (angular frequency) |
+| :--- | :--- | :--- |
+| **Single photon** | ℰ₀ *e*<sup>+Γ<sub>sim</sub>(*t*−*T*)/2</sup> (cuts off abruptly at *t* = *T*) | Γ<sub>sim</sub>/2: the half width at half maximum of the photon's Lorentzian spectrum |
+| **Coherent EM wave** | ℰ₀ sin²(π*t*/*T*) (smooth turn-on and turn-off) | 2π/*T*: a rough scale, from Δω · *T* ~ 2π; the exact FWHM of the spectrum (intensity at each frequency) is ≈ 1.44 `bw` ≈ 9.05/*T* (Δν ≈ 1.44/*T* in ordinary frequency, [T8](tut:08#T8)) |
+
+The Single photon envelope is the time-reverse of spontaneous emission ([Chapter 6](tut:06), §6.1).
+
+**Detuning.** The light's carrier frequency ω<sub>L</sub> need not equal the atom's Bohr frequency ω₀ (\|*E*₂ − *E*₁\|/*ħ* in SI units, or just \|*E*₂ − *E*₁\| in atomic units). The **detuning** Δω = ω<sub>L</sub> − ω₀ says how far the carrier sits from the atom's resonance. It is positive for light bluer than resonance and negative for redder light. The **Detuning** slider sets a dimensionless number `det` from −2.5 to +2.5, and the app uses ω<sub>L</sub> = ω₀ + `det` · `bw`, with the unit `bw` from the table. The readout beside the slider shows the resulting energy shift *ħ*(ω<sub>L</sub> − ω₀) in eV or meV. §5.3 shows what detuning does to the Rabi oscillation.
+
+<details>
+<summary>Level 1 · Picture: detuning on an energy-level sketch {#box-detuning-picture}</summary>
+
+Draw the atom's two orbitals as two energy levels, the lower \|1⟩ and the upper \|2⟩, a gap *ħ*ω₀ apart. Light drives the electron upward when the energy *ħ*ω<sub>L</sub> of its photons matches that gap. When it does not, the light is **detuned**: it misses the gap by the detuning Δω. In the sketch below the laser sits below the gap, so Δω is negative and the light is called **red-detuned**. The decay rate Γ of the upper level is drawn too, but it is ignored for the short pulses of this chapter. (The figure writes the detuning as Δ.)
+
+```figure
+{"kind": "two-level-diagram", "caption": "Two levels |1⟩ and |2⟩ separated by ħω₀. The laser photon ħω_L misses the gap by the detuning Δ = ω_L − ω₀; in the drawn case Δ < 0, so the laser is red-detuned (below resonance). The decay Γ of the upper level is ignored for short pulses."}
+```
+
+</details>
 
 ---
 
@@ -329,7 +406,7 @@ Notice two effects of detuning:
 1. The oscillation speeds up to the **generalized Rabi frequency** Ω̃ = √(Ω<sub>R</sub>² + Δω²).
 2. The peak transfer probability shrinks by the **Lorentzian factor** Ω<sub>R</sub>² / (Ω<sub>R</sub>² + Δω²). This is the peaked Lorentzian shape of Chapter 3, §3.4 ([T8](tut:08#T8)): highest at resonance, and half as high at Δω = ±Ω<sub>R</sub>. The reason is that the driving field drifts out of step with the atom's natural Bohr beat ω₀. It pulls probability partway up, then stimulates it right back down before reaching 100%. The stronger the drive (the larger Ω<sub>R</sub>), the wider the range of laser frequencies that still excite the atom. This is **power broadening**. It is why strongly driven spectral lines look wider, and why their absorption stops growing in step with the intensity (the line **saturates**).
 
-A smooth sin²(π*t*/*T*) pulse shows the same suppression, plus one extra effect: far off resonance, almost nothing is left in the upper level once the pulse is over. To see when this happens, recall the pulse's rough spectral width `bw` = 2π/*T* from [Chapter 3, §3.4](tut:03). For an *N*-cycle pulse, `bw` is about ω₀/*N*: about 10% of ω₀ for 10 cycles and about 2% for 54 cycles. The Detuning slider counts in multiples of `bw`. For the 54-cycle π-pulse, 1.5 `bw` is 0.28 eV. Suppose the detuning lies well outside the pulse's width, about 1.5 `bw` or more for a π-pulse. Then the field turns on and off slowly compared with 1/\|Δω\|, the time it takes the light to drift about one radian out of step with the atom. The atom follows the light's slowly changing pull instead of being jerked, so it is only partly excited during the pulse. As the field fades, it hands the atom back to the lower level. The atom ends close to where it started: the red-detuned demo below returns ~99% to \|1s⟩.
+A smooth sin²(π*t*/*T*) pulse shows the same suppression, plus one extra effect: far off resonance, almost nothing is left in the upper level once the pulse is over. To see when this happens, recall the pulse's rough spectral width `bw` = 2π/*T* ([Pulse Shapes and the Detuning Control](tut:05#ch5-detuning-control); the time–bandwidth rule is in [§3.4](tut:03#bandwidth)). For an *N*-cycle pulse, `bw` is about ω₀/*N*: about 10% of ω₀ for 10 cycles and about 2% for 54 cycles. The Detuning slider counts in multiples of `bw`. For the 54-cycle π-pulse, 1.5 `bw` is 0.28 eV. Suppose the detuning lies well outside the pulse's width, about 1.5 `bw` or more for a π-pulse. Then the field turns on and off slowly compared with 1/\|Δω\|, the time it takes the light to drift about one radian out of step with the atom. The atom follows the light's slowly changing pull instead of being jerked, so it is only partly excited during the pulse. As the field fades, it hands the atom back to the lower level. The atom ends close to where it started: the red-detuned demo below returns ~99% to \|1s⟩.
 
 <details>
 <summary>Level 1 · Picture: pushing a swing slightly out of rhythm</summary>
@@ -659,7 +736,7 @@ Demo presets store each transition as `n₁|l₁|n₂|l₂|Δm`; for example, `2
 - **1.** \|*c*₁\|² + \|*c*₂\|² = cos²(Θ/2) + \|−*i*\|² sin²(Θ/2) = cos²(Θ/2) + sin²(Θ/2) = 1 at every Θ(*t*), so probability is conserved throughout the pulse.
 - **2.** *z*-polarized light only drives Δ*m* = 0. From \|2p, +1⟩ that would need a 1s state with *m* = +1, which does not exist, so the coupling is exactly zero and the atom is untouched.
 - **3.** Leakage is set by the pulse bandwidth and by how close the carrier lands to the next line, not by the sign of the detuning. A 10-cycle pulse has `bw` ≈ ω₀/10 ≈ 1.02 eV, so `+1.5 bw` puts the laser at 11.73 eV, only 0.36 eV below the 1s → 3p line (12.09 eV) and well inside that bandwidth. The TDSE therefore also drives 1s → 3p and leaks population into \|3p, +1⟩ (about 1% at Power = 1 and about 4% at Power = 4 in the app), more than the off-resonant 2p level itself receives at Power = 1. A 54-cycle pulse has `bw` ≈ 0.19 eV, so `+1.5 bw` is only about 0.28 eV above 2p (10.49 eV) and roughly 1.6 eV below 3p; it stays essentially two-level (3p stays below 0.05% in the app). Red detuning from 1s never approaches another line, since no 1s line lies below 2p, so the red-detuned demo (54 cycles at `−1.5 bw`, 9.92 eV, Power = 1) returns ~99% to \|1s⟩.
-- **4.** The Θ readout shows 2.00π (√4 times π, since Θ grows as √Power), so the pulse is a 2π-pulse and the atom returns to \|1s⟩ with essentially nothing left in the upper level. Because Power > 1 exceeds the ionization-safe field, the app warns of about 2.4% continuum loss, and the run ends with ~97.5% in \|1s⟩.
+- **4.** The Θ readout shows 2.00π (√4 times π, since Θ grows as √Power), so the pulse is a 2π-pulse and the atom returns to \|1s⟩ with essentially nothing left in the upper level. Because Power > 1 exceeds the ionization-safe field, the app warns of about 2.4% continuum loss, and the run ends with ~97.5% in \|1s⟩. To reach 2π without the warning, keep Power = 1 and stretch the Duration instead, to about 199 cycles (near 4 *T*<sub>ref</sub>, because beyond *T*<sub>ref</sub> Θ grows only as √Duration).
 - **5.** For *B*<sub>*z*</sub> > 0 the Larmor precession is counterclockwise, the same sense as σ⁺. A magnetic field rotating *with* the precession looks stationary in the rotating frame and can tip **L** steadily: that is resonance. A σ⁻ field rotates the *opposite* way, so in the rotating frame it spins at 2ω<sub>Larmor</sub> and its push averages out. The panel's coupling readout counts only the co-rotating, resonant part of the coupling (the rotating-wave approximation of §5.1), so for σ⁻ it reports zero coupling (a selection-rule mismatch), and in `Single photon` mode it also disables **Send photon**. In exact dynamics only a tiny off-resonant wobble remains.
 - **6.** **\|2p, −1⟩**. At `Power = 2` the pulse area is Θ = √2 π, which is exactly the full π rotation of the three-level ladder (rotation angle Θ/√2 = π), so the population passes through \|2s, 0⟩ and ends 100% in \|2p, −1⟩.
 - **P1.** *P*₂ = sin²(π/6) = (½)² = **25%**.
