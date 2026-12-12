@@ -1,12 +1,14 @@
 # 9. Strong Magnetic Fields: The Diamagnetic B² Term
 
-Chapter 2 treated a magnetic field with one term: the orbital magnet **μ** = −**L**/2 turning in the field, which shifts each level by *mB*/2. That **linear Zeeman** picture is excellent for the low-lying levels and ordinary spectra in laboratory magnets. Only for highly excited states, or in the very strongest fields, does a second, **quadratic** term start to matter, and in very strong fields it takes over and atoms change shape. For scale: the strongest steady laboratory magnets reach about 45 T and pulsed ones about 100 T, magnetic white dwarfs have 10²–10⁵ T and neutron stars about 10⁸ T (table in [§9.6](tut:09#ch9-where-fields-exist)). This chapter explains where that term comes from, when it matters, and what the app shows when you switch it on with the **B² term** checkbox.
+Chapter 2 treated a magnetic field with one term: the energy of the orbital magnet **μ** = −**L**/2 in the field, which shifts each level by *mB*/2. This **linear Zeeman** picture works very well for low-lying levels and for ordinary spectra in laboratory magnets. A second term grows as the *square* of the field (it is **quadratic** in *B*). It starts to matter only for highly excited states or in the very strongest fields. In still stronger fields it takes over, and atoms change shape.
+
+For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed ones about 100 T. Magnetic white dwarf stars have 10²–10⁵ T, and neutron stars about 10⁸ T (table in [§9.6](tut:09#ch9-where-fields-exist)). This chapter explains where the quadratic term comes from, when it matters, and what the app shows when you switch it on with the **B² term** checkbox.
 
 > **In a Nutshell:**
 > - In a field *B* along *z*, the electron's energy gains *mB*/2 (linear Zeeman) **and** *B*²ρ<sub>cyl</sub>²/8 (diamagnetic), where ρ<sub>cyl</sub> is the distance from the field axis.
-> - The diamagnetic term grows as *B*² *n*⁴: negligible for ordinary spectra at lab fields (≤ 20 T, the app's default range; slow lines inside a shell are the exception, §9.2), dominant for excited states at the tens of thousands of tesla of the **Toy range**.
-> - Turned on, it squeezes orbitals toward the field axis (some also stretch along it), mixes *s* with *d* (and *p* with *f*; to mix orbitals is to blend them into a superposition, as in [Chapter 1](tut:01)), raises every level, and shifts spectral lines.
-> - In the extreme (white dwarfs, neutron stars) atoms become thin cigars along the field: the **Landau regime**.
+> - The diamagnetic term grows as *B*² *n*⁴. At lab fields (up to 20 T, the app's default range) it is negligible for ordinary spectra; slow lines inside one shell are the exception (§9.2). It dominates for excited states at the tens of thousands of tesla of the **Toy range**, an optional, visualization-only setting of the field slider.
+> - Turned on, it raises every level and shifts spectral lines. It squeezes orbitals toward the field axis, and some also stretch along it. It mixes *s* with *d*, and *p* with *f*: it blends them into superpositions, as in [Chapter 1](tut:01).
+> - In the extreme (white dwarfs, neutron stars) the field, not the nucleus, holds the electron sideways, and atoms become thin cigars along the field: the **Landau regime**.
 >
 > **First read:** §9.1 (where the term comes from; open the box [the energy of the field's extra swirl](tut:09#box-ch9-swirl) for the picture), §9.2 (how big it is; open [why big orbits feel the bowl so much more](tut:09#box-ch9-n4)), and the demos in §9.3–9.4. <!-- lint-ignore: level-ref -->
 >
@@ -16,13 +18,15 @@ Chapter 2 treated a magnetic field with one term: the orbital magnet **μ** = �
 
 ## 9.1 Where the B² Term Comes From
 
-A charge in a magnetic field responds to the vector potential **A** through its momentum. The vector potential is a helper quantity from which the field is obtained; for a uniform field along *z* it describes a rigid swirl around the *z*-axis, and the magnet adds this swirl velocity to the electron's own momentum **p**, so the kinetic energy involves the sum **p** + **A** (the idea of [Larmor's theorem, the v × B force, and why A sits inside the momentum](tut:02#box-ch2-larmor-picture) in Chapter 2). For the electron (charge −1 in atomic units) the kinetic energy is (**p** + **A**)²/2, and for a uniform field along *z* we can take **A** = (*B*/2)(−*y*, *x*, 0), exactly as in Chapter 2. Expanding the square gives three pieces:
+Chapter 2 ([§2.0](tut:02#magnetism-primer)) brought the field into quantum mechanics through the **vector potential A**, a helper field from which **B** is obtained. For a uniform field along *z*, **A** is a rigid swirl around the *z*-axis whose speed grows with distance from the axis. The magnet adds this swirl to the electron's motion. In atomic units (where the electron's mass is 1) its velocity is **p** + **A**, its own momentum plus the swirl; the plus sign comes from the electron's negative charge. Chapter 2 explains why **A** sits inside the momentum in [Larmor's theorem, the v × B force, and why A sits inside the momentum](tut:02#box-ch2-larmor-picture).
+
+The kinetic energy is half the velocity squared, (**p** + **A**)²/2. We use the same **A** = (*B*/2)(−*y*, *x*, 0) as Chapter 2. Expanding the square gives three pieces:
 
 > (**p** + **A**)²/2 = *p*²/2 + **A**·**p** + *A*²/2 &nbsp;&nbsp; (a.u.)
 
 - *p*²/2 is the ordinary kinetic energy.
-- **A**·**p** = (*B*/2)*L*<sub>*z*</sub> is the **linear Zeeman** term of Chapter 2: it shifts each level by *mB*/2 and does nothing else.
-- *A*²/2 = (*B*²/8)(*x*² + *y*²) = (*B*²/8) ρ<sub>cyl</sub>² is the **diamagnetic** term, *e*²*B*²ρ<sub>cyl</sub>²/(8*m*<sub>e</sub>) in SI units. It is a potential energy that grows with the distance ρ<sub>cyl</sub> from the field axis, like a gentle bowl around the *z*-axis.
+- **A**·**p** = (*B*/2)*L*<sub>*z*</sub> is the **linear Zeeman** term of Chapter 2. Here *L*<sub>*z*</sub> is the angular momentum about the field axis, whose value on an orbital is *m*. The term shifts each level by *mB*/2 and does nothing else.
+- *A*²/2 = (*B*²/8)(*x*² + *y*²) = (*B*²/8) ρ<sub>cyl</sub>² is the **diamagnetic** term (the name is explained at the end of this section). In SI units it is *e*²*B*²ρ<sub>cyl</sub>²/(8*m*<sub>e</sub>). It is a potential energy that grows with the distance ρ<sub>cyl</sub> from the field axis, like a gentle bowl around the *z*-axis.
 
 <details>
 <summary>Level 1 · Picture: the energy of the field's extra swirl {#box-ch9-swirl}</summary>
@@ -77,22 +81,26 @@ This is the quadratic diamagnetic bowl. Full algebra: [Expanding (p + A)² with 
 
 </details>
 
-Why "diamagnetic"? The two terms match the two kinds of magnetism of general chemistry. The linear term rewards a magnet the atom already has (an orbital with *m* ≠ 0) for lining up with the field: an *m* < 0 orbital has its little magnet pointing along the field and goes down in energy, and atoms with a magnet of their own settle mostly into such states and are pulled into a magnet. That is **paramagnetism**, as in O₂ and other species with unpaired electrons.
+### Why "diamagnetic"?
 
-The B² term instead raises the energy of *every* state, even 1s, which has no magnet of its own. An atom whose energy rises in a field is pushed toward weaker field, so a magnet gently repels it: the field has induced a small magnetic moment pointing against itself, as Lenz's law predicts (Chapter 2, [§2.0](tut:02#magnetism-primer)). That is **diamagnetism**, the weak repulsion felt by water and most closed-shell molecules, and the same induced-current effect behind the diamagnetic part of NMR shielding.
+The two terms match the two kinds of magnetism of general chemistry. The linear term rewards a magnet the atom already has for lining up with the field. An orbital with *m* ≠ 0 is such a magnet. For *m* < 0 the little magnet points along the field, and the energy goes down. Atoms that carry a magnet of their own favour these lower-energy states, so a magnet pulls them in. That is **paramagnetism**, as in O₂ and other species with unpaired electrons.
 
-(Real hydrogen is paramagnetic overall because of its unpaired spin, which the model leaves out.) To lower the bowl's cost, the cloud also squeezes a little toward the axis, as §9.3 shows.
+The B² term instead raises the energy of *every* state, even 1s, which has no magnet of its own. An atom whose energy rises in a field is pushed toward weaker field, so a magnet gently repels it. In other words, the field has induced a small magnetic moment that points against the field, as Lenz's law predicts (Chapter 2, [§2.0](tut:02#magnetism-primer)). That is **diamagnetism**. It is the weak repulsion felt by water and most closed-shell molecules. The same induced current causes the diamagnetic part of NMR shielding.
+
+Real hydrogen is paramagnetic overall, because of its unpaired spin, which the model leaves out.
+
+The bowl also changes the cloud's shape: to lower the bowl's cost, the cloud squeezes a little toward the axis, as §9.3 shows.
 
 ---
 
 ## 9.2 How Big Is It? Why the App Caps the Field at 20 T
 
-How far does the bowl raise a level? While the field is too weak to change the cloud's shape, the answer is simply the bowl's height averaged over the cloud, (*B*²/8)⟨ρ<sub>cyl</sub>²⟩. This shortcut, "average the small extra energy over the unchanged cloud", is **first-order perturbation theory** ([First-order perturbation theory](tut:08#box-t7-perturb) in the Math Toolkit). It works as long as the shift is small compared with the energy gap to any state the extra term can mix in (blend into a superposition with the original orbital). States with exactly the same energy are called **degenerate**: for them there is no gap at all (§9.3 shows what happens then). Two features make the diamagnetic shift special:
+How far does the bowl raise a level? While the field is too weak to change the cloud's shape, the answer is simply the bowl's height averaged over the cloud, (*B*²/8)⟨ρ<sub>cyl</sub>²⟩. This shortcut, "average the small extra energy over the unchanged cloud", is called **first-order perturbation theory** ([First-order perturbation theory](tut:08#box-t7-perturb) in the Math Toolkit). The extra term can also *mix* other states into the orbital, that is, blend them into a superposition with it. The shortcut works as long as the shift is small compared with the energy gap to those states. States with exactly the same energy are called **degenerate**, and between them there is no gap at all; §9.3 shows what happens then. Two features make the diamagnetic shift special:
 
 - It grows as ***B*²**, so it is negligible in weak fields and explodes in strong ones.
-- ⟨ρ<sub>cyl</sub>²⟩ grows as ***n*⁴**, because the radius of a hydrogen orbit grows as about *n*² *a*₀: ⟨ρ<sub>cyl</sub>²⟩ = 2 *a*₀² for 1s, 24 for 2p<sub>±1</sub>, 28 for 2s, up to about 4800 for *n* = 7 (the 2p and 2s values are derived in [Evaluating ⟨ρ_cyl²⟩ for 2p, ±1 and 2s](tut:02#box-ch2-rho2)).
+- ⟨ρ<sub>cyl</sub>²⟩ grows as ***n*⁴**: the radius of a hydrogen orbit grows as about *n*² *a*₀, so its square grows as *n*⁴. Thus ⟨ρ<sub>cyl</sub>²⟩ = 2 *a*₀² for 1s, 24 for 2p<sub>±1</sub>, 28 for 2s, up to about 4800 for *n* = 7 (the 2p and 2s values are derived in [Evaluating ⟨ρ_cyl²⟩ for 2p, ±1 and 2s](tut:02#box-ch2-rho2)).
 
-For atoms and ions with many electrons, the same average of ρ<sub>cyl</sub>² added up over the electrons is the atom's diamagnetic susceptibility, the quantity chemists look up as Pascal's constants: (*B*²/8)⟨ρ<sub>cyl</sub>²⟩ is its energy-picture version. Bigger, looser electron clouds (larger ⟨ρ<sub>cyl</sub>²⟩) respond more strongly, so these constants grow with the size of the atom or ion.
+The same average matters in chemistry. For an atom or ion with many electrons, add ⟨ρ<sub>cyl</sub>²⟩ up over all its electrons. The total sets the atom's **diamagnetic susceptibility**, which measures how strongly a sample is repelled by a magnet. Chemists look up its values for atoms and groups as **Pascal's constants**, for example to correct the measured magnetic moments of complexes. The shift (*B*²/8)⟨ρ<sub>cyl</sub>²⟩ is the same effect seen as an energy. Bigger, looser electron clouds (larger ⟨ρ<sub>cyl</sub>²⟩) respond more strongly, so these constants grow with the size of the atom or ion.
 
 <details>
 <summary>Level 1 · Picture: why big orbits feel the bowl so much more {#box-ch9-n4}</summary>
@@ -137,9 +145,11 @@ just 4.9 × 10⁻⁸ eV at 20 T. Full algebra: [Computing ⟨ρ_cyl²⟩ for 1s 
 
 **Step 3 — 1s angular factor and shift.** A spherical cloud has no preferred direction, so ⟨*x*²⟩ = ⟨*y*²⟩ = ⟨*z*²⟩ = ⟨*r*²⟩/3. Since sin²θ = (*x*² + *y*²)/*r*² and 1s is spherical, ⟨sin²θ⟩ = ⟨*x*² + *y*²⟩/⟨*r*²⟩ = 2/3. Multiplying gives ⟨ρ<sub>cyl</sub>²⟩ = 3 × 2/3 = 2 *a*₀², and the first-order shift (*B*²/8)⟨ρ<sub>cyl</sub>²⟩ = (*B*²/8) × 2 = *B*²/4.
 
-**Step 4 — any shell.** The standard hydrogen result ⟨*r*²⟩ = (*n*²/2)[5*n*² + 1 − 3*l*(*l* + 1)] is quoted (it follows from Kramers' recursion relation for radial averages; see Bethe & Salpeter, *Quantum Mechanics of One- and Two-Electron Atoms*); the Check below confirms it for 1s, 2s and 2p. For fixed small *l* the leading term is (*n*²/2) × 5*n*² = (5/2)*n*⁴. For the angular factor, use the cos θ step from You need: cos θ *Y*<sub>*l*</sub><sup>*m*</sup> = *a Y*<sub>*l*+1</sub><sup>*m*</sup> + *b Y*<sub>*l*−1</sub><sup>*m*</sup>. Since the *Y*'s are orthonormal, ⟨cos²θ⟩ = ∫ \|cos θ *Y*<sub>*l*</sub><sup>*m*</sup>\|² *d*Ω is the sum of the squared up and down steps, *a*² + *b*² = [(*l* + 1)² − *m*²]/[(2*l* + 1)(2*l* + 3)] + (*l*² − *m*²)/[(2*l* − 1)(2*l* + 1)]. Over the common denominator (2*l* − 1)(2*l* + 1)(2*l* + 3) the numerator is (2*l*³ + 3*l*² − 1) + (2*l*³ + 3*l*²) − 2*m*²(2*l* + 1) = (2*l* + 1)(2*l*² + 2*l* − 1 − 2*m*²), so ⟨cos²θ⟩ = (2*l*² + 2*l* − 2*m*² − 1)/[(2*l* − 1)(2*l* + 3)] and ⟨sin²θ⟩ = 1 − ⟨cos²θ⟩ (for *l* = 0 only the up step exists, 1/3, so ⟨sin²θ⟩ = 2/3 as in Step 3; the formula gives the same, (−1)/(−3) = 1/3). ⟨sin²θ⟩ is smallest, 2/5 = 0.4, at *l* = 1, *m* = 0; for \|*m*\| = *l* it is (2*l* + 2)/(2*l* + 3), the largest at each *l*, reaching 14/15 ≈ 0.93 at *l* = 6. For *n* = 7 the largest product is at *l* = 2, *m* = ±2: ⟨*r*²⟩ = (49/2)(246 − 18) = 5586 and ⟨sin²θ⟩ = 6/7, giving 5586 × 6/7 = 4788 *a*₀².
+**Step 4 — any shell, radial factor.** The standard hydrogen result ⟨*r*²⟩ = (*n*²/2)[5*n*² + 1 − 3*l*(*l* + 1)] is quoted (it follows from Kramers' recursion relation for radial averages; see Bethe & Salpeter, *Quantum Mechanics of One- and Two-Electron Atoms*); the Check below confirms it for 1s, 2s and 2p. For fixed small *l* the leading term is (*n*²/2) × 5*n*² = (5/2)*n*⁴.
 
-**Step 5 — size at 20 T.** One atomic unit of field is 2.3505 × 10⁵ T, so 20 T is *B* = 20/235 050 = 8.51 × 10⁻⁵ a.u. The 1s shift is *B*²/4 = 1.81 × 10⁻⁹ Ha; with 1 Ha = 27.211 eV this is 4.9 × 10⁻⁸ eV.
+**Step 5 — any shell, angular factor.** For the angular factor, use the cos θ step from You need: cos θ *Y*<sub>*l*</sub><sup>*m*</sup> = *a Y*<sub>*l*+1</sub><sup>*m*</sup> + *b Y*<sub>*l*−1</sub><sup>*m*</sup>. Since the *Y*'s are orthonormal, ⟨cos²θ⟩ = ∫ \|cos θ *Y*<sub>*l*</sub><sup>*m*</sup>\|² *d*Ω is the sum of the squared up and down steps, *a*² + *b*² = [(*l* + 1)² − *m*²]/[(2*l* + 1)(2*l* + 3)] + (*l*² − *m*²)/[(2*l* − 1)(2*l* + 1)]. Over the common denominator (2*l* − 1)(2*l* + 1)(2*l* + 3) the numerator is (2*l*³ + 3*l*² − 1) + (2*l*³ + 3*l*²) − 2*m*²(2*l* + 1) = (2*l* + 1)(2*l*² + 2*l* − 1 − 2*m*²), so ⟨cos²θ⟩ = (2*l*² + 2*l* − 2*m*² − 1)/[(2*l* − 1)(2*l* + 3)] and ⟨sin²θ⟩ = 1 − ⟨cos²θ⟩ (for *l* = 0 only the up step exists, 1/3, so ⟨sin²θ⟩ = 2/3 as in Step 3; the formula gives the same, (−1)/(−3) = 1/3). ⟨sin²θ⟩ is smallest, 2/5 = 0.4, at *l* = 1, *m* = 0; for \|*m*\| = *l* it is (2*l* + 2)/(2*l* + 3), the largest at each *l*, reaching 14/15 ≈ 0.93 at *l* = 6. For *n* = 7 the largest product is at *l* = 2, *m* = ±2: ⟨*r*²⟩ = (49/2)(246 − 18) = 5586 and ⟨sin²θ⟩ = 6/7, giving 5586 × 6/7 = 4788 *a*₀².
+
+**Step 6 — size at 20 T.** One atomic unit of field is 2.3505 × 10⁵ T, so 20 T is *B* = 20/235 050 = 8.51 × 10⁻⁵ a.u. The 1s shift is *B*²/4 = 1.81 × 10⁻⁹ Ha; with 1 Ha = 27.211 eV this is 4.9 × 10⁻⁸ eV.
 
 **Check:** for *n* = 1, *l* = 0 the formula gives (1/2)(5 + 1 − 0) = 3 *a*₀², matching Step 2; for 2p (*n* = 2, *l* = 1) it gives 2 × (21 − 6) = 30 and for 2s 2 × 21 = 42, and with ⟨sin²θ⟩ = 4/5 and 2/3 these reproduce Chapter 2's 24 *a*₀² (2p<sub>±1</sub>) and 28 *a*₀² (2s). ✓
 
@@ -149,16 +159,18 @@ just 4.9 × 10⁻⁸ eV at 20 T. Full algebra: [Computing ⟨ρ_cyl²⟩ for 1s 
 
 </details>
 
-For 1s this gives the exact weak-field shift Δ*E* = *B*²/4 a.u. (stronger fields add smaller corrections in *B*⁴, *B*⁶, …). At 20 T (8.5 × 10⁻⁵ a.u.) that is only 5 × 10⁻⁸ eV. Is that small enough to ignore?
+For 1s, ⟨ρ<sub>cyl</sub>²⟩ = 2 *a*₀², so the shift is (*B*²/8) × 2 = *B*²/4 a.u. This is exact in weak fields; stronger fields add smaller corrections in *B*⁴, *B*⁶, …. At 20 T (8.5 × 10⁻⁵ a.u.) it is only 5 × 10⁻⁸ eV. Is that small enough to ignore?
 
-A pulse of light is a blur of photon energies, its **bandwidth**, and shorter pulses blur more (Chapter 3, §3.4). The app treats a level shift as undetectable when it is below about half the bandwidth of its longest, 400-cycle pulse. At 20 T even the widest *n* = 7 cloud rises by only about 1.2 × 10⁻⁴ eV (1.3 × 10⁻⁴ eV once the field also mixes that shell's states), which is about half that bandwidth on the lowest-frequency line between shells, and the line itself moves by less because its lower level shifts too. So 20 T is the edge of the safe range for *n* = 7, not a wide margin; every lower shell passes more easily. That is why the **Field B<sub>z</sub>** slider covers **±20 T** by default, about the field of a high-end research NMR magnet: for lines between shells the linear Zeeman model is accurate there.
+The app answers with the light pulses of Chapters 3–5. A pulse of light does not carry one sharp photon energy but a narrow spread of them, its **bandwidth** ([Chapter 3](tut:03), §3.4). A pulse of *N* cycles has a spread of about 1/*N* of its frequency, so longer pulses and lower-frequency lines have narrower spreads. A pulse drives every line inside its spread almost equally well. So the app treats a level shift as invisible when it is less than about half the bandwidth. The strictest test is the app's longest pulse, 400 cycles, on the lowest-frequency line into a shell, which comes from the shell just below.
 
-The exception is the very slow transitions between sub-levels of the same shell (Chapter 2, §2.4). Their frequency, and so their bandwidth, shrinks with the field itself, so for them the B² term can already be noticeable below 20 T for *n* ≥ 3.
+At 20 T even the widest *n* = 7 cloud rises by only about 1.2 × 10⁻⁴ eV. Mixing among that shell's states raises this to 1.3 × 10⁻⁴ eV. That is about half the bandwidth of a 400-cycle pulse on the 6 → 7 line. The line itself moves by less, because its lower level in shell 6 rises too. So 20 T is the edge of the safe range for *n* = 7, not a wide margin. Every lower shell passes more easily. That is why the **Field B<sub>z</sub>** slider covers **±20 T** by default, about the field of a high-end research NMR magnet. Up to that field the linear Zeeman model is accurate for lines between shells.
+
+The exception is the very slow transitions between sub-levels of the same shell (Chapter 2, §2.4). Their frequency is the Zeeman splitting itself, so it shrinks with the field, and their bandwidth shrinks with it. For them the B² term can already be noticeable below 20 T, in shells *n* ≥ 3.
 
 <details>
 <summary>Level 1 · Picture: why a pulse cannot see the missing term at 20 T</summary>
 
-A pulse that lasts a fixed number of wave cycles contains a spread of photon energies (Chapter 3, §3.4): the fewer the cycles, the wider the spread. A level shift less than about half that spread is treated as invisible, because the pulse drives the shifted and the unshifted line almost equally well. The app's longest pulses last 400 cycles. The lowest-frequency line into each shell, which has the narrowest spread, comes from the shell just below, and even there half the pulse's spread beats the largest line shift at 20 T (both levels shift up, so the line moves by less than the upper level alone). The tightest case is *n* = 7, right at the edge (about 4% margin, or 6% without shell mixing); every lower shell passes easily.
+A pulse that lasts a fixed number of wave cycles contains a spread of photon energies (Chapter 3, §3.4): the fewer the cycles, the wider the spread. A level shift less than about half that spread is treated as invisible, because the pulse drives the shifted and the unshifted line almost equally well. The app's longest pulses last 400 cycles. The lowest-frequency line into each shell has the narrowest spread, and it comes from the shell just below. Even on that line, half the pulse's spread beats the largest line shift at 20 T. Both levels shift up, so the line moves by less than the upper level alone. The tightest case is *n* = 7, right at the edge, with about 4% to spare. Every lower shell passes easily.
 
 <details>
 <summary>Level 2 · Key idea: the 20 T check, shell by shell</summary>
@@ -181,77 +193,15 @@ Lower shells pass with room to spare (the ratio is 0.30 for *n* = 6 and 0.014 fo
 
 </details>
 
-The **Toy range** unlocks tens of thousands of tesla (±0.10 a.u. = ±23.5 kT on the slider) so that Zeeman splitting and Larmor precession play out on the same visual timescale as orbital motion (Chapter 2). There the omitted term is large, and the warning text under the **Field B<sub>z</sub>** slider names the first shell it would disturb. At 0.1 a.u. it already shifts or mixes every shell from *n* = 2 upward by more than a long pulse's bandwidth.
-
-### Fine structure sets a lower limit
-
-Besides raising levels, the B² term blends orbitals of equal energy into superpositions, for example 3s with 3d (details in §9.3). The model also leaves out electron spin and, with it, **fine structure**: a tiny splitting of each shell caused by the electron's spin and by relativity, 4.5 × 10⁻⁵ eV in *n* = 2 and shrinking as 1/*n*³. Without it, all the states of a shell have exactly the same energy (they are degenerate, as defined above), so in the model the B² term blends 3s with 3d about as strongly at 1 T as at 1000 T (§9.3). In real hydrogen, fine structure keeps such states apart until the B² term's effects inside the shell outgrow it, at roughly:
-
-| Shell | Field where the B² term outgrows fine structure |
-|---|---|
-| *n* = 2 | ~210 T |
-| *n* = 3 | ~50 T |
-| *n* = 4 | ~17 T |
-
-<details>
-<summary>Level 1 · Picture: two small effects competing</summary>
-
-Inside one shell the bowl does two things: it lifts the states by different amounts (their ⟨ρ<sub>cyl</sub>²⟩ values differ), and its non-round part blends states whose *l* differs by 2, such as 3s and 3d. Fine structure, meanwhile, holds states with different *l* slightly apart in energy. Whichever effect is bigger wins: below the crossover field fine structure wins and *l* stays a good label; above it the field sets the pattern of levels and, from *n* = 3 up, the states mix. Bigger shells cross over at lower fields, because the bowl's effect grows with orbit size while fine structure shrinks.
-
-<details>
-<summary>Level 2 · Key idea: the crossover fields in the table</summary>
-
-**Fine structure** splits a shell by about
-
-> Δ*E*<sub>fs</sub> ≈ α²/(4*n*³) &nbsp;&nbsp; (a.u.)
-
-where α ≈ 1/137.036 is the fine-structure constant; this is the gap between the shell's two lowest fine-structure levels. **The B² term's spread** inside the same shell is the bowl height of the widest state minus that of the narrowest:
-
-> Δ*E*<sub>dia</sub> = (*B*²/8) (⟨ρ<sub>cyl</sub>²⟩<sub>max</sub> − ⟨ρ<sub>cyl</sub>²⟩<sub>min</sub>) &nbsp;&nbsp; (a.u.)
-
-This spread is a rough yardstick for how strongly the field rearranges the shell: it sets how far apart the bowl pushes the states and, to the same order, how strongly it couples the ones it can mix (the coupling *V* of §9.3). For *n* = 2 the widest is 2s (28 *a*₀²) and the narrowest 2p<sub>0</sub> (12 *a*₀²), a spread of 16 *a*₀². (The *n* = 2 shell has nothing the B² term can mix: 2s and 2p have opposite parity and there is no 2d. Its crossover only marks where the unequal bowl shifts outgrow fine structure.) Setting Δ*E*<sub>dia</sub> = Δ*E*<sub>fs</sub> and solving for the field gives the crossover
-
-> *B*<sub>c</sub> = √[ 8 Δ*E*<sub>fs</sub> / (⟨ρ<sub>cyl</sub>²⟩<sub>max</sub> − ⟨ρ<sub>cyl</sub>²⟩<sub>min</sub>) ] &nbsp;&nbsp; (a.u.)
-
-which is 9.1 × 10⁻⁴ a.u. ≈ 214 T for *n* = 2, about 51 T for *n* = 3 and about 17 T for *n* = 4: the fine structure shrinks as 1/*n*³ while the spread grows as about *n*⁴. The app uses exactly this estimate for the warning under the slider. Full algebra: [Crossover fields for n = 2, 3 and 4](tut:09#box-crossover).
-
-<details>
-<summary>Level 3 · Full derivation: crossover fields for n = 2, 3 and 4 {#box-crossover}</summary>
-
-**You need:** the formulas ⟨*r*²⟩ = (*n*²/2)[5*n*² + 1 − 3*l*(*l* + 1)] and ⟨sin²θ⟩ = 1 − (2*l*² + 2*l* − 2*m*² − 1)/[(2*l* − 1)(2*l* + 3)] from [Computing ⟨ρ_cyl²⟩ for 1s and higher shells](tut:09#box-ch9-rho2), α = 1/137.036, 1 a.u. of field = 2.3505 × 10⁵ T, and the fine-structure energy of hydrogen, quoted from relativistic quantum mechanics (Dirac's equation; see Bethe & Salpeter): a level of shell *n* whose total (orbital + spin) angular momentum quantum number is *j* = ½, 3/2, … lies at *E*<sub>*nj*</sub> = −1/(2*n*²) − (α²/(2*n*⁴))[*n*/(*j* + ½) − ¾] a.u.
-
-**Step 1 — fine-structure gaps.** The two lowest levels, *j* = ½ and *j* = 3/2, have *n*/(*j* + ½) = *n* and *n*/2, so they lie (α²/(2*n*⁴))(*n* − *n*/2) = α²/(4*n*³) apart. With α² = 5.325 × 10⁻⁵:
-- *n* = 2: α²/32 = 1.66 × 10⁻⁶ Ha.
-- *n* = 3: α²/108 = 4.93 × 10⁻⁷ Ha (a factor (2/3)³ ≈ 0.30 of the *n* = 2 value).
-- *n* = 4: α²/256 = 2.08 × 10⁻⁷ Ha.
-
-**Step 2 — widest and narrowest states in each shell.** Multiply ⟨*r*²⟩ by ⟨sin²θ⟩ for every *l* and \|*m*\|:
-- *n* = 2: widest 2s, 42 × 2/3 = 28; narrowest 2p<sub>0</sub>, 30 × 2/5 = 12 (2p<sub>±1</sub> is 30 × 4/5 = 24). Spread 16 *a*₀².
-- *n* = 3: widest 3p<sub>±1</sub>, 180 × 4/5 = 144; narrowest 3d<sub>0</sub>, 126 × 10/21 = 60 (3s is 207 × 2/3 = 138). Spread 84 *a*₀².
-- *n* = 4: widest 4p<sub>±1</sub>, 600 × 4/5 = 480; narrowest 4f<sub>0</sub>, 360 × 22/45 = 176. Spread 304 *a*₀².
-
-**Step 3 — set the two energies equal.** (*B*²/8) × spread = Δ*E*<sub>fs</sub> gives *B*² = 8 Δ*E*<sub>fs</sub>/spread:
-- *n* = 2: *B*² = 8 × 1.66 × 10⁻⁶/16 = 8.3 × 10⁻⁷, *B* = 9.1 × 10⁻⁴ a.u.
-- *n* = 3: *B*² = 8 × 4.93 × 10⁻⁷/84 = 4.7 × 10⁻⁸, *B* = 2.17 × 10⁻⁴ a.u.
-- *n* = 4: *B*² = 8 × 2.08 × 10⁻⁷/304 = 5.5 × 10⁻⁹, *B* = 7.4 × 10⁻⁵ a.u.
-
-**Step 4 — convert to tesla.** Multiply by 2.3505 × 10⁵ T: 9.1 × 10⁻⁴ a.u. → 214 T, 2.17 × 10⁻⁴ a.u. → 51 T, 7.4 × 10⁻⁵ a.u. → 17 T, the table's ~210, ~50 and ~17 T.
-
-**Check:** substitute the *n* = 2 answer back: (*B*²/8) × 16 = 2*B*² = 2 × 8.3 × 10⁻⁷ = 1.66 × 10⁻⁶ Ha, equal to the fine-structure gap of Step 1. ✓
-
-</details>
-
-</details>
-
-</details>
-
-Below those fields, ticking the **B² term** without fine structure gets the tiny splittings wrong and, from *n* = 3 up, over-mixes *l*: it blends orbitals of different *l*, such as 3s and 3d, that real hydrogen keeps apart. The warning text under the slider says when that is the case. Above them, and everywhere in the Toy range, leaving out fine structure is harmless.
+The **Toy range** checkbox is for visualization only. It unlocks tens of thousands of tesla (±0.10 a.u. = ±23.5 kT on the slider). At such fields Zeeman splitting and Larmor precession play out on the same visual timescale as orbital motion (Chapter 2). There the omitted term is large, and the warning text under the **Field B<sub>z</sub>** slider names the first shell it would disturb. At 0.1 a.u. the B² term already shifts or mixes every shell from *n* = 2 upward by more than a long pulse's bandwidth.
 
 ---
 
 ## 9.3 What Turning It On Changes
 
-With **B² term** ticked, orbitals such as 2s are no longer stationary, because the field blends them with neighbouring orbitals. So each state you build in the superposition list now means the **field-dressed eigenstate** with the same label ([T7 · Operators, eigenvalues & Dirac notation](tut:08#T7) explains eigenstates): the state of definite energy *in* the field (its cloud keeps its shape over time) that resembles the field-free orbital of that label most (\|2s, 0⟩ becomes \|2s, 0⟩<sub>*B*</sub>). For an orbital with no equal-energy partner to mix with, at weak fields this is simply the state that grows smoothly out of the field-free one. The info line, the readout text under the picture, shows its energy, its diamagnetic shift and the field-free orbitals it is made of, with their weights. Values measured in the app at 0.1 a.u. (23.5 kT):
+With **B² term** ticked, field-free orbitals such as 2s are no longer stationary states: in the field their clouds would slowly change shape, because the bowl blends them with neighbouring orbitals. So the app uses new states. Each state you pick in the superposition list now means the **field-dressed eigenstate** with that label, written \|2s, 0⟩<sub>*B*</sub> for 2s. It is a state of definite energy *in* the field, so its cloud keeps its shape over time ([T7 · Operators, eigenvalues & Dirac notation](tut:08#T7) explains eigenstates). Of all such states, it is the one that looks most like the field-free orbital of that label. ("Dressed" means the field is now part of the state.) For an orbital with no equal-energy partner to mix with, at weak fields it is simply the field-free orbital, gently reshaped as the field grows.
+
+The info line, the readout text under the picture, shows the dressed state's energy and its diamagnetic shift. It also lists the field-free orbitals the state is made of, with their weights. Values measured in the app at 0.1 a.u. (23.5 kT):
 
 | State | Diamagnetic shift | ⟨ρ<sub>cyl</sub>²⟩ in *a*₀² (field-free → dressed) | ⟨*z*²⟩ in *a*₀² (field-free → dressed) |
 |---|---|---|---|
@@ -317,17 +267,21 @@ The compact 1s state barely notices the field. The larger *n* = 2 states shrink 
 
 ### Mixing *s* with *d*
 
-The bowl (*B*²/8)ρ<sub>cyl</sub>² is not spherical: ρ<sub>cyl</sub>² = *r*² sin²θ contains a *d*-shaped ("*l* = 2") angular part, so it couples orbitals whose *l* differs by 2. The bowl looks the same all the way around the *z*-axis, so it never changes *m*. It also looks the same at **r** and at −**r**, so it never changes the **parity**: parity says whether an orbital keeps its sign (even: *s*, *d*) or flips it (odd: *p*, *f*) at the opposite point through the nucleus ([Parity of the spherical harmonics and the r → −r relabelling](tut:04#box-parity-rule)). So it can couple 3s with 3d but never 3s with 3p. Inside a shell, where such orbitals have exactly the same energy, even a weak field mixes them strongly. At 0.02 a.u. (4.7 kT) the dressed 3d<sub>0</sub> is 83% 3d and 16% 3s, and its lobes lose their field-free proportions. In this spin-free model almost the same mix appears at any field, however weak; §9.2 explains why real hydrogen resists it below about 50 T.
+The bowl (*B*²/8)ρ<sub>cyl</sub>² is not round: it is low along the *z*-axis and high around it. Such a shape is a round part plus a part shaped like a 3d<sub>0</sub> orbital, an *l* = 2 shape ([A sphere plus a d-shaped squeeze](tut:09#box-ch9-squeeze)). The round part only lifts levels. The *d*-shaped part **couples** orbitals whose *l* differs by 2: it lets them blend into each other.
+
+Two symmetries limit what it can couple. The bowl looks the same all the way around the *z*-axis, so it never changes *m*. It also looks the same at **r** and at −**r**, so it never changes the **parity**. Parity says whether an orbital keeps its sign (even: *s*, *d*) or flips it (odd: *p*, *f*) at the opposite point through the nucleus ([Parity of the spherical harmonics and the r → −r relabelling](tut:04#box-parity-rule)). So the bowl can couple 3s with 3d but never 3s with 3p.
+
+Inside a shell, 3s and 3d have exactly the same energy, so nothing resists the blending, and even a weak field mixes them strongly. At 0.02 a.u. (4.7 kT) the dressed 3d<sub>0</sub> is 83% 3d and 16% 3s, and its lobes lose their field-free proportions. In this spin-free model almost the same mix appears at any field, however weak. [Fine structure sets a lower limit](tut:09#ch9-fine-structure), below, explains why real hydrogen resists it below about 50 T.
 
 <details>
-<summary>Level 1 · Picture: a sphere plus a d-shaped squeeze</summary>
+<summary>Level 1 · Picture: a sphere plus a d-shaped squeeze {#box-ch9-squeeze}</summary>
 
 Picture the diamagnetic bowl as a blend of two shapes: a **perfectly round** part that lifts every orbital without changing its shape (bigger orbitals more), plus a **d-shaped squeeze** that pinches the cloud inward toward the *z*-axis and lets it stretch along the poles (the exact same angular pattern as a 3d<sub>0</sub> orbital). Squeezing a round *s* cloud this way makes it look partly like a *d* cloud—in quantum language, the squeeze **mixes** *s* with *d*. Because 3s and 3d start at exactly the same energy in this model's hydrogen, nothing resists the mixing, so even a small squeeze blends them strongly.
 
 This is the same logic as hybridization: orbitals of the same energy blend when a non-spherical influence acts on them and nothing resists, as in the sp hybrid of [Chapter 1, §1.2](tut:01#condon-shortley). The difference is the symmetry of the influence. An sp hybrid needs an influence that is lopsided (neighbours on one side), whereas the diamagnetic bowl looks the same on both sides of the nucleus, so it blends *s* with *d* and never *s* with *p*.
 
 <details>
-<summary>Level 2 · Key idea: selection rules and s–d mixing</summary>
+<summary>Level 2 · Key idea: selection rules and s–d mixing {#box-ch9-sd-key}</summary>
 
 Because sin²θ = ⅔ − ⅔ *P*₂(cos θ), where *P*₂(*u*) = (3*u*² − 1)/2 is the *l* = 2 angular shape of 3d<sub>0</sub>, the bowl splits into a round part and a *d*-shaped part:
 
@@ -337,12 +291,12 @@ The round part only lifts states, by (*B*²/12)⟨*r*²⟩ (bigger ones more), a
 
 > tan 2ϑ = 2*V* / (*E*<sub>*s*</sub> − *E*<sub>*d*</sub>) = 2*V* / (Δ*E*<sub>*s*</sub> − Δ*E*<sub>*d*</sub>) &nbsp;&nbsp; (a.u.)
 
-Because 3s and 3d start degenerate, *E*₃ cancels and *B*² divides out of numerator and denominator, leaving strong mixing even at small fields unless fine structure splits them (§9.2). In units of *B*²/8 the shifts are 138 and 60 (the ⟨ρ<sub>cyl</sub>²⟩ values of 3s and 3d<sub>0</sub>) and the coupling is −30√2 ≈ −42, so tan 2ϑ ≈ −1.09: the two dressed states are 84% / 16% blends of 3s and 3d<sub>0</sub>, at any field strength. Diagonalizing the full multi-state matrix, i.e. finding its eigenvectors with many more hydrogen states included (§9.5), gives 83% 3d + 16% 3s for dressed 3d₀ at 0.02 a.u.; the last 1% is mixing with other shells. Full algebra: [Which pairs the B² term connects and how much they mix](tut:09#box-sd-mixing).
+Because 3s and 3d start degenerate, *E*₃ cancels and *B*² divides out of numerator and denominator, leaving strong mixing even at small fields unless something splits them, such as the fine structure this model leaves out (see [Fine structure sets a lower limit](tut:09#ch9-fine-structure)). In units of *B*²/8 the shifts are 138 and 60 (the ⟨ρ<sub>cyl</sub>²⟩ values of 3s and 3d<sub>0</sub>) and the coupling is −30√2 ≈ −42, so tan 2ϑ ≈ −1.09: the two dressed states are 84% / 16% blends of 3s and 3d<sub>0</sub>, at any field strength. Diagonalizing the full multi-state matrix, i.e. finding its eigenvectors with many more hydrogen states included (§9.5), gives 83% 3d + 16% 3s for dressed 3d₀ at 0.02 a.u.; the last 1% is mixing with other shells. Full algebra: [Which pairs the B² term connects and how much they mix](tut:09#box-sd-mixing).
 
 <details>
 <summary>Level 3 · Full derivation: which pairs the B² term connects and how much they mix {#box-sd-mixing}</summary>
 
-**You need:** [T4 · Coupled 2×2 ODEs & 3×3 eigenvalues](tut:08#T4) (eigenvectors of a 2×2 matrix: *M v* = λ*v*), [T6 · Radial integrals & odd/even symmetry](tut:08#T6) (odd integrands vanish under **r** → −**r**, and ∫₀<sup>∞</sup> *r*<sup>*k*</sup> *e*<sup>−*ar*</sup> *dr* = *k*!/*a*<sup>*k*+1</sup>), [T7 · Operators, eigenvalues & Dirac notation](tut:08#T7) (matrix elements ⟨*a*\|*Ô*\|*b*⟩ = ∫ *a*\* (*Ô b*) *d*³*r*), [Harmonic polynomials, the angular eigenvalue, and parity](tut:08#box-t5-angular) (an orbital with angular number *l* has parity (−1)<sup>*l*</sup>), [Orthogonality of the spherical harmonics, and the cos θ step](tut:08#box-t7-ylm) (*Y*'s with different *l* are orthogonal, and cos θ *Y*<sub>*l*</sub><sup>*m*</sup> = *a Y*<sub>*l*+1</sub><sup>*m*</sup> + *b Y*<sub>*l*−1</sub><sup>*m*</sup>), [First-order perturbation theory](tut:08#box-t7-perturb) (within a degenerate level, the shifts and the unmixed combinations come from the matrix of the perturbation), the double-angle formulas sin 2ϑ = 2 sin ϑ cos ϑ and cos 2ϑ = cos²ϑ − sin²ϑ, the 3s and 3d<sub>0</sub> values ⟨ρ<sub>cyl</sub>²⟩ = 138 and 60 *a*₀² from [Crossover fields for n = 2, 3 and 4](tut:09#box-crossover), and the normalized *n* = 3 radial functions, quoted from standard tables: *R*<sub>30</sub> = [2/(3√3)](1 − 2*r*/3 + 2*r*²/27) *e*<sup>−*r*/3</sup> and *R*<sub>32</sub> = [4/(81√30)] *r*² *e*<sup>−*r*/3</sup>.
+**You need:** [T4 · Coupled 2×2 ODEs & 3×3 eigenvalues](tut:08#T4) (eigenvectors of a 2×2 matrix: *M v* = λ*v*), [T6 · Radial integrals & odd/even symmetry](tut:08#T6) (odd integrands vanish under **r** → −**r**, and ∫₀<sup>∞</sup> *r*<sup>*k*</sup> *e*<sup>−*ar*</sup> *dr* = *k*!/*a*<sup>*k*+1</sup>), [T7 · Operators, eigenvalues & Dirac notation](tut:08#T7) (matrix elements ⟨*a*\|*Ô*\|*b*⟩ = ∫ *a*\* (*Ô b*) *d*³*r*), [Harmonic polynomials, the angular eigenvalue, and parity](tut:08#box-t5-angular) (an orbital with angular number *l* has parity (−1)<sup>*l*</sup>), [Orthogonality of the spherical harmonics, and the cos θ step](tut:08#box-t7-ylm) (*Y*'s with different *l* are orthogonal, and cos θ *Y*<sub>*l*</sub><sup>*m*</sup> = *a Y*<sub>*l*+1</sub><sup>*m*</sup> + *b Y*<sub>*l*−1</sub><sup>*m*</sup>), [First-order perturbation theory](tut:08#box-t7-perturb) (within a degenerate level, the shifts and the unmixed combinations come from the matrix of the perturbation), the double-angle formulas sin 2ϑ = 2 sin ϑ cos ϑ and cos 2ϑ = cos²ϑ − sin²ϑ, the 3s and 3d<sub>0</sub> values ⟨ρ<sub>cyl</sub>²⟩ = 207 × 2/3 = 138 and 126 × 10/21 = 60 *a*₀², from the formulas of [Computing ⟨ρ_cyl²⟩ for 1s and higher shells](tut:09#box-ch9-rho2), and the normalized *n* = 3 radial functions, quoted from standard tables: *R*<sub>30</sub> = [2/(3√3)](1 − 2*r*/3 + 2*r*²/27) *e*<sup>−*r*/3</sup> and *R*<sub>32</sub> = [4/(81√30)] *r*² *e*<sup>−*r*/3</sup>.
 
 **Step 1 — split sin²θ.** With *u* = cos θ, sin²θ = 1 − *u*². Check the split: ⅔ − ⅔ *P*₂(*u*) = ⅔ − ⅔ × (3*u*² − 1)/2 = ⅔ − *u*² + ⅓ = 1 − *u*² = sin²θ. The constant ⅔ is round (*l* = 0); *P*₂ has the angular shape of *l* = 2.
 
@@ -367,7 +321,7 @@ and, with the angular factor of Step 3, *V* = (*B*²/8) × 45√10 × (−2√5/
 
 > tan 2ϑ = 2*V* / (*E*<sub>*s*</sub> − *E*<sub>*d*</sub>) &nbsp;&nbsp; (a.u.)
 
-**Step 7 — the field strength drops out.** *E*<sub>*s*</sub> − *E*<sub>*d*</sub> = Δ*E*<sub>*s*</sub> − Δ*E*<sub>*d*</sub> because the common *E*₃ cancels. Both this difference and *V* are proportional to *B*², so *B*² cancels between numerator and denominator: the mixing angle stays the same even as *B* → 0, unless fine structure breaks the degeneracy (§9.2).
+**Step 7 — the field strength drops out.** *E*<sub>*s*</sub> − *E*<sub>*d*</sub> = Δ*E*<sub>*s*</sub> − Δ*E*<sub>*d*</sub> because the common *E*₃ cancels. Both this difference and *V* are proportional to *B*², so *B*² cancels between numerator and denominator: the mixing angle stays the same even as *B* → 0, unless something outside this model, such as fine structure, breaks the degeneracy.
 
 **Step 8 — the *n* = 3 numbers.** The diagonal shifts are Δ*E*<sub>*s*</sub> = (*B*²/8) × 138 and Δ*E*<sub>*d*</sub> = (*B*²/8) × 60, so tan 2ϑ = 2 × (−30√2)/(138 − 60) = −10√2/13 ≈ −1.088. Taking 2ϑ = −47.4°, ϑ = −23.7° and the eigenvector (cos ϑ, sin ϑ) = (0.916, −0.402) is 0.916² = 84% 3s plus 16% 3d<sub>0</sub>: the dressed 3s. The second solution, ϑ + 90°, gives (0.402, 0.916), at right angles to the first: 84% 3d<sub>0</sub> plus 16% 3s, the dressed 3d<sub>0</sub>. The app's full many-state calculation (this section's demo) gives 83% + 16%; the missing 1% is mixing with other shells.
 
@@ -406,11 +360,77 @@ and, with the angular factor of Step 3, *V* = (*B*²/8) × 45√10 × (−2√5/
 }
 ```
 
+### Fine structure sets a lower limit {#ch9-fine-structure}
+
+In real hydrogen, something resists this mixing. The model leaves out electron spin and, with it, **fine structure**: a tiny splitting of each shell caused by the electron's spin and by relativity, 4.5 × 10⁻⁵ eV in *n* = 2 and shrinking as 1/*n*³. Without it, all the states of a shell have exactly the same energy (they are degenerate, as defined above), so in the model the B² term blends 3s with 3d about as strongly at 1 T as at 1000 T. In real hydrogen, fine structure keeps such states apart until the B² term's effects inside the shell outgrow it, at roughly:
+
+| Shell | Field where the B² term outgrows fine structure |
+|---|---|
+| *n* = 2 | ~210 T |
+| *n* = 3 | ~50 T |
+| *n* = 4 | ~17 T |
+
+<details>
+<summary>Level 1 · Picture: two small effects competing</summary>
+
+Inside one shell the bowl does two things: it lifts the states by different amounts (their ⟨ρ<sub>cyl</sub>²⟩ values differ), and its non-round part blends states whose *l* differs by 2, such as 3s and 3d. Fine structure, meanwhile, holds states with different *l* slightly apart in energy. Whichever effect is bigger wins: below the crossover field fine structure wins and *l* stays a good label; above it the field sets the pattern of levels and, from *n* = 3 up, the states mix. Bigger shells cross over at lower fields, because the bowl's effect grows with orbit size while fine structure shrinks.
+
+<details>
+<summary>Level 2 · Key idea: the crossover fields in the table</summary>
+
+**Fine structure** splits a shell by about
+
+> Δ*E*<sub>fs</sub> ≈ α²/(4*n*³) &nbsp;&nbsp; (a.u.)
+
+where α ≈ 1/137.036 is the fine-structure constant; this is the gap between the shell's two lowest fine-structure levels. **The B² term's spread** inside the same shell is the bowl height of the widest state minus that of the narrowest:
+
+> Δ*E*<sub>dia</sub> = (*B*²/8) (⟨ρ<sub>cyl</sub>²⟩<sub>max</sub> − ⟨ρ<sub>cyl</sub>²⟩<sub>min</sub>) &nbsp;&nbsp; (a.u.)
+
+This spread is a rough yardstick for how strongly the field rearranges the shell: it sets how far apart the bowl pushes the states and, to the same order, how strongly it couples the ones it can mix (the coupling *V* of [Selection rules and s–d mixing](tut:09#box-ch9-sd-key)). For *n* = 2 the widest is 2s (28 *a*₀²) and the narrowest 2p<sub>0</sub> (12 *a*₀²), a spread of 16 *a*₀². (The *n* = 2 shell has nothing the B² term can mix: 2s and 2p have opposite parity and there is no 2d. Its crossover only marks where the unequal bowl shifts outgrow fine structure.) Setting Δ*E*<sub>dia</sub> = Δ*E*<sub>fs</sub> and solving for the field gives the crossover
+
+> *B*<sub>c</sub> = √[ 8 Δ*E*<sub>fs</sub> / (⟨ρ<sub>cyl</sub>²⟩<sub>max</sub> − ⟨ρ<sub>cyl</sub>²⟩<sub>min</sub>) ] &nbsp;&nbsp; (a.u.)
+
+which is 9.1 × 10⁻⁴ a.u. ≈ 214 T for *n* = 2, about 51 T for *n* = 3 and about 17 T for *n* = 4: the fine structure shrinks as 1/*n*³ while the spread grows as about *n*⁴. The app uses exactly this estimate for the warning under the slider. Full algebra: [Crossover fields for n = 2, 3 and 4](tut:09#box-crossover).
+
+<details>
+<summary>Level 3 · Full derivation: crossover fields for n = 2, 3 and 4 {#box-crossover}</summary>
+
+**You need:** the formulas ⟨*r*²⟩ = (*n*²/2)[5*n*² + 1 − 3*l*(*l* + 1)] and ⟨sin²θ⟩ = 1 − (2*l*² + 2*l* − 2*m*² − 1)/[(2*l* − 1)(2*l* + 3)] from [Computing ⟨ρ_cyl²⟩ for 1s and higher shells](tut:09#box-ch9-rho2), α = 1/137.036, 1 a.u. of field = 2.3505 × 10⁵ T, and the fine-structure energy of hydrogen, quoted from relativistic quantum mechanics (Dirac's equation; see Bethe & Salpeter): a level of shell *n* whose total (orbital + spin) angular momentum quantum number is *j* = ½, 3/2, … lies at *E*<sub>*nj*</sub> = −1/(2*n*²) − (α²/(2*n*⁴))[*n*/(*j* + ½) − ¾] a.u.
+
+**Step 1 — fine-structure gaps.** The two lowest levels, *j* = ½ and *j* = 3/2, have *n*/(*j* + ½) = *n* and *n*/2, so they lie (α²/(2*n*⁴))(*n* − *n*/2) = α²/(4*n*³) apart. With α² = 5.325 × 10⁻⁵:
+- *n* = 2: α²/32 = 1.66 × 10⁻⁶ Ha.
+- *n* = 3: α²/108 = 4.93 × 10⁻⁷ Ha (a factor (2/3)³ ≈ 0.30 of the *n* = 2 value).
+- *n* = 4: α²/256 = 2.08 × 10⁻⁷ Ha.
+
+**Step 2 — widest and narrowest states in each shell.** Multiply ⟨*r*²⟩ by ⟨sin²θ⟩ for every *l* and \|*m*\|:
+- *n* = 2: widest 2s, 42 × 2/3 = 28; narrowest 2p<sub>0</sub>, 30 × 2/5 = 12 (2p<sub>±1</sub> is 30 × 4/5 = 24). Spread 16 *a*₀².
+- *n* = 3: widest 3p<sub>±1</sub>, 180 × 4/5 = 144; narrowest 3d<sub>0</sub>, 126 × 10/21 = 60 (3s is 207 × 2/3 = 138). Spread 84 *a*₀².
+- *n* = 4: widest 4p<sub>±1</sub>, 600 × 4/5 = 480; narrowest 4f<sub>0</sub>, 360 × 22/45 = 176. Spread 304 *a*₀².
+
+**Step 3 — set the two energies equal.** (*B*²/8) × spread = Δ*E*<sub>fs</sub> gives *B*² = 8 Δ*E*<sub>fs</sub>/spread:
+- *n* = 2: *B*² = 8 × 1.66 × 10⁻⁶/16 = 8.3 × 10⁻⁷, *B* = 9.1 × 10⁻⁴ a.u.
+- *n* = 3: *B*² = 8 × 4.93 × 10⁻⁷/84 = 4.7 × 10⁻⁸, *B* = 2.17 × 10⁻⁴ a.u.
+- *n* = 4: *B*² = 8 × 2.08 × 10⁻⁷/304 = 5.5 × 10⁻⁹, *B* = 7.4 × 10⁻⁵ a.u.
+
+**Step 4 — convert to tesla.** Multiply by 2.3505 × 10⁵ T: 9.1 × 10⁻⁴ a.u. → 214 T, 2.17 × 10⁻⁴ a.u. → 51 T, 7.4 × 10⁻⁵ a.u. → 17 T, the table's ~210, ~50 and ~17 T.
+
+**Check:** substitute the *n* = 2 answer back: (*B*²/8) × 16 = 2*B*² = 2 × 8.3 × 10⁻⁷ = 1.66 × 10⁻⁶ Ha, equal to the fine-structure gap of Step 1. ✓
+
+</details>
+
+</details>
+
+</details>
+
+Below those fields the model, which has no fine structure, gets the tiny splittings wrong once **B² term** is ticked. From *n* = 3 up it also blends orbitals of different *l*, such as 3s and 3d, that real hydrogen keeps apart. The warning text under the slider says when that is the case. Above those fields, and everywhere in the Toy range, leaving out fine structure is harmless.
+
 ### The Landau regime: cigars along the field
 
-A free electron in a magnetic field circles the field lines at the **cyclotron frequency** (*eB*/*m*<sub>e</sub> in SI, simply *B* in atomic units: twice the Larmor frequency of Chapter 2), and quantum mechanics turns those circles into evenly spaced energy steps called **Landau levels**. Sideways, such an electron is held by the field alone, in a width set by the **magnetic length** ℓ<sub>*B*</sub> = 1/√*B* a.u. (25.7 nm at 1 T, one Bohr radius at 1 a.u.).
+In a strong enough field the bowl, not the nucleus, sets the electron's sideways width. This happens once the bowl's energy across an orbit exceeds the energy that binds the electron to the nucleus. The electron is then held sideways mostly by the field, and along *z* only by the nucleus. States turn into thin **cigars** along the field: the **Landau regime**. Big, weakly bound orbits get there first.
 
-An atom starts to behave this way once the bowl's energy across an orbit exceeds the electron's Coulomb binding. The electron is then held sideways mostly by the field, and only along *z* by the nucleus. States turn into thin **cigars** along the field: the **Landau regime**. Big, weakly bound orbits get there first. For *n* = 3 this already happens at 0.1 a.u.: the dressed 3s stretches to ⟨*z*²⟩ ≈ 250 *a*₀² (field-free 69), while at the same field 2s is merely squeezed. The app flags such states as **not converged**: it builds its dressed states from a limited set of ordinary hydrogen orbitals ([§9.5](tut:09#ch9-dressed-states)), and that set is too small to describe a cigar well, so use the picture qualitatively.
+The name comes from the free electron. With no nucleus, an electron in a magnetic field circles the field lines at the **cyclotron frequency**: *eB*/*m*<sub>e</sub> in SI units, simply *B* in atomic units, and twice the Larmor frequency of Chapter 2. Quantum mechanics turns those circles into evenly spaced energy steps called **Landau levels**. Sideways, the field alone holds such an electron, within a width set by the **magnetic length** ℓ<sub>*B*</sub> = 1/√*B* a.u. That is 25.7 nm at 1 T and one Bohr radius at 1 a.u.
+
+For *n* = 3 the takeover already happens at 0.1 a.u. The dressed 3s stretches to ⟨*z*²⟩ ≈ 250 *a*₀² (field-free 69), while at the same field 2s is merely squeezed. The app flags such states as **not converged**. It builds its dressed states from a limited set of ordinary hydrogen orbitals ([§9.5](tut:09#ch9-dressed-states)), and that set is too small to describe a cigar well. Use the picture qualitatively.
 
 <details>
 <summary>Level 1 · Picture: where the magnetic length comes from</summary>
@@ -465,9 +485,9 @@ Because every level moves, spectral lines move too. For the σ⁺ line 1s → 2p
 | 0.05 a.u. (11.75 kT) | 10.885 eV | 11.056 eV |
 | 0.1 a.u. (23.5 kT) | 11.565 eV | 12.155 eV |
 
-The excited state rises much more than the compact ground state, so the line shifts to the blue, roughly as *B*²: by 0.17 eV at 0.05 a.u. and 0.59 eV at 0.1 a.u. (a little less than four times as much, because the dressed 2p<sub>+1</sub> squeezes). Astronomers use such shifts, together with the Zeeman splittings, to measure the fields of magnetic white dwarfs.
+The excited state rises much more than the compact ground state, so the line moves to higher photon energy (a **blue shift**). The shift grows roughly as *B*²: 0.17 eV at 0.05 a.u. and 0.59 eV at 0.1 a.u. That is a little less than four times as much, because the dressed 2p<sub>+1</sub> squeezes and so feels less of the bowl. Astronomers use such shifts, together with the Zeeman splittings, to measure the fields of magnetic white dwarfs.
 
-With **B² term** on, **Coherent EM wave** pulses are tuned and calibrated on the dressed states: the app finds the new resonance from the dressed energies and the new π-pulse strength from the dressed [transition dipole](tut:04#transition-dipole) (the pulse area Θ of [Chapter 5](tut:05)), and during the pulse the simulation includes the full B² term (details in [§9.5](tut:09#ch9-dressed-states)). **Single photon** mode ([Chapter 6](tut:06)) and Zeeman **M1** lines ([Chapter 2](tut:02), §2.4) are unavailable while the term is on, because their odds and rates are built on the field-free hydrogen states.
+With **B² term** on, **Coherent EM wave** pulses are tuned and calibrated on the dressed states. The app finds the new resonance from the dressed energies. It finds the new π-pulse strength (the pulse area Θ of [Chapter 5](tut:05)) from the dressed [transition dipole](tut:04#transition-dipole). During the pulse the simulation includes the full B² term (details in [§9.5](tut:09#ch9-dressed-states)). **Single photon** mode ([Chapter 6](tut:06)) and Zeeman **M1** lines ([Chapter 2](tut:02), §2.4) are unavailable while the term is on, because their odds and rates are built on the field-free hydrogen states.
 
 ```demo
 {
@@ -499,8 +519,8 @@ With **B² term** on, **Coherent EM wave** pulses are tuned and calibrated on th
 <details>
 <summary>Basis diagonalization, grid refinement and convergence flags (app details)</summary>
 
-- **Symmetry first.** The field keeps *m* and the parity (even or odd *l*) unchanged, so the Hamiltonian *H* = *H*₀ + *mB*/2 + (*B*²/8)*r*² sin²θ (where *H*₀ gives −1/(2*n*²) on each field-free state) splits into independent blocks, one per |*m*| and parity.
-- **Basis diagonalization.** In each block the app writes *H* as a matrix over the bound hydrogen states with *n* ≤ 16 and diagonalizes it, i.e. finds its eigenvectors: the combinations of hydrogen states that keep their shape in the field. The matrix elements are ⟨*n l*|*r*²|*n′ l′*⟩ (computed exactly by Gauss–Laguerre quadrature, a numerical integration rule that is exact for polynomials times *e*<sup>−*r*</sup>) times ⟨*l m*|sin²θ|*l′ m*⟩ (from the angular ladder of cos θ). Each eigenvector keeps the label of the field-free state it overlaps most. (Matrices, eigenvalues and eigenvectors: [T4](tut:08#T4) and [T7](tut:08#T7).)
+- **Symmetry first.** The field keeps *m* and the parity (even or odd *l*) unchanged, so the Hamiltonian *H* = *H*₀ + *mB*/2 + (*B*²/8)*r*² sin²θ (where *H*₀ gives −1/(2*n*²) on each field-free state) splits into independent blocks, one per \|*m*\| and parity.
+- **Basis diagonalization.** In each block the app writes *H* as a matrix over the bound hydrogen states with *n* ≤ 16 and diagonalizes it, i.e. finds its eigenvectors: the combinations of hydrogen states that keep their shape in the field. The matrix elements are ⟨*n l*\|*r*²\|*n′ l′*⟩ (computed exactly by Gauss–Laguerre quadrature, a numerical integration rule that is exact for polynomials times *e*<sup>−*r*</sup>) times ⟨*l m*\|sin²θ\|*l′ m*⟩ (from the angular ladder of cos θ). Each eigenvector keeps the label of the field-free state it overlaps most. (Matrices, eigenvalues and eigenvectors: [T4](tut:08#T4) and [T7](tut:08#T7).)
 - **Continuum refinement.** Bound states alone are not a complete basis: the continuum (the unbound, ionized states) is missing, which matters for *n* ≥ 2 above about 0.05 a.u. The app therefore re-solves for each dressed energy on a fine radial grid by inverse iteration (repeatedly applying (*H* − *E*<sub>guess</sub>)⁻¹, which homes in on the state nearest the guessed energy), and Richardson-extrapolates (combines two grid spacings so that the leading grid error cancels). For the ground state at 0.1 a.u. it gives −0.4975264 a.u., matching the accurately known −0.4975265.
 - **Convergence flag.** If the radial-grid solution no longer resembles the bound-basis state (squared overlap of one half or less), or if the bound-basis energy disagrees with the refined one by more than 2% of the shell spacing 1/*n*³, the state's shape is only qualitative and the note says **not converged**.
 - **During pulses.** The radial-grid TDSE (Chapter 6, [§6.5](tut:06#solvers)) adds the exact step exp(−*i* Δ*t* (*B*²/8)*r*² sin²θ) between the channels *l* and *l* ± 2, with a finer time step at strong fields.
@@ -536,7 +556,7 @@ The atomic unit of field, 2.35 × 10⁵ T, is where the magnetic length equals t
 ### Pen-and-Paper Practice
 - **P1 [Core].** At 20 T, find the 1s diamagnetic shift in eV from Δ*E* = *B*²/4 a.u., using 1 a.u. of field = 2.3505 × 10⁵ T and 1 Ha = 27.211 eV. Compare it with the linear Zeeman shift μ<sub>B</sub>*B* of a 2p<sub>+1</sub> level at the same field (μ<sub>B</sub> = 5.788 × 10⁻⁵ eV/T).
 - **P2 [Stretch].** Using ⟨*r*²⟩ = (*n*²/2)[5*n*² + 1 − 3*l*(*l* + 1)] and ⟨sin²θ⟩ = 2/5 for a *p* orbital with *m* = 0, find ⟨ρ<sub>cyl</sub>²⟩ for 2p<sub>0</sub> and its first-order diamagnetic shift at 0.1 a.u. in meV. How does it compare with 2p<sub>±1</sub>?
-- **P3 [Core].** A magnetar's field is about 10¹⁰ T. Express it in atomic units and in multiples of the ground state's onset field (about 1 a.u.). How large is the magnetic length there, in Bohr radii?
+- **P3 [Core].** A magnetar's field is about 10¹⁰ T. Express it in atomic units and in multiples of the ground state's onset field (of order 1 a.u., §9.6). How large is the magnetic length there, in Bohr radii?
 - **P4 [Stretch].** The *n* = 3 shell has a ⟨ρ<sub>cyl</sub>²⟩ spread of 84 *a*₀² and a fine-structure gap of α²/108 a.u. (α = 1/137.036). Find the field, in tesla, above which the B² term outgrows fine structure.
 
 <details>
