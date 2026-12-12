@@ -163,7 +163,7 @@ State these wherever they matter, and keep them consistent across chapters:
 ### Demos and figures
 
 - ```` ```demo ```` fences hold JSON for a button that loads a state into the simulator, e.g. `{"label": …, "caption": …, "states": [{"n": 2, "l": 1, "m": 1, "amp": 1, "phaseDeg": 0}], "B": 0, "tilt": 75, "speed": 0.8, "trails": true, "overlay": true}`. Light-driven demos add keys such as `mode`, `interaction`, `transition`, `pol`, `power`, `duration`, `detuning`, `fire`. Copy an existing demo of the same kind and change the values.
-- ```` ```figure ```` fences hold JSON `{"kind": …, "caption": …, …}` for a small interactive diagram. **Only use a `kind` that already exists** in the app (search `TF_MOUNT['<kind>']` in `electron_orbitals.html`). Current kinds include `euler-phasor`, `phase-beats`, `radial-distribution`, `effective-potential`, `spherical-coords`, `orbital-axis-eigenstates`, `flux-box-diagram`, `vector-divergence`, `gradient-contour`, `odd-even`, `cross-product`, `fourier-pulse`, `polarization-decomposition`, `two-level-diagram`, `rabi-bloch`, `leaky-bucket` and `tilted-coulomb`. A new kind needs renderer code first.
+- ```` ```figure ```` fences hold JSON `{"kind": …, "caption": …, …}` for a small interactive diagram. **Only use a `kind` that already exists** in the app (search `TF_MOUNT['<kind>']` in `electron_orbitals.html`). Current kinds include `euler-phasor`, `phase-beats`, `radial-distribution`, `effective-potential`, `spherical-coords`, `orbital-axis-eigenstates`, `flux-box-diagram`, `vector-divergence`, `gradient-contour`, `odd-even`, `cross-product`, `fourier-pulse`, `polarization-decomposition`, `two-level-diagram`, `rabi-bloch`, `leaky-bucket` and `tilted-coulomb`. A new kind needs renderer code first. Optional keys depend on the kind: `radial-distribution` takes `state` (`1s`, `2s`, `2p`, `3s`, `3p`, `3d`; default `2s`) and `r`, the starting shell radius in a₀ (default 2, clamped to the plotted range); its readout gives the probability inside `r` to two decimals.
 - **Captions must describe what the figure really shows.** For example, the 3×3 grid colors lobes indigo (+) and red (−).
 
 ## 8. Workflow for a change
@@ -180,9 +180,9 @@ State these wherever they matter, and keep them consistent across chapters:
    - `--min-l2-eq 3` flags Key ideas with fewer than 3 displayed equations.
 5. **Rebuild the embedded bundle** so `electron_orbitals.html` matches the Markdown:
    ```bash
-   node -e "const fs=require('fs');const p='electron_orbitals.html';const h=fs.readFileSync(p,'utf8');const re=/(<script type=\"application\/json\" id=\"tut-bundle\">)([\s\S]*?)(<\/script>)/;const b=JSON.parse(h.match(re)[2]);for(const c of b)c.md=fs.readFileSync('tutorial/'+c.file,'utf8');fs.writeFileSync(p,h.replace(re,(_,a,_m,z)=>a+JSON.stringify(b).replace(/<\//g,'<\\\\/')+z));"
+   node scripts/rebuild_bundle.mjs
    ```
-   This keeps the bundle's `<\/` escaping. Only chapter `md` fields change.
+   The script rebuilds every chapter's `file`, `title` (from its `# N. Title` heading) and `md`, in file-name order, and keeps the bundle's `<\/` escaping. `node scripts/rebuild_bundle.mjs --check` only reports whether the bundle is up to date.
 6. **Tests.** For text-only changes to the chapters, the linter is the only required check. When renderer, app or test code changes, also run `node --test tests/physics.test.mjs tests/renderer.test.mjs tests/lint_levels.test.mjs`; `physics.test.mjs` also checks that the bundle matches `tutorial/*.md`.
 
 ## 9. App facts the text must agree with
