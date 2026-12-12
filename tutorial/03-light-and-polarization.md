@@ -19,7 +19,7 @@ Laser pulses and single photons drive the electronic transitions that spectrosco
 *(Notation: in this chapter the script letter **ℰ** always means an **electric field**, and *E* always means an **energy**, such as a photon energy *hν* or a level *E*<sub>*n*</sub>. The app's readouts print the peak field ℰ₀ as "E0".)*
 
 - **Coulomb's law and the electric field:** two charges push or pull each other with a force that weakens as the square of their distance; the electron–proton attraction is hydrogen's potential from Chapter 1. Every charge surrounds itself with an **electric field ℰ**: an arrow at each point giving the force per unit charge that another charge placed there would feel (units of ℰ: V/m).
-- **A uniform field tilts the energy landscape:** in a uniform field along *z*, the electron's energy rises steadily toward +*z*, so the field pulls the electron cloud toward −*z*.
+- **A uniform field tilts the energy landscape:** in a uniform field pointing along +*z*, the electron's energy rises toward +*z*, so the field pulls the electron cloud toward −*z*.
 - **Electric dipole moment:** separated + and − charge form a **dipole moment d** (in debye), whose energy is lowest when it lines up with the field, as polar molecules do.
 - **Light is a traveling electromagnetic wave:** oscillating electric and magnetic fields moving at the speed of light, *c* ≈ 2.998 × 10⁸ m/s ([Maxwell 1865](https://doi.org/10.1098/rstl.1865.0008)). Frequency ν times wavelength λ is *c*. Each photon carries energy *E* = *hν* = *hc*/λ. A handy form is *E* in eV ≈ 1239.84 / (λ in nm) ([Planck 1901](https://doi.org/10.1002/andp.19013090310); [Einstein 1905](https://doi.org/10.1002/andp.19053220607)).
 - **Brightness is intensity:** the **intensity** *I* of light is the energy it delivers per second per unit area (W/cm²). It grows as the **square** of the field's peak value ℰ₀, the wave's **amplitude** (§3.4).
@@ -41,7 +41,7 @@ Pictures and formulas: [Field arrows, tilted landscapes and dipoles](tut:03#box-
 
 Picture the electric field as a weather map of wind arrows: at every point an arrow shows which way, and how hard, a small positive charge placed there would be pushed. Around the proton the arrows point straight outward and grow longer as you come closer. For scale, the proton's field one Bohr radius away is 5.14 × 10¹¹ V/m.
 
-A **uniform** field is a set of equal, parallel arrows. For the electron it acts like a tilted table: its energy landscape slopes uphill toward +*z*, so the electron cloud slides toward −*z*, the downhill side. A light wave rocks this tilt back and forth, of order 10¹⁵ times per second for visible and ultraviolet light.
+A **uniform** field is a set of equal, parallel arrows; take them pointing along +*z*. For the electron it acts like a tilted table: its energy landscape slopes uphill toward +*z*, so the electron cloud slides toward −*z*, the downhill side. A light wave rocks this tilt back and forth, of order 10¹⁵ times per second for visible and ultraviolet light.
 
 A dipole in a field behaves like a compass needle: it turns until it lines up with the arrows, because that is its lowest-energy position. Physicists' **d** points from the negative toward the positive charge, opposite to the crossed arrow many general-chemistry books draw.
 
@@ -70,12 +70,7 @@ Light is an electromagnetic wave whose electric and magnetic fields oscillate to
 
 Think of a long row of buoys bobbing on a swell. How often each buoy bobs is the **frequency** ν; how far apart neighboring crests are is the **wavelength** λ. Infrared and UV spectroscopists also count how many crests fit into one centimeter: the **wavenumber** ν̃ in cm⁻¹, which is 10⁷ divided by the wavelength in nm. Physicists like to count in radians instead of whole cycles, so they also use an *angular* frequency ω<sub>L</sub> and an *angular* wavenumber *k*, each 2π times larger.
 
-The three symbols that describe the beam:
-- **Wavevector** **k** = *k* **k̂**: Points along the wave's unit propagation direction **k̂**, with magnitude *k*, the angular wavenumber 2π/λ.
-- **Complex polarization vector** **ε**: three complex numbers, one each for *x*, *y*, *z*, giving the direction and relative timing of the field along each axis; it has unit length, \|**ε**\|² = 1 (explained in §3.2).
-- **Pulse envelope ℰ(*t*) ≥ 0** (plain ℰ, not bold): inside a pulse the field swings back and forth very fast, but the size of the swings rises and falls slowly. The envelope is that slow outline. It switches the pulse on and off over a duration *T* and peaks at the **peak amplitude** ℰ₀ (§3.4). The fast swing inside it is the **carrier**, at frequency ω<sub>L</sub>.
-
-*(Units: the equations below are in SI units where marked, and otherwise in **Hartree atomic units**, a system in which *ħ*, *m*<sub>e</sub>, *e* and 4πε₀ are all set to 1, so that 1 Ha ≈ 27.2 eV is the unit of energy; see [Chapter 7](tut:07) and [Where the bohr and the hartree come from](tut:07#box-ch7-units). The app also treats the nucleus as infinitely heavy, the **clamped-nucleus** approximation, so its energy levels differ from real hydrogen by about one part in two thousand.)*
+**Pulse envelope ℰ(*t*)** (plain ℰ, not bold): inside a pulse the field swings back and forth very fast, but the size of the swings rises and falls slowly. The envelope is that slow outline. It switches the pulse on and off over a duration *T* and peaks at the **peak amplitude** ℰ₀ (§3.4). The fast swing inside it is the **carrier**, at frequency ω<sub>L</sub>.
 
 <details>
 <summary>Level 2 · Key idea: wave quantities and complex bookkeeping {#box-wave-bookkeeping}</summary>
@@ -87,7 +82,13 @@ The quantities used from here on are:
 - **Spectroscopic wavenumber** ν̃ = 1/λ, in cm⁻¹ for IR and UV spectroscopy: convert λ to cm first using 1 cm = 10⁷ nm, so ν̃ = 10⁷/λ<sub>nm</sub>.
 - **Angular wavenumber** *k* = 2π/λ (radians per unit length): the phase the wave advances per unit distance, distinct from the cycles-per-cm ν̃.
 
+The two vector symbols that describe the beam:
+- **Wavevector** **k** = *k* **k̂**: Points along the wave's unit propagation direction **k̂**, with magnitude *k*, the angular wavenumber 2π/λ.
+- **Complex polarization vector** **ε**: three complex numbers, one each for *x*, *y*, *z*, giving the direction and relative timing of the field along each axis; it has unit length, \|**ε**\|² = 1 (explained in §3.2).
+
 These obey *c* = λν and the photon energy *E*<sub>photon</sub> = *h*ν = *hc*/λ ≈ 1239.84 eV·nm / λ<sub>nm</sub> (§3.0).
+
+*(Units: the equations below are in SI units where marked, and otherwise in **Hartree atomic units**, a system in which *ħ*, *m*<sub>e</sub>, *e* and 4πε₀ are all set to 1, so that 1 Ha ≈ 27.2 eV is the unit of energy; see [Chapter 7](tut:07) and [Where the bohr and the hartree come from](tut:07#box-ch7-units). The app also treats the nucleus as infinitely heavy, the **clamped-nucleus** approximation, so its energy levels differ from real hydrogen by about one part in two thousand.)*
 
 In these symbols the first of the three rules below reads **k** · **ε** = 0: both **ℰ** and its companion magnetic field **B**₁ oscillate perpendicular to the wave's propagation direction **k̂** and perpendicular to each other.
 
@@ -132,7 +133,7 @@ A plus sign, cos(*kx* + ω<sub>L</sub>*t*), gives a wave moving toward −*x* in
 <details>
 <summary>Level 3 · Full derivation: following a crest step by step {#box-crest}</summary>
 
-**You need:** the definitions ω<sub>L</sub> = 2πν and *k* = 2π/λ from §3.1, and solving a linear equation for one unknown.
+**You need:** the definitions ω<sub>L</sub> = 2πν and *k* = 2π/λ from [wave quantities and complex bookkeeping](tut:03#box-wave-bookkeeping), and solving a linear equation for one unknown.
 
 **Step 1 — the wave.** Take the wave travelling along *x*: ℰ ∝ cos(*kx* − ω<sub>L</sub>*t*).
 
@@ -253,7 +254,7 @@ Full algebra: [The dipole approximation in numbers](tut:03#box-dipole-numbers).
 <details>
 <summary>Level 3 · Full derivation: the dipole approximation in numbers {#box-dipole-numbers}</summary>
 
-**You need:** [T1 · Complex numbers & Euler's formula](tut:08#T1) (*e*<sup>*i*θ</sup> = cos θ + *i* sin θ), the small-angle values cos θ ≈ 1 − θ²/2 ≈ 1 and sin θ ≈ θ for θ in radians, and *E*<sub>photon</sub> ≈ 1239.84 eV·nm / λ<sub>nm</sub> and ν̃ = 10⁷/λ<sub>nm</sub> from §3.1.
+**You need:** [T1 · Complex numbers & Euler's formula](tut:08#T1) (*e*<sup>*i*θ</sup> = cos θ + *i* sin θ), the small-angle values cos θ ≈ 1 − θ²/2 ≈ 1 and sin θ ≈ θ for θ in radians, and *E*<sub>photon</sub> ≈ 1239.84 eV·nm / λ<sub>nm</sub> and ν̃ = 10⁷/λ<sub>nm</sub> from [wave quantities and complex bookkeeping](tut:03#box-wave-bookkeeping).
 
 At first glance, a field that depends on position **r** (measured from the origin **r** = **0** at the nucleus) looks complicated. Plug in real numbers.
 
@@ -279,11 +280,11 @@ At first glance, a field that depends on position **r** (measured from the origi
 
 ---
 
-## 3.2 Deriving Real Oscillations from Complex Polarization **ε**
+## 3.2 Complex Polarization **ε** & Linear Light
 
 Why do physicists and spectroscopists describe polarization with **complex** numbers, even though **ℰ**(*t*) is real? Because a complex number holds two things at once: an **amplitude** (how big the swing is) and a **phase delay** (how late that axis reaches its peak). The **polarization vector** **ε** holds one such number for each axis *x*, *y* and *z*, and you set its amplitudes and phase angles with the app's polarization sliders.
 
-**The result.** Each component of the real field is a cosine with its own amplitude and its own delay, exactly the formula evaluated inside `electron_orbitals.html`. How the complex numbers become these cosines, and a factor ½ that differs between textbooks, are in [Each component is a turning arrow and its shadow](tut:03#box-turning-arrow).
+**The result.** Each component of the real field is a cosine with its own amplitude and its own delay. This is exactly how the app computes the field. How the complex numbers become these cosines, and a factor ½ that differs between textbooks, are in [Each component is a turning arrow and its shadow](tut:03#box-turning-arrow).
 
 <details>
 <summary>Level 1 · Picture: each component is a turning arrow and its shadow {#box-turning-arrow}</summary>
@@ -463,7 +464,7 @@ The field turns from +*x* to +*y*: a circle traced **counterclockwise** when you
 
 Picture two helpers moving the tip of the field arrow: one swings it along *x*, the other along *y* a quarter-cycle later. When the *x* swing is at its peak, the *y* swing is passing through zero, and a quarter-cycle later the roles swap. Together they carry the tip steadily around a circle instead of along a line. Make the *y* helper three quarters of a cycle late instead (270°, the same as a quarter-cycle early) and the circle runs the other way.
 
-The arrow keeps the same length all the way round, ℰ(*t*)/√2, because the two axes share the envelope equally. That sharing is why a circular and a linear pulse with the same envelope carry the same intensity (§3.4).
+The arrow keeps the same length all the way round: as one swing shrinks the other grows, and they always combine to the same length. That length is ℰ(*t*)/√2, because the two axes share the envelope equally. That sharing is why a circular and a linear pulse with the same envelope carry the same intensity (§3.4).
 
 <details>
 <summary>Level 2 · Key idea: the σ⁺ and σ⁻ polarization vectors {#box-sigma-vectors}</summary>
@@ -512,9 +513,9 @@ This can be skipped on a first read. σ⁺ and σ⁻ are fixed by the atom's +*z
 </details>
 
 ### Linear Light Is a Superposition of Opposite Circular Polarizations
-**The result.** For a beam travelling along *z*, linearly polarized light is an equal mix of σ⁺ and σ⁻ light, added with a fixed relative phase: a superposition, in the sense of Chapter 1, of the two opposite helicities. This is the starting point of **circular dichroism (CD)** spectroscopy, where chiral molecules absorb the left- and right-circular halves of the light differently.
+**The result.** For a beam travelling along *z*, linearly polarized light is an equal mix of σ⁺ and σ⁻ light, added with a fixed relative phase: a superposition, in the sense of Chapter 1, of the two opposite senses of rotation. This is the starting point of **circular dichroism (CD)** spectroscopy, where chiral molecules absorb the left- and right-circular halves of the light differently.
 
-Other settings give **elliptical polarization**, an unequal mix: `x = 1 at 0°`, `y = 0.4 at 90°` is about **84.5% σ⁺ and 15.5% σ⁻** ([An ellipse is a big circle plus a small opposite circle](tut:03#box-ellipse)).
+Other settings make the field's tip trace an ellipse. This **elliptical polarization** is an unequal mix of σ⁺ and σ⁻: `x = 1 at 0°`, `y = 0.4 at 90°` is about **84.5% σ⁺ and 15.5% σ⁻** ([An ellipse is a big circle plus a small opposite circle](tut:03#box-ellipse)).
 
 <details>
 <summary>Level 1 · Picture: an ellipse is a big circle plus a small opposite circle {#box-ellipse}</summary>
@@ -539,11 +540,11 @@ Adding and subtracting **ε**<sub>+</sub> and **ε**<sub>−</sub> gives an exac
 
 > **x̂** = (1/√2)(**ε**<sub>+</sub> + **ε**<sub>−</sub>), &nbsp;&nbsp; **ŷ** = (1/*i*√2)(**ε**<sub>+</sub> − **ε**<sub>−</sub>)
 
-A 90° phase is a factor *i*, so the setting `x = 1 at 0°`, `y = 0.4 at 90°` is the vector **x̂** + 0.4*i* **ŷ**. Inverting **ε**<sub>±</sub> = (**x̂** ± *i***ŷ**)/√2 in this way writes **x̂** and **ŷ** as equal combinations of σ⁺ and σ⁻, and rewriting the setting with **ε**<sub>±</sub> gives coefficients 1 ± 0.4, that is 1.4 for σ⁺ and 0.6 for σ⁻, each divided by √2:
+A 90° phase is a factor *i*, so the setting `x = 1 at 0°`, `y = 0.4 at 90°` is the vector **x̂** + 0.4*i* **ŷ**. Substituting the identity gives coefficients 1 ± 0.4, that is 1.4 for σ⁺ and 0.6 for σ⁻, each divided by √2:
 
 > **x̂** + 0.4*i* **ŷ** = (1.4 **ε**<sub>+</sub> + 0.6 **ε**<sub>−</sub>) / √2
 
-Each circular part carries a share of the light equal to its coefficient squared, and the shares are then rescaled to add to 100%. Because **ε**<sub>+</sub> and **ε**<sub>−</sub> are orthonormal complex unit vectors (unit length, and perpendicular once the complex conjugate is included), their squared coefficients give the helicity weights, which add to the vector's squared length 1² + 0.4² = 1.16; dividing by that total normalizes them:
+Because **ε**<sub>+</sub> and **ε**<sub>−</sub> are orthonormal complex unit vectors (unit length, and perpendicular once the complex conjugate is included), the squared coefficients are the shares of σ⁺ and σ⁻. They add to the vector's squared length 1² + 0.4² = 1.16, and dividing by that total turns them into percentages:
 
 > σ⁺ : σ⁻ = (1.4)²/2 : (0.6)²/2 = 0.98 : 0.18 ≈ **84.5% : 15.5%**
 
@@ -644,7 +645,7 @@ so the light is about **84% σ⁺ and 16% σ⁻**. Because σ⁺ drives 1s → \
 }
 ```
 
-Light polarized along any 3D direction excites the *p* orbital pointing along that direction. The final demo shows this for **ε** = (−**x̂** + **ẑ**)/√2, a direction tilted 45° out of the *z*-axis. The first five demos run in **Coherent EM wave** mode. This last one previews **Single photon** mode (introduced in §3.2; full physics in [Chapter 6](tut:06)), which animates only the outcome in which the photon is absorbed. Why the excited orbital lines up with the light is in [Tilted light excites a tilted orbital](tut:03#box-tilted).
+Starting from 1s, light polarized along any 3D direction excites the *p* orbital pointing along that direction. The final demo shows this for **ε** = (−**x̂** + **ẑ**)/√2, a direction tilted 45° out of the *z*-axis. The first five demos run in **Coherent EM wave** mode. This last one previews **Single photon** mode (introduced in §3.2; full physics in [Chapter 6](tut:06)), which animates only the outcome in which the photon is absorbed. Why the excited orbital lines up with the light is in [Tilted light excites a tilted orbital](tut:03#box-tilted).
 
 <details>
 <summary>Level 1 · Picture: tilted light excites a tilted orbital {#box-tilted}</summary>
@@ -679,17 +680,20 @@ The tilted demo produces 0.5\|2p,+1⟩ − 0.5\|2p,−1⟩ + (1/√2)\|2p,0⟩. 
 
 ## 3.4 Envelopes, Spectral Bandwidth & Intensity {#bandwidth}
 
-A light pulse is a fast oscillation at the carrier frequency ω<sub>L</sub> inside a slow envelope (§3.1), and each light mode of §3.2 uses its own envelope shape.
-**The result (time–bandwidth rule, quoted).** A pulse that lasts only a finite time *T* cannot contain just one frequency. The shorter the pulse, the wider its spread of frequencies around ω<sub>L</sub>. This spread is the pulse's **bandwidth** Δω ([Gabor 1946](https://doi.org/10.1049/ji-3-2.1946.0074)). Roughly, bandwidth times duration is a fixed number, so a pulse of *N* optical cycles has a spectral width of about 1/*N* of its center frequency. A 10-cycle pulse has a spectral width of about 10% of its center frequency.
+A light pulse is a fast oscillation whose size rises and falls slowly; that slow outline is the pulse's **envelope** ([The language of light waves](tut:03#box-wave-language)). Each light mode of §3.2 uses its own envelope shape.
 
-So femtosecond (10⁻¹⁵ s) laser pulses always contain a broad band of colors: a 10 fs pulse at 800 nm spans roughly 100 nm (see P2 below). Read backwards, a short-lived excited state gives a broad, **Lorentzian** spectral line: **lifetime broadening**, which with ħ becomes the energy–time relation ([Short pulses need many frequencies](tut:03#box-short-pulses)).
+**The result (time–bandwidth rule, quoted).** A pulse that lasts only a finite time *T* cannot contain just one frequency. The shorter the pulse, the wider its spread of frequencies around its center frequency. This spread is the pulse's **bandwidth** Δω ([Gabor 1946](https://doi.org/10.1049/ji-3-2.1946.0074)). Roughly, bandwidth times duration is a fixed number, so a pulse of *N* optical cycles has a spectral width of about 1/*N* of its center frequency. A 10-cycle pulse has a spectral width of about 10% of its center frequency.
+
+So femtosecond (10⁻¹⁵ s) laser pulses always contain a broad band of colors: a 10 fs pulse at 800 nm spans roughly 100 nm (see P2 below). Read backwards, a short-lived excited state gives a broad, **Lorentzian** spectral line: **lifetime broadening**. Converting frequency to energy turns the same rule into the energy–time relation: energy spread times duration is about Planck's constant *h* ([Short pulses need many frequencies](tut:03#box-short-pulses)).
 
 <details>
 <summary>Level 1 · Picture: short pulses need many frequencies {#box-short-pulses}</summary>
 
+The app uses a different envelope in each light mode of §3.2. **Coherent EM wave** mode turns the field on and off smoothly with a sin²(π*t*/*T*) bump of duration *T*. **Single photon** mode uses an envelope that rises exponentially and stops abruptly at *T*: an excited atom's exponential decay run backwards ([Stobińska et al. 2009](https://doi.org/10.1209/0295-5075/86/14007); [Aljunid et al. 2013](https://doi.org/10.1103/PhysRevLett.111.103001); [Chapter 6](tut:06)). The exact shapes and the detuning unit are in [Pulse Shapes and the Detuning Control](tut:05#ch5-detuning-control).
+
 A pure frequency is a wave that never starts and never stops. To build a finite pulse that turns on and off, you combine waves of slightly different frequencies that line up in the middle and **cancel** each other at the edges. To drift out of step and cancel within a shorter time, those waves must differ more widely in frequency—so fewer optical cycles always mean a broader spread of frequencies.
 
-A slowly decaying wave (like an excited atom emitting light) is almost a pure frequency, with a narrow spectrum whose width is set by its decay rate. Its spectral shape is the **Lorentzian**, which has broader "wings" than a bell curve.
+A slowly decaying wave (like an excited atom emitting light) is almost a pure frequency, with a narrow spectrum whose width is set by its decay rate. Its spectral shape is the **Lorentzian**, which has broader "wings" than a bell curve. It is the shape of the natural line of an isolated atom, and also of lines broadened by collisions in a gas (pressure broadening).
 
 ```figure
 {"kind": "fourier-pulse", "caption": "Drag the duration slider. Fewer cycles in time give a wider spectrum: the readout shows that width times duration stays roughly constant.", "cycles": 10, "envelope": "sin2"}
@@ -699,12 +703,6 @@ A slowly decaying wave (like an excited atom emitting light) is almost a pure fr
 {"kind": "fourier-pulse", "caption": "An exponentially decaying wave, the time-reverse of the single-photon envelope, has a Lorentzian spectrum whose width equals the decay rate.", "cycles": 10, "envelope": "exp"}
 ```
 
-The app uses a different envelope in each light mode of §3.2. **Coherent EM wave** mode turns the field on and off smoothly with a sin²(π*t*/*T*) bump of duration *T*. **Single photon** mode uses an envelope that rises exponentially and stops abruptly at *T*: an excited atom's exponential decay run backwards ([Stobińska et al. 2009](https://doi.org/10.1209/0295-5075/86/14007); [Aljunid et al. 2013](https://doi.org/10.1103/PhysRevLett.111.103001); [Chapter 6](tut:06)). The exact shapes and the detuning unit are in [Pulse Shapes and the Detuning Control](tut:05#ch5-detuning-control).
-
-**Precise versions (can be skipped on a first read).** Laser data sheets use a precise version: with both widths measured as the **full width at half maximum (FWHM)** of the intensity, a smooth Gaussian pulse has Δν · Δ*t* = 2 ln 2/π ≈ 0.441, and the app's sin² pulse of total length *T* has a spectral FWHM of about 1.44/*T* (so a 10-cycle sin² pulse is about 14% wide). Why is 14% wider than the rough 1/*N* = 10%? Because *T* is the full foot-to-foot length of the tapered sin² pulse. Most of its intensity sits in a shorter central peak, whose FWHM is only about 0.36 *T*. Measured that way, Δν · Δ*t* ≈ 0.52, close to the Gaussian's 0.441 ([T8](tut:08#T8)).
-
-Another quoted result: a wave whose amplitude **decays exponentially**, *e*<sup>−Γ*t*/2</sup> (so its intensity decays at the rate Γ), has a **Lorentzian** spectrum ∝ 1/[(ω − ω₀)² + (Γ/2)²], with full width Γ at half maximum ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). The Lorentzian is the shape of the natural line of an isolated atom, and also of lines broadened by collisions in a gas (pressure broadening). Both results come from Fourier analysis ([T8 · Fourier, time–bandwidth & Lorentzian](tut:08#T8)).
-
 <details>
 <summary>Level 2 · Key idea: two-frequency bandwidth estimate and exponential decay</summary>
 
@@ -713,6 +711,10 @@ The time–bandwidth rule of §3.4, in symbols, reads
 > Δω · *T* ~ 2π &nbsp;&nbsp; (equivalently Δν · *T* ~ 1), &nbsp;&nbsp; so a pulse of *N* optical cycles has Δω/ω<sub>L</sub> ~ 1/*N*
 
 Multiplying by *ħ* (Δ*E* = *ħ*Δω) gives Δ*E* · *T* ~ 2π*ħ* = *h*, the energy–time relation, often quoted as Δ*E* · Δ*t* ≳ *ħ*. *(The exact constant—1, ½, 2π—depends on how "width" is defined, e.g. full width vs. standard deviation; Heisenberg's ħ/2 uses standard deviations ([Heisenberg 1927](https://doi.org/10.1007/BF01397280); [Kennard 1927](https://doi.org/10.1007/BF01391200)). Read all of these as order-of-magnitude rules.)*
+
+**Precise versions (can be skipped on a first read).** Laser data sheets use a precise version: with both widths measured as the **full width at half maximum (FWHM)** of the intensity, a smooth Gaussian pulse has Δν · Δ*t* = 2 ln 2/π ≈ 0.441, and the app's sin² pulse of total length *T* has a spectral FWHM of about 1.44/*T* (so a 10-cycle sin² pulse is about 14% wide). Why is 14% wider than the rough 1/*N* = 10%? Because *T* is the full foot-to-foot length of the tapered sin² pulse. Most of its intensity sits in a shorter central peak, whose FWHM is only about 0.36 *T*. Measured that way, Δν · Δ*t* ≈ 0.52, close to the Gaussian's 0.441 ([T8](tut:08#T8)).
+
+Another quoted result: a wave whose amplitude **decays exponentially**, *e*<sup>−Γ*t*/2</sup> (so its intensity decays at the rate Γ), has a **Lorentzian** spectrum ∝ 1/[(ω − ω₀)² + (Γ/2)²], with full width Γ at half maximum ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). Both results come from Fourier analysis ([T8 · Fourier, time–bandwidth & Lorentzian](tut:08#T8)).
 
 The simplest "pulse" is two equal waves with angular frequencies ω₁ and ω₂. Their sum is a fast **carrier** at the average frequency ω̄ = (ω₁ + ω₂)/2 inside a slow **envelope** set by the gap Δω = ω₁ − ω₂:
 
