@@ -165,10 +165,10 @@ class Config:
     min_l2_eq: int = 0
     max_l1_equals: int = 2
     require_units: bool = False
-    # Opt-in main-text checks (text outside every <details> box): no calculus,
+    # Main-text checks (text outside every <details> box): no calculus,
     # operators, complex exponentials or displayed equations, few '=' signs and
-    # a word budget per `##` section.
-    main_text: bool = False
+    # a word budget per `##` section. On by default; --no-main-text turns them off.
+    main_text: bool = True
     main_text_exempt: Set[str] = field(default_factory=lambda: {"07", "08"})
     max_main_words: int = 350
     max_main_equals: int = 3
@@ -1807,26 +1807,27 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     ap.add_argument(
         "--main-text",
-        action="store_true",
-        help="Check text outside every box: no calculus, operators, complex exponentials or displayed "
-        "equations; at most --max-main-equals '=' and --max-main-words words per ## section",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Check text outside every box (default: on): no calculus, operators, complex exponentials or "
+        "displayed equations; at most --max-main-equals '=' and --max-main-words words per ## section",
     )
     ap.add_argument(
         "--max-main-words",
         type=int,
         default=350,
-        help="With --main-text: max words of main text per ## section (default: 350)",
+        help="Main-text check: max words of main text per ## section (default: 350)",
     )
     ap.add_argument(
         "--max-main-equals",
         type=int,
         default=3,
-        help="With --main-text: max '=' signs in the main text of a ## section (default: 3)",
+        help="Main-text check: max '=' signs in the main text of a ## section (default: 3)",
     )
     ap.add_argument(
         "--main-text-exempt",
         default="07,08",
-        help="With --main-text: comma-separated chapter numbers to skip (default: 07,08, the reference and toolkit chapters)",
+        help="Main-text check: comma-separated chapter numbers to skip (default: 07,08, the reference and toolkit chapters)",
     )
     ap.add_argument(
         "--vectors",

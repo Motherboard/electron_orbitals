@@ -63,7 +63,7 @@ The summary must match `Level N · Label: Title` exactly: the word `Level`, a sp
 - **Links to deeper boxes** use the box's title as their label, so a title with symbols is allowed in a link. Prefer box titles in words where a main-text link names them.
 - Chapters 7 (reference) and 8 (the Math Toolkit) are exempt.
 
-The linter checks these rules with `--main-text` (rules `main-math`, `main-eq`, `main-equals`, `main-length`); see §8.
+The linter checks these rules in its default run (rules `main-math`, `main-eq`, `main-equals`, `main-length`); see §8.
 
 ### Level 1 · Picture — tier 1
 
@@ -198,10 +198,13 @@ State these wherever they matter, and keep them consistent across chapters:
    ```bash
    python3 scripts/lint_levels.py tutorial/*.md --strict
    ```
-   It must report `0 error(s), 0 warning(s)`. `--outline` prints the box tree, which is handy for checking nesting. Two stricter checks are opt-in because they are not yet clean across the chapters:
+   It must report `0 error(s), 0 warning(s)`. `--outline` prints the box tree, which is handy for checking nesting.
+
+   The default run includes the §3 main-text rules: `main-math` (calculus, operators, complex exponentials or "Step N" outside boxes or in a **[Core]** question), `main-eq` (a displayed equation outside boxes), `main-equals` (more than `--max-main-equals`, default 3, `=` signs in a section's main text) and `main-length` (more than `--max-main-words`, default 350, words in a section's main text). Chapters 07 and 08 are skipped (`--main-text-exempt`). `--no-main-text` turns these rules off, for debugging only; a chapter must pass with them on.
+
+   Two stricter checks are opt-in because they are not yet clean across the chapters:
    - `--require-units` flags every display equation without `(SI)`/`(a.u.)`, including pure math identities.
    - `--min-l2-eq 3` flags Key ideas with fewer than 3 displayed equations.
-   - `--main-text` applies the §3 main-text rules: `main-math` (calculus, operators, complex exponentials or "Step N" outside boxes or in a **[Core]** question), `main-eq` (a displayed equation outside boxes), `main-equals` (more than `--max-main-equals`, default 3, `=` signs in a section's main text) and `main-length` (more than `--max-main-words`, default 350, words in a section's main text). Chapters 07 and 08 are skipped (`--main-text-exempt`). A chapter rewritten to the main-text rules must also pass `python3 scripts/lint_levels.py tutorial/NN-*.md --strict --main-text`. Once every chapter passes, this check becomes part of the default run.
 5. **Rebuild the embedded bundle** so `electron_orbitals.html` matches the Markdown:
    ```bash
    node scripts/rebuild_bundle.mjs
