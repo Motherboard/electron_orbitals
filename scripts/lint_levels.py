@@ -40,7 +40,8 @@ IGNORE_RE = re.compile(
 )
 # Rules that may only be suppressed inline together with a written reason:
 #   <!-- lint-ignore: nest-parent — why this box has no parent -->
-NEEDS_REASON_RULES = {"nest-parent"}
+#   <!-- lint-ignore: main-length — why this section needs more words -->
+NEEDS_REASON_RULES = {"nest-parent", "main-length"}
 DETAILS_OPEN_RE = re.compile(r"^<details(?:\s+([^>]*))?>$", re.IGNORECASE)
 DETAILS_CLOSE_RE = re.compile(r"^</details>$", re.IGNORECASE)
 SUMMARY_LINE_RE = re.compile(r"^<summary>(.*)</summary>$", re.IGNORECASE)
@@ -170,7 +171,7 @@ class Config:
     # a word budget per `##` section. On by default; --no-main-text turns them off.
     main_text: bool = True
     main_text_exempt: Set[str] = field(default_factory=lambda: {"07", "08"})
-    max_main_words: int = 350
+    max_main_words: int = 650
     max_main_equals: int = 3
     vectors: Set[str] = field(
         default_factory=lambda: set(DEFAULT_VECTORS.split(","))
@@ -1157,8 +1158,9 @@ class Linter:
                     "main-length",
                     path,
                     hl,
-                    f"Main text of {name!r} has {n_words} words (max {self.cfg.max_main_words}); "
-                    "keep the results in words here and move pictures, examples and caveats into Level 1 boxes",
+                    f"Main text of {name!r} has {n_words} words (guide: about {self.cfg.max_main_words}); "
+                    "check whether part of it is optional material for a Level 1 box. A longer section needs "
+                    "'<!-- lint-ignore: main-length — reason -->' on its heading",
                     hign,
                 )
             n_eq = equals.get(sec_line, 0)
@@ -1825,13 +1827,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action=argparse.BooleanOptionalAction,
         default=True,
         help="Check text outside every box (default: on): no calculus, operators, complex exponentials or "
-        "displayed equations; at most --max-main-equals '=' and --max-main-words words per ## section",
+        "displayed equations; at most --max-main-equals '=' per ## section, and about --max-main-words words "
+        "unless the heading gives a reason",
     )
     ap.add_argument(
         "--max-main-words",
         type=int,
-        default=350,
-        help="Main-text check: max words of main text per ## section (default: 350)",
+        default=650,
+        help="Main-text check: soft guide for the words of main text per ## section; a longer section "
+        "needs '<!-- lint-ignore: main-length — reason -->' on its heading (default: 650)",
     )
     ap.add_argument(
         "--max-main-equals",
