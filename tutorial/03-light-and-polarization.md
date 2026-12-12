@@ -159,7 +159,7 @@ Use the Bohr model for the lowest orbit (radius *r*, speed *v*), SI units.
 
 The rate of a transition grows as the *square* of the push that drives it, so the weak magnetic push matters even more for rates. Transitions driven by the magnetic field are called **magnetic-dipole (M1)** transitions. Those driven by the electric field **ℰ** are **electric-dipole (E1)** transitions. M1 transitions are very roughly 1/α² ~ 10⁴–10⁵ times slower than E1 ones. So whenever an E1 transition is allowed, it wins by orders of magnitude. This includes low-frequency Zeeman transitions such as 2s ↔ 2p in a magnetic field (Chapter 5, §5.4).
 
-M1 takes over only where E1 is impossible. An orbital's **parity** says whether it keeps its sign (*s*, *d*: even) or flips it (*p*, *f*: odd) when every point is reflected through the nucleus to the opposite side. E1 needs Δ*l* = ±1, which changes the parity (Chapter 4 derives this rule). That is impossible inside one subshell, the set of orbitals with the same *n* and *l*. So M1 matters for transitions inside one (*n*, *l*) subshell, with Δ*n* = 0 and Δ*l* = 0, for example 2p, +1 ↔ 2p, 0 when *B*<sub>*z*</sub> ≠ 0. This tutorial calls these **intra-orbital Zeeman transitions**. NMR and EPR spectrometers drive exactly this kind of transition: a radio-frequency (RF) coil or a microwave cavity applies an oscillating **B**₁(*t*) directly.
+M1 takes over only where E1 is impossible. An orbital's **parity** says whether it keeps its sign (*s*, *d*: even) or flips it (*p*, *f*: odd) when every point is reflected through the nucleus to the opposite side. E1 needs Δ*l* = ±1, which changes the parity (Chapter 4 derives this rule). That is impossible inside one subshell, the set of orbitals with the same *n* and *l*. So M1 matters for transitions inside one (*n*, *l*) subshell, with Δ*n* = 0 and Δ*l* = 0, for example 2p, +1 ↔ 2p, 0 when *B*<sub>*z*</sub> ≠ 0. This tutorial calls these **intra-orbital Zeeman transitions**. NMR and EPR use the same magnetic driving on spins instead of orbitals: a radio-frequency (RF) coil or a microwave cavity applies an oscillating **B**₁(*t*) that flips nuclear spins (NMR) or electron spins (EPR) between their Zeeman levels (Chapter 5, §5.4).
 
 ### Why the Electric Dipole Approximation Holds
 **The result.** Hydrogen's ultraviolet and visible lines have wavelengths thousands of times the Bohr radius *a*₀ = 0.0529 nm: about 2,300 *a*₀ for Lyman-α (1s → 2p, 121.6 nm) and 12,400 *a*₀ for the red Balmer-α line (*n* = 2 → 3, 656.3 nm). What matters is the angle the wave's phase turns through across one Bohr radius, *ka*₀ = 2π*a*₀/λ. It must be much smaller than 1 radian, and it is 0.0027 for Lyman-α. So the field changes by less than 1% across the 1s cloud, and by a few percent at most across an excited orbital. We can therefore drop its position dependence, setting the factor *e*<sup>*i* **k**·**r**</sup> to 1. The light then acts as a **uniform** field that only oscillates in time:
@@ -184,7 +184,7 @@ For hydrogen's **1s → 2p** Lyman-α ultraviolet transition (clamped-nucleus Δ
 
 For such a small angle θ (in radians) the position-dependent factor is 1 plus a tiny correction, *e*<sup>*i*θ</sup> ≈ 1 + *i*θ, so *e*<sup>*i* **k**·**r**</sup> varies by less than **0.3%** over one Bohr radius and under ~1% across the 1s diameter 2*a*₀ (about 2.7% across the larger 2p cloud, roughly 10 *a*₀ wide). For the visible Balmer-α line (λ = 656.3 nm), *ka*₀ ≈ 0.0005, so even across the *n* = 3 cloud (about 25 *a*₀ wide) the change is only ~1.3%. Setting the factor to 1 leaves a field that is the same everywhere in the atom, and the dipole energy then follows from **d** = −*e***r**:
 
-> *U* = −**d** · **ℰ**(*t*) = +*e* **r** · **ℰ**(*t*)
+> *U* = −**d** · **ℰ**(*t*) = +*e* **r** · **ℰ**(*t*) &nbsp;&nbsp; (SI)
 
 The real error is smaller still. The first correction multiplies the dipole coupling, which flips sign under reflection through the nucleus, by *i* **k**·**r**, which also flips sign, so the product is even (parity-keeping). It therefore adds nothing to an allowed, parity-changing line such as 1s → 2p; it only drives very weak "forbidden" lines such as 1s → 3d, of order (*ka*₀)² ~ 10⁻⁵ times weaker. This **r** · **ℰ** way of writing the interaction is called the **length form**; an equivalent **velocity form** built from Chapter 2's vector potential **A** gives the same transition rates. The app uses the length form.
 
@@ -234,7 +234,7 @@ Here **x̂**, **ŷ**, **ẑ** are unit vectors along the *x*, *y*, *z* axes, and
 <details>
 <summary>Level 1 · Picture: each component is a turning arrow and its shadow</summary>
 
-Think of each complex field component as an arrow turning steadily in the complex plane. Taking the real part means looking only at its horizontal shadow, which swings smoothly back and forth as a cosine. The phase angle χ<sub>*j*</sub> simply sets where the arrow starts, shifting *when* that axis reaches its peak.
+Think of each complex field component as an arrow turning steadily in the complex plane. Taking the real part means looking only at its horizontal shadow, which swings smoothly back and forth as a cosine. The phase angle χ<sub>*j*</sub> simply sets where the arrow starts, shifting *when* that axis reaches its peak. The same cosine is also the sum of two half-length arrows turning in opposite directions: their vertical shadows cancel and their horizontal shadows add. That is where the factor ½ in the different textbook conventions comes from.
 
 ```figure
 {"kind": "euler-phasor", "caption": "The horizontal shadow of the turning arrow is the cosine. Taking Re[...] keeps only this shadow, and a phase just changes the starting angle.", "omega": 1}
@@ -516,7 +516,7 @@ so the light is about **84% σ⁺ and 16% σ⁻**. Because σ⁺ drives 1s → \
 }
 ```
 
-Light polarized along any 3D direction excites the *p* orbital pointing along that direction. The final demo shows this for **ε** = (−**x̂** + **ẑ**)/√2, a direction tilted 45° out of the *z*-axis. The first five demos run in **Coherent EM wave** mode. This last one previews **Single photon** mode (§3.2), which animates only the outcome in which the photon is absorbed.
+Light polarized along any 3D direction excites the *p* orbital pointing along that direction. The final demo shows this for **ε** = (−**x̂** + **ẑ**)/√2, a direction tilted 45° out of the *z*-axis. The first five demos run in **Coherent EM wave** mode. This last one previews **Single photon** mode (introduced in §3.2; full physics in [Chapter 6](tut:06)), which animates only the outcome in which the photon is absorbed.
 
 Why does that produce 0.5\|2p,+1⟩ − 0.5\|2p,−1⟩ + (1/√2)\|2p,0⟩? Recall from [Chapter 1 (§1.2)](tut:01#condon-shortley) that with the Condon–Shortley sign convention, (\|2p,+1⟩ − \|2p,−1⟩)/√2 = −\|2p<sub>*x*</sub>⟩, an orbital whose positive lobe points along −*x*. Adding \|2p,0⟩, whose positive lobe points along +*z*, lines the excited orbital up along −**x̂** + **ẑ**. (Chapter 4 derives the selection rules behind this.)
 
@@ -546,7 +546,9 @@ Why does that produce 0.5\|2p,+1⟩ − 0.5\|2p,−1⟩ + (1/√2)\|2p,0⟩? Rec
 
 ## 3.4 Envelopes, Spectral Bandwidth & Intensity {#bandwidth}
 
-**The result (time–bandwidth rule, quoted).** A pulse is a fast oscillation at the carrier frequency ω<sub>L</sub> inside a slow envelope (§3.1). A pulse that lasts only a finite time *T* cannot contain just one frequency. The shorter the pulse, the wider its spread of frequencies around ω<sub>L</sub>. This spread is the pulse's **bandwidth** Δω. Roughly,
+A light pulse is a fast oscillation at the carrier frequency ω<sub>L</sub> inside a slow envelope (§3.1). The app uses a different envelope in each light mode of §3.2. **Coherent EM wave** mode turns the field on and off smoothly with a sin²(π*t*/*T*) bump of duration *T*. **Single photon** mode uses an envelope that rises exponentially and stops abruptly at *T*: an excited atom's exponential decay run backwards ([Chapter 6](tut:06)). The exact shapes and the detuning unit are in [Pulse Shapes and the Detuning Control](tut:05#ch5-detuning-control).
+
+**The result (time–bandwidth rule, quoted).** A pulse that lasts only a finite time *T* cannot contain just one frequency. The shorter the pulse, the wider its spread of frequencies around ω<sub>L</sub>. This spread is the pulse's **bandwidth** Δω. Roughly,
 
 > Δω · *T* ~ 2π &nbsp;&nbsp; (equivalently Δν · *T* ~ 1), &nbsp;&nbsp; so a pulse of *N* optical cycles has Δω/ω<sub>L</sub> ~ 1/*N*
 
@@ -556,7 +558,7 @@ This is why femtosecond (10⁻¹⁵ s) laser pulses always contain a broad band 
 
 Multiplying by *ħ* (Δ*E* = *ħ*Δω) gives Δ*E* · *T* ~ 2π*ħ* = *h*, the energy–time relation, often quoted as Δ*E* · Δ*t* ≳ *ħ*. *(The exact constant—1, ½, 2π—depends on how "width" is defined, e.g. full width vs. standard deviation; Heisenberg's ħ/2 uses standard deviations. Read all of these as order-of-magnitude rules.)*
 
-**Precise versions (can be skipped on a first read).** Laser data sheets use a precise version: with both widths measured as the **full width at half maximum (FWHM)** of the intensity, a smooth Gaussian pulse has Δν · Δ*t* = 2 ln 2/π ≈ 0.441, and the app's sin² pulse of total length *T* has a spectral FWHM of about 1.44/*T* (so a 10-cycle sin² pulse is about 14% wide). The 10% above is the rough rule; the 14% is the same rule with the stricter half-maximum definition of width.
+**Precise versions (can be skipped on a first read).** Laser data sheets use a precise version: with both widths measured as the **full width at half maximum (FWHM)** of the intensity, a smooth Gaussian pulse has Δν · Δ*t* = 2 ln 2/π ≈ 0.441, and the app's sin² pulse of total length *T* has a spectral FWHM of about 1.44/*T* (so a 10-cycle sin² pulse is about 14% wide). Why is 14% wider than the rough 1/*N* = 10%? Because *T* is the full foot-to-foot length of the tapered sin² pulse. Most of its intensity sits in a shorter central peak, whose FWHM is only about 0.36 *T*. Measured that way, Δν · Δ*t* ≈ 0.52, close to the Gaussian's 0.441 ([T8](tut:08#T8)).
 
 A second quoted result: a wave whose amplitude **decays exponentially**, *e*<sup>−Γ*t*/2</sup> (so its intensity decays at the rate Γ), has a **Lorentzian** spectrum ∝ 1/[(ω − ω₀)² + (Γ/2)²], with full width Γ at half maximum. Both results come from Fourier analysis ([T8 · Fourier, time–bandwidth & Lorentzian](tut:08#T8)).
 
@@ -643,13 +645,13 @@ the Lorentzian.
 </details>
 
 ### Intensity & the Power Slider
-Brighter light means a stronger field. The **intensity** *I* is the energy the light delivers per second through a unit area. It grows as the square of the peak field ℰ₀. With the field in SI units (V/m) in the middle form and in atomic units on the right,
+Brighter light means a stronger field. The **intensity** *I* is the energy the light delivers per second through a unit area. It grows as the square of the peak field ℰ₀. With the field in V/m, the middle form gives *I* in W/m² (1 W/cm² = 10⁴ W/m²). The right form starts from the field in atomic units and gives W/cm²:
 
-> *I* = ½ *c* ε₀ ℰ<sub>0,SI</sub>² = ℰ<sub>0,a.u.</sub>² × 3.50945 × 10¹⁶ W/cm²
+> *I* = ½ *c* ε₀ ℰ<sub>0,SI</sub>² = ℰ<sub>0,a.u.</sub>² × 3.50945 × 10¹⁶ W/cm² &nbsp;&nbsp; (SI)
 
 Here *I* is the intensity averaged over one optical cycle (also called the irradiance). The same formula holds for linear, circular, and elliptical light, because \|**ε**\|² = 1 shares the envelope among the components. The intensity is displayed next to the **Power** slider (`Power` scales *I* linearly). The field in atomic units is ℰ<sub>0,a.u.</sub> = ℰ<sub>0,SI</sub> / (5.14221 × 10¹¹ V/m), since 1 a.u. of field = *E*<sub>h</sub>/(*ea*₀) ≈ 5.14221 × 10¹¹ V/m (*E*<sub>h</sub> is the hartree, Chapter 7), the proton's own field at one Bohr radius. For scale, noon sunlight (about 0.1 W/cm²) corresponds to a field of roughly 0.9 kV/m, about 6 × 10⁸ times weaker: ordinary light only gently rocks an atom, and fields near 1 a.u. need intense laser pulses near 10¹⁶ W/cm².
 
-The atom responds to the field amplitude ℰ₀, not to the intensity: the dipole energy +*e* **r** · **ℰ**(*t*) (Chapter 4) grows in proportion to the field. Since ℰ₀ ∝ √*I* ∝ √`Power`, doubling the field takes **4× the Power**. [Chapter 5](tut:05) shows what a resonant pulse of a given field and duration does to the atom, and how the app's Θ readout and **1π** button use the Power and Duration sliders.
+The atom responds to the field amplitude ℰ₀, not to the intensity: the dipole energy +*e* **r** · **ℰ**(*t*) (§3.1) grows in proportion to the field. Since ℰ₀ ∝ √*I* ∝ √`Power`, doubling the field takes **4× the Power**. [Chapter 5](tut:05) shows what a resonant pulse of a given field and duration does to the atom, and how the app's pulse-area (Θ) readout and **1π** button use the Power and Duration sliders.
 
 <details>
 <summary>Level 1 · Picture: why doubling the field takes four times the power</summary>
@@ -670,13 +672,13 @@ Full algebra: [Evaluating I = ½cε₀ℰ₀²](tut:03#box-area-intensity).
 
 **You need:** [T1 · Complex numbers & Euler's formula](tut:08#T1) (*e*<sup>*i*θ</sup> = cos θ + *i* sin θ and *e*<sup>*iA*</sup>*e*<sup>*iB*</sup> = *e*<sup>*i*(*A*+*B*)</sup>), sin²*x* + cos²*x* = 1, the real field components ℰ<sub>*j*</sub> = ℰ₀ \|ε<sub>*j*</sub>\| cos(ω<sub>L</sub>*t* − χ<sub>*j*</sub>) with \|ε<sub>*x*</sub>\|² + \|ε<sub>*y*</sub>\|² + \|ε<sub>*z*</sub>\|² = 1 from §3.2, and two facts from electromagnetism: the field energy per unit volume *u* = ½ε₀ℰ² + *B*²/(2μ₀) and *c*² = 1/(ε₀μ₀), with μ₀ the magnetic constant.
 
-**Step 1 — the double-angle identities.** Square Euler's formula: *e*<sup>*i*2*x*</sup> = (cos *x* + *i* sin *x*)² = cos²*x* − sin²*x* + 2*i* sin *x* cos *x*. The real part gives cos 2*x* = cos²*x* − sin²*x* = (1 − sin²*x*) − sin²*x* = 1 − 2 sin²*x*, so cos²*x* = (1 + cos 2*x*)/2 (and likewise sin²*x* = (1 − cos 2*x*)/2). Averaged over a full period cos 2*x* gives zero, so both cos² and sin² average to ½.
+**Step 1 — the double-angle identity.** Square Euler's formula: *e*<sup>*i*2*x*</sup> = (cos *x* + *i* sin *x*)² = cos²*x* − sin²*x* + 2*i* sin *x* cos *x*. The real part gives cos 2*x* = cos²*x* − sin²*x* = cos²*x* − (1 − cos²*x*) = 2 cos²*x* − 1, so cos²*x* = (1 + cos 2*x*)/2. Averaged over a full period, cos 2*x* gives zero, so cos² averages to ½.
 
 **Step 2 — field energy (SI units).** The energy stored per unit volume in the fields is *u* = ½ε₀ℰ² + *B*²/(2μ₀).
 
 **Step 3 — the magnetic half equals the electric half.** In a light wave *B* = ℰ/*c*, and *c*² = 1/(ε₀μ₀), so *B*²/(2μ₀) = ℰ²/(2μ₀*c*²) = ½ε₀ℰ². Hence *u* = ε₀ℰ².
 
-**Step 4 — the cycle average, for any polarization.** The squared field is ℰ² = ℰ<sub>*x*</sub>² + ℰ<sub>*y*</sub>² + ℰ<sub>*z*</sub>² = ℰ₀² Σ<sub>*j*</sub> \|ε<sub>*j*</sub>\|² cos²(ω<sub>L</sub>*t* − χ<sub>*j*</sub>). Over one cycle each cos² averages to ½ (Step 1), whatever its phase χ<sub>*j*</sub>, and the weights \|ε<sub>*j*</sub>\|² add to 1, so the cycle-averaged energy density is ⟨*u*⟩ = ½ε₀ℰ₀².
+**Step 4 — the cycle average, for any polarization.** Near the peak of the pulse the envelope is ℰ₀ and barely changes during one optical cycle, so the squared field is ℰ² = ℰ<sub>*x*</sub>² + ℰ<sub>*y*</sub>² + ℰ<sub>*z*</sub>² = ℰ₀² Σ<sub>*j*</sub> \|ε<sub>*j*</sub>\|² cos²(ω<sub>L</sub>*t* − χ<sub>*j*</sub>). Over one cycle each cos² averages to ½ (Step 1), whatever its phase χ<sub>*j*</sub>, and the weights \|ε<sub>*j*</sub>\|² add to 1, so the cycle-averaged energy density is ⟨*u*⟩ = ½ε₀ℰ₀².
 
 **Step 5 — energy flow.** This energy moves at speed *c*, so the energy crossing a unit area each second (the power per unit area) is *I* = *c*⟨*u*⟩ = ½*c*ε₀ℰ₀².
 
