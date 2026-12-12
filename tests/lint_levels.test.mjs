@@ -1258,3 +1258,82 @@ test('bibliography placement: no links in fences, display equations or bold span
     assert.deepEqual(at('cite-list'), [ln('<details>')], res.stdout);
   });
 });
+
+test('opt-in main-text rules: math, displayed equations, = budget and word budget outside boxes; [Core] items checked; exempt chapters and box contents skipped', () => {
+  const longPara = Array.from({ length: 30 }, (_, i) => `word${i}`).join(' ');
+  const lines = [
+    '# 1. Main text',
+    '',
+    '> **In a Nutshell:** the energy is *E*<sub>*n*</sub> = −13.6 eV/*n*² and nothing more.',
+    '',
+    '## 1.1 Calm section',
+    '',
+    'For *n* = 2 the orbital has one node; see [J from the TDSE ∇S](tut:01#box-j) for the flow.',
+    'Citations keep their label only ([Bohm 1952](https://doi.org/10.1103/PhysRev.85.166)).',
+    '',
+    '## 1.2 Busy section',
+    '',
+    'The momentum operator is −*i*∇ in atomic units.',
+    'Each orbital turns as *e*<sup>−*iEt*</sup> in time.',
+    '**Step 1 — split the variables.** Then integrate.',
+    'Here *a* = 1, *b* = 2, *c* = 3 and *d* = 4.',
+    '',
+    '> *E* = *p*²/2 − 1/*r* &nbsp;&nbsp; (a.u.)',
+    '',
+    '> **Note:** a callout with *x* ~ 3 is prose.',
+    '',
+    longPara,
+    '',
+    '<details>',
+    '<summary>Level 1 · Picture: inside a box</summary>',
+    '',
+    'Box text is not main text.',
+    '',
+    '<details>',
+    '<summary>Level 2 · Key idea: math lives here</summary>',
+    '',
+    '> *i* ∂Ψ/∂*t* = *Ĥ* Ψ &nbsp;&nbsp; (a.u.)',
+    '',
+    '</details>',
+    '',
+    '</details>',
+    '',
+    '### Quick Self-Check (Try in the Controls)',
+    '',
+    '1. **[Core]** Why does ∇ · **J** vanish here?',
+    '2. **[Stretch]** Use *e*<sup>*i*φ</sup> to show it.',
+    '',
+    '## References {#references}',
+    '',
+    '- D. Bohm (1952). [doi](https://doi.org/10.1103/PhysRev.85.166) ∫ in a reference is ignored',
+  ];
+  const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
+  withTempChapter('01-main.md', lines.join('\n'), (filePath) => {
+    const off = parseDiagnostics(runLinter([filePath]).stdout);
+    assert.equal(off.filter((d) => d.rule.startsWith('main-')).length, 0, 'main-text rules are opt-in');
+
+    const res = runLinter([filePath, '--main-text', '--max-main-words', '40']);
+    const diags = parseDiagnostics(res.stdout);
+    const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
+    assert.deepEqual(
+      at('main-math'),
+      [ln('momentum operator'), ln('turns as'), ln('Step 1'), ln('[Core]')],
+      res.stdout,
+    );
+    assert.deepEqual(at('main-eq'), [ln('*E* = *p*²/2')], res.stdout);
+    assert.deepEqual(at('main-equals'), [ln('## 1.2 Busy')], res.stdout);
+    assert.deepEqual(at('main-length'), [ln('## 1.2 Busy')], res.stdout);
+    assert.equal(res.status, 1);
+
+    const relaxed = parseDiagnostics(
+      runLinter([filePath, '--main-text', '--max-main-words', '1000', '--max-main-equals', '10']).stdout,
+    );
+    assert.deepEqual(relaxed.filter((d) => d.rule === 'main-length' || d.rule === 'main-equals'), []);
+  });
+  withTempChapter('08-toolkit.md', '# 8. Toolkit\n\nThe Laplacian ∇² is a sum of second derivatives.\n', (filePath) => {
+    const diags = parseDiagnostics(runLinter([filePath, '--main-text']).stdout);
+    assert.deepEqual(diags.filter((d) => d.rule.startsWith('main-')), [], 'Chapter 8 is exempt by default');
+    const forced = parseDiagnostics(runLinter([filePath, '--main-text', '--main-text-exempt', '07']).stdout);
+    assert.deepEqual(forced.map((d) => d.rule), ['main-math']);
+  });
+});
