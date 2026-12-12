@@ -650,7 +650,7 @@ Two dots mean the second derivative, *d*²/*dt*². This is the equation of a **h
 >
 > *P*₁ = cos²(Ω*t*/2), &nbsp;&nbsp; *P*₂ = sin²(Ω*t*/2), &nbsp;&nbsp; *P*₁ + *P*₂ = 1
 
-Population flows back and forth: the **Rabi oscillation**. With the **pulse area** Θ = Ω*t* this is Chapter 5's *P*₂ = sin²(Θ/2): Θ = π moves everything to \|2⟩, Θ = 2π brings it back.
+Population flows back and forth: the **Rabi oscillation** ([Rabi 1937](https://doi.org/10.1103/PhysRev.51.652)). With the **pulse area** Θ = Ω*t* this is Chapter 5's *P*₂ = sin²(Θ/2): Θ = π moves everything to \|2⟩, Θ = 2π brings it back.
 
 **Detuned drive.** Now let the light be out of tune. The **detuning** Δ = ω<sub>L</sub> − ω₀ is the light's angular frequency ω<sub>L</sub> minus the atom's transition angular frequency ω₀. With Δ ≠ 0 the population still oscillates, but faster, at the **generalized Rabi frequency** *W* = √(Ω² + Δ²). [Chapter 5](tut:05) §5.3 and the Bloch-sphere figure below call it Ω̃. The largest population ever reached in \|2⟩ is Ω²/(Ω² + Δ²), so it never reaches 100%:
 
@@ -1097,7 +1097,7 @@ with ⟨*K*⟩ and ⟨*V*⟩ the averages in the original state. An energy eigen
 
 > 2⟨*K*⟩ + ⟨*V*⟩ = 0 &nbsp;&nbsp; ⇒ &nbsp;&nbsp; ⟨*K*⟩ = −½ ⟨*V*⟩ = −*E*
 
-For hydrogen level *n* this gives ⟨*K*⟩ = 1/(2*n*²) Ha and ⟨*V*⟩ = −1/*n*² Ha, so ⟨1/*r*⟩ = 1/*n*². The same argument for a potential proportional to *r*<sup>*k*</sup> gives 2⟨*K*⟩ = *k*⟨*V*⟩; for a harmonic oscillator (*k* = 2), such as a vibrating bond, ⟨*K*⟩ = ⟨*V*⟩.
+For hydrogen level *n* this gives ⟨*K*⟩ = 1/(2*n*²) Ha and ⟨*V*⟩ = −1/*n*² Ha, so ⟨1/*r*⟩ = 1/*n*². The same argument for a potential proportional to *r*<sup>*k*</sup> gives 2⟨*K*⟩ = *k*⟨*V*⟩; for a harmonic oscillator (*k* = 2), such as a vibrating bond, ⟨*K*⟩ = ⟨*V*⟩. This stretching proof of the quantum virial theorem is due to Fock ([Fock 1930](https://doi.org/10.1007/BF01339281)).
 
 Full algebra: [Scaling, the flat-energy property of eigenstates, and the 1s check](tut:08#box-t6-virial-proof).
 
@@ -1161,7 +1161,7 @@ Full algebra: [Scaling, the flat-energy property of eigenstates, and the 1s chec
 - **Degenerate:** different eigenstates with the same eigenvalue. In hydrogen 2s, 2p₋₁, 2p₀, 2p₊₁ all have *E*₂ = −⅛ Ha. Any combination of degenerate eigenstates is again an eigenstate with that energy.
 - **Kronecker delta** δ<sub>*jk*</sub>: equals 1 if *j* = *k* and 0 otherwise (δ₂₂ = 1, δ₁₂ = 0). It is shorthand for "same label or not".
 - **Normalized:** ∫\|ψ\|² *d*³*r* = 1 (total probability 100%). **Orthogonal:** ∫ψ<sub>*j*</sub>\* ψ<sub>*k*</sub> *d*³*r* = 0. **Orthonormal:** both at once, ∫ψ<sub>*j*</sub>\* ψ<sub>*k*</sub> *d*³*r* = δ<sub>*jk*</sub>. Example: hydrogen's orbitals are orthonormal, so the overlap of ψ<sub>*n*₁*l*₁*m*₁</sub> with ψ<sub>*n*₂*l*₂*m*₂</sub> is δ<sub>*n*₂*n*₁</sub> δ<sub>*l*₂*l*₁</sub> δ<sub>*m*₂*m*₁</sub>: 1 if all three labels agree, 0 otherwise.
-- **Ket** \|ψ⟩: shorthand for the state ψ(**r**). Often labelled by quantum numbers: \|*n l m*⟩ or \|2p, +1⟩. **Bra** ⟨ψ\|: the complex conjugate ψ\*(**r**), waiting to be integrated.
+- **Ket** \|ψ⟩: shorthand for the state ψ(**r**), in the bra–ket notation introduced by Dirac ([Dirac 1939](https://doi.org/10.1017/S0305004100021162)). Often labelled by quantum numbers: \|*n l m*⟩ or \|2p, +1⟩. **Bra** ⟨ψ\|: the complex conjugate ψ\*(**r**), waiting to be integrated.
 - **Bra-ket (inner product):** ⟨*a*\|*b*⟩ = ∫ *a*\*(**r**) *b*(**r**) *d*³*r*. It measures how much *b* "overlaps" with *a*. Swapping the two conjugates it: ⟨*a*\|*b*⟩\* = ⟨*b*\|*a*⟩. A useful picture: functions are arrows, and ⟨*a*\|*b*⟩ is their dot product; see [Functions as arrows](tut:08#box-t7-arrows).
 - **Matrix element:** ⟨*a*\|*Ô*\|*b*⟩ = ∫ *a*\*(**r**) [*Ô b*(**r**)] *d*³*r*: first let *Ô* act on *b*, then overlap with *a*. The **transition dipole** ⟨ψ₂\|**r**\|ψ₁⟩ of [Chapter 4](tut:04) is one.
 - **Expectation value:** ⟨*Ô*⟩ = ⟨ψ\|*Ô*\|ψ⟩, the average of many measurements on identically prepared atoms. When *Ô* just multiplies by a function *f*(**r**), this is ⟨*f*⟩ = ∫ *f* \|ψ\|² *d*³*r*, the average of *f* weighted by the electron cloud. Example: ⟨*r*⟩ = 1.5 *a*₀ for 1s ([T6](tut:08#T6)).
@@ -1181,7 +1181,7 @@ Six more tools follow, each under its own bold heading: the unitary basis change
 
 **Unitary basis change.** Switching from one orthonormal basis to another is done by a **unitary** matrix *U*. Its columns are the new basis vectors written in the old basis, so the columns are orthonormal. In symbols this is *U*<sup>†</sup>*U* = *I*. Here *U*<sup>†</sup> ("U-dagger") is the **conjugate transpose** of *U*: swap rows and columns, then conjugate every entry. A unitary change of basis keeps every length and every overlap ⟨*a*\|*b*⟩ unchanged. Example: the circular basis just used has *U* = (1/√2) [[1, 1], [*i*, −*i*]], whose columns are **ε**<sub>+</sub> and **ε**<sub>−</sub> written in (**x̂**, **ŷ**).
 
-**Commutator.** [*Â*, *B̂*] ≡ *ÂB̂* − *B̂Â* measures whether the order of two operators matters (*ÂB̂* means: apply *B̂* first, then *Â*). Two operators **commute** when their commutator is zero. "Multiply by *x*" and "multiply by *y*" commute, [*x*, *y*] = 0, but position and momentum do not: [*x*, *p̂*<sub>*x*</sub>] = *iħ*. The three angular-momentum components fail to commute in a cyclic pattern:
+**Commutator.** [*Â*, *B̂*] ≡ *ÂB̂* − *B̂Â* measures whether the order of two operators matters (*ÂB̂* means: apply *B̂* first, then *Â*). Two operators **commute** when their commutator is zero. "Multiply by *x*" and "multiply by *y*" commute, [*x*, *y*] = 0, but position and momentum do not: [*x*, *p̂*<sub>*x*</sub>] = *iħ* ([Born & Jordan 1925](https://doi.org/10.1007/BF01328531)). The three angular-momentum components fail to commute in a cyclic pattern:
 
 > [*L̂*<sub>*x*</sub>, *L̂*<sub>*y*</sub>] = *iħ L̂*<sub>*z*</sub> &nbsp;&nbsp; (SI), &nbsp;&nbsp; [*L̂*<sub>*x*</sub>, *L̂*<sub>*y*</sub>] = *i L̂*<sub>*z*</sub> &nbsp;&nbsp; (a.u.)
 
@@ -1209,7 +1209,7 @@ Chapters 4 and 9 use a consequence, the **cos θ step**. A field along *z* bring
 
 The orbital also changes a little, but that alters the energy only at the next order. The rule works while the shift is small compared with the gap to any level that *V* can mix in.
 
-When several orbitals share one energy (a degenerate level), first find the combinations of them that *V* does not mix; each shifts by its own average. For example, put hydrogen's *n* = 2 level in an electric field of strength ℰ along +*z*. The electron's charge is −1, so its potential energy is *V* = +ℰ*z*. The field picks the two sp hybrids (\|2s⟩ ± \|2p₀⟩)/√2. 2p₊₁ and 2p₋₁ stay put.
+When several orbitals share one energy (a degenerate level), first find the combinations of them that *V* does not mix; each shifts by its own average. For example, put hydrogen's *n* = 2 level in an electric field of strength ℰ along +*z*. The electron's charge is −1, so its potential energy is *V* = +ℰ*z*. The field picks the two sp hybrids (\|2s⟩ ± \|2p₀⟩)/√2. 2p₊₁ and 2p₋₁ stay put ([Schrödinger 1926](https://doi.org/10.1002/andp.19263851302)).
 
 The field mixes 2s and 2p₀, which have opposite parity. So the superpositions (\|2s⟩ ± \|2p₀⟩)/√2 have no definite parity. They do have a dipole (⟨*z*⟩ = ∓3 *a*₀), so their energies shift in proportion to the field, by ∓3ℰ (atomic units). This is the **linear Stark effect**. Chapter 9 applies the same first-order perturbation rule to the diamagnetic *B*² shift. See [Nudging an energy level](tut:08#box-t7-perturb-picture).
 
@@ -1543,7 +1543,7 @@ Because the area grows in step with *t*, light with a broad spectrum drives a tr
 
 > *L*(δ) = (Γ²/4) / (δ² + Γ²/4), &nbsp;&nbsp; *L*(0) = 1, &nbsp;&nbsp; full width at half maximum (FWHM) = Γ
 
-A longer lifetime means a narrower line: **linewidth × lifetime = 1** (in angular frequency). In ordinary frequency the FWHM is Δν = Γ/(2π).
+A longer lifetime means a narrower line: **linewidth × lifetime = 1** (in angular frequency; [Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). In ordinary frequency the FWHM is Δν = Γ/(2π).
 
 **Worked example.** Lyman-α (2p → 1s) has Γ = 6.268 × 10⁸ s⁻¹ (lifetime τ = 1.595 ns, [Chapter 4](tut:04) §4.2). Its natural linewidth is Δν = Γ/(2π) = 6.268 × 10⁸ / 6.283 ≈ 9.98 × 10⁷ Hz ≈ **99.8 MHz**, tiny compared with the line's frequency of about 2.47 × 10¹⁵ Hz. At a detuning δ = Γ, the Lorentzian has fallen to (Γ²/4)/(Γ² + Γ²/4) = 1/5 = 20% of its peak.
 
@@ -1727,7 +1727,7 @@ For a circular orbit of radius *r* at speed *v*, **r** ⊥ **p**, so \|**L**\| =
 
 The minus sign is the electron's negative charge. In a field **B** = *B*<sub>*z*</sub>**ẑ**, the energy *U* = −**μ** · **B** = +½ *B*<sub>*z*</sub> *L*<sub>*z*</sub> = *m B*<sub>*z*</sub>/2: the orbital Zeeman shift of [Chapter 2](tut:02) §2.2.
 
-**Torque and precession.** A force **F** applied at position **r** has the turning effect (**torque**) **τ** = **r** × **F**, and torque changes angular momentum, *d***L**/*dt* = **τ**, just as force changes momentum. A magnetic moment in a field feels the torque **μ** × **B**. Because **μ** is parallel (here antiparallel) to **L**, this torque is always perpendicular to **L**: it swings **L** around the field direction without changing its length. This is **Larmor precession**. It runs at the Larmor angular frequency ω<sub>Larmor</sub> = *eB*/(2*m*<sub>e</sub>), which is *B*/2 in atomic units. As an ordinary frequency that is about 14 GHz per tesla. The derivation is in [Component proofs, Larmor precession, and parity of L](tut:08#box-t9-larmor). EPR and NMR spectrometers detect a precession of this kind. For the electron spin the frequency is about twice the orbital value (about 28 GHz per tesla), because the spin *g*-factor is about 2.
+**Torque and precession.** A force **F** applied at position **r** has the turning effect (**torque**) **τ** = **r** × **F**, and torque changes angular momentum, *d***L**/*dt* = **τ**, just as force changes momentum. A magnetic moment in a field feels the torque **μ** × **B**. Because **μ** is parallel (here antiparallel) to **L**, this torque is always perpendicular to **L**: it swings **L** around the field direction without changing its length. This is **Larmor precession**. It runs at the Larmor angular frequency ω<sub>Larmor</sub> = *eB*/(2*m*<sub>e</sub>), which is *B*/2 in atomic units. As an ordinary frequency that is about 14 GHz per tesla. The derivation is in [Component proofs, Larmor precession, and parity of L](tut:08#box-t9-larmor); the precession was first found by [Larmor 1897](https://doi.org/10.1080/14786449708621095). EPR and NMR spectrometers detect a precession of this kind. For the electron spin the frequency is about twice the orbital value (about 28 GHz per tesla), because the spin *g*-factor is about 2.
 
 **Worked example.** **a** = (1, 2, 0), **b** = (3, 1, 0):
 
@@ -1831,7 +1831,7 @@ On the downhill side (*z* > 0) the Coulomb well and the ramp together make a **b
 
 > *dV*/*dz* = 1/*z*² − ℰ = 0 &nbsp;&nbsp; ⇒ &nbsp;&nbsp; *z*<sub>max</sub> = 1/√ℰ, &nbsp;&nbsp; *V*<sub>max</sub> = −2√ℰ &nbsp;&nbsp; (a.u.)
 
-When the barrier top drops to the level's energy *E*<sub>*n*</sub> = −1/(2*n*²), the electron can roll straight out. The field at which this happens is the **over-the-barrier ionization** (OBI) threshold ℰ<sub>OBI</sub>:
+When the barrier top drops to the level's energy *E*<sub>*n*</sub> = −1/(2*n*²), the electron can roll straight out ([Augst et al. 1989](https://doi.org/10.1103/PhysRevLett.63.2212)). The field at which this happens is the **over-the-barrier ionization** (OBI) threshold ℰ<sub>OBI</sub>:
 
 > −2√ℰ = −1/(2*n*²) &nbsp;&nbsp; ⇒ &nbsp;&nbsp; ℰ<sub>OBI</sub> = 1/(16*n*⁴) &nbsp;&nbsp; (a.u.)
 
@@ -1899,3 +1899,16 @@ So (0, 0, 1/√ℰ) is a true 3D saddle point, the lowest pass out of the Coulom
 1. *z*<sub>max</sub> = 1/√0.01 = 10 *a*₀ and *V*<sub>max</sub> = −2√0.01 = −0.2 Ha. The 1s level at −0.5 Ha is well below the barrier top, so it stays bound (ℰ = 0.01 is below the 1s threshold 0.0625).
 
 </details>
+
+## References {#references}
+
+Original papers and accessible reviews cited in this chapter. Links open the paper through its DOI.
+
+- S. Augst et al., "Tunneling ionization of noble gases in a high-intensity laser field," *Phys. Rev. Lett.* 63, 2212 (1989). [doi:10.1103/PhysRevLett.63.2212](https://doi.org/10.1103/PhysRevLett.63.2212)
+- M. Born and P. Jordan, "Zur Quantenmechanik" [On quantum mechanics], *Z. Phys.* 34, 858 (1925). [doi:10.1007/BF01328531](https://doi.org/10.1007/BF01328531)
+- P. A. M. Dirac, "A new notation for quantum mechanics," *Math. Proc. Camb. Phil. Soc.* 35, 416 (1939). [doi:10.1017/S0305004100021162](https://doi.org/10.1017/S0305004100021162)
+- V. Fock, "Bemerkung zum Virialsatz" [Remark on the virial theorem], *Z. Phys.* 63, 855 (1930). [doi:10.1007/BF01339281](https://doi.org/10.1007/BF01339281)
+- J. Larmor, "On the theory of the magnetic influence on spectra; and on the radiation from moving ions," *Phil. Mag.* 44, 503 (1897). [doi:10.1080/14786449708621095](https://doi.org/10.1080/14786449708621095)
+- I. I. Rabi, "Space quantization in a gyrating magnetic field," *Phys. Rev.* 51, 652 (1937). [doi:10.1103/PhysRev.51.652](https://doi.org/10.1103/PhysRev.51.652)
+- E. Schrödinger, "Quantisierung als Eigenwertproblem (Dritte Mitteilung: Störungstheorie, mit Anwendung auf den Starkeffekt der Balmerlinien)" [Quantization as an eigenvalue problem, third part: perturbation theory, with application to the Stark effect of the Balmer lines], *Ann. Phys.* 385, 437 (1926). [doi:10.1002/andp.19263851302](https://doi.org/10.1002/andp.19263851302)
+- V. Weisskopf and E. Wigner, "Berechnung der natürlichen Linienbreite auf Grund der Diracschen Lichttheorie" [Calculation of the natural line width on the basis of Dirac's theory of light], *Z. Phys.* 63, 54 (1930). [doi:10.1007/BF01336768](https://doi.org/10.1007/BF01336768)

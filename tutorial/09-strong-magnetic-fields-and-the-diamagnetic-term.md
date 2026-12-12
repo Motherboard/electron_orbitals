@@ -1,12 +1,12 @@
 # 9. Strong Magnetic Fields: The Diamagnetic B² Term
 
-Chapter 2 treated a magnetic field with one term: the energy of the orbital magnet **μ** = −**L**/2 in the field, which shifts each level by *mB*/2. This **linear Zeeman** picture works very well for low-lying levels and for ordinary spectra in laboratory magnets. A second term grows as the *square* of the field (it is **quadratic** in *B*). It starts to matter only for highly excited states or in the very strongest fields. In still stronger fields it takes over, and atoms change shape.
+Chapter 2 treated a magnetic field with one term: the energy of the orbital magnet **μ** = −**L**/2 in the field, which shifts each level by *mB*/2. This **linear Zeeman** picture works very well for low-lying levels and for ordinary spectra in laboratory magnets. A second term grows as the *square* of the field (it is **quadratic** in *B*). It starts to matter only for highly excited states or in the very strongest fields. In still stronger fields it takes over, and atoms change shape ([Garstang 1977](https://doi.org/10.1088/0034-4885/40/2/001)).
 
 For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed ones about 100 T. Magnetic white dwarf stars have 10²–10⁵ T, and neutron stars about 10⁸ T (table in [§9.6](tut:09#ch9-where-fields-exist)). This chapter explains where the quadratic term comes from, when it matters, and what the app shows when you switch it on with the **B² term** checkbox.
 
 > **In a Nutshell:**
 > - In a field *B* along *z*, the electron's energy gains *mB*/2 (linear Zeeman) **and** *B*²ρ<sub>cyl</sub>²/8 (diamagnetic), where ρ<sub>cyl</sub> is the distance from the field axis.
-> - The diamagnetic term grows as *B*² *n*⁴. At lab fields (up to 20 T, the app's default range) it is negligible for ordinary spectra; slow lines inside one shell are the exception (§9.2). It dominates for excited states at the tens of thousands of tesla of the **Toy range**, an optional, visualization-only setting of the field slider.
+> - The diamagnetic term grows as *B*² *n*⁴ ([Jenkins & Segrè 1939](https://doi.org/10.1103/PhysRev.55.52)). At lab fields (up to 20 T, the app's default range) it is negligible for ordinary spectra; slow lines inside one shell are the exception (§9.2). It dominates for excited states at the tens of thousands of tesla of the **Toy range**, an optional, visualization-only setting of the field slider.
 > - Turned on, it raises every level and shifts spectral lines. It squeezes orbitals toward the field axis, and some also stretch along it. It mixes *s* with *d*, and *p* with *f*: it blends them into superpositions, as in [Chapter 1](tut:01).
 > - In the extreme (white dwarfs, neutron stars) the field, not the nucleus, holds the electron sideways, and atoms become thin cigars along the field: the **Landau regime**.
 >
@@ -26,7 +26,7 @@ The kinetic energy is half the velocity squared, (**p** + **A**)²/2. We use the
 
 - *p*²/2 is the ordinary kinetic energy.
 - **A**·**p** = (*B*/2)*L*<sub>*z*</sub> is the **linear Zeeman** term of Chapter 2. Here *L*<sub>*z*</sub> is the angular momentum about the field axis, whose value on an orbital is *m*. The term shifts each level by *mB*/2 and does nothing else.
-- *A*²/2 = (*B*²/8)(*x*² + *y*²) = (*B*²/8) ρ<sub>cyl</sub>² is the **diamagnetic** term (the name is explained at the end of this section). In SI units it is *e*²*B*²ρ<sub>cyl</sub>²/(8*m*<sub>e</sub>). It is a potential energy that grows with the distance ρ<sub>cyl</sub> from the field axis, like a gentle bowl around the *z*-axis.
+- *A*²/2 = (*B*²/8)(*x*² + *y*²) = (*B*²/8) ρ<sub>cyl</sub>² is the **diamagnetic** term (the name is explained at the end of this section). In SI units it is *e*²*B*²ρ<sub>cyl</sub>²/(8*m*<sub>e</sub>) ([Schiff & Snyder 1939](https://doi.org/10.1103/PhysRev.55.59)). It is a potential energy that grows with the distance ρ<sub>cyl</sub> from the field axis, like a gentle bowl around the *z*-axis.
 
 <details>
 <summary>Level 1 · Picture: the energy of the field's extra swirl {#box-ch9-swirl}</summary>
@@ -395,7 +395,7 @@ which is 9.1 × 10⁻⁴ a.u. ≈ 214 T for *n* = 2, about 51 T for *n* = 3 and 
 <details>
 <summary>Level 3 · Full derivation: crossover fields for n = 2, 3 and 4 {#box-crossover}</summary>
 
-**You need:** the formulas ⟨*r*²⟩ = (*n*²/2)[5*n*² + 1 − 3*l*(*l* + 1)] and ⟨sin²θ⟩ = 1 − (2*l*² + 2*l* − 2*m*² − 1)/[(2*l* − 1)(2*l* + 3)] from [Computing ⟨ρ_cyl²⟩ for 1s and higher shells](tut:09#box-ch9-rho2), α = 1/137.036, 1 a.u. of field = 2.3505 × 10⁵ T, and the fine-structure energy of hydrogen, quoted from relativistic quantum mechanics (Dirac's equation; see Bethe & Salpeter): a level of shell *n* whose total (orbital + spin) angular momentum quantum number is *j* = ½, 3/2, … lies at *E*<sub>*nj*</sub> = −1/(2*n*²) − (α²/(2*n*⁴))[*n*/(*j* + ½) − ¾] a.u.
+**You need:** the formulas ⟨*r*²⟩ = (*n*²/2)[5*n*² + 1 − 3*l*(*l* + 1)] and ⟨sin²θ⟩ = 1 − (2*l*² + 2*l* − 2*m*² − 1)/[(2*l* − 1)(2*l* + 3)] from [Computing ⟨ρ_cyl²⟩ for 1s and higher shells](tut:09#box-ch9-rho2), α = 1/137.036, 1 a.u. of field = 2.3505 × 10⁵ T, and the fine-structure energy of hydrogen, quoted from relativistic quantum mechanics (Dirac's equation, [Dirac 1928](https://doi.org/10.1098/rspa.1928.0023); see Bethe & Salpeter): a level of shell *n* whose total (orbital + spin) angular momentum quantum number is *j* = ½, 3/2, … lies at *E*<sub>*nj*</sub> = −1/(2*n*²) − (α²/(2*n*⁴))[*n*/(*j* + ½) − ¾] a.u.
 
 **Step 1 — fine-structure gaps.** The two lowest levels, *j* = ½ and *j* = 3/2, have *n*/(*j* + ½) = *n* and *n*/2, so they lie (α²/(2*n*⁴))(*n* − *n*/2) = α²/(4*n*³) apart. With α² = 5.325 × 10⁻⁵:
 - *n* = 2: α²/32 = 1.66 × 10⁻⁶ Ha.
@@ -426,9 +426,9 @@ Below those fields the model, which has no fine structure, gets the tiny splitti
 
 ### The Landau regime: cigars along the field
 
-In a strong enough field the bowl, not the nucleus, sets the electron's sideways width. This happens once the bowl's energy across an orbit exceeds the energy that binds the electron to the nucleus. The electron is then held sideways mostly by the field, and along *z* only by the nucleus. States turn into thin **cigars** along the field: the **Landau regime**. Big, weakly bound orbits get there first.
+In a strong enough field the bowl, not the nucleus, sets the electron's sideways width. This happens once the bowl's energy across an orbit exceeds the energy that binds the electron to the nucleus. The electron is then held sideways mostly by the field, and along *z* only by the nucleus. States turn into thin **cigars** along the field: the **Landau regime**. Big, weakly bound orbits get there first, as laboratory spectra of highly excited atoms show ([Garton & Tomkins 1969](https://doi.org/10.1086/150243); [Holle et al. 1988](https://doi.org/10.1103/PhysRevLett.61.161)).
 
-The name comes from the free electron. With no nucleus, an electron in a magnetic field circles the field lines at the **cyclotron frequency**: *eB*/*m*<sub>e</sub> in SI units, simply *B* in atomic units, and twice the Larmor frequency of Chapter 2. Quantum mechanics turns those circles into evenly spaced energy steps called **Landau levels**. Sideways, the field alone holds such an electron, within a width set by the **magnetic length** ℓ<sub>*B*</sub> = 1/√*B* a.u. That is 25.7 nm at 1 T and one Bohr radius at 1 a.u.
+The name comes from the free electron. With no nucleus, an electron in a magnetic field circles the field lines at the **cyclotron frequency**: *eB*/*m*<sub>e</sub> in SI units, simply *B* in atomic units, and twice the Larmor frequency of Chapter 2. Quantum mechanics turns those circles into evenly spaced energy steps called **Landau levels** ([Landau 1930](https://doi.org/10.1007/BF01397213)). Sideways, the field alone holds such an electron, within a width set by the **magnetic length** ℓ<sub>*B*</sub> = 1/√*B* a.u. That is 25.7 nm at 1 T and one Bohr radius at 1 a.u.
 
 For *n* = 3 the takeover already happens at 0.1 a.u. The dressed 3s stretches to ⟨*z*²⟩ ≈ 250 *a*₀² (field-free 69), while at the same field 2s is merely squeezed. The app flags such states as **not converged**. It builds its dressed states from a limited set of ordinary hydrogen orbitals ([§9.5](tut:09#ch9-dressed-states)), and that set is too small to describe a cigar well. Use the picture qualitatively.
 
@@ -485,7 +485,7 @@ Because every level moves, spectral lines move too. For the σ⁺ line 1s → 2p
 | 0.05 a.u. (11.75 kT) | 10.885 eV | 11.056 eV |
 | 0.1 a.u. (23.5 kT) | 11.565 eV | 12.155 eV |
 
-The excited state rises much more than the compact ground state, so the line moves to higher photon energy (a **blue shift**). The shift grows roughly as *B*²: 0.17 eV at 0.05 a.u. and 0.59 eV at 0.1 a.u. That is a little less than four times as much, because the dressed 2p<sub>+1</sub> squeezes and so feels less of the bowl. Astronomers use such shifts, together with the Zeeman splittings, to measure the fields of magnetic white dwarfs.
+The excited state rises much more than the compact ground state, so the line moves to higher photon energy (a **blue shift**). The shift grows roughly as *B*²: 0.17 eV at 0.05 a.u. and 0.59 eV at 0.1 a.u. That is a little less than four times as much, because the dressed 2p<sub>+1</sub> squeezes and so feels less of the bowl. Astronomers use such shifts, together with the Zeeman splittings, to measure the fields of magnetic white dwarfs ([Ferrario et al. 2015](https://doi.org/10.1007/s11214-015-0152-0)).
 
 With **B² term** on, **Coherent EM wave** pulses are tuned and calibrated on the dressed states. The app finds the new resonance from the dressed energies. It finds the new π-pulse strength (the pulse area Θ of [Chapter 5](tut:05)) from the dressed [transition dipole](tut:04#transition-dipole). During the pulse the simulation includes the full B² term (details in [§9.5](tut:09#ch9-dressed-states)). **Single photon** mode ([Chapter 6](tut:06)) and Zeeman **M1** lines ([Chapter 5](tut:05), §5.4) are unavailable while the term is on, because their odds and rates are built on the field-free hydrogen states.
 
@@ -519,9 +519,9 @@ With **B² term** on, **Coherent EM wave** pulses are tuned and calibrated on th
 <details>
 <summary>Basis diagonalization, grid refinement and convergence flags (app details)</summary>
 
-- **Symmetry first.** The field keeps *m* and the parity (even or odd *l*) unchanged, so the Hamiltonian *H* = *H*₀ + *mB*/2 + (*B*²/8)*r*² sin²θ (where *H*₀ gives −1/(2*n*²) on each field-free state) splits into independent blocks, one per \|*m*\| and parity.
+- **Symmetry first.** The field keeps *m* and the parity (even or odd *l*) unchanged, so the Hamiltonian *H* = *H*₀ + *mB*/2 + (*B*²/8)*r*² sin²θ (where *H*₀ gives −1/(2*n*²) on each field-free state) splits into independent blocks, one per \|*m*\| and parity ([Friedrich & Wintgen 1989](https://doi.org/10.1016/0370-1573%2889%2990121-X)).
 - **Basis diagonalization.** In each block the app writes *H* as a matrix over the bound hydrogen states with *n* ≤ 16 and diagonalizes it, i.e. finds its eigenvectors: the combinations of hydrogen states that keep their shape in the field. The matrix elements are ⟨*n l*\|*r*²\|*n′ l′*⟩ (computed exactly by Gauss–Laguerre quadrature, a numerical integration rule that is exact for polynomials times *e*<sup>−*r*</sup>) times ⟨*l m*\|sin²θ\|*l′ m*⟩ (from the angular ladder of cos θ). Each eigenvector keeps the label of the field-free state it overlaps most. (Matrices, eigenvalues and eigenvectors: [T4](tut:08#T4) and [T7](tut:08#T7).)
-- **Continuum refinement.** Bound states alone are not a complete basis: the continuum (the unbound, ionized states) is missing, which matters for *n* ≥ 2 above about 0.05 a.u. The app therefore re-solves for each dressed energy on a fine radial grid by inverse iteration (repeatedly applying (*H* − *E*<sub>guess</sub>)⁻¹, which homes in on the state nearest the guessed energy), and Richardson-extrapolates (combines two grid spacings so that the leading grid error cancels). For the ground state at 0.1 a.u. it gives −0.4975264 a.u., matching the accurately known −0.4975265.
+- **Continuum refinement.** Bound states alone are not a complete basis: the continuum (the unbound, ionized states) is missing, which matters for *n* ≥ 2 above about 0.05 a.u. The app therefore re-solves for each dressed energy on a fine radial grid by inverse iteration (repeatedly applying (*H* − *E*<sub>guess</sub>)⁻¹, which homes in on the state nearest the guessed energy), and Richardson-extrapolates (combines two grid spacings so that the leading grid error cancels; [Richardson & Gaunt 1927](https://doi.org/10.1098/rsta.1927.0008)). For the ground state at 0.1 a.u. it gives −0.4975264 a.u., matching the accurately known −0.4975265.
 - **Convergence flag.** If the radial-grid solution no longer resembles the bound-basis state (squared overlap of one half or less), or if the bound-basis energy disagrees with the refined one by more than 2% of the shell spacing 1/*n*³, the state's shape is only qualitative and the note says **not converged**.
 - **During pulses.** The radial-grid TDSE (Chapter 6, [§6.4](tut:06#solvers)) adds the exact step exp(−*i* Δ*t* (*B*²/8)*r*² sin²θ) between the channels *l* and *l* ± 2, with a finer time step at strong fields.
 
@@ -533,13 +533,13 @@ With **B² term** on, **Coherent EM wave** pulses are tuned and calibrated on th
 
 | Place | Typical field | In atomic units |
 |---|---|---|
-| Strongest steady laboratory magnets | ~45 T | 2 × 10⁻⁴ |
+| Strongest steady laboratory magnets ([Hahn et al. 2019](https://doi.org/10.1038/s41586-019-1293-1)) | ~45 T | 2 × 10⁻⁴ |
 | Strongest non-destructive pulsed magnets | ~100 T | 4 × 10⁻⁴ |
-| Magnetic white dwarfs | 10²–10⁵ T | 4 × 10⁻⁴–0.4 |
-| Neutron stars | ~10⁸ T | ~400 |
-| Magnetars | 10¹⁰–10¹¹ T | 4 × 10⁴–4 × 10⁵ |
+| Magnetic white dwarfs ([Ferrario et al. 2015](https://doi.org/10.1007/s11214-015-0152-0)) | 10²–10⁵ T | 4 × 10⁻⁴–0.4 |
+| Neutron stars ([Lai 2001](https://doi.org/10.1103/RevModPhys.73.629)) | ~10⁸ T | ~400 |
+| Magnetars ([Kaspi & Beloborodov 2017](https://doi.org/10.1146/annurev-astro-081915-023329)) | 10¹⁰–10¹¹ T | 4 × 10⁴–4 × 10⁵ |
 
-The atomic unit of field, 2.35 × 10⁵ T, is where the magnetic length equals the Bohr radius and the cyclotron frequency equals the ground state's orbital frequency. Around and above it even the ground state is squeezed into a cigar, as on neutron stars. The spectra of magnetic white dwarfs, full of shifted and split hydrogen lines, were decoded with dressed-state calculations like the one sketched in §9.5, run in much larger bases.
+The atomic unit of field, 2.35 × 10⁵ T, is where the magnetic length equals the Bohr radius and the cyclotron frequency equals the ground state's orbital frequency. Around and above it even the ground state is squeezed into a cigar, as on neutron stars ([Lai 2001](https://doi.org/10.1103/RevModPhys.73.629)). The spectra of magnetic white dwarfs, full of shifted and split hydrogen lines, were decoded with dressed-state calculations like the one sketched in §9.5, run in much larger bases ([Rösner et al. 1984](https://doi.org/10.1088/0022-3700/17/1/010); [Greenstein et al. 1985](https://doi.org/10.1086/184427)).
 
 ---
 
@@ -574,3 +574,23 @@ The atomic unit of field, 2.35 × 10⁵ T, is where the magnetic length equals t
 - **P4.** α²/108 = 5.325 × 10⁻⁵/108 = 4.93 × 10⁻⁷ Ha. Setting (*B*²/8) × 84 equal to it gives *B*² = 8 × 4.93 × 10⁻⁷/84 = 4.7 × 10⁻⁸, so *B* = 2.17 × 10⁻⁴ a.u. ≈ 51 T, the table's ~50 T.
 
 </details>
+
+## References {#references}
+
+Original papers and accessible reviews cited in this chapter. Links open the paper through its DOI.
+
+- P. A. M. Dirac, "The quantum theory of the electron," *Proc. R. Soc. Lond. A* 117, 610 (1928). [doi:10.1098/rspa.1928.0023](https://doi.org/10.1098/rspa.1928.0023)
+- L. Ferrario, D. de Martino, and B. T. Gänsicke, "Magnetic white dwarfs," *Space Sci. Rev.* 191, 111 (2015). [doi:10.1007/s11214-015-0152-0](https://doi.org/10.1007/s11214-015-0152-0)
+- H. Friedrich and D. Wintgen, "The hydrogen atom in a uniform magnetic field — an example of chaos," *Phys. Rep.* 183, 37 (1989). [doi:10.1016/0370-1573(89)90121-X](https://doi.org/10.1016/0370-1573%2889%2990121-X)
+- R. H. Garstang, "Atoms in high magnetic fields (white dwarfs)," *Rep. Prog. Phys.* 40, 105 (1977). [doi:10.1088/0034-4885/40/2/001](https://doi.org/10.1088/0034-4885/40/2/001)
+- W. R. S. Garton and F. S. Tomkins, "Diamagnetic Zeeman effect and magnetic configuration mixing in long spectral series of Ba I," *Astrophys. J.* 158, 839 (1969). [doi:10.1086/150243](https://doi.org/10.1086/150243)
+- J. L. Greenstein, R. J. W. Henry, and R. F. O'Connell, "Further identifications of hydrogen in GRW +70°8247," *Astrophys. J.* 289, L25 (1985). [doi:10.1086/184427](https://doi.org/10.1086/184427)
+- S. Hahn et al., "45.5-tesla direct-current magnetic field generated with a high-temperature superconducting magnet," *Nature* 570, 496 (2019). [doi:10.1038/s41586-019-1293-1](https://doi.org/10.1038/s41586-019-1293-1)
+- A. Holle, J. Main, G. Wiebusch, H. Rottke, and K. H. Welge, "Quasi-Landau spectrum of the chaotic diamagnetic hydrogen atom," *Phys. Rev. Lett.* 61, 161 (1988). [doi:10.1103/PhysRevLett.61.161](https://doi.org/10.1103/PhysRevLett.61.161)
+- F. A. Jenkins and E. Segrè, "The quadratic Zeeman effect," *Phys. Rev.* 55, 52 (1939). [doi:10.1103/PhysRev.55.52](https://doi.org/10.1103/PhysRev.55.52)
+- V. M. Kaspi and A. M. Beloborodov, "Magnetars," *Annu. Rev. Astron. Astrophys.* 55, 261 (2017). [doi:10.1146/annurev-astro-081915-023329](https://doi.org/10.1146/annurev-astro-081915-023329)
+- D. Lai, "Matter in strong magnetic fields," *Rev. Mod. Phys.* 73, 629 (2001). [doi:10.1103/RevModPhys.73.629](https://doi.org/10.1103/RevModPhys.73.629)
+- L. Landau, "Diamagnetismus der Metalle" [Diamagnetism of metals], *Z. Phys.* 64, 629 (1930). [doi:10.1007/BF01397213](https://doi.org/10.1007/BF01397213)
+- L. F. Richardson and J. A. Gaunt, "The deferred approach to the limit," *Phil. Trans. R. Soc. Lond. A* 226, 299 (1927). [doi:10.1098/rsta.1927.0008](https://doi.org/10.1098/rsta.1927.0008)
+- W. Rösner, G. Wunner, H. Herold, and H. Ruder, "Hydrogen atoms in arbitrary magnetic fields. I. Energy levels and wavefunctions," *J. Phys. B* 17, 29 (1984). [doi:10.1088/0022-3700/17/1/010](https://doi.org/10.1088/0022-3700/17/1/010)
+- L. I. Schiff and H. Snyder, "Theory of the quadratic Zeeman effect," *Phys. Rev.* 55, 59 (1939). [doi:10.1103/PhysRev.55.59](https://doi.org/10.1103/PhysRev.55.59)

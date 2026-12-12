@@ -23,7 +23,7 @@ In SI units, Schrödinger's equation for hydrogen carries four constants:
 - *e* = 1.6022 × 10⁻¹⁹ C, the elementary charge;
 - ε₀ = 8.8542 × 10⁻¹² F/m, the vacuum permittivity. It sets the strength of the Coulomb attraction through the combination *e*²/(4πε₀).
 
-Atomic units choose the units of mass, charge, length and time so that *ħ* = *m*<sub>e</sub> = *e* = 4πε₀ = 1. All four constants then drop out of the equations. The atom's natural length, the **Bohr radius** *a*₀ = 4πε₀*ħ*²/(*m*<sub>e</sub>*e*²), becomes exactly 1. To go back to laboratory units, multiply the atomic-unit number by the conversion factor in the table below. Every displayed equation in this tutorial is tagged **(SI)** or **(a.u.)**, so you always know which system is in use.
+Atomic units, introduced by Hartree for his calculations on atoms ([Hartree 1928](https://doi.org/10.1017/S0305004100011919)), choose the units of mass, charge, length and time so that *ħ* = *m*<sub>e</sub> = *e* = 4πε₀ = 1. All four constants then drop out of the equations. The atom's natural length, the **Bohr radius** *a*₀ = 4πε₀*ħ*²/(*m*<sub>e</sub>*e*²), becomes exactly 1. To go back to laboratory units, multiply the atomic-unit number by the conversion factor in the table below. Every displayed equation in this tutorial is tagged **(SI)** or **(a.u.)**, so you always know which system is in use.
 
 ### Where the bohr and the hartree come from {#box-ch7-units}
 
@@ -31,13 +31,13 @@ Two effects compete when the electron sits close to the proton. Its Coulomb ener
 
 > *ħ*²/(*m*<sub>e</sub>*a*₀²) = *e*²/(4πε₀*a*₀) &nbsp; gives &nbsp; *a*₀ = 4πε₀*ħ*²/(*m*<sub>e</sub>*e*²) = 0.529 Å &nbsp;&nbsp; (SI)
 
-That size is the Bohr radius. At *a*₀ the two energies are equal in size, *E*<sub>h</sub> = *e*²/(4πε₀*a*₀) = *ħ*²/(*m*<sub>e</sub>*a*₀²) = 27.2 eV. This energy is the hartree: the Coulomb energy of an electron and a proton one Bohr radius apart. The exact solution of Chapter 1 agrees with this rough balance: the 1s orbital's most probable radius is *a*₀, its average kinetic energy is +½ *E*<sub>h</sub>, its average Coulomb energy is −*E*<sub>h</sub>, and its total energy is −½ *E*<sub>h</sub> = −13.6 eV. (A slightly better kinetic estimate, *ħ*²/(2*m*<sub>e</sub>*a*²), puts the lowest point of the total exactly at *a*₀. In atomic units the total is *E*(*a*) = 1/(2*a*²) − 1/*a*, and its slope *dE*/*da* = −1/*a*³ + 1/*a*² is zero at *a* = 1.)
+That size is the Bohr radius. At *a*₀ the two energies are equal in size, *E*<sub>h</sub> = *e*²/(4πε₀*a*₀) = *ħ*²/(*m*<sub>e</sub>*a*₀²) = 27.2 eV. This energy is the hartree: the Coulomb energy of an electron and a proton one Bohr radius apart (the names "bohr" and "hartree" for these two units were proposed by [Shull & Hall 1959](https://doi.org/10.1038/1841559a0)). The exact solution of Chapter 1 agrees with this rough balance: the 1s orbital's most probable radius is *a*₀, its average kinetic energy is +½ *E*<sub>h</sub>, its average Coulomb energy is −*E*<sub>h</sub>, and its total energy is −½ *E*<sub>h</sub> = −13.6 eV. (A slightly better kinetic estimate, *ħ*²/(2*m*<sub>e</sub>*a*²), puts the lowest point of the total exactly at *a*₀. In atomic units the total is *E*(*a*) = 1/(2*a*²) − 1/*a*, and its slope *dE*/*da* = −1/*a*³ + 1/*a*² is zero at *a* = 1.)
 
 Every other atomic unit combines *a*₀, *E*<sub>h</sub>, *ħ* and *e* so that the physical dimensions come out right (first column of the table below). Time is *ħ*/*E*<sub>h</sub>. Speed is *a*₀ divided by that time, which works out to α*c*. Here α ≈ 1/137 is the **fine-structure constant**, a pure number that measures how strong electromagnetic forces are. So light moves at about 137 atomic units of speed. Electric field is energy per length per charge, *E*<sub>h</sub>/(*ea*₀), which is the proton's own field at one Bohr radius. The magnetic unit is *ħ*/(*ea*₀²). A charge moving at one atomic unit of speed through this field feels the same force as a charge at rest in one atomic unit of electric field.
 
 ### Conversion factors used by the app
 
-Whenever the app shows energies, durations, fields or intensities, it multiplies its internal atomic-unit numbers by these conversion factors. They are the CODATA 2018 values (the internationally recommended set of physical constants); the 2022 update changes none of the digits shown. Time prefixes used below: 1 as (attosecond) = 10⁻¹⁸ s, 1 fs (femtosecond) = 10⁻¹⁵ s, 1 ps (picosecond) = 10⁻¹² s.
+Whenever the app shows energies, durations, fields or intensities, it multiplies its internal atomic-unit numbers by these conversion factors. They are the CODATA 2018 values (the internationally recommended set of physical constants; [Tiesinga et al. 2021](https://doi.org/10.1103/RevModPhys.93.025010)); the 2022 update ([Mohr et al. 2025](https://doi.org/10.1103/RevModPhys.97.025002)) changes none of the digits shown. Time prefixes used below: 1 as (attosecond) = 10⁻¹⁸ s, 1 fs (femtosecond) = 10⁻¹⁵ s, 1 ps (picosecond) = 10⁻¹² s.
 
 | Physical quantity | 1 atomic unit (a.u.) | Chemistry / lab interpretation |
 | :--- | :--- | :--- |
@@ -243,11 +243,11 @@ Every model leaves something out. `electron_orbitals.html` keeps the core quantu
 The app has two ways of shining light on the atom, and this section refers to them by name. **Coherent EM wave** drives the atom with a classical oscillating field. You choose its Power, its Duration and its detuning, the offset of its frequency from resonance (see [Chapter 5](tut:05)). **Single photon** sends one photon, shortened in time so the animation stays watchable (simplification 4 below). It shows only the outcome in which the atom absorbs the photon (see [Chapter 6](tut:06)).
 
 - **Exact within the model:**
-  - The orbitals ψ<sub>*nlm*</sub> for *n* = 1–7 and their energies *E*<sub>*n*</sub> = −1/(2*n*²) Ha (§1.1). They come from the Schrödinger equation without relativity, which is a good approximation because the electron moves at under 1% of light speed.
+  - The orbitals ψ<sub>*nlm*</sub> for *n* = 1–7 and their energies *E*<sub>*n*</sub> = −1/(2*n*²) Ha (§1.1). They come from the Schrödinger equation without relativity, first solved for hydrogen in [Schrödinger's 1926 paper](https://doi.org/10.1002/andp.19263840404), which is a good approximation because the electron moves at under 1% of light speed.
   - The transition dipoles that decide which lines light can drive: the exact electric-dipole (E1) and magnetic-dipole (M1) matrix elements (Chapter 4 and §5.4).
   - Free evolution between pulses: each component of a superposition turns its phase clock at its own energy, including the linear Zeeman shift *mB*<sub>*z*</sub>/2, so quantum beats and Larmor rotation are exact.
-  - The Bohmian velocity **v** = Im(∇ψ/ψ) + **A** of each dot (§1.5, §2.1). It is computed from the current wavefunction: the exact one between pulses, the solver's one during a pulse. The dots are moved with the fourth-order Runge–Kutta (RK4) method, a standard step-by-step numerical scheme; during pulses the app adjusts the step size as it goes. The dots remain a visual aid based on one interpretation of quantum mechanics: their statistics match \|ψ\|², but individual paths cannot be measured (§1.5).
-  - Spontaneous decay rates Γ = *A*<sub>21</sub> and natural lifetimes τ from the standard Weisskopf–Wigner formula ([§4.2](tut:04#einstein-coefficients)); for 2p this gives the measured τ = 1.60 ns.
+  - The Bohmian velocity **v** = Im(∇ψ/ψ) + **A** of each dot ([Bohm 1952](https://doi.org/10.1103/PhysRev.85.166); §1.5, §2.1). It is computed from the current wavefunction: the exact one between pulses, the solver's one during a pulse. The dots are moved with the fourth-order Runge–Kutta (RK4) method, a standard step-by-step numerical scheme; during pulses the app adjusts the step size as it goes. The dots remain a visual aid based on one interpretation of quantum mechanics: their statistics match \|ψ\|², but individual paths cannot be measured (§1.5).
+  - Spontaneous decay rates Γ = *A*<sub>21</sub> and natural lifetimes τ from the standard Weisskopf–Wigner formula ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768); [§4.2](tut:04#einstein-coefficients)); for 2p this gives the measured τ = 1.60 ns ([Chupp et al. 1968](https://doi.org/10.1103/PhysRev.175.44)).
 
 - **Solved numerically (converged, not exact):**
   - **Coherent EM wave:**
@@ -260,11 +260,11 @@ The app has two ways of shining light on the atom, and this section refers to th
 - **Intentional physical simplifications:**
   1. **Spinless orbital hydrogen:** Electron spin (*s* = ½, with spin *g*-factor *g*<sub>s</sub> ≈ 2.0023) is left out. With it go three small splittings, so at *B*<sub>*z*</sub> = 0 every state of a shell *n* has exactly the same energy here:
      - **fine structure**, from the coupling of the electron's spin to its orbital motion (spin–orbit coupling); it splits 2p into 2p<sub>3/2</sub> and 2p<sub>1/2</sub> by 4.5 × 10⁻⁵ eV;
-     - the **Lamb shift**, a tiny quantum-electrodynamics effect that lifts 2s above 2p<sub>1/2</sub> by 4.4 × 10⁻⁶ eV;
-     - **hyperfine structure**, the coupling of the electron and proton spins, which gives the 21 cm radio line.
+     - the **Lamb shift**, a tiny quantum-electrodynamics effect that lifts 2s above 2p<sub>1/2</sub> by 4.4 × 10⁻⁶ eV ([Lamb & Retherford 1947](https://doi.org/10.1103/PhysRev.72.241));
+     - **hyperfine structure**, the coupling of the electron and proton spins, which gives the 21 cm radio line, first detected from interstellar hydrogen by [Ewen & Purcell 1951](https://doi.org/10.1038/168356a0).
   2. **Linear Zeeman model by default:**
      - Kept and omitted: the app keeps the linear Zeeman shift +*mB*<sub>*z*</sub>/2 and the Larmor vector potential **A**, but omits the quadratic diamagnetic term ⅛*B*<sub>*z*</sub>²ρ<sub>cyl</sub>².
-     - Lab range `±20 T` (the default range of the **Field B<sub>z</sub>** slider). This is the app's modelling cap, not a laboratory limit: steady magnets reach about 45 T. Up to 20 T, the omitted term moves every line between shells *n* ≤ 7 by at most about half the bandwidth of a 400-cycle pulse. (The bandwidth is the spread of photon energies in a pulse; see [Bandwidth](tut:07#glossary) in the glossary.) So such a pulse cannot tell the difference ([Chapter 9](tut:09) §9.2). Lines *inside* one shell (the slow Zeeman transitions between levels of the same *n*, §5.4) are more sensitive. For them the term can matter below 20 T in shells *n* ≥ 3.
+     - Lab range `±20 T` (the default range of the **Field B<sub>z</sub>** slider). This is the app's modelling cap, not a laboratory limit: steady magnets reach about 45 T ([Hahn et al. 2019](https://doi.org/10.1038/s41586-019-1293-1)). Up to 20 T, the omitted term moves every line between shells *n* ≤ 7 by at most about half the bandwidth of a 400-cycle pulse. (The bandwidth is the spread of photon energies in a pulse; see [Bandwidth](tut:07#glossary) in the glossary.) So such a pulse cannot tell the difference ([Chapter 9](tut:09) §9.2). Lines *inside* one shell (the slow Zeeman transitions between levels of the same *n*, §5.4) are more sensitive. For them the term can matter below 20 T in shells *n* ≥ 3.
      - **Toy range** unlocks `±0.10 a.u.` (`±23.5 kT`) and beyond; demos that need more than 20 T switch it on automatically. A note under the slider names the shells that the missing term would disturb. The Chapter 2 demos use 0.12–0.6 a.u. (28.2–141 kT), far beyond the strongest steady laboratory magnets (about 45 T). At such fields the omitted term is *not* small for *n* ≥ 2: for 2p, ±1 even at 0.1 a.u. it is already about 60% of the linear shift (§2.2). Treat those demos as qualitative.
      - The **B² term** checkbox adds the term back as field-dressed states (states recomputed with the quadratic term included; Coherent EM wave only; see Chapter 9).
   3. **Dipole approximation:** The light's electric field is treated as uniform across the atom, because visible and ultraviolet wavelengths are thousands of times larger than the atom ([§3.1](tut:03#dipole-approximation)). The app keeps the electric-dipole (E1) coupling **r**·**ℰ**, where **ℰ** is the light's electric field. For radio-frequency magnetic resonance it also keeps the magnetic-dipole (M1) coupling **B**₁·**L**/2, where **B**₁ is the oscillating magnetic field. It drops the light's much weaker magnetic and electric-quadrupole (E2) couplings. These come from the small change of the field across the atom.
@@ -331,7 +331,7 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Bohr frequency** | ω₀ = (*E*₂ − *E*₁)/*ħ*: the angular frequency of a photon that exactly bridges two levels, and the rate at which a superposition of them beats. | Ch 1, 4, 5, 6 |
 | **Bohr magneton μ<sub>B</sub>** | The natural unit of an orbital magnetic moment, *eħ*/(2*m*<sub>e</sub>) (SI) = ½ a.u. = 5.788 × 10⁻⁵ eV/T; the "BM" quoted for transition-metal complexes. | Ch 1, 2, 7 |
 | **Bohr model** | The old (1913) picture of the electron on circular orbits. It gets hydrogen's energies right but not the shapes of orbitals; the tutorial uses it only for rough sizes and speeds. | Ch 1, 3, 7, 9 |
-| **Born rule** | \|ψ\|² is the probability density for finding the electron at a point. | Ch 1 |
+| **Born rule** | \|ψ\|² is the probability density for finding the electron at a point ([Born 1926](https://doi.org/10.1007/BF01397477)). | Ch 1 |
 | **Branch match** | App readout in Single photon mode: the fraction of the initial state and polarization that can couple to the chosen transition; only that part is animated. | Ch 3, 4, 6, 7 |
 | **Branching ratio** | The fraction of an excited level's decays that go to one particular lower level, Γ<sub>*b*</sub>/Γ<sub>tot</sub>. | Ch 4, 6, 7 |
 | **Bright / dark state** | Combinations of orbitals that light of a given polarization can / cannot drive (excite or de-excite). | Ch 5, 7 |
@@ -378,7 +378,7 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Integrating factor** | The trick for *dy*/*dt* + *ky* = *g*(*t*): multiply by *e*<sup>*kt*</sup> so the left side becomes one derivative, *d*(*y e*<sup>*kt*</sup>)/*dt*. | Ch 6–8 |
 | **Ionization** | The electron leaves the atom for the continuum; in the app the probability that moves onto the solver's absorbing edge counts as ionization ([§5.5](tut:05#obi)). | all |
 | **Landau regime** | Fields so strong that the electron is held sideways mainly by the field, within about one magnetic length ℓ<sub>*B*</sub> = 1/√*B* a.u. of the axis, and the atom becomes a cigar along **B**. | Ch 7, 9 |
-| **Laporte rule** | Parity selection rule: E1 transitions must change parity (for one electron Δ*l* must be odd, which together with angular-momentum conservation leaves Δ*l* = ±1; g ↔ u in molecules with a centre of symmetry). | Ch 4, 7, 8 |
+| **Laporte rule** | Parity selection rule: E1 transitions must change parity (for one electron Δ*l* must be odd, which together with angular-momentum conservation leaves Δ*l* = ±1; g ↔ u in molecules with a centre of symmetry; [Laporte 1924](https://doi.org/10.1007/BF01327582)). | Ch 4, 7, 8 |
 | **Larmor frequency / precession** | Rate at which a magnetic field makes orbital motion precess (turn steadily about **B**): ω<sub>Larmor</sub> = *eB*/(2*m*<sub>e</sub>) in SI, = *B*<sub>*z*</sub>/2 in atomic units. | Ch 2, 3, 5–9 |
 | **Lorentzian** | The line shape 1/[1 + (Δω/half-width)²] produced by exponential decay. | Ch 3, 5–8 |
 | **Lyman / Balmer / Paschen series** | Hydrogen lines that end on (or, in absorption, start from) *n* = 1 (ultraviolet) / *n* = 2 (visible) / *n* = 3 (infrared). | Ch 1–4, 6–8 |
@@ -393,7 +393,7 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Nonlocality (Bohmian)** | In Bohmian mechanics, each particle's velocity depends on where all the others are at the same instant, however far away. It never shows up as a usable signal, so the predictions still agree with relativity. | Ch 1 |
 | **Normal vs. anomalous Zeeman effect** | Normal: each line splits into an evenly spaced triplet (Δ*m* = 0, ±1), as in this spinless model and in real hydrogen well above 1 T. Anomalous: in weaker fields the electron's spin, coupled to its orbit, splits lines into more components. | Ch 2 |
 | **Normalized / orthogonal / orthonormal** | Total probability 1 / zero overlap between two states / both together. | all |
-| **Numerov, Crank–Nicolson, Runge–Kutta (RK4)** | Standard step-by-step numerical methods used by the app's solvers (for the radial equation, the time steps, and the moving dots). | Ch 6–8 |
+| **Numerov, Crank–Nicolson, Runge–Kutta (RK4)** | Standard step-by-step numerical methods used by the app's solvers (for the radial equation, the time steps, and the moving dots); the Crank–Nicolson time step is from [Crank & Nicolson 1947](https://doi.org/10.1017/S0305004100023197). | Ch 6–8 |
 | **Operator** | A rule that turns one function into another (e.g. "differentiate"); every measurable quantity has one. | all |
 | **Optical cycle** | One oscillation of the light wave: 0.41 fs for Lyman-α. A photon or pulse is described by its length *N* in optical cycles (§7.3). | Ch 3–8 |
 | **Oscillator strength *f*** | Dimensionless strength of an absorption line, proportional to the area under the band. | Ch 4 |
@@ -435,7 +435,7 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Stark effect / AC Stark shift** | Shift and mixing of energy levels by an electric field; with the oscillating field of light it is called the AC Stark shift. | Ch 1, 5–8 |
 | **Stationary state** | An energy eigenstate: its \|ψ\|² does not change in time. | Ch 1, 5, 6, 8, 9 |
 | **Stern–Gerlach magnet** | A magnet with a strongly non-uniform field that pushes atoms up or down according to their magnetic moment, sorting a beam by *L*<sub>*z*</sub> (or spin). | Ch 1 |
-| **Strang splitting** | Advancing one time step in a symmetric half–full–half order of the Hamiltonian's parts, which keeps the error small; used by the Coherent EM wave solver. | Ch 6 |
+| **Strang splitting** | Advancing one time step in a symmetric half–full–half order of the Hamiltonian's parts, which keeps the error small; used by the Coherent EM wave solver ([Strang 1968](https://doi.org/10.1137/0705041)). | Ch 6 |
 | **SU(2)** | The mathematical group of quantum rotations; "spin-1 SU(2)" = three levels that rotate like *l* = 1. | Ch 5, 7 |
 | **Superposition** | A sum of states with complex weights *c*<sub>*k*</sub>; \|*c*<sub>*k*</sub>\|² is the probability of finding state *k*. | all |
 | **Surreal trajectories** | Bohmian paths in a double slit with a which-slit detector that pass through one slit while the detector at the other slit fires; the detector records the branch of the wave, not the particle's path. | Ch 1 |
@@ -447,13 +447,13 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Tunnelling** | Quantum leakage through an energy barrier the particle cannot classically climb; in a strong field it lets the electron escape even below the over-the-barrier threshold. | Ch 5, 8 |
 | **Uncertainty principle** | Δ*x* Δ*p*<sub>*x*</sub> ≥ *ħ*/2: confining the electron raises its kinetic energy, which is why atoms have a finite size. | Ch 1, 3, 7–9 |
 | **Unitary** | A change (time evolution, change of basis) that preserves total probability and all overlaps. | Ch 1, 6, 8 |
-| **Unsöld's theorem** | Summing \|ψ\|² over all 2*l* + 1 orthogonal orbitals of any subshell (*p*, *d*, *f*, …) cancels all angles and yields a spherical cloud. | Ch 1 |
+| **Unsöld's theorem** | Summing \|ψ\|² over all 2*l* + 1 orthogonal orbitals of any subshell (*p*, *d*, *f*, …) cancels all angles and yields a spherical cloud ([Unsöld 1927](https://doi.org/10.1002/andp.19273870304)). | Ch 1 |
 | **Vector potential A** | A helper field with **B** = ∇ × **A**; the app uses **A** = ½ **B** × **r**, which adds the Larmor swirl to the Bohmian velocity. | Ch 2, 3, 6–9 |
 | **View box (*R*<sub>box</sub>)** | The region around the nucleus shown on the canvas, with radius *R*<sub>box</sub> chosen so that a little more than 99.5% of the electron cloud lies inside it (§7.2). | Ch 6, 7 |
 | **Virial theorem** | For a stationary state bound by the Coulomb force, the average kinetic energy equals minus the total energy (½ Ha for 1s). | Ch 1, 3, 8 |
 | **Wavepacket** | A pulse of finite length built from a spread of frequencies (or a localized lump built from a spread of wavelengths). | Ch 4–7 |
 | **Weak measurement** | A measurement coupled so gently that each system is barely disturbed; averaged over many identically prepared systems, a weak velocity reading followed by a sharp position reading maps the average flow velocity at each point. | Ch 1 |
-| **Weisskopf–Wigner theory** | The quantum-electrodynamics calculation of the spontaneous emission rate Γ = *A*<sub>21</sub>. | Ch 4–7 |
+| **Weisskopf–Wigner theory** | The quantum-electrodynamics calculation of the spontaneous emission rate Γ = *A*<sub>21</sub> ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). | Ch 4–7 |
 | **Zeeman effect** | Splitting of energy levels by a magnetic field, by *m* μ<sub>B</sub> *B*. | Ch 2–9 |
 
 ### Symbol table {#symbols}
@@ -555,3 +555,24 @@ Physics has more quantities than alphabets have letters, so some letters do doub
 | ∇, ∇·, ∇², ∇× | Gradient, divergence, Laplacian, curl ([T2](tut:08#T2)). | Ch 1, 2, 6–9 |
 | ⟨…⟩ | Average (expectation) value over the electron cloud, e.g. ⟨*r*⟩, ⟨*z*⟩, ⟨ρ<sub>cyl</sub>²⟩. | Ch 1–4, 6, 8, 9 |
 | \|ψ⟩, ⟨ψ\| | Dirac ket and bra; ⟨φ\|ψ⟩ is an overlap ([T7](tut:08#T7)). | all |
+
+## References {#references}
+
+Original papers and accessible reviews cited in this chapter. Links open the paper through its DOI.
+
+- D. Bohm, "A suggested interpretation of the quantum theory in terms of 'hidden' variables. I," *Phys. Rev.* 85, 166 (1952). [doi:10.1103/PhysRev.85.166](https://doi.org/10.1103/PhysRev.85.166)
+- M. Born, "Zur Quantenmechanik der Stoßvorgänge" [On the quantum mechanics of collisions], *Z. Phys.* 37, 863 (1926). [doi:10.1007/BF01397477](https://doi.org/10.1007/BF01397477)
+- E. L. Chupp, L. W. Dotchin, and D. J. Pegg, "Radiative mean-life measurements of some atomic-hydrogen excited states using beam-foil excitation," *Phys. Rev.* 175, 44 (1968). [doi:10.1103/PhysRev.175.44](https://doi.org/10.1103/PhysRev.175.44)
+- J. Crank and P. Nicolson, "A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type," *Math. Proc. Camb. Phil. Soc.* 43, 50 (1947). [doi:10.1017/S0305004100023197](https://doi.org/10.1017/S0305004100023197)
+- H. I. Ewen and E. M. Purcell, "Observation of a line in the galactic radio spectrum: radiation from galactic hydrogen at 1,420 Mc./sec.," *Nature* 168, 356 (1951). [doi:10.1038/168356a0](https://doi.org/10.1038/168356a0)
+- S. Hahn et al., "45.5-tesla direct-current magnetic field generated with a high-temperature superconducting magnet," *Nature* 570, 496 (2019). [doi:10.1038/s41586-019-1293-1](https://doi.org/10.1038/s41586-019-1293-1)
+- D. R. Hartree, "The wave mechanics of an atom with a non-Coulomb central field. Part I. Theory and methods," *Math. Proc. Camb. Phil. Soc.* 24, 89 (1928). [doi:10.1017/S0305004100011919](https://doi.org/10.1017/S0305004100011919)
+- W. E. Lamb and R. C. Retherford, "Fine structure of the hydrogen atom by a microwave method," *Phys. Rev.* 72, 241 (1947). [doi:10.1103/PhysRev.72.241](https://doi.org/10.1103/PhysRev.72.241)
+- O. Laporte, "Die Struktur des Eisenspektrums" [The structure of the iron spectrum], *Z. Phys.* 23, 135 (1924). [doi:10.1007/BF01327582](https://doi.org/10.1007/BF01327582)
+- P. J. Mohr, D. B. Newell, B. N. Taylor, and E. Tiesinga, "CODATA recommended values of the fundamental physical constants: 2022," *Rev. Mod. Phys.* 97, 025002 (2025). [doi:10.1103/RevModPhys.97.025002](https://doi.org/10.1103/RevModPhys.97.025002)
+- E. Schrödinger, "Quantisierung als Eigenwertproblem" [Quantization as an eigenvalue problem], *Ann. Phys.* 384, 361 (1926). [doi:10.1002/andp.19263840404](https://doi.org/10.1002/andp.19263840404)
+- H. Shull and G. G. Hall, "Atomic units," *Nature* 184, 1559 (1959). [doi:10.1038/1841559a0](https://doi.org/10.1038/1841559a0)
+- G. Strang, "On the construction and comparison of difference schemes," *SIAM J. Numer. Anal.* 5, 506 (1968). [doi:10.1137/0705041](https://doi.org/10.1137/0705041)
+- E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, "CODATA recommended values of the fundamental physical constants: 2018," *Rev. Mod. Phys.* 93, 025010 (2021). [doi:10.1103/RevModPhys.93.025010](https://doi.org/10.1103/RevModPhys.93.025010)
+- A. Unsöld, "Beiträge zur Quantenmechanik der Atome" [Contributions to the quantum mechanics of atoms], *Ann. Phys.* 387, 355 (1927). [doi:10.1002/andp.19273870304](https://doi.org/10.1002/andp.19273870304)
+- V. Weisskopf and E. Wigner, "Berechnung der natürlichen Linienbreite auf Grund der Diracschen Lichttheorie" [Calculation of the natural line width on the basis of Dirac's theory of light], *Z. Phys.* 63, 54 (1930). [doi:10.1007/BF01336768](https://doi.org/10.1007/BF01336768)

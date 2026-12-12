@@ -155,7 +155,7 @@ so the radial integral is 256/(81√6) ≈ 3.1605/2.4495 ≈ **1.2903 *a*₀**. 
 </details>
 
 ### Hydrogen Spectral Series & Why Δ*n* Is Unrestricted
-Because hydrogen orbital energies follow *E*<sub>*n*</sub> = −13.6057/*n*² eV (independent of *l* and *m* when *B* = 0), the photon emitted in a jump from *n*<sub>upper</sub> to *n*<sub>lower</sub> obeys the **Rydberg formula** from general chemistry:
+Because hydrogen orbital energies follow *E*<sub>*n*</sub> = −13.6057/*n*² eV (independent of *l* and *m* when *B* = 0), the photon emitted in a jump from *n*<sub>upper</sub> to *n*<sub>lower</sub> obeys the **Rydberg formula** from general chemistry ([Rydberg 1890](https://doi.org/10.1080/14786449008619945)):
 
 > 1/λ = *R*<sub>H</sub> (1/*n*<sub>lower</sub>² − 1/*n*<sub>upper</sub>²), &nbsp;&nbsp; *R*<sub>H</sub> ≈ 13.6057 eV / *hc* ≈ 1.097 × 10⁷ m⁻¹ = 109,737 cm⁻¹ &nbsp;&nbsp; (SI)
 
@@ -165,7 +165,7 @@ Because hydrogen orbital energies follow *E*<sub>*n*</sub> = −13.6057/*n*² eV
 
 Allowed lines (the selection rules are in §4.3) group into the famous named spectral series seen in hydrogen discharge lamps:
 - **Lyman series** (*n* ↔ 1, ultraviolet): **Ly-α** (2p → 1s, 10.204 eV, 121.57 nm in vacuum), **Ly-β** (3p → 1s, 12.094 eV, 102.57 nm).
-- **Balmer series** (*n* ↔ 2, visible): **H<sub>α</sub>** (3 → 2, 1.890 eV, **bright red**, 656.28 nm in air), **H<sub>β</sub>** (4 → 2, 2.551 eV, **blue-green**, 486.13 nm in air). *(Wavelength tables for visible lines usually quote **air** values; the ultraviolet lines are quoted in vacuum.)*
+- **Balmer series** (*n* ↔ 2, visible; [Balmer 1885](https://doi.org/10.1002/andp.18852610506)): **H<sub>α</sub>** (3 → 2, 1.890 eV, **bright red**, 656.28 nm in air), **H<sub>β</sub>** (4 → 2, 2.551 eV, **blue-green**, 486.13 nm in air). *(Wavelength tables for visible lines usually quote **air** values; the ultraviolet lines are quoted in vacuum.)*
 - **Paschen series** (*n* ↔ 3, near-infrared): e.g., **Pa-α** (4 → 3, 0.661 eV, 1875 nm).
 
 Unlike molecular vibrational IR spectroscopy, **Δ*n* is unrestricted** in electronic transitions. In a vibrating molecule (a harmonic potential), the position *x* links each level only to its two neighbours, which gives the IR rule Δ*v* = ±1. Hydrogen's −1/*r* potential has no such ladder: the radial dipole integral is nonzero for every pair of shells. So any Δ*n* is allowed whenever Δ*l* = ±1. (In this spinless model, Δ*n* = 0, as in 2s ↔ 2p, has zero photon energy unless a field splits the levels; see [Chapter 2, §2.2](tut:02#normal-zeeman). In real hydrogen, tiny effects this model leaves out (fine structure and the Lamb shift, [Chapter 1](tut:01)) split 2s from 2p slightly even without a field.) The lines still grow weaker as Δ*n* grows, because the radial integral shrinks: it is **1.2903 *a*₀**, **0.5167 *a*₀** and **0.3046 *a*₀** for 1s ↔ 2p, 1s ↔ 3p and 1s ↔ 4p.
@@ -174,7 +174,7 @@ Unlike molecular vibrational IR spectroscopy, **Δ*n* is unrestricted** in elect
 
 ## 4.2 Einstein Coefficients (*A*<sub>21</sub>, *B*<sub>12</sub>, *B*<sub>21</sub>) {#einstein-coefficients}
 
-In 1917, before Schrödinger's equation even existed, Albert Einstein analyzed a two-level atom bathed in **blackbody radiation**: the thermal light that fills a closed, hot cavity at temperature *T*<sub>th</sub>, like the glow inside an oven. The symbols:
+In 1917, before Schrödinger's equation even existed, Albert Einstein analyzed a two-level atom bathed in **blackbody radiation**: the thermal light that fills a closed, hot cavity at temperature *T*<sub>th</sub>, like the glow inside an oven ([Einstein 1917](https://archive.org/details/per_physikalische-zeitschrift_physikalische-zeitschrift_1917-03-15_6)). The symbols:
 - *E*₂ > *E*₁ are the two energies, and ω₀ = (*E*₂ − *E*₁)/*ħ* is the **Bohr frequency**, the angular frequency of a photon that exactly bridges the gap.
 - *g*₁ and *g*₂ are the **degeneracies**: how many quantum states share each energy (for the 1s → 2p line of spinless hydrogen, *g*₁ = 1 and *g*₂ = 3).
 - *N*₁ and *N*₂ are the numbers of atoms in levels 1 and 2.
@@ -192,7 +192,7 @@ The three coefficients are not independent. Requiring that the atoms and the bla
 
 > *g*₁ *B*<sub>12</sub> = *g*₂ *B*<sub>21</sub>, &nbsp;&nbsp;&nbsp;&nbsp; *A*<sub>21</sub> = [*ħ* ω₀³ / (π² *c*³)] *B*<sub>21</sub> &nbsp;&nbsp; (SI)
 
-**Meaning:** absorption and stimulated emission are the same process run in opposite directions (equally strong per quantum state), and once you know how strongly a line absorbs you also know how fast its upper level emits spontaneously. *(If written per ordinary frequency ν = ω/2π, A<sub>21</sub> / B<sub>21</sub><sup>(ν)</sup> = 8πhν³/c³, the form in most chemistry texts. Some books define B with intensity instead of energy density, which changes it by a further factor of c, so always check the convention before comparing B values.)*
+**Meaning:** absorption and stimulated emission are the same process run in opposite directions (equally strong per quantum state), and once you know how strongly a line absorbs you also know how fast its upper level emits spontaneously. *(If written per ordinary frequency ν = ω/2π, A<sub>21</sub> / B<sub>21</sub><sup>(ν)</sup> = 8πhν³/c³, the form in most chemistry texts. Some books define B with intensity instead of energy density, which changes it by a further factor of c, so always check the convention before comparing B values ([Hilborn 1982](https://doi.org/10.1119/1.12937)).)*
 
 All three coefficients are proportional to the square of the transition dipole of §4.1 (*A*<sub>21</sub> also carries the factor ω₀³), so within the electric-dipole approximation a line that absorbs strongly also emits quickly, and a transition with **d**<sub>21</sub> = **0** (forbidden) has *A*<sub>21</sub> = *B*<sub>12</sub> = *B*<sub>21</sub> = 0.
 
@@ -205,7 +205,7 @@ Two reminders from general chemistry. **Boltzmann statistics:** rooms on higher 
 
 Two clues then fix everything:
 - **Very hot (*T*<sub>th</sub> → ∞):** the cavity is flooded with light, so the light-pushed traffic dwarfs the spontaneous trickle, and every room is equally full. Pushed-up and pushed-down traffic must then balance on their own, fixing the ratio of absorption to stimulated emission (it depends on how many rooms each floor has).
-- **Any finite temperature:** each lower-floor room is more crowded than each upper-floor room, so light pushes more atoms up than it pushes down. Light alone cannot keep the balance. A third route down that needs no light, spontaneous emission, must make up the difference. Planck's law says exactly how much light there is at each temperature, and matching to it fixes how big *A*<sub>21</sub> must be.
+- **Any finite temperature:** each lower-floor room is more crowded than each upper-floor room, so light pushes more atoms up than it pushes down. Light alone cannot keep the balance. A third route down that needs no light, spontaneous emission, must make up the difference. Planck's law says exactly how much light there is at each temperature ([Planck 1901](https://doi.org/10.1002/andp.19013090310)), and matching to it fixes how big *A*<sub>21</sub> must be.
 
 <details>
 <summary>Level 2 · Key idea: matching detailed balance to Planck's law</summary>
@@ -270,11 +270,11 @@ Physically: at huge light intensity the stimulated terms dominate, and they must
 **What this means in practice:** *A*<sub>21</sub>/*B*<sub>21</sub> grows as ω³, and *A*<sub>21</sub> itself scales as ω₀³ times \|**d**<sub>21</sub>\|². So at comparable dipole strength, decay speeds up steeply with frequency. At high frequency (UV), spontaneous emission is fast, so excited states live only nanoseconds. At radio frequencies (NMR), spontaneous emission is practically absent: the frequency is low and the nuclear magnetic dipole is tiny. Nuclear spins relax instead through their surroundings, the spin–lattice (*T*₁) and spin–spin (*T*₂) relaxation of NMR. Stimulated emission has its own payoff: the emitted photon is an identical clone of the incoming one, which is the principle of laser action. A laser needs more atoms *per quantum state* in the upper level than in the lower one (a **population inversion**), which ordinary thermal populations never give.
 
 > **Connecting to a UV-Vis Spectrum: Oscillator Strength *f* and Beer–Lambert:**
-> - Chemists summarize a line's strength by the dimensionless **oscillator strength**. For absorption from a non-degenerate lower level such as 1s (atomic units): *f* = ⅔ Δ*E* \|**d**<sub>21</sub>\|², summed over the upper level's *m* states. For hydrogen Lyman-α (1s → 2p) the angular parts sum to 1, Δ*E* = 3/8 Ha, and *f* = ⅔ × (3/8) × 1.2903² ≈ **0.416**: a strong, fully allowed line. For a one-electron atom the oscillator strengths of all transitions out of the ground state (including those that ionize the atom) add up to exactly 1 (the Thomas–Reiche–Kuhn sum rule), so Lyman-α alone carries about 42% of hydrogen's total absorption. Forbidden transitions have *f* ≈ 0; weak, "partly forbidden" bands have *f* ~ 10⁻³–10⁻⁵.
+> - Chemists summarize a line's strength by the dimensionless **oscillator strength**. For absorption from a non-degenerate lower level such as 1s (atomic units): *f* = ⅔ Δ*E* \|**d**<sub>21</sub>\|², summed over the upper level's *m* states. For hydrogen Lyman-α (1s → 2p) the angular parts sum to 1, Δ*E* = 3/8 Ha, and *f* = ⅔ × (3/8) × 1.2903² ≈ **0.416**: a strong, fully allowed line. For a one-electron atom the oscillator strengths of all transitions out of the ground state (including those that ionize the atom) add up to exactly 1 (the Thomas–Reiche–Kuhn sum rule: [Thomas 1925](https://doi.org/10.1007/BF01558908); [Reiche & Thomas 1925](https://doi.org/10.1007/BF01328494); [Kuhn 1925](https://doi.org/10.1007/BF01328322)), so Lyman-α alone carries about 42% of hydrogen's total absorption. Forbidden transitions have *f* ≈ 0; weak, "partly forbidden" bands have *f* ~ 10⁻³–10⁻⁵.
 > - In solution, **Beer–Lambert** absorbance is Abs = ε *c* ℓ (molar absorptivity ε in L mol⁻¹ cm⁻¹, not to be confused with the polarization vector **ε**; concentration *c*, path length ℓ). Absorbance is defined by Abs = −log₁₀(*I*/*I*₀), the logarithm of incident over transmitted light intensity, so Abs = 0.5 lets 10<sup>−0.5</sup>, about 32%, of the light through. The area under an absorption band measures *f* directly: *f* ≈ 4.32 × 10⁻⁹ ∫ ε(ν̃) *d*ν̃ (ν̃ is the wavenumber in cm⁻¹, as in [Chapter 3](tut:03)). So a large transition dipole means a large ε and a strong band.
 
 ### The Spontaneous Decay Rate Γ = *A*<sub>21</sub> (Weisskopf–Wigner)
-Why does an excited atom in total darkness emit at all? The answer comes from **quantum electrodynamics (QED)**, the quantum theory of light. Even empty space holds every possible light wave (each one is called a **mode**) in its lowest-energy state. These **vacuum fluctuations** nudge an excited atom into emitting. **Weisskopf–Wigner theory** is the QED calculation of the resulting rate and of the exponential decay it produces. Einstein's relation gives the same rate without QED: compute *B*<sub>21</sub> from the Schrödinger equation and multiply by *ħ*ω₀³/(π²*c*³) (see [*B*₁₂ from the Schrödinger equation and *A*₂₁ from Einstein's relation](tut:04#box-a21-from-b12)).
+Why does an excited atom in total darkness emit at all? The answer comes from **quantum electrodynamics (QED)**, the quantum theory of light. Even empty space holds every possible light wave (each one is called a **mode**) in its lowest-energy state. These **vacuum fluctuations** nudge an excited atom into emitting ([Dirac 1927](https://doi.org/10.1098/rspa.1927.0039)). **Weisskopf–Wigner theory** is the QED calculation of the resulting rate and of the exponential decay it produces ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). Einstein's relation gives the same rate without QED: compute *B*<sub>21</sub> from the Schrödinger equation and multiply by *ħ*ω₀³/(π²*c*³) (see [*B*₁₂ from the Schrödinger equation and *A*₂₁ from Einstein's relation](tut:04#box-a21-from-b12)).
 
 **In words:** the decay rate grows as the cube of the transition frequency times the square of the transition dipole. The **decay rate** Γ is the probability per second that the excited atom emits; it equals *A*<sub>21</sub> when there is a single way down. For one upper sublevel decaying into one lower level:
 
@@ -291,7 +291,7 @@ The angular factor max(*l*<sub>u</sub>, *l*<sub>l</sub>)/(2*l*<sub>u</sub> + 1) 
 
 Plugging in **Lyman-α (2p → 1s)** (ω₀ = 3/8 Ha, factor 1/3, radial integral 1.2903) gives:
 - Γ = 6.268 × 10⁸ s⁻¹ (natural linewidth 99.76 MHz)
-- Lifetime τ = 1.595 ns (the real atom, with the proton's finite mass, has Γ = 6.265 × 10⁸ s⁻¹ and τ = 1.596 ns)
+- Lifetime τ = 1.595 ns (the real atom, with the proton's finite mass, has Γ = 6.265 × 10⁸ s⁻¹ and τ = 1.596 ns; [Wiese & Fuhr 2009](https://doi.org/10.1063/1.3077727))
 - Optical cycles in one lifetime: *N* = ω₀/(2πΓ) ≈ 3.94 × 10⁶
 
 A short lifetime means a broad line: the natural linewidth is Δν = Γ/2π, the time–bandwidth trade-off of [T8 · Fourier, time–bandwidth & Lorentzian](tut:08#T8). In real spectra this natural width is normally hidden under Doppler and collision broadening (the spread caused by the atoms' thermal motion and by collisions).
@@ -421,7 +421,7 @@ Why are some transitions bright and others strictly forbidden? The angular integ
 ### 1. Parity (Laporte) Rule: Why Δ*l* = ±1
 Every hydrogen orbital is either **even** or **odd** when you turn space inside out (**r** → −**r**, sending every point through the nucleus to the opposite side): ψ<sub>*nlm*</sub>(−**r**) = (−1)<sup>*l*</sup> ψ<sub>*nlm*</sub>(**r**). So s and d orbitals are even, p and f orbitals odd; this symmetry is called **parity**. Two separate facts then restrict Δ*l*:
 
-- **Parity says Δ*l* must be odd** (*l*₁ + *l*₂ odd). The position vector **r** itself is odd, and an integrand that is odd overall integrates to zero over all space, so ψ₁ and ψ₂ must have **opposite parity**.
+- **Parity says Δ*l* must be odd** (*l*₁ + *l*₂ odd). The position vector **r** itself is odd, and an integrand that is odd overall integrates to zero over all space, so ψ₁ and ψ₂ must have **opposite parity** ([Laporte 1924](https://doi.org/10.1007/BF01327582)).
 - **Angular momentum says \|Δ*l*\| ≤ 1.** The photon brings one unit of angular momentum, and the length of a sum of two arrows lies between their difference and their sum (the **triangle rule**). Adding an arrow of length 1 to an arrow of length *l*₁ therefore gives a length between \|*l*₁ − 1\| and *l*₁ + 1, which allows Δ*l* = −1, 0 or +1.
 
 **Together:** parity removes Δ*l* = 0, so only Δ*l* = ±1 is electric-dipole allowed (so **1s → 2s** and **1s → 3d** are E1-forbidden!). Both halves are proved in [Parity of the spherical harmonics and the **r** → −**r** relabelling](tut:04#box-parity-rule). Chemists call this parity rule the **Laporte rule** and apply it to molecules (see the callout *Chemistry connection — Laporte and spin rules in molecules* at the end of this subsection).
@@ -500,7 +500,7 @@ Together, every component of the angular integral can be nonzero only if \|*l*�
 
 > **Chemistry connection — Laporte and spin rules in molecules:**
 > - **Laporte rule:** in molecules and complexes with a center of symmetry, orbitals are labelled **gerade** ("g": unchanged when every point is sent through the center) or **ungerade** ("u": sign-flipped), the molecular version of the (−1)<sup>*l*</sup> parity above. Transitions between orbitals of the same parity (g → g or u → u) are forbidden. That is why d → d bands of octahedral transition-metal complexes are weak (ε ~ 1–100 L mol⁻¹ cm⁻¹); they only appear because vibrations briefly break the symmetry.
-> - **Spin rule, Δ*S* = 0:** the electric field of light acts on the electron's position, not its spin, so the total spin cannot change in an E1 transition. Singlet → singlet absorption is allowed; singlet → triplet is spin-forbidden. This is why **fluorescence** (singlet → singlet) takes nanoseconds while **phosphorescence** (triplet → singlet) can last milliseconds to seconds. Phosphorescence happens at all only because spin–orbit coupling (the weak interaction between an electron's spin and its orbital motion, strongest with heavy atoms) mixes a little singlet character into the triplet. This simulator has no spin (see [Chapter 7, §7.3](tut:07#model-scope)), so it cannot show this rule.
+> - **Spin rule, Δ*S* = 0:** the electric field of light acts on the electron's position, not its spin, so the total spin cannot change in an E1 transition. Singlet → singlet absorption is allowed; singlet → triplet is spin-forbidden. This is why **fluorescence** (singlet → singlet) takes nanoseconds while **phosphorescence** (triplet → singlet) can last milliseconds to seconds ([Lewis & Kasha 1944](https://doi.org/10.1021/ja01240a030)). Phosphorescence happens at all only because spin–orbit coupling (the weak interaction between an electron's spin and its orbital motion, strongest with heavy atoms) mixes a little singlet character into the triplet. This simulator has no spin (see [Chapter 7, §7.3](tut:07#model-scope)), so it cannot show this rule.
 
 ### 2. Azimuthal Proof of Δ*m* = 0, ±1
 The **azimuthal angle** φ measures how far around the *z*-axis a point sits. Look at how the components of **r** = (*x*, *y*, *z*) depend on φ:
@@ -591,9 +591,9 @@ because Euler's formula gives *e*<sup>*i*2π*k*</sup> = cos 2π*k* + *i* sin 2π
 
 ## 4.4 Conservation of Angular Momentum with Polarization
 
-Those φ-integrals express a conservation law. A photon is a **spin-1** particle: its spin component along a chosen axis can take three values, +*ħ*, 0 and −*ħ*, like the three *m* values of a p orbital. (Along its own direction of travel, only +*ħ* and −*ħ* occur; those are the two circular polarizations.) Write the photon's *z*-component as *m*<sub>γ</sub>*ħ*. The three polarization vectors of §4.3 carry the three values, just as \|2p, +1⟩, \|2p, 0⟩ and \|2p, −1⟩ do for the electron: **ε**<sub>+</sub> (σ⁺) has *m*<sub>γ</sub> = +1, **ẑ** (π) has *m*<sub>γ</sub> = 0, and **ε**<sub>−</sub> (σ⁻) has *m*<sub>γ</sub> = −1. Whatever *z*-angular momentum the photon brings in or carries away, the atom's *L*<sub>*z*</sub> must make up.
+Those φ-integrals express a conservation law. A photon is a **spin-1** particle: its spin component along a chosen axis can take three values, +*ħ*, 0 and −*ħ*, like the three *m* values of a p orbital. (Along its own direction of travel, only +*ħ* and −*ħ* occur; those are the two circular polarizations; [Beth 1936](https://doi.org/10.1103/PhysRev.50.115).) Write the photon's *z*-component as *m*<sub>γ</sub>*ħ*. The three polarization vectors of §4.3 carry the three values, just as \|2p, +1⟩, \|2p, 0⟩ and \|2p, −1⟩ do for the electron: **ε**<sub>+</sub> (σ⁺) has *m*<sub>γ</sub> = +1, **ẑ** (π) has *m*<sub>γ</sub> = 0, and **ε**<sub>−</sub> (σ⁻) has *m*<sub>γ</sub> = −1. Whatever *z*-angular momentum the photon brings in or carries away, the atom's *L*<sub>*z*</sub> must make up.
 
-*(Two refinements. First, in this spinless model ([Chapter 2](tut:02)) the photon's **spin** becomes the electron's **orbital** angular momentum: in 1s → 2p, *l* goes from 0 to 1. Second, specially shaped "twisted" laser beams can also carry orbital angular momentum, but that twist varies across the beam on the scale of a wavelength, a thousand times larger than the atom. In the electric-dipole approximation of Chapter 3 the atom feels only the polarization, so in an E1 transition the photon always brings or removes exactly one unit.)*
+*(Two refinements. First, in this spinless model ([Chapter 2](tut:02)) the photon's **spin** becomes the electron's **orbital** angular momentum: in 1s → 2p, *l* goes from 0 to 1. Second, specially shaped "twisted" laser beams can also carry orbital angular momentum ([Allen et al. 1992](https://doi.org/10.1103/PhysRevA.45.8185)), but that twist varies across the beam on the scale of a wavelength, a thousand times larger than the atom. In the electric-dipole approximation of Chapter 3 the atom feels only the polarization, so in an E1 transition the photon always brings or removes exactly one unit.)*
 
 - **σ⁺ light** carries **+*ħ*** along the +*z*-axis (whichever way along the *z*-axis it travels; see the convention note in Chapter 3 §3.3):
   - **Absorption (1s → 2p):** The atom absorbs the +*ħ* photon, so *L*<sub>*z*</sub> rises by *ħ* (Δ*m* = +1).
@@ -783,3 +783,23 @@ In hydrogen, levels with the same *n* but different *l* share one energy (§4.1)
 - **P3.** Abs = ε*c*ℓ = 5.0 × 10⁴ × 1.0 × 10⁻⁵ × 1.00 = **0.50**. Transmitted fraction = 10<sup>−0.50</sup> ≈ **32%**.
 
 </details>
+
+## References {#references}
+
+Original papers and accessible reviews cited in this chapter. Links open the paper through its DOI, or a scan of the journal issue where the paper has no DOI.
+
+- L. Allen, M. W. Beijersbergen, R. J. C. Spreeuw, J. P. Woerdman, "Orbital angular momentum of light and the transformation of Laguerre-Gaussian laser modes," *Phys. Rev. A* 45, 8185 (1992). [doi:10.1103/PhysRevA.45.8185](https://doi.org/10.1103/PhysRevA.45.8185)
+- J. J. Balmer, "Notiz über die Spectrallinien des Wasserstoffs" [Note on the spectral lines of hydrogen], *Ann. Phys.* 261, 80 (1885). [doi:10.1002/andp.18852610506](https://doi.org/10.1002/andp.18852610506)
+- R. A. Beth, "Mechanical detection and measurement of the angular momentum of light," *Phys. Rev.* 50, 115 (1936). [doi:10.1103/PhysRev.50.115](https://doi.org/10.1103/PhysRev.50.115)
+- P. A. M. Dirac, "The quantum theory of the emission and absorption of radiation," *Proc. R. Soc. Lond. A* 114, 243 (1927). [doi:10.1098/rspa.1927.0039](https://doi.org/10.1098/rspa.1927.0039)
+- A. Einstein, "Zur Quantentheorie der Strahlung" [On the quantum theory of radiation], *Phys. Z.* 18, 121 (1917). [scan](https://archive.org/details/per_physikalische-zeitschrift_physikalische-zeitschrift_1917-03-15_6)
+- R. C. Hilborn, "Einstein coefficients, cross sections, f values, dipole moments, and all that," *Am. J. Phys.* 50, 982 (1982). [doi:10.1119/1.12937](https://doi.org/10.1119/1.12937)
+- W. Kuhn, "Über die Gesamtstärke der von einem Zustande ausgehenden Absorptionslinien" [On the total strength of the absorption lines originating from one state], *Z. Phys.* 33, 408 (1925). [doi:10.1007/BF01328322](https://doi.org/10.1007/BF01328322)
+- O. Laporte, "Die Struktur des Eisenspektrums" [The structure of the iron spectrum], *Z. Phys.* 23, 135 (1924). [doi:10.1007/BF01327582](https://doi.org/10.1007/BF01327582)
+- G. N. Lewis, M. Kasha, "Phosphorescence and the triplet state," *J. Am. Chem. Soc.* 66, 2100 (1944). [doi:10.1021/ja01240a030](https://doi.org/10.1021/ja01240a030)
+- M. Planck, "Ueber das Gesetz der Energieverteilung im Normalspectrum" [On the law of energy distribution in the normal spectrum], *Ann. Phys.* 309, 553 (1901). [doi:10.1002/andp.19013090310](https://doi.org/10.1002/andp.19013090310)
+- F. Reiche and W. Thomas, "Über die Zahl der Dispersionselektronen, die einem stationären Zustand zugeordnet sind" [On the number of dispersion electrons associated with a stationary state], *Z. Phys.* 34, 510 (1925). [doi:10.1007/BF01328494](https://doi.org/10.1007/BF01328494)
+- J. R. Rydberg, "On the structure of the line-spectra of the chemical elements," *Phil. Mag.* 29, 331 (1890). [doi:10.1080/14786449008619945](https://doi.org/10.1080/14786449008619945)
+- W. Thomas, "Über die Zahl der Dispersionselektronen, die einem stationären Zustande zugeordnet sind (Vorläufige Mitteilung)" [On the number of dispersion electrons associated with a stationary state (preliminary communication)], *Naturwissenschaften* 13, 627 (1925). [doi:10.1007/BF01558908](https://doi.org/10.1007/BF01558908)
+- V. Weisskopf and E. Wigner, "Berechnung der natürlichen Linienbreite auf Grund der Diracschen Lichttheorie" [Calculation of the natural line width on the basis of Dirac's theory of light], *Z. Phys.* 63, 54 (1930). [doi:10.1007/BF01336768](https://doi.org/10.1007/BF01336768)
+- W. L. Wiese, J. R. Fuhr, "Accurate atomic transition probabilities for hydrogen, helium, and lithium," *J. Phys. Chem. Ref. Data* 38, 565 (2009). [doi:10.1063/1.3077727](https://doi.org/10.1063/1.3077727)

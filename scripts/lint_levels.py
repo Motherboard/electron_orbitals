@@ -99,6 +99,10 @@ FULL_ALGEBRA_LINK_RE = re.compile(
 )
 FWD_BELOW_RE = re.compile(r"\b(?:demo|figure|example|section|table)s?\s+below\b", re.IGNORECASE)
 BOLD_ITALIC_RE = re.compile(r"(?<!\*)\*\*\*([^*\s][^*]{0,15}?)\*\*\*(?!\*)")
+EXT_LINK_START_RE = re.compile(r"\[[^\]\n]+\]\(https?:", re.IGNORECASE)
+EXT_LINK_RE = re.compile(r"""\[([^\]\n]+)\]\((https://[^\s()<>"'`\\]+)\)""")
+OTHER_SCHEME_LINK_RE = re.compile(r"\[[^\]\n]+\]\(((?!tut:|https?:)[A-Za-z][A-Za-z0-9+.-]*:[^)\s]*)\)")
+REFS_HEADING_RE = re.compile(r"^##\s+References\s*\{#references\}\s*$")
 WIKI_LINK_RE = re.compile(r"(?<!\[)\[\[([^\[\]\n]+)\]\](?!\()")
 LIST_ITEM_RE = re.compile(r"^(?:[-*+]|\d+\.)\s")
 FORWARD_DEFER_RE = re.compile(
@@ -1025,6 +1029,70 @@ class Linter:
                 f"Unclosed <details> opened at line {box.start_line}",
                 box.ignored_rules,
             )
+
+        self.check_citations(path, lines)
+
+    def check_citations(self, path: str, lines: List[str]) -> None:
+        """Bibliography links: every external link is a well-formed https URL the
+        renderer turns into a link, sits outside headings and <summary> lines, and
+        matches the chapter's `## References {#references}` list both ways."""
+        in_fence = False
+        in_comment = False
+        in_refs = False
+        refs_line = 0
+        body_urls: Dict[str, int] = {}
+        ref_urls: Dict[str, int] = {}
+        for ln, raw in enumerate(lines, 1):
+            if FENCE_RE.match(raw):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
+            s = raw
+            if in_comment:
+                if "-->" not in s:
+                    continue
+                s = s.split("-->", 1)[1]
+                in_comment = False
+            s = re.sub(r"<!--.*?-->", "", s)
+            if "<!--" in s:
+                s = s.split("<!--", 1)[0]
+                in_comment = True
+            s = re.sub(r"(`+)(?!`).+?(?<!`)\1(?!`)", "", s)
+            if REFS_HEADING_RE.match(s):
+                in_refs, refs_line = True, ln
+                continue
+            if in_refs and re.match(r"^#{1,2}\s", s):
+                in_refs = False
+            for m in EXT_LINK_START_RE.finditer(s):
+                full = EXT_LINK_RE.match(s, m.start())
+                if not full:
+                    self.emit("ERR", "cite-url", path, ln,
+                              "Malformed external link: use [label](https://...) (https only) with ( ) < > percent-encoded as %28 %29 %3C %3E")
+                    continue
+                url = full.group(2)
+                if re.match(r"^\s*#{1,6}\s", s) or SUMMARY_LINE_RE.match(s.strip()):
+                    self.emit("ERR", "cite-place", path, ln,
+                              "External links may not sit in a heading or a <summary> line")
+                (ref_urls if in_refs else body_urls).setdefault(url, ln)
+            for m in OTHER_SCHEME_LINK_RE.finditer(s):
+                self.emit("ERR", "cite-url", path, ln,
+                          f"Link target '{m.group(1)}' is neither tut:NN nor https://")
+        if not body_urls and not ref_urls:
+            return
+        if not refs_line:
+            first = min(body_urls.values())
+            self.emit("ERR", "cite-list", path, first,
+                      "Chapter cites external papers but has no '## References {#references}' section")
+            return
+        for url, ln in body_urls.items():
+            if url not in ref_urls:
+                self.emit("ERR", "cite-list", path, ln,
+                          f"Cited link {url} is missing from the References list")
+        for url, ln in ref_urls.items():
+            if url not in body_urls:
+                self.emit("WARN", "cite-unused", path, ln,
+                          f"References entry {url} is never cited in the chapter text")
 
     def check_boxes(self) -> None:
         seen_titles: Dict[Tuple[str, str], Tuple[str, int]] = {}
