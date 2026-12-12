@@ -133,7 +133,7 @@ Short in-prose references like `[T5](tut:08#T5)` are fine in running text. Do no
 
 ### Bold and italics
 
-- In equations, **bold marks 3D vectors only**: **r**, **p**, **J**, **v**, **L**, **A**, **B**, **E**, **F**, **k**, **ℰ**, **μ**, **ε**, **d**, unit vectors such as **x̂**, **φ̂**.
+- In equations, **bold marks 3D vectors only**: **r**, **p**, **J**, **v**, **L**, **A**, **B**, **E**, **F**, **k**, **ℰ**, **μ**, **ε**, **d**, **M**, **S**, **W**, unit vectors such as **x̂**, **φ̂**.
 - Scalars and variables are italic: *r*, *E*<sub>*n*</sub>, *m*.
 - In prose, bold introduces a key term the first time it appears; italics are for emphasis.
 - Don't bold scalars, kets or numbers inside math, don't write `***x***`, and don't nest bold inside bold (a bold **r** inside a bold phrase breaks the markup; move the math out of the bold lead-in).

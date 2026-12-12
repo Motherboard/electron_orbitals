@@ -2,7 +2,7 @@
 
 This simulation shows a single hydrogen atom. It starts with stationary orbitals, moves on to **superpositions** (one electron's wave mixing several orbitals), and later adds magnetic fields and light. Hydrogen has *one* electron. The hundreds of dots on screen are many *possible* 3D positions of that one electron, drawn from the probability density \|Ψ\|². They are not many electrons, and they are not a classical orbit. In orbitals such as 1s, 2s and 2p<sub>*x*</sub> the dots sit still. In states where probability flows from place to place, they move along with the flow ([§1.4](tut:01#probability-current)).
 
-Two layers appear on screen, and it helps to keep them apart. The wavefunctions, probability densities, and probability currents in this chapter are standard quantum mechanics. The moving dots and trails are the add-on: **Bohmian (pilot-wave) mechanics**, an *interpretation* of quantum mechanics that reproduces the exact same position statistics \|Ψ\|² as the standard theory. Its particle trajectories cannot be directly observed and are not needed for any chemistry calculation; they serve as a visual aid for probability flow.
+Two layers appear on screen, and it helps to keep them apart. The wavefunctions, probability densities, and probability currents in this chapter are standard quantum mechanics. The moving dots and trails are the add-on: **Bohmian (pilot-wave) mechanics**, an *interpretation* of quantum mechanics that reproduces the exact same position statistics \|Ψ\|² as the standard theory. Be careful about which part is "just a picture". The probability flow the dots follow is real, measurable physics: multiplied by the electron's charge it is an electric current, and that current makes exactly the orbital magnet measured in spectra ([Is the Flow Real?](tut:01#flow-is-real)). What cannot be observed is the claim that the electron actually travels along one particular dot's path; no chemistry calculation needs that ([What the Dots Can and Cannot Tell You](tut:01#bohm-measurement)).
 
 The chapter runs from the Schrödinger equation and the hydrogen orbitals (§1.1), through superpositions and the real orbitals of general chemistry (§1.2) and quantum beats (§1.3), to probability flow (§1.4), the optional Bohmian picture (§1.5), and where spin and many-electron atoms fit (§1.6). A few standard results (the full radial solution, hydrogen's energy levels, and the general node counts) are stated without full proof.
 
@@ -10,9 +10,9 @@ The chapter runs from the Schrödinger equation and the hydrogen orbitals (§1.1
 > - An orbital ψ is a **wave**, not a path. \|ψ\|² gives the **probability per unit volume** of finding the electron at a point.
 > - Solving the Schrödinger equation for hydrogen gives allowed energies *E*<sub>*n*</sub> = −13.6 eV/*n*² and orbitals labeled by *n*, *l*, *m*. Nodes appear because the wave must "fit" around the nucleus.
 > - Adding orbitals of the **same energy** builds the familiar shapes (2p<sub>*x*</sub>, 3d<sub>*x*²−*y*²</sub>, sp hybrids). Adding orbitals of **different energies** makes the cloud slosh back and forth. If the two orbitals differ by one unit of *l* (Δ*l* = ±1, such as 1s + 2p), the sloshing moves charge from side to side, and that is how atoms absorb and emit light. A 1s + 2s superposition only swells and shrinks, so it cannot absorb or emit a single photon this way.
-> - The moving **dots** are an optional visual aid (Bohmian mechanics) that follow the flow of probability. They are *not* classical orbits and no chemistry calculation needs them.
+> - The moving **dots** are an optional visual aid (Bohmian mechanics) that follow the flow of probability. They are *not* classical orbits and no chemistry calculation needs them. The flow itself is real: it is the electron's electric current, and in an *m* ≠ 0 orbital it makes a tiny magnet of exactly −*m* Bohr magnetons. Only the individual dot paths are beyond measurement.
 >
-> **First read:** focus on §1.1 (quantum numbers, the \|ψ\|² vs. *P*(*r*) box, and boundary surfaces vs. glow), §1.2 (real *p*/*d* orbitals, lobe signs, and quantization axes), §1.3 (beats and Rydberg series), and §1.4's intuition and vortex demos. **§1.6 (spin, the Pauli principle, shielding and many-electron atoms) is core reading for chemists:** it connects hydrogen's orbitals to the electron configurations and periodic trends of general chemistry. **§1.5 (Bohmian trajectories) can be skipped:** it explains the rule that moves the app's dots, and the later chapters only need the idea from §1.4 that the dots flow with the probability current. Explanations and derivations sit in collapsible **zoom boxes**: *Level 1 · Picture* gives the physical picture without algebra, *Level 2 · Key idea* gives the argument in a few key equations, and *Level 3 · Full derivation* works through every algebraic step starting from the tools you need. Open only as deep as you need; the Level 2–3 boxes can wait for a second read. <!-- lint-ignore: level-ref -->
+> **First read:** focus on §1.1 (quantum numbers, the \|ψ\|² vs. *P*(*r*) box, and boundary surfaces vs. glow), §1.2 (real *p*/*d* orbitals, lobe signs, and quantization axes), §1.3 (beats and Rydberg series), and §1.4's intuition, vortex demos and [Is the Flow Real?](tut:01#flow-is-real). **§1.6 (spin, the Pauli principle, shielding and many-electron atoms) is core reading for chemists:** it connects hydrogen's orbitals to the electron configurations and periodic trends of general chemistry. **§1.5 (Bohmian trajectories) can be skipped:** it explains the rule that moves the app's dots, and the later chapters only need the idea from §1.4 that the dots flow with the probability current. Explanations and derivations sit in collapsible **zoom boxes**: *Level 1 · Picture* gives the physical picture without algebra, *Level 2 · Key idea* gives the argument in a few key equations, and *Level 3 · Full derivation* works through every algebraic step starting from the tools you need. Open only as deep as you need; the Level 2–3 boxes can wait for a second read. <!-- lint-ignore: level-ref -->
 >
 > **Where the key derivations are:** four results that explain what the dots do on the canvas are worked out step by step in this chapter's Level 3 boxes: <!-- lint-ignore: level-ref -->
 > - separating space from time: [separating variables and solving df/dt = −iEf](tut:01#box-sep-vars);
@@ -1105,6 +1105,77 @@ Remarkably, **a state can be stationary (constant \|Ψ\|²) even when *m* = 0** 
 }
 ```
 
+### Is the Flow Real? The Orbital Current and Its Magnet {#flow-is-real}
+
+The probability current **J** is not a Bohmian invention. It comes straight from the Schrödinger equation, and it has measurable consequences. Multiply it by the electron's charge −*e* and you get an ordinary **electric current density**, **J**<sub>elec</sub> = −*e***J**. A circulating current is a tiny magnet; an electromagnet is the everyday version, and [Chapter 2](tut:02) develops the idea. So an orbital whose probability swirls is a little magnet, and an orbital with no flow is not.
+
+Work this out for a single complex orbital with quantum number *m* and the answer is exact:
+
+> μ<sub>*z*</sub> = −*m* μ<sub>B</sub>, &nbsp;&nbsp; μ<sub>B</sub> = *eħ*/(2*m*<sub>e</sub>) = 9.274 × 10⁻²⁴ J/T &nbsp;&nbsp; (SI)
+
+Here μ<sub>*z*</sub> is the strength of the magnet along the *z*-axis (its **magnetic moment**), and μ<sub>B</sub>, the **Bohr magneton**, is the natural unit of atomic magnetism. The minus sign is there because the electron's charge is negative, so the magnet points opposite to the circulation. This is exactly the orbital moment that the Zeeman splitting of spectral lines measures ([Chapter 2](tut:02)). It does not depend on *n*, on *l*, or on the shape of the cloud. Nor is it a lucky coincidence of one orbital: for *every* state, the magnet made by the flowing charge equals the electron's average angular momentum times −*e*/(2*m*<sub>e</sub>). Real orbitals such as 1s, 2p<sub>*x*</sub> or 3d<sub>*xy*</sub> carry no current, and on average they make no orbital magnet.
+
+Chemists measure these currents routinely. A closed-shell molecule built from real orbitals has no current at all until a magnetic field is applied. The field adds a term of its own to the current (the vector-potential term previewed in [§1.5](tut:01#bohmian-guidance) and derived in [Chapter 2](tut:02)), and it slightly mixes the orbitals so that their phase is no longer uniform. Together these set the π electrons of an aromatic ring circulating around the ring, a **ring current**. Its magnet adds to the applied field just outside the ring and opposes it inside. That is why benzene's protons appear at about 7.3 ppm in ¹H NMR, downfield of ordinary C=C protons (about 5–6 ppm). In the large ring of [18]annulene the effect is dramatic: the protons pointing *into* the ring appear near −3 ppm, while those on the outside sit near +9 ppm. NMR spectra read this field-driven probability current directly. (The formulas in this section are for zero applied field, where the current is the §1.4 expression alone.)
+
+One caution. The current gives the *average* magnet. A 2p<sub>*x*</sub> electron has no current and no average orbital magnet, yet an ideal measurement of its *L*<sub>*z*</sub> finds +*ħ* or −*ħ* (a magnet of ∓μ<sub>B</sub>), each half the time. How the Bohmian picture handles results like this is the subject of [What the Dots Can and Cannot Tell You](tut:01#bohm-measurement).
+
+<details>
+<summary>Level 1 · Picture: every ring of the swirling cloud is the same little magnet {#box-flow-magnet-picture}</summary>
+
+Slice the doughnut-shaped cloud of \|2p, +1⟩ into thin rings around the *z*-axis, like an onion cut into rings around a skewer. Each ring is a loop of circulating charge, so each ring is a tiny electromagnet. A loop's magnet grows with the current flowing around it and with the area it encloses. The small inner rings spin fast but enclose little area; the wide outer rings enclose a lot of area but turn slowly.
+
+The two effects cancel exactly. On every ring, speed times radius is the same (it is the angular momentum per unit mass, and every dot on the canvas carries the same amount). So each bit of charge adds the same amount of magnet per unit charge, whichever ring it sits on, and the total is that amount times the electron's whole charge: one Bohr magneton for each unit of *m*, for any *n* and any shape of cloud. A real orbital such as 2p<sub>*x*</sub> has no flow, so its rings carry no current and, on average, it makes no orbital magnet.
+
+<details>
+<summary>Level 2 · Key idea: the magnetic moment of a probability current {#box-flow-magnet-key}</summary>
+
+A steady distribution of electric current **J**<sub>elec</sub>(**r**) has the magnetic moment of magnetostatics, which for a flat loop reduces to the familiar current × area:
+
+> **J**<sub>elec</sub> = −*e* **J**, &nbsp;&nbsp; **μ** = ½ ∫ **r** × **J**<sub>elec</sub> *d*³*r* &nbsp;&nbsp; (SI)
+
+For an eigenstate with quantum number *m*, §1.4 gives the vortex **J** = \|ψ\|² (*mħ*/(*m*<sub>e</sub>ρ<sub>cyl</sub>)) **φ̂**. The *z*-component of **r** × **φ̂** is ρ<sub>cyl</sub>, so the distance from the axis cancels and only the normalization integral ∫\|ψ\|² *d*³*r* = 1 is left:
+
+> μ<sub>*z*</sub> = −(*e*/2)(*mħ*/*m*<sub>e</sub>) ∫ \|ψ\|² *d*³*r* = −*m* μ<sub>B</sub> &nbsp;&nbsp; (SI)
+
+For any state at all, write the current with the momentum operator **p̂** = −*iħ*∇ as **J** = Re(ψ\* **p̂** ψ)/*m*<sub>e</sub>. Then **r** × **J** contains ψ\* (**r** × **p̂**)ψ = ψ\* **L̂** ψ, and integrating gives the average angular momentum ⟨**L**⟩:
+
+> ∫ **r** × **J** *d*³*r* = ⟨**L**⟩/*m*<sub>e</sub>, &nbsp;&nbsp; so &nbsp;&nbsp; **μ** = −(*e*/2*m*<sub>e</sub>) ⟨**L**⟩ &nbsp;&nbsp; (SI)
+
+The flow's magnet reproduces the quantum average of the orbital magnetic moment, every component, in every state. It says nothing about the spread of single measurement results around that average.
+
+Full algebra: [The magnetic moment of the probability current, step by step](tut:01#box-flow-magnet).
+
+<details>
+<summary>Level 3 · Full derivation: the magnetic moment of the probability current, step by step {#box-flow-magnet}</summary>
+
+**You need:** [T9 · Cross product & angular momentum](tut:08#T9) (cross-product components, **L** = **r** × **p**, and the loop moment μ = *I*𝒜), [T5 · Spherical & cylindrical coordinates](tut:08#T5) (*x* = ρ<sub>cyl</sub> cos φ, *y* = ρ<sub>cyl</sub> sin φ), [T7 · Operators, eigenvalues & Dirac notation](tut:08#T7) (averages ⟨ψ\|*Ô*ψ⟩, and the fact that a Hermitian operator such as **L̂** has a real average), [T1 · Complex numbers & Euler's formula](tut:08#T1) (Re(−*iz*) = Im *z*), and the vortex current of §1.4.
+
+**Step 1 — the moment of one ring.** Take a thin ring of radius ρ<sub>cyl</sub> around the *z*-axis with a small cross-section *dA*, carrying current density *J*<sub>elec,φ</sub> around the axis. The current through the cross-section is *dI* = *J*<sub>elec,φ</sub> *dA*, and the ring encloses area πρ<sub>cyl</sub>², so its moment along *z* is *d*μ<sub>*z*</sub> = πρ<sub>cyl</sub>² *J*<sub>elec,φ</sub> *dA*. The ring's volume is *dV* = 2πρ<sub>cyl</sub> *dA*, so
+
+> *d*μ<sub>*z*</sub> = ½ ρ<sub>cyl</sub> *J*<sub>elec,φ</sub> *dV* &nbsp;&nbsp; (SI)
+
+**Step 2 — the same from the cross product.** With **φ̂** = (−sin φ, cos φ, 0), the *z*-component of **r** × **φ̂** is *x* cos φ − *y*(−sin φ) = ρ<sub>cyl</sub>(cos²φ + sin²φ) = ρ<sub>cyl</sub>. So for a current that circles the axis, ½(**r** × **J**<sub>elec</sub>)<sub>*z*</sub> *dV* is exactly Step 1. Adding up rings gives the general magnetostatic formula **μ** = ½ ∫ **r** × **J**<sub>elec</sub> *d*³*r*, which holds for any steady current distribution.
+
+**Step 3 — an eigenstate.** For ψ ∝ *e*<sup>*im*φ</sup>, §1.4 gives **J** = \|ψ\|² (*mħ*/(*m*<sub>e</sub>ρ<sub>cyl</sub>)) **φ̂**, so ρ<sub>cyl</sub> *J*<sub>elec,φ</sub> = −*e mħ* \|ψ\|²/*m*<sub>e</sub>, and
+
+> μ<sub>*z*</sub> = ½ ∫ (−*e mħ*/*m*<sub>e</sub>) \|ψ\|² *d*³*r* = −*m* (*eħ*/2*m*<sub>e</sub>) = −*m* μ<sub>B</sub> &nbsp;&nbsp; (SI)
+
+The *x*- and *y*-components vanish: **r** × **φ̂** = (−*z* cos φ, −*z* sin φ, ρ<sub>cyl</sub>), and \|ψ\|² does not depend on φ, so cos φ and sin φ average to zero around each ring.
+
+**Step 4 — any state: the current through the momentum operator.** With **p̂** = −*iħ*∇, ψ\* **p̂**ψ = −*iħ* ψ\*∇ψ, and Re(−*iħ z*) = *ħ* Im *z*, so **J** = (*ħ*/*m*<sub>e</sub>) Im(ψ\*∇ψ) = Re(ψ\* **p̂**ψ)/*m*<sub>e</sub>. Because **r** is real, it can be moved inside Re, and **r** × (ψ\* **p̂**ψ) = ψ\* (**r** × **p̂**ψ) = ψ\* **L̂**ψ:
+
+> **r** × **J** = Re(ψ\* **L̂** ψ)/*m*<sub>e</sub> &nbsp;&nbsp; (SI)
+
+**Step 5 — integrate.** ∫ ψ\* **L̂**ψ *d*³*r* = ⟨ψ\|**L̂**ψ⟩ = ⟨**L**⟩. Each component of **L̂** is Hermitian, so this average is already real and Re changes nothing: ∫ **r** × **J** *d*³*r* = ⟨**L**⟩/*m*<sub>e</sub>. Multiplying by −*e*/2 gives **μ** = −(*e*/2*m*<sub>e</sub>)⟨**L**⟩. Step 3 is the special case ⟨*L*<sub>*z*</sub>⟩ = *mħ*.
+
+**Check:** for the superposition (\|2p, +1⟩ + \|2p, 0⟩)/√2 (Condon–Shortley phases), ⟨**L**⟩ = (*ħ*/√2, 0, *ħ*/2); the *z*-part is just ½(+*ħ*) + ½(0). A direct grid integration of **r** × **J** in atomic units gives (0.707, 0.000, 0.500), matching 1/√2 = 0.7071 and ½. For 2p<sub>*x*</sub>, **J** = 0 everywhere, so **μ** = 0, and indeed ⟨*L*<sub>*z*</sub>⟩ = ½(+*ħ*) + ½(−*ħ*) = 0. ✓
+
+</details>
+
+</details>
+
+</details>
+
 ---
 
 ## 1.5 The Bohmian Interpretation (Pilot-Wave Mechanics) — Optional on a First Read {#bohmian-guidance}
@@ -1113,13 +1184,13 @@ Remarkably, **a state can be stationary (constant \|Ψ\|²) even when *m* = 0** 
 
 **Start with the standard view (the one used in every chemistry course):** if you measure the electron's position, you find it at one definite spot. Repeat the experiment on many identically prepared atoms and the spots pile up into the pattern \|Ψ\|² (the Born rule). Standard quantum mechanics makes no claim about where the electron "was" between measurements, and it never needs to: every energy, spectrum, and bond property follows from Ψ alone.
 
-**De Broglie–Bohm (Bohmian) mechanics** is an *interpretation* that adds an actual 3D electron position **X**(*t*). Ψ(**r**, *t*) guides it by a fixed rule, with no randomness, chosen so that every statistical prediction of quantum mechanics for position measurements is preserved. The trajectories themselves cannot be observed and nothing in chemistry calculations depends on them; here they serve as a visual aid for probability flow.
+**De Broglie–Bohm (Bohmian) mechanics** is an *interpretation* that adds an actual 3D electron position **X**(*t*). Ψ(**r**, *t*) guides it by a fixed rule, with no randomness, chosen so that every statistical prediction of quantum mechanics for position measurements is preserved. Nothing in chemistry calculations depends on the individual trajectories, and no experiment can show that an electron followed one particular path; here they serve as a visual aid. Their velocity field is a different matter. It is the probability flow of §1.4, which is real and measurable on average: it makes the orbital magnet of [Is the Flow Real?](tut:01#flow-is-real), and it can be mapped point by point ([What the Dots Can and Cannot Tell You](tut:01#bohm-measurement)).
 
 **The Bohmian rule:** each dot moves with the local flow velocity of probability, **v** = **J**/\|Ψ\|². Why this choice? The continuity equation ∂ρ<sub>prob</sub>/∂*t* + ∇ · **J** = 0 of §1.4 has the same form as the equation ∂ρ<sub>prob</sub>/∂*t* + ∇ · (ρ<sub>prob</sub> **v**) = 0 for a classical fluid whose density moves with velocity **v**. So reading **J** as ρ<sub>prob</sub> **v** is the natural way to give each point of the probability fluid a velocity. This is the **Bohmian guidance equation** (or guidance law), here written in three equivalent forms:
 
 > *d***X**/*dt* = **v**(**X**, *t*) = **J** / \|Ψ\|² = (*ħ*/*m*<sub>e</sub>) Im(∇Ψ / Ψ) = ∇*S* / *m*<sub>e</sub> &nbsp;&nbsp; (SI)
 
-The middle form moves the positive real density \|Ψ\|² = Ψ\*Ψ inside the Im and cancels the common factor Ψ\*, and the last uses Ψ = \|Ψ\| *e*<sup>*iS*/*ħ*</sup> ([the guidance law and equivariance, step by step](tut:01#box-guidance) works through both). *(Continuity alone does not fix **v** uniquely. Adding to **J** any flow with zero net outflow everywhere would still satisfy it. That is why the rule is a postulate, an assumption rather than a result.)*
+The middle form moves the positive real density \|Ψ\|² = Ψ\*Ψ inside the Im and cancels the common factor Ψ\*, and the last uses Ψ = \|Ψ\| *e*<sup>*iS*/*ħ*</sup> ([the guidance law and equivariance, step by step](tut:01#box-guidance) works through both). *(Continuity alone does not fix **v** uniquely. Adding to **J** any flow with zero net outflow everywhere would still satisfy it. That is why the rule is a postulate, an assumption rather than a result. It is also why no experiment can single out the paths: see [different paths, same glow](tut:01#box-bohm-paths-picture).)*
 
 **Meaning:** a dot at position **X** moves along the phase gradient, at the speed probability is flowing at that point; wherever Ψ is real (no phase gradient), the dots stand still. Because dots and probability move together, dots that start out spread like \|Ψ\|² stay spread like \|Ψ\|² forever. This property is called **equivariance** ([Dots that ride the flow stay spread like \|Ψ\|²](tut:01#box-guidance-picture)), and it is why Bohmian mechanics reproduces the Born rule at every moment. *(A magnetic field adds one term to this rule. In atomic units, where ħ = m<sub>e</sub> = e = 1, **v** gains +**A**, where **A** is the field's vector potential (+e**A**/m<sub>e</sub> in SI); Chapter 2 introduces **A** and derives the term.)*
 
@@ -1298,6 +1369,145 @@ Combining different energies *and* nonzero *m*—such as **1s + 2p, +1**—produ
 }
 ```
 
+### What the Dots Can and Cannot Tell You {#bohm-measurement}
+
+The flow of §1.4 and its magnet are standard quantum mechanics. But some measurements seem to clash with dots that stand still or circle steadily. How does a picture with one point-like electron per atom deal with them? Bohmian mechanics answers with one rule: **only positions are real.** The electron has a position at every moment and nothing else of its own. There is no hidden momentum, angular momentum or spin value waiting to be read off. Every measurement result ends up recorded as the position of *something*: a pointer, a spot on a detector, the electrons that make a photodiode click. Even a colour filter placed in front of a detector turns "which frequency?" into "did the detector click?". Because Bohmian mechanics gets every position statistic right (equivariance), it gets every measured statistic right too.
+
+- **Measurable: the average flow.** It shows up in two ways. Its charge current makes magnetic fields, which Zeeman spectra and NMR record ([Is the Flow Real?](tut:01#flow-is-real)). And a **weak measurement** can map the flow velocity point by point. You couple the measuring device so gently that each particle is barely disturbed, read its velocity faintly, then record its position sharply. Repeating this on many identically prepared systems gives the average velocity of the particles found at each point, and in nonrelativistic quantum mechanics that average is exactly the Bohmian velocity **J**/\|Ψ\|² there. The best-known experiment used single photons passing two slits (Kocsis and co-workers, 2011). It measured the photons' average sideways momentum at each point and reconstructed average paths that are the streamlines of the light's energy flow; for a narrow beam of light these play the role of the probability current. Photons have no Bohmian position of their own, so these are average flow lines, not tracks of individual particles.
+- **Not measurable: one electron's path.** The Bohmian rule is not the only one that keeps the dots spread like \|Ψ\|². Adding an extra swirl that never piles probability up anywhere changes every path but leaves every prediction unchanged ([different paths, same glow](tut:01#box-bohm-paths-picture)). Since all measurable statistics agree, no experiment can decide which paths are "the real ones".
+- **A measured momentum is not the dot's velocity.** The 1s dots stand still. Yet X-ray Compton scattering, where the electron's motion shifts the frequency of scattered X-rays (a Doppler effect), shows a broad spread of momenta worth +13.6 eV of kinetic energy on average. In the Bohmian picture the measurement itself sets the dot moving. The X-ray's kick (or, in a time-of-flight measurement, releasing the electron and letting its cloud spread out) turns the quantum potential's energy into motion, and where the dot started decides which momentum is recorded. Averaged over starting points spread like \|Ψ\|², the results match standard quantum mechanics exactly. Results that are produced by the measurement rather than revealed by it are called **contextual**.
+- **The average magnet is not the whole story.** 2p<sub>*x*</sub> has no flow and no average orbital magnet. An ideal measurement of *L*<sub>*z*</sub> still gives +*ħ* or −*ħ*, half the time each. A measuring magnet (a Stern–Gerlach magnet) pushes the *whole atom* up or down depending on *L*<sub>*z*</sub>. The joint wave of the atom's position and its electron therefore splits into two pieces that fly apart, with the +*ħ* part going one way and the −*ħ* part the other. The actual positions, the atom's and the electron's, end up in one piece, and where they started decides which ([a measurement creates its result](tut:01#box-bohm-measure-picture)). Likewise, in \|2p, +1⟩ every dot carries *L*<sub>*z*</sub> = *ħ*, but the dots' motion holds only three quarters of the total *L*² = 2*ħ*²; the rest sits in the shape of the wave.
+- **The charge is not a smeared cloud.** If the electron's charge really were spread out like \|ψ\|², the cloud would repel itself. In 1s that self-repulsion energy is about 8.5 eV (5/16 of a hartree), and hydrogen's spectrum rules it out. In Bohmian mechanics there is one point electron. The wave guides it but carries no charge and pushes on nothing electrically. The magnet of §1.4 is the average over many measurements or many atoms, which is what a spectrum records. (In full Bohmian treatments of light, the electromagnetic field is steered by a wave too. That is why a stationary state radiates nothing, even though a Bohmian electron in \|2p, +1⟩ circles the axis forever.)
+- **More electrons.** With several electrons, each electron's velocity depends on where *all* the others are at that same instant, through the many-electron wave of §1.6. The single-electron flow of a many-electron atom then gives only the *average* velocity at each point, and the real paths are not its streamlines. The app's dots are true Bohmian paths because hydrogen has one electron.
+- **Spin.** With spin (§1.6), the velocity rule can include an extra swirl tied to the spin. The electron's spin magnet, one Bohr magneton, then comes out of the flow the same way the orbital magnet does. Because that extra swirl changes the paths but none of the predictions, experiments cannot decide whether it belongs. The app has no spin.
+- **Where the picture gets strange.** Two features show how far Bohmian paths are from classical ones. First, **surreal trajectories** (Englert and co-workers, 1992): put a which-slit detector at a double slit, and a Bohmian particle can pass through one slit while the detector at the *other* slit registers it. The detector reports the branch of the wave, not the particle's path, and weak-measurement experiments with photons have reconstructed this effect (Mahler and co-workers, 2016). Second, **nonlocality**: because each particle's velocity depends on where the others are *at the same instant*, the theory needs a preferred meaning of "the same instant", which relativity does not supply. The measurable predictions never reveal that preferred moment, which is why they still agree with relativity.
+
+<details>
+<summary>Level 1 · Picture: a measurement creates its result {#box-bohm-measure-picture}</summary>
+
+Picture a beam of 2p<sub>*x*</sub> atoms flying into a magnet that sorts atoms by *L*<sub>*z*</sub>, pushing each atom up or down. Before the magnet, the electron's dot sits still inside a motionless dumbbell, and the atom as a whole flies straight. Inside the magnet, the atom's wave is pulled apart into an "up" piece and a "down" piece, which drift away from each other like two halves of a cell dividing. The up piece carries the electron's +*ħ* part and the down piece its −*ħ* part. The atom cannot be in both. Its actual position (and its electron's) is carried along by the wave around it and ends up in one piece, which then hits the "up" or the "down" detector. Starting positions in one part of the possibilities always lead up, the rest always lead down, and each part holds half the probability. So half the atoms register +*ħ* and half −*ħ*, exactly as standard quantum mechanics predicts, although no electron "had" either value beforehand.
+
+A momentum measurement works the same way. Release the electron and let its cloud spread freely: the dots, still at first, are pushed outward by the quantum potential and pick up speed until they coast. Far away, their speeds are spread exactly like the momentum values standard quantum mechanics predicts. The energy for that motion was there all along, stored in the wave's curvature rather than in the dots' motion.
+
+<details>
+<summary>Level 2 · Key idea: flow and quantum-potential shares of kinetic energy and L² {#box-bohm-split-key}</summary>
+
+Write Ψ = *R e*<sup>*iS*/*ħ*</sup> with amplitude *R* = \|Ψ\| and dot velocity **v** = ∇*S*/*m*<sub>e</sub>. The average kinetic energy splits exactly into the dots' own kinetic energy plus the average quantum potential *Q*<sub>quant</sub> = −(*ħ*²/2*m*<sub>e</sub>)∇²*R*/*R* of [The quantum potential holds the 1s dots still](tut:01#box-quantum-potential):
+
+> ⟨*K*⟩ = ⟨½ *m*<sub>e</sub> *v*²⟩ + ⟨*Q*<sub>quant</sub>⟩ &nbsp;&nbsp; (SI)
+
+In 1s, **v** = 0 and ⟨*Q*<sub>quant</sub>⟩ = +13.61 eV carries all of ⟨*K*⟩. A Compton or time-of-flight measurement converts that stored energy into real motion. The squared angular momentum splits the same way, into the dots' mechanical angular momentum *m*<sub>e</sub>**r** × **v** and a part set by how the amplitude bends around the nucleus:
+
+> ⟨*L*²⟩ = ⟨\|*m*<sub>e</sub> **r** × **v**\|²⟩ + *ħ*² ∫ \|**r** × ∇*R*\|² *d*³*r* &nbsp;&nbsp; (SI)
+
+For \|2p, +1⟩ the two parts are 1.5*ħ*² and 0.5*ħ*², adding to *l*(*l* + 1)*ħ*² = 2*ħ*². For 2p<sub>*x*</sub> the first part is zero and all 2*ħ*² lies in the second. A measurement result itself comes from branching. When a measuring device sorts the state into outcomes *k* with amplitudes *c*<sub>*k*</sub>, the joint wave of electron and device becomes
+
+> Ψ<sub>after</sub> = ∑<sub>*k*</sub> *c*<sub>*k*</sub> ψ<sub>*k*</sub> Φ<sub>*k*</sub> &nbsp;&nbsp; (a.u.)
+
+where the Φ<sub>*k*</sub> are wave packets of something big enough to read, such as the atom's centre of mass in a Stern–Gerlach magnet or a pointer, that sit in different places and do not overlap. The actual positions lie in exactly one branch, and by equivariance the chance of branch *k* is \|*c*<sub>*k*</sub>\|², the Born rule.
+
+Full algebra: [Splitting ⟨K⟩ and ⟨L²⟩ into flow and amplitude parts](tut:01#box-bohm-split).
+
+<details>
+<summary>Level 3 · Full derivation: splitting ⟨K⟩ and ⟨L²⟩ into flow and amplitude parts {#box-bohm-split}</summary>
+
+**You need:** [T1 · Complex numbers & Euler's formula](tut:08#T1) (\|**a** + *i***b**\|² = *a*² + *b*² for real vectors **a**, **b**), [T2 · Partial derivatives & ∇](tut:08#T2) (the divergence product rule ∇ · (*f* ∇*f*) = (∇*f*)² + *f* ∇²*f*, plus the fact that a divergence integrates to zero over all space when the field dies off far away, since no probability leaves through a distant surface), [T5 · Spherical & cylindrical coordinates](tut:08#T5) (the gradient in spherical coordinates and the solid-angle integral ∫ *d*Ω = 4π), [T7 · Operators, eigenvalues & Dirac notation](tut:08#T7) (for a Hermitian operator, ⟨ψ\|*Ô*²ψ⟩ = ⟨*Ô*ψ\|*Ô*ψ⟩), [T9 · Cross product & angular momentum](tut:08#T9) (**L̂** = **r** × **p̂**), and *Q*<sub>quant</sub> from [Hamilton–Jacobi equation and Q_quant for 1s and m ≠ 0](tut:01#box-q-quant).
+
+**Step 1 — the gradient in polar form.** With Ψ = *R e*<sup>*iS*/*ħ*</sup>, the product and chain rules give ∇Ψ = (∇*R* + (*i*/*ħ*) *R* ∇*S*) *e*<sup>*iS*/*ħ*</sup>. The phase factor has size 1, and ∇*R* and *R*∇*S* are real vectors, so
+
+> \|∇Ψ\|² = (∇*R*)² + *R*² (∇*S*)²/*ħ*² &nbsp;&nbsp; (SI)
+
+**Step 2 — the kinetic energy as a gradient integral.** ⟨*K*⟩ = ⟨Ψ\|(**p̂**²/2*m*<sub>e</sub>)Ψ⟩. Each component of **p̂** = −*iħ*∇ is Hermitian, so ⟨Ψ\|*p̂*<sub>*x*</sub>²Ψ⟩ = ⟨*p̂*<sub>*x*</sub>Ψ\|*p̂*<sub>*x*</sub>Ψ⟩ = *ħ*² ∫ \|∂Ψ/∂*x*\|² *d*³*r*, and likewise for *y* and *z*. Adding the three and using Step 1:
+
+> ⟨*K*⟩ = ∫ *R*² (∇*S*)²/(2*m*<sub>e</sub>) *d*³*r* + (*ħ*²/2*m*<sub>e</sub>) ∫ (∇*R*)² *d*³*r* &nbsp;&nbsp; (SI)
+
+**Step 3 — name the two parts.** With **v** = ∇*S*/*m*<sub>e</sub>, the first integrand is *R*² · ½ *m*<sub>e</sub> *v*², so the first term is ⟨½ *m*<sub>e</sub> *v*²⟩ averaged over \|Ψ\|² = *R*². For the second, the product rule gives ∇ · (*R* ∇*R*) = (∇*R*)² + *R* ∇²*R*. The left side integrates to zero over all space (*R* dies off far away), so ∫ (∇*R*)² *d*³*r* = −∫ *R* ∇²*R* *d*³*r* = ∫ *R*² (−∇²*R*/*R*) *d*³*r*. Multiplying by *ħ*²/2*m*<sub>e</sub> turns the integrand into *R*² *Q*<sub>quant</sub>:
+
+> ⟨*K*⟩ = ⟨½ *m*<sub>e</sub> *v*²⟩ + ⟨*Q*<sub>quant</sub>⟩ &nbsp;&nbsp; (SI)
+
+**Step 4 — 1s.** In atomic units, **v** = 0 and *Q*<sub>quant</sub> = −½ + 1/*r*. The 1s average ⟨1/*r*⟩ = 1, so ⟨*Q*<sub>quant</sub>⟩ = −½ + 1 = ½ Ha = 13.61 eV, which is the whole of ⟨*K*⟩ = −*E*₁.
+
+**Step 5 — the same split for L².** **L̂**Ψ = −*iħ* **r** × ∇Ψ = −*iħ* (**r** × ∇*R* + (*i*/*ħ*) *R* **r** × ∇*S*) *e*<sup>*iS*/*ħ*</sup>. Each component of **L̂** is Hermitian, so ⟨*L*²⟩ = ∑ ∫ \|*L̂*<sub>*i*</sub>Ψ\|² *d*³*r* over *i* = *x*, *y*, *z*. Both vectors inside the bracket are real, so
+
+> ⟨*L*²⟩ = *ħ*² ∫ \|**r** × ∇*R*\|² *d*³*r* + ∫ *R*² \|**r** × ∇*S*\|² *d*³*r* &nbsp;&nbsp; (SI)
+
+and **r** × ∇*S* = *m*<sub>e</sub> **r** × **v**, the dot's mechanical angular momentum.
+
+**Step 6 — \|2p, +1⟩.** Here ∇*S* = *ħ* **φ̂**/ρ<sub>cyl</sub> (§1.4 with *m* = 1). Since **r** × **φ̂** = (−*z* cos φ, −*z* sin φ, ρ<sub>cyl</sub>) has squared length *z*² + ρ<sub>cyl</sub>² = *r*², \|**r** × ∇*S*\|² = *ħ*² *r*²/ρ<sub>cyl</sub>² = *ħ*²/sin²θ. The angular density is \|*Y*<sub>1</sub><sup>1</sup>\|² = (3/8π) sin²θ, so the flow part is *ħ*² (3/8π) ∫ *d*Ω = *ħ*² (3/8π)(4π) = 1.5 *ħ*². For the amplitude part, *R* ∝ *f*(*r*) sin θ. The radial part of ∇*R* points along **r** and drops out of the cross product, leaving **r** × ∇*R* = **φ̂** ∂*R*/∂θ ∝ *f*(*r*) cos θ **φ̂**. Comparing with the normalization, which has sin²θ in place of cos²θ, gives ∫ cos²θ *d*Ω / ∫ sin²θ *d*Ω = (4π/3)/(8π/3) = ½, so the amplitude part is 0.5 *ħ*².
+
+**Check:** 1.5 *ħ*² + 0.5 *ħ*² = 2 *ħ*² = *l*(*l* + 1)*ħ*² for *l* = 1. A direct grid integration in atomic units gives 1.5000 and 0.5000. And for 1s, ⟨*Q*<sub>quant</sub>⟩ = ½ Ha matches the virial theorem's ⟨*K*⟩ = −*E*₁ = ½ Ha. ✓
+
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary>Level 1 · Picture: different paths, same glow {#box-bohm-paths-picture}</summary>
+
+Picture the probability fluid as water in a sealed tank, with the dots as specks of dust riding in it. Now stir the water in closed loops that move it around without ever piling it up anywhere or thinning it anywhere. Every speck follows a different path than before, yet the water's density, and so the density of dust, is the same at every point and every moment.
+
+Probability can be stirred the same way. Adding such a swirl to the Bohmian rule moves each dot along a different path, but the glow of \|Ψ\|² and the spread of the dots never change. Every measurement ends as a position record, so every measurement comes out the same. The paths cannot be checked, even in principle. The spin swirl mentioned in the main text is one such addition, and it happens to carry exactly the spin's magnet.
+
+<details>
+<summary>Level 2 · Key idea: an extra swirl, equivariance, and the spin current {#box-bohm-curl-key}</summary>
+
+Take any smooth vector field **W** that dies off far from the atom and add its curl to the current. The curl of anything has zero divergence, so the new current has the same net outflow everywhere, the continuity equation is unchanged, and the equivariance argument of [The guidance law and equivariance, step by step](tut:01#box-guidance) goes through word for word:
+
+> **v**′ = **v** + (∇ × **W**)/\|Ψ\|², &nbsp;&nbsp; ∇ · (\|Ψ\|² **v**′) = ∇ · **J** &nbsp;&nbsp; (SI)
+
+Spin supplies a natural candidate. For an electron with spin density **s**(**r**) (spin angular momentum per unit volume; for a spin-up electron in orbital ψ, **s** = (*ħ*/2)\|ψ\|² **ẑ**), the nonrelativistic limit of Dirac's relativistic equation adds a spin current. Multiplied by −*e*, it is the curl of the **spin magnetization** **M**:
+
+> **J**<sub>spin</sub> = (1/*m*<sub>e</sub>) ∇ × **s**, &nbsp;&nbsp; −*e* **J**<sub>spin</sub> = ∇ × **M**, &nbsp;&nbsp; **M** = −(*e*/*m*<sub>e</sub>) **s** &nbsp;&nbsp; (SI)
+
+Its magnetic moment is simply the total magnetization, and ⟨**S**⟩ = ∫ **s** *d*³*r* is the average spin:
+
+> **μ**<sub>spin</sub> = ½ ∫ **r** × (∇ × **M**) *d*³*r* = ∫ **M** *d*³*r* = −(*e*/*m*<sub>e</sub>) ⟨**S**⟩ &nbsp;&nbsp; (SI)
+
+That is twice the orbital ratio −*e*/(2*m*<sub>e</sub>) of [The magnetic moment of a probability current](tut:01#box-flow-magnet-key), the electron's **g-factor** of *g* = 2; for spin up it gives μ<sub>*z*</sub> = −μ<sub>B</sub>. The magnetic field responds to the full current, spin swirl included. What a weak measurement of velocity would record is less settled. In the nonrelativistic theory the velocity operator is (**p̂** + *e***A**)/*m*<sub>e</sub>, which has no spin swirl. In Dirac's relativistic theory the velocity operator is different, and its slow-motion limit does contain the swirl. Which one applies to a spin-½ particle is still debated. Either way, neither "current" tells which path an electron takes.
+
+Full algebra: [An added swirl keeps equivariance, and the spin current's magnet](tut:01#box-bohm-curl).
+
+<details>
+<summary>Level 3 · Full derivation: an added swirl keeps equivariance, and the spin current's magnet {#box-bohm-curl}</summary>
+
+**You need:** [T2 · Partial derivatives & ∇](tut:08#T2) (the divergence and the curl formula, and the equality of mixed partial derivatives, ∂²*f*/∂*x*∂*y* = ∂²*f*/∂*y*∂*x*), [T9 · Cross product & angular momentum](tut:08#T9) (cross-product components), integration by parts in one variable for functions that vanish far away (∫ *x* *g*′(*x*) *dx* = −∫ *g* *dx*), Steps 2–5 of [The guidance law and equivariance, step by step](tut:01#box-guidance), and the moment formula **μ** = ½ ∫ **r** × **J**<sub>elec</sub> *d*³*r* of [The magnetic moment of the probability current, step by step](tut:01#box-flow-magnet).
+
+**Step 1 — the divergence of a curl is zero.** With ∇ × **W** = (∂*W*<sub>*z*</sub>/∂*y* − ∂*W*<sub>*y*</sub>/∂*z*, ∂*W*<sub>*x*</sub>/∂*z* − ∂*W*<sub>*z*</sub>/∂*x*, ∂*W*<sub>*y*</sub>/∂*x* − ∂*W*<sub>*x*</sub>/∂*y*),
+
+> ∇ · (∇ × **W**) = ∂²*W*<sub>*z*</sub>/∂*x*∂*y* − ∂²*W*<sub>*y*</sub>/∂*x*∂*z* + ∂²*W*<sub>*x*</sub>/∂*y*∂*z* − ∂²*W*<sub>*z*</sub>/∂*y*∂*x* + ∂²*W*<sub>*y*</sub>/∂*z*∂*x* − ∂²*W*<sub>*x*</sub>/∂*z*∂*y*
+
+and the six terms cancel in pairs because mixed derivatives do not depend on order.
+
+**Step 2 — equivariance survives.** Define **v**′ = **v** + (∇ × **W**)/ρ<sub>prob</sub>, so ρ<sub>prob</sub>**v**′ = **J** + ∇ × **W**. By Step 1, ∇ · (ρ<sub>prob</sub>**v**′) = ∇ · **J**, so ∂ρ<sub>prob</sub>/∂*t* + ∇ · (ρ<sub>prob</sub>**v**′) = 0. That equation, with **v**′ in place of **v**, is all that Steps 2–5 of the equivariance derivation use. Dots moving with **v**′ therefore stay spread like \|Ψ\|², while their paths differ from the standard ones wherever ∇ × **W** ≠ 0.
+
+**Step 3 — the moment of a curl current, *z*-component.** For **J**<sub>elec</sub> = ∇ × **M**, the cross-product components give
+
+> (**r** × (∇ × **M**))<sub>*z*</sub> = *x* (∂*M*<sub>*x*</sub>/∂*z* − ∂*M*<sub>*z*</sub>/∂*x*) − *y* (∂*M*<sub>*z*</sub>/∂*y* − ∂*M*<sub>*y*</sub>/∂*z*)
+
+**Step 4 — integrate term by term.** **M** vanishes far away.
+- ∫ *x* ∂*M*<sub>*x*</sub>/∂*z* *d*³*r*: do the *z*-integral first; *x* is constant there, so it gives *x* [*M*<sub>*x*</sub>] between the far ends, which is 0.
+- ∫ −*x* ∂*M*<sub>*z*</sub>/∂*x* *d*³*r*: integrating by parts in *x* gives +∫ *M*<sub>*z*</sub> *d*³*r*.
+- ∫ −*y* ∂*M*<sub>*z*</sub>/∂*y* *d*³*r*: by parts in *y*, also +∫ *M*<sub>*z*</sub> *d*³*r*.
+- ∫ *y* ∂*M*<sub>*y*</sub>/∂*z* *d*³*r*: the *z*-integral gives 0, as in the first term.
+
+So ½ ∫ (**r** × (∇ × **M**))<sub>*z*</sub> *d*³*r* = ½ · 2 ∫ *M*<sub>*z*</sub> *d*³*r* = ∫ *M*<sub>*z*</sub> *d*³*r*. Relabelling *x* → *y* → *z* → *x* gives the other two components, so **μ** = ∫ **M** *d*³*r*.
+
+**Step 5 — the spin magnet.** The spin current (1/*m*<sub>e</sub>)∇ × **s** carries electric current −*e*/*m*<sub>e</sub> times that, which is ∇ × **M** with **M** = −(*e*/*m*<sub>e</sub>)**s**. For a spin-up electron in a normalized orbital ψ, **s** = (*ħ*/2)\|ψ\|² **ẑ**, so
+
+> **μ**<sub>spin</sub> = −(*e*/*m*<sub>e</sub>)(*ħ*/2) ∫ \|ψ\|² *d*³*r* **ẑ** = −(*eħ*/2*m*<sub>e</sub>) **ẑ** = −μ<sub>B</sub> **ẑ** &nbsp;&nbsp; (SI)
+
+A spin of only *ħ*/2 gives a full Bohr magneton, twice the moment the orbital ratio would give: *g* = 2.
+
+**Check:** test Step 4 on **M** = (0, 0, *e*<sup>−*r*²</sup>). Directly, ∫ *M*<sub>*z*</sub> *d*³*r* = (√π)³ = π<sup>3/2</sup> ≈ 5.568. Via the cross product, ∇ × **M** = (∂*M*<sub>*z*</sub>/∂*y*, −∂*M*<sub>*z*</sub>/∂*x*, 0) = (−2*y*, 2*x*, 0) *e*<sup>−*r*²</sup>, so (**r** × (∇ × **M**))<sub>*z*</sub> = 2(*x*² + *y*²) *e*<sup>−*r*²</sup>, and ½ ∫ 2(*x*² + *y*²) *e*<sup>−*r*²</sup> *d*³*r* = 2 × (√π/2) × π = π<sup>3/2</sup>. Numerically, the spin-up moment −9.274 × 10⁻²⁴ J/T is within 0.12% of the measured electron moment; the small excess is a quantum-electrodynamics correction. ✓
+
+</details>
+
+</details>
+
+</details>
+
 ---
 
 ## 1.6 Where Spin, the Pauli Principle & Many-Electron Atoms Fit {#many-electron}
@@ -1402,6 +1612,9 @@ That brief visit to the core is what lowers 2s below 2p in energy.
 9. **[Core]** Using the *P*(*r*) picture of 2s and 2p, explain why 2s lies below 2p in a lithium atom.
 10. **[Stretch]** *(From optional §1.5.)* In words, why do the Bohmian dots stay distributed like \|Ψ\|² at every moment?
 11. **[Stretch]** At one instant during a quantum beat, probability enters a tiny box through its left face at 0.30 per unit time and leaves through its right face at 0.25 per unit time; the other faces carry nothing. How fast does the probability inside the box change at that instant, and what does that say about the divergence of **J** there?
+12. **[Core]** Load **2p, +1** and then the **2p<sub>*x*</sub>** demo. Which of the two is a tiny orbital magnet on average, how strong is it in Bohr magnetons, and which way does it point? Why can an ideal measurement of *L*<sub>*z*</sub> on 2p<sub>*x*</sub> still find a magnet of one Bohr magneton?
+13. **[Core]** *(From optional §1.5.)* A colour filter in front of a photodiode measures a photon's frequency without measuring where the photon is. Why is this still consistent with the Bohmian rule that every measurement result ends up as a position?
+14. **[Stretch]** *(From optional §1.5.)* In \|2p, +1⟩ every dot carries *L*<sub>*z*</sub> = *ħ*, yet ⟨*L*²⟩ = 2*ħ*². How much of ⟨*L*²⟩ is carried by the dots' motion, and where is the rest?
 
 ### Pen-and-Paper Practice
 - **P1 [Core].** How many radial nodes, angular nodes, and total nodes does a **4d** orbital have?
@@ -1427,6 +1640,9 @@ That brief visit to the core is what lowers 2s below 2p in energy.
 - **9.** The 2s *P*(*r*) has a small inner peak close to the nucleus (0.76 *a*₀ in hydrogen, and closer still in lithium, whose nucleus pulls harder), inside the filled 1s core, so a 2s electron spends part of its time where the nucleus is only partly shielded and feels a larger effective nuclear charge. The 2p *P*(*r*) has almost no probability near the nucleus (\|ψ\|² ∝ *r*²) and sits outside the core, where shielding is stronger. The more strongly attracted 2s electron has lower energy. (In hydrogen there is no shielding, so 2s and 2p have the same energy.)
 - **10.** Each dot moves with the probability flow around it, like dust grains carried by a river. Where probability piles up, the dots arriving with it pile up by the same amount, and where probability thins out, the dots thin out too. If the dots start out spread like \|Ψ\|², they therefore stay spread like \|Ψ\|² at every later moment, even though each dot follows its own definite path.
 - **11.** Net inflow = 0.30 − 0.25 = 0.05 per unit time, so the probability inside the box **rises** at 0.05 per unit time. The divergence of **J** (net outflow per unit volume) is therefore negative there: ∂ρ<sub>prob</sub>/∂*t* = −∇ · **J** > 0.
+- **12.** **2p, +1** is the magnet. Its probability circulates counterclockwise around +*z*, and multiplied by the electron's charge that flow is a current loop whose moment is exactly −*m* μ<sub>B</sub> = −1 μ<sub>B</sub>: one Bohr magneton, pointing along −*z* because the electron's charge is negative. **2p<sub>*x*</sub>** has no flow, so no current and no average orbital magnet. It is an equal superposition of *m* = +1 and *m* = −1, though, so an ideal *L*<sub>*z*</sub> measurement finds +*ħ* or −*ħ* half the time each, a magnet of ∓μ<sub>B</sub>. The current gives only the average, which here is zero. In the Bohmian picture the measuring magnet pushes the whole atom up or down, splitting the joint wave of the atom and its electron into two pieces. The atom's and electron's actual positions end up in one of them, and where they started decides which.
+- **13.** The filter sends the photon one way or the other depending on its frequency: through to the detector, or reflected or absorbed elsewhere. The result is recorded only when the photodiode's electrons move to make a current (a click) or stay put (no click). That record is an arrangement of particles in the detector, not the photon's position. The Bohmian rule concerns where the *record* ends up, and Bohmian mechanics gets the statistics of every such arrangement right.
+- **14.** The dots' motion carries 1.5*ħ*², three quarters of the total: all of *L*<sub>*z*</sub>² = *ħ*², plus part of the sideways components. The remaining 0.5*ħ*² is not motion of the dots at all. It comes from how the wave's amplitude bends around the nucleus, the same place the quantum potential stores the 1s kinetic energy ([Splitting ⟨K⟩ and ⟨L²⟩ into flow and amplitude parts](tut:01#box-bohm-split)).
 - **P1.** 4d has *n* = 4, *l* = 2: radial nodes *n* − *l* − 1 = 1, angular nodes *l* = 2, total *n* − 1 = 3.
 - **P2.** Δ*E* = 13.6057 × (1/4 − 1/9) = 1.89 eV; λ = 1239.84 eV·nm / 1.89 eV ≈ 656 nm (the red Balmer H<sub>α</sub> line; 656.11 nm for the simulator's fixed nucleus; real hydrogen gives 656.47 nm in vacuum and 656.28 nm in air).
 - **P3.** *E*₁ = −13.6 × 2² = −54.4 eV, so the ionization energy is 54.4 eV. Its 1s orbital is half the size of hydrogen's (⟨*r*⟩ = 1.5 *a*₀/2 = 0.75 *a*₀).
