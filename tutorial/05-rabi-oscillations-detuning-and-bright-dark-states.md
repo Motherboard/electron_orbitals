@@ -1,6 +1,6 @@
-# 5. Coherent EM Pulses: Rabi Oscillations, Detuning & Bright/Dark States
+# 5. Coherent EM Pulses: Rabi Oscillations, Detuning, Bright/Dark States & Field Ionization
 
-Einstein's rate equations (coefficients *A*<sub>21</sub>, *B*<sub>12</sub>, *B*<sub>21</sub>; Chapter 4) describe an atom in **broadband, incoherent** light, such as thermal light. That light is a jumble of frequencies with random phases. When you switch the simulator to **Coherent EM wave**, the atom is driven instead by a **coherent** laser or radio-frequency (RF) pulse. Coherent light has a single frequency and a steady phase, like a pure tone rather than noise. The pulse lasts a time *T*. A sin²(π*t*/*T*) **envelope** (the smooth outline of the pulse, Chapter 3) switches it on and off gently. Because the pushes of a coherent field keep a fixed timing, their effects on the electron's wave add up in step instead of averaging into a steady rate. Incoherent light can at best make the two populations of a two-level atom equal. Coherent light can do much more. It drives reversible **Rabi oscillations**, can move the whole population into the upper level, prepares exact superpositions, and flips quantum states by interference.
+Einstein's rate equations (coefficients *A*<sub>21</sub>, *B*<sub>12</sub>, *B*<sub>21</sub>; Chapter 4) describe an atom in **broadband, incoherent** light, such as thermal light. That light is a jumble of frequencies with random phases. When you switch the simulator to **Coherent EM wave**, the atom is driven instead by a **coherent** laser or radio-frequency (RF) pulse. Coherent light has a single frequency and a steady phase, like a pure tone rather than noise. The pulse lasts a time *T*. A sin²(π*t*/*T*) **envelope** (the smooth outline of the pulse, Chapter 3) switches it on and off gently. Because the pushes of a coherent field keep a fixed timing, their effects on the electron's wave add up in step instead of averaging into a steady rate. Incoherent light can at best make the two populations of a two-level atom equal. Coherent light can do much more. It drives reversible **Rabi oscillations**, can move the whole population into the upper level, prepares exact superpositions, and flips quantum states by interference. Too strong a pulse, though, tears the electron out of the atom altogether (§5.5).
 
 > **In a Nutshell:**
 > - A steady, coherent laser does not just "excite" an atom. It pushes population **up and back down** in a smooth cycle called **Rabi oscillation**.
@@ -8,9 +8,10 @@ Einstein's rate equations (coefficients *A*<sub>21</sub>, *B*<sub>12</sub>, *B*<
 > - If the laser frequency misses the atom's resonance (the laser is **detuned**), the population cycles faster but never moves over completely. The farther off, the less gets excited.
 > - In a magnetic field the sublevels of one shell form an evenly spaced three-level **ladder**. One pulse at the Larmor frequency drives both steps at once, and turning the whole ladder over takes √2 times the pulse area of a two-level flip: the mathematics of NMR on a spin-1 nucleus (§5.4).
 > - Light of a given polarization couples to only one combination of the upper orbitals, the **bright state**. Combinations it cannot "see" are **dark states**. A state that is part bright and part dark can behave surprisingly: linearly polarized light can flip *m* = +1 to *m* = −1.
+> - Too strong a field **ionizes** the atom. At Power ≤ 1 (and with the **1π** button) the app's pulses are ionization-safe; above Power 1 the electron can escape. The threshold field drops steeply for larger orbitals, as 1/*n*⁴ (a classical estimate, §5.5).
 > - **Why chemists care:** pulsed NMR and EPR use exactly this coherent control of two levels. So do lasers, which need more population in the upper level than in the lower one, and coherent-control spectroscopy, which steers molecules with shaped light pulses. This chapter treats one electron in hydrogen. It ignores spontaneous decay and **dephasing** (the gradual loss of a fixed phase between the two amplitudes) during the pulse. Real molecules lose that phase faster and have many more levels ([Chapter 7](tut:07) lists what the model leaves out).
 >
-> **First read:** for a first pass, read the main text of §5.1 (through the milestone pulse areas) with its demos, the setup and demo of §5.2, the main text of §5.3, and the opening of §5.4 with its two demos. The highlighted results (*P*₂ = sin²(Θ/2), the Bloch sphere, the generalized Rabi formula) and the demos matter more than the derivations, and you can skip the "(app details)" box in "How the App Sets Θ" at first. Pictures and derivations sit in collapsible **Level 1 · Picture** → **Level 2 · Key idea** → **Level 3 · Full derivation** boxes. <!-- lint-ignore: level-ref -->
+> **First read:** for a first pass, read the main text of §5.1 (through the milestone pulse areas) with its demos, the setup and demo of §5.2, the main text of §5.3, the opening of §5.4 with its two demos, and the main text of §5.5 with its two demos. The highlighted results (*P*₂ = sin²(Θ/2), the Bloch sphere, the generalized Rabi formula) and the demos matter more than the derivations, and you can skip the "(app details)" box in "How the App Sets Θ" at first. Pictures and derivations sit in collapsible **Level 1 · Picture** → **Level 2 · Key idea** → **Level 3 · Full derivation** boxes. <!-- lint-ignore: level-ref -->
 
 ---
 
@@ -715,6 +716,146 @@ Demo presets store each transition as `n₁|l₁|n₂|l₂|Δm`; for example, `2
 
 ---
 
+## 5.5 Too Strong a Pulse: Field Ionization (ℰ<sub>OBI</sub> = 1/(16*n*⁴)) {#obi}
+
+[How the App Sets Θ](tut:05#ch5-app-theta) warned that Power > 1 can knock the electron out of the atom; this section explains why. **Ionization** removes the electron from the atom (13.6 eV for 1s, the ionization energy from general chemistry). The freed electron is in the **continuum**: unbound states with energy above zero, whose energies form a continuous range instead of discrete levels. The readout `continuum / higher n` reports the probability that is no longer in any of the bound orbitals the app tracks. Most of it is ionized electron, plus a little in shells too high to list.
+
+Light can ionize in two ways. The electron can absorb photons whose total energy exceeds the ionization energy (**photoionization**; with several photons, **multiphoton ionization**). Or, in a strong enough field, the field itself can pull the electron out (**field ionization**). Field ionization is the subject of this section; the app's demos show both.
+
+In **Coherent EM wave** mode, why does raising **Power**, or squeezing a pulse into too few optical cycles, tear the electron out of the atom? Squeezing a π-pulse into a short time *T* demands a strong peak field ℰ₀ ([How the App Sets Θ](tut:05#ch5-app-theta)). A strong field tilts the electron's energy landscape. On one side, the nucleus's pull then leaves only a finite barrier. Above a threshold field, the top of that barrier drops below the orbital's energy, and the electron can simply roll out.
+
+*Notation:* ℰ₀ is the peak electric-field amplitude of the pulse (printed as E₀ in the app's readouts and in a few places below). *E*<sub>*n*</sub> = −1/(2*n*²) is always the **energy** of shell *n*, with the nucleus held fixed. Both are in **atomic units** ([Chapter 1, §1.1](tut:01); the conversions are collected in [Chapter 7](tut:07)): 1 hartree = 27.2 eV, so *E*<sub>1</sub> = −½ hartree = −13.6 eV. The result, derived in [Finding the barrier top and classical caveats](tut:05#box-obi-derivation), is the **over-the-barrier ionization (OBI)** threshold field:
+
+> ℰ<sub>OBI</sub>(*n*) = 1 / (16 *n*⁴) &nbsp;&nbsp; (a.u.)
+
+The field is in atomic units: 1 a.u. of field = 5.142 × 10¹¹ V/m. For the ground state (*n* = 1) the threshold is 1/16 a.u. ≈ 3.2 × 10¹⁰ V/m. That is the peak field of a laser of intensity about 1.4 × 10¹⁴ W/cm² (using *I* = ½*c*ε₀ℰ₀², [Chapter 3, §3.4](tut:03)). Below this field the electron can still escape slowly by **tunnelling**, the quantum leak through a barrier it does not have the energy to climb. Above it, the electron does not need to tunnel: it can spill straight over the lowered barrier.
+
+This is a classical estimate. It uses the field-free energy *E*<sub>*n*</sub> and so ignores the **Stark shift**, the shift of the level's own energy caused by the field (the Stark effect of [Chapter 1, §1.2](tut:01#condon-shortley)), and it ignores tunnelling. It marks roughly where ionization becomes easy, not a sharp cutoff.
+
+The 1/*n*⁴ scaling is steep. For *n* = 1, ℰ<sub>OBI</sub> = 1/16 ≈ 0.0625 a.u.; for *n* = 3, ℰ<sub>OBI</sub> = 1/1296 ≈ 7.72 × 10⁻⁴ a.u., over 80 times lower. This is why highly excited **Rydberg** atoms (very large *n*) are field-ionized by very weak fields. For *n* = 30 the classical threshold 1/(16 × 30⁴) ≈ 7.7 × 10⁻⁸ a.u. is only about 4 × 10⁴ V/m, some 800,000 (30⁴) times weaker than for the ground state.
+
+<details>
+<summary>Level 1 · Picture: a tilted landscape</summary>
+
+- Without a field, the electron sits in a funnel-shaped well dug by the nucleus's pull, deepest at the nucleus. Its energy *E*<sub>*n*</sub> is like a waterline partway down the funnel. To escape, it would have to climb all the way up to energy 0.
+- A steady field adds a straight ramp that **tilts the whole landscape**. On the downhill side, the funnel wall now rises only to a finite **hilltop** (the barrier) and then falls away forever.
+- A stronger field tilts harder and lowers the hilltop. When the hilltop sinks to the waterline *E*<sub>*n*</sub>, the electron spills over: that is over-the-barrier ionization.
+- A larger orbital (bigger *n*) has its waterline much closer to the top: only 3.4 eV below it for the second shell, against 13.6 eV for 1s. It also reaches farther out, where the tilt has pushed the landscape down more. So a far gentler tilt is enough, which is where the steep 1/*n*⁴ comes from.
+
+```figure
+{"kind": "tilted-coulomb", "n": 2, "caption": "The Coulomb well along the field axis, tilted by the field. Raise the field until the barrier top drops to the n = 2 level line: above 1/256, about 0.0039 a.u., the level line and the electron dot turn red."}
+```
+
+<details>
+<summary>Level 2 · Key idea: barrier top U<sub>max</sub> = −2√ℰ₀ and ℰ<sub>OBI</sub> = 1/(16n⁴)</summary>
+
+Point the field so that the potential runs downhill toward +*z* (for the negative electron that means a field pointing along −*z*; the mirror-image choice just puts the barrier at *z* = −1/√ℰ₀ instead). Along that axis (*z* > 0 is the distance from the nucleus in Bohr radii *a*₀, atomic units), the electron's potential energy *U* is the Coulomb well plus a straight ramp of slope ℰ₀:
+
+> *U*(*z*) = −1/*z* − ℰ₀*z* &nbsp;&nbsp; (a.u.)
+
+The barrier top is where the slope vanishes, *dU*/*dz* = 1/*z*² − ℰ₀ = 0, at *z*<sub>top</sub> = 1/√ℰ₀. Putting that back into *U* gives the barrier height:
+
+> *U*<sub>max</sub> = −2 √ℰ₀ &nbsp;&nbsp; (a.u.)
+
+Setting *U*<sub>max</sub> equal to shell *n*'s energy *E*<sub>*n*</sub> = −1/(2*n*²) gives the classical threshold:
+
+> ℰ<sub>OBI</sub>(*n*) = 1 / (16 *n*⁴) &nbsp;&nbsp; (a.u.)
+
+This classical 1D estimate omits the Stark shift of the level, tunnelling, and the field's oscillation (a laser field reverses every half cycle); the full **Coherent EM wave** TDSE solver ([Chapter 6, §6.4](tut:06#solvers)) includes all three automatically. Full algebra: [Finding the barrier top and classical caveats](tut:05#box-obi-derivation).
+
+<details>
+<summary>Level 3 · Full derivation: finding the barrier top and classical caveats {#box-obi-derivation}</summary>
+
+**You need:** single-variable derivatives (power rule *d*(*z*<sup>−1</sup>)/*dz* = −*z*<sup>−2</sup>; a point where the first derivative vanishes and the second is negative is a maximum), [T2 · Partial derivatives & ∇](tut:08#T2) (the gradient ∇*U* and saddle points in 3D), and [T10 · Field-tilted potentials](tut:08#T10) (the same tilted Coulomb well).
+
+**Step 1 — Set up the tilted potential.** We derive this threshold with **first-year calculus**. Let the field point along −*z*. The electron's charge is negative, so the force on it points along +*z*, and its potential energy in the field is *U*<sub>field</sub> = −ℰ₀*z* ([Chapter 3](tut:03) writes *U* = +*e*ℰ*z* for a field along +*z*; flipping the field flips the sign). Along the +*z* axis (*z* > 0, atomic units), the total potential energy is Coulomb attraction plus this downhill ramp:
+
+> *U*(*z*) = −1/*z* − ℰ₀ *z* &nbsp;(*z* > 0) &nbsp;&nbsp; (a.u.)
+
+**Step 2 — Where is the hilltop?** At the top of the barrier the slope is zero. Differentiate term by term with the power rule: −1/*z* = −*z*<sup>−1</sup> has derivative +*z*<sup>−2</sup>, and −ℰ₀*z* has derivative −ℰ₀:
+
+> *dU*/*dz* = +1/*z*² − ℰ₀ = 0 &nbsp;&nbsp; ⇒ &nbsp;&nbsp; *z*² = 1/ℰ₀ &nbsp;&nbsp; ⇒ &nbsp;&nbsp; *z*<sub>top</sub> = 1 / √ℰ₀ &nbsp;&nbsp; (a.u.)
+
+(We keep the positive root because *z* > 0.) It is a maximum, not a minimum: the second derivative *d*²*U*/*dz*² = −2/*z*³ is negative for *z* > 0.
+
+**Step 3 — How high is the hilltop?** Plug *z*<sub>top</sub> back into *U*(*z*). The first term is −1/*z*<sub>top</sub> = −√ℰ₀, and the second is −ℰ₀ · (1/√ℰ₀) = −√ℰ₀ (because ℰ₀ = √ℰ₀ · √ℰ₀):
+
+> *U*<sub>max</sub> = −√ℰ₀ − √ℰ₀ = −2 √ℰ₀ &nbsp;&nbsp; (a.u.)
+
+**Step 4 — When does the hilltop reach the waterline?** Over-the-barrier ionization starts as soon as the barrier top drops down to the bound orbital's energy *E*<sub>*n*</sub> = −1/(2*n*²). Set them equal, divide both sides by −2, then square both sides:
+
+> −2 √ℰ₀ = −1 / (2*n*²) &nbsp;&nbsp; ⇒ &nbsp;&nbsp; √ℰ₀ = 1 / (4*n*²) &nbsp;&nbsp; ⇒ &nbsp;&nbsp; ℰ<sub>OBI</sub>(*n*) = 1 / (16 *n*⁴) &nbsp;&nbsp; (a.u.)
+
+**Step 5 — Why the 1D axis is enough.** Off the axis, at the same *z*, the distance *r* from the nucleus is larger, so the Coulomb term −1/*r* is higher. The lowest pass out of the well is therefore on the axis. In 3D, *U*(**r**) = −1/*r* − ℰ₀*z* has ∂*U*/∂*x* = *x*/*r*³ and ∂*U*/∂*y* = *y*/*r*³, both zero on the *z*-axis, so at (0, 0, *z*<sub>top</sub>) the whole gradient ∇*U* is zero. There ∂²*U*/∂*x*² = ∂²*U*/∂*y*² = +1/*z*<sub>top</sub>³ > 0 (curved upward sideways) while ∂²*U*/∂*z*² = −2/*z*<sub>top</sub>³ < 0 (curved downward along the field): the barrier top is a **saddle point**, a maximum along *z* but a minimum sideways.
+
+**Step 6 — What this classical estimate leaves out.**
+- **Stark shift:** the field also moves the level itself, and Step 4 used the field-free *E*<sub>*n*</sub>. The 1s level is pushed slightly down, so it needs a somewhat stronger field: by a quoted second-order result the shift is −(9/4)ℰ₀² Ha, only −0.24 eV at ℰ₀ = 1/16, and solving −2√ℰ₀ = −½ − (9/4)ℰ₀² numerically raises the 1s threshold by about 4%, to ≈ 0.065 a.u. In *n* ≥ 2 some states move up and some down. The real threshold is therefore shifted a little from 1/(16*n*⁴), in either direction.
+- **Tunnelling:** a quantum electron can leak *through* the barrier before the hilltop reaches the waterline, so real ionization starts somewhat earlier (at lower fields) than the classical threshold.
+- **Oscillating field:** a laser field reverses direction twice per optical cycle, so the barrier appears alternately on the +*z* and −*z* sides. The static picture holds only while the field changes slowly compared with the electron's own motion.
+- **Bottom line:** ℰ<sub>OBI</sub> = 1/(16*n*⁴) is a classical **estimate** of where ionization becomes easy, not a sharp law. The app's **Coherent EM wave** TDSE solver does not use this formula: it computes the electron's actual response, so Stark shifts, tunnelling and multiphoton ionization are all included automatically.
+
+**Check:** for *n* = 2, ℰ<sub>OBI</sub> = 1/256, so *z*<sub>top</sub> = √256 = 16 *a*₀ and *U*<sub>max</sub> = −2/16 = −1/8 Ha, which is exactly *E*₂ = −1/(2 · 4) = −1/8 Ha. For *n* = 1, ℰ<sub>OBI</sub> = 1/16 gives *z*<sub>top</sub> = 4 *a*₀ and *U*<sub>max</sub> = −2 · ¼ = −½ Ha = *E*₁. ✓
+
+</details>
+
+</details>
+
+</details>
+
+### Ionization in Coherent EM Wave Mode
+
+**Coherent EM wave mode at Power 1 or below.** This mode solves the full TDSE on a grid of points in space ([Chapter 6, §6.4](tut:06#solvers)), so it includes the continuum. Each transition has a reference Duration *T*<sub>ref</sub>: the shortest Duration at which a π-pulse stays ionization-safe (54 cycles for `1s → 2p` at zero field). `Power = 1` at that Duration is the shortest ionization-safe π-pulse of [How the App Sets Θ](tut:05#ch5-app-theta), with an estimated continuum loss below about 0.6%. The **`1π`** button keeps Power at or below 1 by stretching the Duration when needed (the Duration slider runs from 4 to 400 cycles). In a magnetic field, each Δ*m* component of the light counts with its Zeeman-shifted photon energy.
+
+**Coherent EM wave mode above Power 1.** Raising **Power** above 1 pushes ℰ₀ past the safe field. The pulse then drives real **photoionization**: probability flows into `continuum / higher n`, and the note gives an estimate of the loss. Take the **Strong-field ionization** demo below (`1s → 2p` at 10.204 eV, `Duration = 54`, `Power = 16`). Its peak field ℰ₀ reaches about 10× ℰ<sub>OBI</sub>(2). Once part of the electron is in *n* = 2, it is bound by only 3.401 eV, so one more 10.204 eV photon is enough to free it, as in the **photoelectric effect**. In total, two photons carry the electron from 1s past the 13.6 eV threshold, using the real 2p level as a stepping stone. This is **resonance-enhanced multiphoton ionization (REMPI)**, which chemists use to ionize chosen molecules for mass spectrometry. Load the **Power = 1** demo first and then the **Power = 16** demo, and watch the `continuum / higher n` readout rise.
+
+**Single photon mode** never ionizes: a real photon's field is far too weak, and [Chapter 6, §6.2](tut:06#time-compression) explains why its time-compressed stand-in is kept bound too.
+
+```demo
+{
+  "label": "Ionization-safe π-pulse (1s,0 → 2p, Power = 1)",
+  "caption": "The same 1s → 2p pulse and Duration = 54 as the Power = 16 demo, but at Power = 1: a Θ = π pulse at the ionization-safe field, with the continuum / higher n readout staying small (the app's estimate is about 0.6% or less).",
+  "states": [{"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
+  "B": 0,
+  "tilt": 0,
+  "speed": 1.5,
+  "trails": true,
+  "overlay": true,
+  "interaction": {
+    "mode": "wave",
+    "transition": "1|0|2|1",
+    "pol": "z",
+    "duration": 54,
+    "detuning": 0,
+    "power": 1,
+    "fire": true
+  }
+}
+```
+
+```demo
+{
+  "label": "Strong-field ionization (1s,0 → 2p, Power = 16)",
+  "caption": "Power = 16 drives 4× the ionization-safe field (ℰ₀ ≈ 10× ℰ_OBI(2)): Θ = 4π cycles the electron through 2p twice, a second 10.2 eV photon photoionizes ~7% (REMPI), and those Bohmian electrons stream outward!",
+  "states": [{"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
+  "B": 0,
+  "tilt": 0,
+  "speed": 1.5,
+  "trails": true,
+  "overlay": true,
+  "interaction": {
+    "mode": "wave",
+    "transition": "1|0|2|1",
+    "pol": "z",
+    "duration": 54,
+    "detuning": 0,
+    "power": 16,
+    "fire": true
+  }
+}
+```
+
+---
+
 ### Quick Self-Check (Try in the Controls)
 1. **[Core]** Check directly from *c*₁ = cos(Θ/2), *c*₂ = −*i* sin(Θ/2) that \|*c*₁\|² + \|*c*₂\|² = 1 holds at *every* time *t* (probability conservation).
 2. **[Core]** In the **2π *m*-flip**, what happens if you accidentally drive **\|2p, +1⟩** with **z-polarized** light at the `2p ↔ 1s` frequency instead of **x-polarized** light? Why does *m* = +1 stay completely untouched? (Hint: check the Δ*m* = 0 selection rule!)
@@ -722,6 +863,7 @@ Demo presets store each transition as `n₁|l₁|n₂|l₂|Δm`; for example, `2
 4. **[Core]** Set `1s → 2p`, σ⁺ light, `Power = 4` and `Duration = 54`, then predict before you run it: what does the Θ readout show, and what ends up in the upper level?
 5. **[Core]** *(The §5.4 demos fire a pulse as soon as you load them. For this question and the next, set the state back to \|2p, +1⟩ first.)* Start in **\|2p, +1⟩** with `B_z = 0.1 a.u.`, for example from the setup of the "Exact SU(2) M1 flip" demo. Pick **`2p → 2p (m: 1→0, Zeeman M1)`** in the transition menu, then switch the polarization from **σ⁺** to **σ⁻**. Why does the panel now report no *resonant* M1 coupling? And why is σ⁻ strongly suppressed, but not exactly zero, in the full dynamics? *(Hint: for `B_z > 0`, Larmor precession is counterclockwise. Compare the turning sense of σ⁺ and σ⁻ with it, and note the 2ω<sub>Larmor</sub> mismatch.)*
 6. **[Core]** Starting from **\|2p, +1⟩** with `B_z = 0.1 a.u.` and the settings of the "Zeeman intra-shell E1 ladder" demo (`2p → 2s (Δm=-1, Zeeman E1)`, `σ⁺`, `13 cyc`), increase **Power** from `0.5` to `2` before firing. Just like the M1 spin-1 flip, what state takes nearly 100% of the population at `Power = 2`?
+7. **[Core]** Load **Ionization-safe π-pulse (1s,0 → 2p, Power = 1)** and then **Strong-field ionization (1s,0 → 2p, Power = 16)** (§5.5). What does the `continuum / higher n` readout show in each, and why do they differ?
 
 ### Pen-and-Paper Practice
 - **P1.** **[Core]** A resonant pulse gives Θ = π/3. What fraction of the population ends up in the upper level?
@@ -729,6 +871,8 @@ Demo presets store each transition as `n₁|l₁|n₂|l₂|Δm`; for example, `2
 - **P3.** **[Core]** Start in \|2p, +1⟩ and apply a resonant *x*-polarized pulse with Θ = π (the bright state's area) instead of 2π. What are the populations of \|1s, 0⟩, \|2p, +1⟩ and \|2p, −1⟩ afterward?
 - **P4.** **[Core]** In the §5.4 spin-1 flip, halfway through, when the angular-momentum arrow lies on its side, what are the populations of \|2p, +1⟩, \|2p, 0⟩ and \|2p, −1⟩?
 - **P5.** **[Stretch]** Using the populations *P*<sub>+1</sub> = cos⁴(β/2), *P*<sub>0</sub> = ½ sin²β and *P*<sub>−1</sub> = sin⁴(β/2) of [Why the 3-level ladder rotates at β = Θ/√2](tut:05#box-spin1-key), what are the three populations at β = π/3?
+- **P6.** **[Core]** Using ℰ<sub>OBI</sub>(*n*) = 1/(16*n*⁴), compute ℰ<sub>OBI</sub> for *n* = 1, 2, 3, and 4 in atomic units and in V/m (1 a.u. = 5.142 × 10¹¹ V/m). Why is the excited *n* = 4 shell stripped ~256× more easily than the ground state *n* = 1?
+- **P7.** **[Stretch]** A static field ℰ₀ = 0.0025 a.u. points along −*z*. Where along the +*z* axis is the barrier top, how high is it (in Ha and eV), and which shells *n* lie above it classically? What is the field in V/m?
 
 <details>
 <summary>Answers</summary>
@@ -739,10 +883,13 @@ Demo presets store each transition as `n₁|l₁|n₂|l₂|Δm`; for example, `2
 - **4.** The Θ readout shows 2.00π (√4 times π, since Θ grows as √Power), so the pulse is a 2π-pulse and the atom returns to \|1s⟩ with essentially nothing left in the upper level. Because Power > 1 exceeds the ionization-safe field, the app warns of about 2.4% continuum loss, and the run ends with ~97.5% in \|1s⟩. To reach 2π without the warning, keep Power = 1 and stretch the Duration instead, to about 199 cycles (near 4 *T*<sub>ref</sub>, because beyond *T*<sub>ref</sub> Θ grows only as √Duration).
 - **5.** For *B*<sub>*z*</sub> > 0 the Larmor precession is counterclockwise, the same sense as σ⁺. A magnetic field rotating *with* the precession looks stationary in the rotating frame and can tip **L** steadily: that is resonance. A σ⁻ field rotates the *opposite* way, so in the rotating frame it spins at 2ω<sub>Larmor</sub> and its push averages out. The panel's coupling readout counts only the co-rotating, resonant part of the coupling (the rotating-wave approximation of §5.1), so for σ⁻ it reports zero coupling (a selection-rule mismatch), and in `Single photon` mode it also disables **Send photon**. In exact dynamics only a tiny off-resonant wobble remains.
 - **6.** **\|2p, −1⟩**. At `Power = 2` the pulse area is Θ = √2 π, which is exactly the full π rotation of the three-level ladder (rotation angle Θ/√2 = π), so the population passes through \|2s, 0⟩ and ends 100% in \|2p, −1⟩.
+- **7.** At Power = 1 the readout stays small: this is the shortest ionization-safe π-pulse, with an estimated continuum loss below about 0.6%. At Power = 16 the field is 4 times the safe field (ℰ₀ ≈ 10× ℰ<sub>OBI</sub>(2)), the electron cycles through 2p, and a second 10.204 eV photon lifts it above the ionization threshold (REMPI), so the readout rises to several percent. The only change between the two demos is the Power, which sets the peak field.
 - **P1.** *P*₂ = sin²(π/6) = (½)² = **25%**.
 - **P2.** The peak is Ω<sub>R</sub>²/(Ω<sub>R</sub>² + Δω²) = 1/2 = **50%**, reached when ½√2 Ω<sub>R</sub>*t* = π/2.
 - **P3.** \|2p, +1⟩ = (\|bright⟩ + \|dark⟩)/√2. A π-pulse sends the whole bright half down to \|1s, 0⟩ and leaves the dark half alone, so **50%** ends in \|1s, 0⟩ and 50% stays in \|dark⟩ = (\|2p, +1⟩ + \|2p, −1⟩)/√2, which splits as **25%** in \|2p, +1⟩ and **25%** in \|2p, −1⟩.
 - **P4.** On its side, the arrow gives populations of **¼** in \|2p, +1⟩, **½** in \|2p, 0⟩ and **¼** in \|2p, −1⟩ (the middle level peaks at one half).
 - **P5.** *P*<sub>+1</sub> = cos⁴(π/6) = (√3/2)⁴ = **9/16**, *P*<sub>0</sub> = ½ sin²(π/3) = ½ · ¾ = **3/8**, *P*<sub>−1</sub> = sin⁴(π/6) = (½)⁴ = **1/16**; they sum to 9/16 + 6/16 + 1/16 = 1.
+- **P6.** ℰ<sub>OBI</sub> = 1/16, 1/256, 1/1296, 1/4096 a.u. for *n* = 1–4, i.e. about 3.2 × 10¹⁰, 2.0 × 10⁹, 4.0 × 10⁸, and 1.3 × 10⁸ V/m. The ratio between *n* = 1 and *n* = 4 is 4⁴ = **256**: a larger orbital is both less tightly bound (13.6 eV for 1s, only 0.85 eV for *n* = 4) and reaches farther out, where a given field lowers the barrier more.
+- **P7.** The barrier top is at *z*<sub>top</sub> = 1/√ℰ₀ = 1/0.05 = **20 *a*₀**, with height *U*<sub>max</sub> = −2√ℰ₀ = **−0.1 Ha ≈ −2.7 eV**. Shell energies *E*<sub>*n*</sub> = −1/(2*n*²) are −0.5 Ha (*n* = 1) and −0.125 Ha (*n* = 2), both below the top, so those shells stay bound classically; *E*₃ = −0.056 Ha and every higher shell lie above it and can spill over. The same follows from the thresholds: ℰ<sub>OBI</sub>(2) = 0.0039 > 0.0025 > ℰ<sub>OBI</sub>(3) = 0.00077 a.u. In SI the field is 0.0025 × 5.142 × 10¹¹ ≈ **1.3 × 10⁹ V/m**.
 
 </details>

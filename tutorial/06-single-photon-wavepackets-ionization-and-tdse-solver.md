@@ -1,18 +1,18 @@
-# 6. Single-Photon Wavepackets, Entanglement, Ionization & the TDSE Solver
+# 6. Single-Photon Wavepackets, Entanglement & the TDSE Solver
 
 Three key physics and numerical ideas behind `electron_orbitals.html` deserve closer inspection:
 1. Why does **Single photon** mode use a photon whose wave grows exponentially and then stops abruptly?
 2. Why does the animation always show the photon being absorbed, while the note reports odds that can be well below 100%?
-3. Why does the readout sometimes report **`continuum / higher n`** in strong pulses? And how does the app follow the electron's motion as it happens? It solves the **time-dependent Schrödinger equation (TDSE)** of [Chapter 1](tut:01), the equation that tells how the electron's wave changes in time.
+3. How does the app follow the electron's motion as it happens? It solves the **time-dependent Schrödinger equation (TDSE)** of [Chapter 1](tut:01), the equation that tells how the electron's wave changes in time.
 
 > **In a Nutshell:**
 > - A real atom absorbs a single photon perfectly only if the photon's shape is the **time-reverse of spontaneous emission**: a pulse that rises exponentially and then stops.
 > - Real photons from atoms last millions to hundreds of millions of optical cycles. The app squeezes them into 24 cycles so you can watch, while still printing the true lifetime.
 > - The **Single photon** animation shows only the case in which the photon is absorbed (this is called **post-selection**). The real odds, limited by the branching ratio (about 12% for `2s → 3p`, for example), are printed in the note below the controls.
-> - **Coherent EM wave** mode is different: it is not post-selected, so it shows every outcome. At Power ≤ 1 (and with the **1π** button) its pulse is ionization-safe; Power above 1 can ionize the electron.
-> - A strong enough laser field can pull the electron right out of the atom (**field ionization**). The threshold field drops steeply for larger orbitals, as 1/*n*⁴ (a classical estimate).
+> - **Coherent EM wave** mode is different: it is not post-selected, so it shows every outcome. At Power ≤ 1 (and with the **1π** button) its pulse is ionization-safe; Power above 1 can ionize the electron ([Chapter 5, §5.5](tut:05#obi)). **Single photon** mode never ionizes: a real photon's field is far too weak.
+> - The app solves the time-dependent Schrödinger equation in two ways: a fast sum over a few orbitals for one weak photon, and a grid in space for strong pulses that can ionize (§6.4).
 >
-> **First read:** §6.1, §6.2, the first parts of §6.3 (what the animation shows versus the odds, and what **Branch match** means), the main text of §6.4 and the demos. The entanglement part of §6.3 and §6.5 (how the solvers work) are optional: read them if you are curious about quantum optics or numerical methods.
+> **First read:** §6.1, §6.2, the first parts of §6.3 (what the animation shows versus the odds, and what **Branch match** means) and the demos. The entanglement part of §6.3 and §6.4 (how the solvers work) are optional: read them if you are curious about quantum optics or numerical methods.
 
 ---
 
@@ -182,6 +182,30 @@ A worked example is **Lyman-α**, the `1s → 2p` line (the first line of the ul
 Simulating millions of cycles cycle-by-cycle in real time would take hours. To keep individual light oscillations and Bohmian trajectories clearly visible, `electron_orbitals.html`:
 1. Computes and reports the **exact decay-based quantities** of the upper level (the theory behind them is due to Weisskopf and Wigner): total rate Γ<sub>tot</sub> (in s⁻¹), linewidth Γ<sub>tot</sub>/2π (in Hz), lifetime τ = 1/Γ<sub>tot</sub> (in ns, which sets the photon's real duration), and natural cycles *N*, plus the branching ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub>.
 2. Renders the pulse **time-compressed**: the same shape, but with the decay rate raised to Γ<sub>sim</sub> = 5/*T*, so that the photon lasts five simulated lifetimes in *N*<sub>sim</sub> = 24 cycles. At *t* = 0 the envelope starts at *e*<sup>−2.5</sup> ≈ 8.2% of its peak field ℰ₀ (the pulse's largest electric-field strength). It surges in the final quarter and snaps off at *t* = *T*.
+
+### Time Compression Does Not Ionize
+
+A strong enough field can pull the electron out of the atom: above the over-the-barrier threshold field ℰ<sub>OBI</sub> = 1/(16*n*⁴) of [Chapter 5, §5.5](tut:05#obi), the field tilts the electron's energy landscape so far that it can spill out. A real photon lasts 10⁶–10⁹ cycles, so its field is weak and never comes near ℰ<sub>OBI</sub>. Squeezed into 24 animation cycles, the same photon would need a field above ℰ<sub>OBI</sub> if it were fed to a strong-field solver. So **Single photon** mode uses a simpler solver that follows only the starting and target orbitals (the cascade solver of §6.4). A photon tuned to a transition between two bound levels has less energy than the ionization energy of the level it starts from, and there is no second photon to carry the electron further. So the model keeps *every* transition *n* = 1..7 bound, with no false ionization caused by the time compression. The **Clean higher-shell single photon** demo shows this.
+
+```demo
+{
+  "label": "Clean higher-shell single photon (2p,+1 → 3d,+2)",
+  "caption": "The cascade-timed absorbed branch carries electrons cleanly from ⟨r⟩ = 5 a0 (2p) to ⟨r⟩ = 10.5 a0 (3d) in 24 cycles with no ionization (odds 99.3%: 3d,+2 decays only back to 2p,+1).",
+  "states": [{"n": 2, "l": 1, "m": 1, "amp": 1, "phaseDeg": 0}],
+  "B": 0,
+  "tilt": 55,
+  "speed": 0.8,
+  "trails": true,
+  "overlay": true,
+  "interaction": {
+    "mode": "photon",
+    "transition": "2|1|3|2",
+    "pol": "sp",
+    "detuning": 0,
+    "fire": true
+  }
+}
+```
 
 ### Natural Lorentzian Lineshape & Spectroscopy Broadening
 A wave that fades as *e*<sup>−Γ*t*/2</sup> has a **Lorentzian** spectrum ([Chapter 3, §3.4](tut:03)): a sharp peak with long wings, whose full width at half maximum is Γ. The atom's own absorption line has exactly this shape and width, its **natural linewidth**. The matched single photon has the same spectrum, because it is the atom's emission run backwards.
@@ -523,167 +547,7 @@ The joint superposition contains **two complementary atomic superpositions**: *a
 
 ---
 
-## 6.4 Deriving Over-the-Barrier Ionization (ℰ<sub>OBI</sub> = 1/(16*n*⁴)) {#obi}
-
-**Ionization** removes the electron from the atom (13.6 eV for 1s, the ionization energy from general chemistry). The freed electron is in the **continuum**: unbound states with energy above zero, whose energies form a continuous range instead of discrete levels. The readout `continuum / higher n` reports the probability that is no longer in any of the bound orbitals the app tracks. Most of it is ionized electron, plus a little in shells too high to list.
-
-Light can ionize in two ways. The electron can absorb photons whose total energy exceeds the ionization energy (**photoionization**; with several photons, **multiphoton ionization**). Or, in a strong enough field, the field itself can pull the electron out (**field ionization**). Field ionization is the subject of this section.
-
-In **Coherent EM wave** mode, why does raising **Power**, or squeezing a pulse into too few optical cycles, tear the electron out of the atom? Squeezing a π-pulse into a short time *T* demands a strong peak field ℰ₀ ([Chapter 5](tut:05)). A strong field tilts the electron's energy landscape. On one side, the nucleus's pull then leaves only a finite barrier. Above a threshold field, the top of that barrier drops below the orbital's energy, and the electron can simply roll out.
-
-*Notation:* ℰ₀ is the peak electric-field amplitude of the pulse (printed as E₀ in the app's readouts and in a few places below). *E*<sub>*n*</sub> = −1/(2*n*²) is always the **energy** of shell *n*, with the nucleus held fixed. Both are in **atomic units** ([Chapter 1, §1.1](tut:01); the conversions are collected in [Chapter 7](tut:07)): 1 hartree = 27.2 eV, so *E*<sub>1</sub> = −½ hartree = −13.6 eV. The result, derived in [Finding the barrier top and classical caveats](tut:06#box-obi-derivation), is the **over-the-barrier ionization (OBI)** threshold field:
-
-> ℰ<sub>OBI</sub>(*n*) = 1 / (16 *n*⁴) &nbsp;&nbsp; (a.u.)
-
-The field is in atomic units: 1 a.u. of field = 5.142 × 10¹¹ V/m. For the ground state (*n* = 1) the threshold is 1/16 a.u. ≈ 3.2 × 10¹⁰ V/m. That is the peak field of a laser of intensity about 1.4 × 10¹⁴ W/cm² (using *I* = ½*c*ε₀ℰ₀², [Chapter 3, §3.4](tut:03)). Below this field the electron can still escape slowly by **tunnelling**, the quantum leak through a barrier it does not have the energy to climb. Above it, the electron does not need to tunnel: it can spill straight over the lowered barrier.
-
-This is a classical estimate. It uses the field-free energy *E*<sub>*n*</sub> and so ignores the **Stark shift**, the shift of the level's own energy caused by the field (the Stark effect of [§1.2](tut:01#condon-shortley)), and it ignores tunnelling. It marks roughly where ionization becomes easy, not a sharp cutoff.
-
-The 1/*n*⁴ scaling is steep. For *n* = 1, ℰ<sub>OBI</sub> = 1/16 ≈ 0.0625 a.u.; for *n* = 3, ℰ<sub>OBI</sub> = 1/1296 ≈ 7.72 × 10⁻⁴ a.u., over 80 times lower. This is why highly excited **Rydberg** atoms (very large *n*) are field-ionized by very weak fields. For *n* = 30 the classical threshold 1/(16 × 30⁴) ≈ 7.7 × 10⁻⁸ a.u. is only about 4 × 10⁴ V/m, some 800,000 (30⁴) times weaker than for the ground state.
-
-<details>
-<summary>Level 1 · Picture: a tilted landscape</summary>
-
-- Without a field, the electron sits in a funnel-shaped well dug by the nucleus's pull, deepest at the nucleus. Its energy *E*<sub>*n*</sub> is like a waterline partway down the funnel. To escape, it would have to climb all the way up to energy 0.
-- A steady field adds a straight ramp that **tilts the whole landscape**. On the downhill side, the funnel wall now rises only to a finite **hilltop** (the barrier) and then falls away forever.
-- A stronger field tilts harder and lowers the hilltop. When the hilltop sinks to the waterline *E*<sub>*n*</sub>, the electron spills over: that is over-the-barrier ionization.
-- A larger orbital (bigger *n*) has its waterline much closer to the top: only 3.4 eV below it for the second shell, against 13.6 eV for 1s. It also reaches farther out, where the tilt has pushed the landscape down more. So a far gentler tilt is enough, which is where the steep 1/*n*⁴ comes from.
-
-```figure
-{"kind": "tilted-coulomb", "n": 2, "caption": "The Coulomb well along the field axis, tilted by the field. Raise the field until the barrier top drops to the n = 2 level line: above 1/256, about 0.0039 a.u., the level line and the electron dot turn red."}
-```
-
-<details>
-<summary>Level 2 · Key idea: barrier top U<sub>max</sub> = −2√ℰ₀ and ℰ<sub>OBI</sub> = 1/(16n⁴)</summary>
-
-Point the field so that the potential runs downhill toward +*z* (for the negative electron that means a field pointing along −*z*; the mirror-image choice just puts the barrier at *z* = −1/√ℰ₀ instead). Along that axis (*z* > 0 is the distance from the nucleus in Bohr radii *a*₀, atomic units), the electron's potential energy *U* is the Coulomb well plus a straight ramp of slope ℰ₀:
-
-> *U*(*z*) = −1/*z* − ℰ₀*z* &nbsp;&nbsp; (a.u.)
-
-The barrier top is where the slope vanishes, *dU*/*dz* = 1/*z*² − ℰ₀ = 0, at *z*<sub>top</sub> = 1/√ℰ₀. Putting that back into *U* gives the barrier height:
-
-> *U*<sub>max</sub> = −2 √ℰ₀ &nbsp;&nbsp; (a.u.)
-
-Setting *U*<sub>max</sub> equal to shell *n*'s energy *E*<sub>*n*</sub> = −1/(2*n*²) gives the classical threshold:
-
-> ℰ<sub>OBI</sub>(*n*) = 1 / (16 *n*⁴) &nbsp;&nbsp; (a.u.)
-
-This classical 1D estimate omits the Stark shift of the level, tunnelling, and the field's oscillation (a laser field reverses every half cycle); the full **Coherent EM wave** TDSE solver (§6.5) includes all three automatically. Full algebra: [Finding the barrier top and classical caveats](tut:06#box-obi-derivation).
-
-<details>
-<summary>Level 3 · Full derivation: finding the barrier top and classical caveats {#box-obi-derivation}</summary>
-
-**You need:** single-variable derivatives (power rule *d*(*z*<sup>−1</sup>)/*dz* = −*z*<sup>−2</sup>; a point where the first derivative vanishes and the second is negative is a maximum), [T2 · Partial derivatives & ∇](tut:08#T2) (the gradient ∇*U* and saddle points in 3D), and [T10 · Field-tilted potentials](tut:08#T10) (the same tilted Coulomb well).
-
-**Step 1 — Set up the tilted potential.** We derive this threshold with **first-year calculus**. Let the field point along −*z*. The electron's charge is negative, so the force on it points along +*z*, and its potential energy in the field is *U*<sub>field</sub> = −ℰ₀*z* ([Chapter 3](tut:03) writes *U* = +*e*ℰ*z* for a field along +*z*; flipping the field flips the sign). Along the +*z* axis (*z* > 0, atomic units), the total potential energy is Coulomb attraction plus this downhill ramp:
-
-> *U*(*z*) = −1/*z* − ℰ₀ *z* &nbsp;(*z* > 0) &nbsp;&nbsp; (a.u.)
-
-**Step 2 — Where is the hilltop?** At the top of the barrier the slope is zero. Differentiate term by term with the power rule: −1/*z* = −*z*<sup>−1</sup> has derivative +*z*<sup>−2</sup>, and −ℰ₀*z* has derivative −ℰ₀:
-
-> *dU*/*dz* = +1/*z*² − ℰ₀ = 0 &nbsp;&nbsp; ⇒ &nbsp;&nbsp; *z*² = 1/ℰ₀ &nbsp;&nbsp; ⇒ &nbsp;&nbsp; *z*<sub>top</sub> = 1 / √ℰ₀ &nbsp;&nbsp; (a.u.)
-
-(We keep the positive root because *z* > 0.) It is a maximum, not a minimum: the second derivative *d*²*U*/*dz*² = −2/*z*³ is negative for *z* > 0.
-
-**Step 3 — How high is the hilltop?** Plug *z*<sub>top</sub> back into *U*(*z*). The first term is −1/*z*<sub>top</sub> = −√ℰ₀, and the second is −ℰ₀ · (1/√ℰ₀) = −√ℰ₀ (because ℰ₀ = √ℰ₀ · √ℰ₀):
-
-> *U*<sub>max</sub> = −√ℰ₀ − √ℰ₀ = −2 √ℰ₀ &nbsp;&nbsp; (a.u.)
-
-**Step 4 — When does the hilltop reach the waterline?** Over-the-barrier ionization starts as soon as the barrier top drops down to the bound orbital's energy *E*<sub>*n*</sub> = −1/(2*n*²). Set them equal, divide both sides by −2, then square both sides:
-
-> −2 √ℰ₀ = −1 / (2*n*²) &nbsp;&nbsp; ⇒ &nbsp;&nbsp; √ℰ₀ = 1 / (4*n*²) &nbsp;&nbsp; ⇒ &nbsp;&nbsp; ℰ<sub>OBI</sub>(*n*) = 1 / (16 *n*⁴) &nbsp;&nbsp; (a.u.)
-
-**Step 5 — Why the 1D axis is enough.** Off the axis, at the same *z*, the distance *r* from the nucleus is larger, so the Coulomb term −1/*r* is higher. The lowest pass out of the well is therefore on the axis. In 3D, *U*(**r**) = −1/*r* − ℰ₀*z* has ∂*U*/∂*x* = *x*/*r*³ and ∂*U*/∂*y* = *y*/*r*³, both zero on the *z*-axis, so at (0, 0, *z*<sub>top</sub>) the whole gradient ∇*U* is zero. There ∂²*U*/∂*x*² = ∂²*U*/∂*y*² = +1/*z*<sub>top</sub>³ > 0 (curved upward sideways) while ∂²*U*/∂*z*² = −2/*z*<sub>top</sub>³ < 0 (curved downward along the field): the barrier top is a **saddle point**, a maximum along *z* but a minimum sideways.
-
-**Step 6 — What this classical estimate leaves out.**
-- **Stark shift:** the field also moves the level itself, and Step 4 used the field-free *E*<sub>*n*</sub>. The 1s level is pushed slightly down, so it needs a somewhat stronger field: by a quoted second-order result the shift is −(9/4)ℰ₀² Ha, only −0.24 eV at ℰ₀ = 1/16, and solving −2√ℰ₀ = −½ − (9/4)ℰ₀² numerically raises the 1s threshold by about 4%, to ≈ 0.065 a.u. In *n* ≥ 2 some states move up and some down. The real threshold is therefore shifted a little from 1/(16*n*⁴), in either direction.
-- **Tunnelling:** a quantum electron can leak *through* the barrier before the hilltop reaches the waterline, so real ionization starts somewhat earlier (at lower fields) than the classical threshold.
-- **Oscillating field:** a laser field reverses direction twice per optical cycle, so the barrier appears alternately on the +*z* and −*z* sides. The static picture holds only while the field changes slowly compared with the electron's own motion.
-- **Bottom line:** ℰ<sub>OBI</sub> = 1/(16*n*⁴) is a classical **estimate** of where ionization becomes easy, not a sharp law. The app's **Coherent EM wave** TDSE solver does not use this formula: it computes the electron's actual response, so Stark shifts, tunnelling and multiphoton ionization are all included automatically.
-
-**Check:** for *n* = 2, ℰ<sub>OBI</sub> = 1/256, so *z*<sub>top</sub> = √256 = 16 *a*₀ and *U*<sub>max</sub> = −2/16 = −1/8 Ha, which is exactly *E*₂ = −1/(2 · 4) = −1/8 Ha. For *n* = 1, ℰ<sub>OBI</sub> = 1/16 gives *z*<sub>top</sub> = 4 *a*₀ and *U*<sub>max</sub> = −2 · ¼ = −½ Ha = *E*₁. ✓
-
-</details>
-
-</details>
-
-</details>
-
-### Ionization in the App's Two Modes
-
-**Single photon mode.** A real photon lasts 10⁶–10⁹ cycles, so its field is weak and never comes near ℰ<sub>OBI</sub>. Squeezed into 24 animation cycles, the same photon would need a field above ℰ<sub>OBI</sub> if it were fed to a strong-field solver. So **Single photon** mode uses a simpler solver that follows only the starting and target orbitals (the cascade solver of §6.5). A photon tuned to a transition between two bound levels has less energy than the ionization energy of the level it starts from, and there is no second photon to carry the electron further. So the model keeps *every* transition *n* = 1..7 bound, with no false ionization caused by the time compression. The first demo below, **Clean higher-shell single photon**, shows this.
-
-**Coherent EM wave mode at Power 1 or below.** This mode solves the full TDSE on a grid of points in space (§6.5), so it includes the continuum. Each transition has a reference Duration: the shortest Duration at which a π-pulse stays ionization-safe (54 cycles for `1s → 2p` at zero field). `Power = 1` at that Duration is the **shortest ionization-safe π-pulse** of [Chapter 5](tut:05), with an estimated continuum loss below about 0.6%. The **`1π`** button keeps Power at or below 1 by stretching the Duration when needed (the Duration slider runs from 4 to 400 cycles). In a magnetic field, each Δ*m* component of the light counts with its Zeeman-shifted photon energy.
-
-**Coherent EM wave mode above Power 1.** Raising **Power** above 1 pushes ℰ₀ past the safe field. The pulse then drives real **photoionization**: probability flows into `continuum / higher n`, and the note gives an estimate of the loss. Take the **Strong-field ionization** demo below (`1s → 2p` at 10.204 eV, `Duration = 54`, `Power = 16`). Its peak field ℰ₀ reaches about 10× ℰ<sub>OBI</sub>(2). Once part of the electron is in *n* = 2, it is bound by only 3.401 eV, so one more 10.204 eV photon is enough to free it, as in the **photoelectric effect**. In total, two photons carry the electron from 1s past the 13.6 eV threshold, using the real 2p level as a stepping stone. This is **resonance-enhanced multiphoton ionization (REMPI)**, which chemists use to ionize chosen molecules for mass spectrometry. Load the **Power = 1** demo first and then the **Power = 16** demo, and watch the `continuum / higher n` readout rise.
-
-```demo
-{
-  "label": "Clean higher-shell single photon (2p,+1 → 3d,+2)",
-  "caption": "The cascade-timed absorbed branch carries electrons cleanly from ⟨r⟩ = 5 a0 (2p) to ⟨r⟩ = 10.5 a0 (3d) in 24 cycles with no ionization (odds 99.3%: 3d,+2 decays only back to 2p,+1).",
-  "states": [{"n": 2, "l": 1, "m": 1, "amp": 1, "phaseDeg": 0}],
-  "B": 0,
-  "tilt": 55,
-  "speed": 0.8,
-  "trails": true,
-  "overlay": true,
-  "interaction": {
-    "mode": "photon",
-    "transition": "2|1|3|2",
-    "pol": "sp",
-    "detuning": 0,
-    "fire": true
-  }
-}
-```
-
-```demo
-{
-  "label": "Ionization-safe π-pulse (1s,0 → 2p, Power = 1)",
-  "caption": "The same 1s → 2p pulse and Duration = 54 as the Power = 16 demo below, but at Power = 1: a Θ = π pulse at the ionization-safe field, with the continuum / higher n readout staying small (the app's estimate is about 0.6% or less).",
-  "states": [{"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
-  "B": 0,
-  "tilt": 0,
-  "speed": 1.5,
-  "trails": true,
-  "overlay": true,
-  "interaction": {
-    "mode": "wave",
-    "transition": "1|0|2|1",
-    "pol": "z",
-    "duration": 54,
-    "detuning": 0,
-    "power": 1,
-    "fire": true
-  }
-}
-```
-
-```demo
-{
-  "label": "Strong-field ionization (1s,0 → 2p, Power = 16)",
-  "caption": "Power = 16 drives 4× the ionization-safe field (ℰ₀ ≈ 10× ℰ_OBI(2)): Θ = 4π cycles the electron through 2p twice, a second 10.2 eV photon photoionizes ~7% (REMPI), and those Bohmian electrons stream outward!",
-  "states": [{"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
-  "B": 0,
-  "tilt": 0,
-  "speed": 1.5,
-  "trails": true,
-  "overlay": true,
-  "interaction": {
-    "mode": "wave",
-    "transition": "1|0|2|1",
-    "pol": "z",
-    "duration": 54,
-    "detuning": 0,
-    "power": 16,
-    "fire": true
-  }
-}
-```
-
----
-
-## 6.5 Under the Hood: Two Solvers (Optional, for the Curious) {#solvers}
+## 6.4 Under the Hood: Two Solvers (Optional, for the Curious) {#solvers}
 
 `electron_orbitals.html` solves the TDSE in two different ways, one for each mode:
 - A **basis expansion** writes the electron's state as a sum of a few known hydrogen orbitals (the superposition of [§1.2](tut:01#axis-eigenstates)) and follows only their complex weights over time. It is fast and exact as long as the electron stays in those few orbitals, which is the case for one weak photon.
@@ -726,7 +590,7 @@ This mode is a grid solver. During strong laser/RF pulses, `electron_orbitals.ht
 ---
 
 ### Quick Self-Check (Try in the Controls)
-*(**Core** = answerable from the main text and **Picture** boxes; **Stretch** = uses a **Key idea** or **Full derivation** box, or one of the optional parts, the entanglement part of §6.3 and §6.5.)*
+*(**Core** = answerable from the main text and **Picture** boxes; **Stretch** = uses a **Key idea** or **Full derivation** box, or one of the optional parts, the entanglement part of §6.3 and §6.4.)*
 
 1. **[Core]** Load **Single-photon time-reversed wavepacket (1s → 2p,+1)** and watch the **E(t)** gizmo and the 2p weight. In which part of the pulse does most of the absorption happen, and why does the photon stop abruptly instead of fading out?
 2. **[Core]** Load **Red-detuned single photon (Detuning = −1.5 Γ/2)**. The animation still ends 100% in \|2p, +1⟩, but the note reports about 65%. Which number is the probability that the photon is absorbed, and what does the animation show instead?
@@ -734,13 +598,10 @@ This mode is a grid solver. During strong laser/RF pulses, `electron_orbitals.ht
 4. **[Stretch]** When linear `x`-polarized light hits a Zeeman-resolved `1s → 2p, Δm = −1` transition in **Single photon** mode, why do **\|2p, −1⟩** and **\|1s, 0⟩** fail to interfere if you ignore the outgoing photon—and how do coincidence measurements in the (\|0⟩ ± \|1⟩)/√2 basis restore that interference? *(Conceptual — coincidence sorting is not in the controls.)*
 5. **[Core]** Real Lyman-α photons last about 4 × 10⁶ optical cycles. Why does the app animate only 24 cycles, and which numbers in the note are still the true physical ones?
 6. **[Core]** Load **Branching ratio and Raman scattering (1s → 3p,+1)** (§6.3). Why can the photon be absorbed at most about 88% of the time, and what does the note's roughly 20% for 2s mean?
-7. **[Core]** Load **Ionization-safe π-pulse (1s,0 → 2p, Power = 1)** and then **Strong-field ionization (1s,0 → 2p, Power = 16)** in **Coherent EM wave** mode. What does the `continuum / higher n` readout show in each, and why do they differ?
 
 ### Pen-and-Paper Practice
-- **P1 [Core].** Using ℰ<sub>OBI</sub>(*n*) = 1/(16*n*⁴), compute ℰ<sub>OBI</sub> for *n* = 1, 2, 3, and 4 in atomic units and in V/m (1 a.u. = 5.142 × 10¹¹ V/m). Why is the excited *n* = 4 shell stripped ~256× more easily than the ground state *n* = 1?
-- **P2 [Core].** (a) Why does a detuning of `det = 1.0` in **Single photon** mode leave absorption odds near 80% (1/(1 + 1²/4)), even though `det` is measured in units of half the natural linewidth, Γ/2? (b) Why can `2s → 3p` never exceed ~12% absorption, even with a perfectly shaped resonant photon?
-- **P3 [Stretch].** Insert the time-reversed photon ξ(*t*) = *C e*<sup>+Γ(*t*−*T*)/2</sup> into (★) of [Integrating factor and the branching-ratio bound](tut:06#box-cascade-key) for a two-level atom and show that *P*<sub>abs</sub> = 1 − *e*<sup>−Γ*T*</sup>. Evaluate it for Γ*T* = 3 and Γ*T* = 5. Why can no other photon shape of the same duration do better?
-- **P4 [Stretch].** A static field ℰ₀ = 0.0025 a.u. points along −*z*. Where along the +*z* axis is the barrier top, how high is it (in Ha and eV), and which shells *n* lie above it classically? What is the field in V/m?
+- **P1 [Core].** (a) Why does a detuning of `det = 1.0` in **Single photon** mode leave absorption odds near 80% (1/(1 + 1²/4)), even though `det` is measured in units of half the natural linewidth, Γ/2? (b) Why can `2s → 3p` never exceed ~12% absorption, even with a perfectly shaped resonant photon?
+- **P2 [Stretch].** Insert the time-reversed photon ξ(*t*) = *C e*<sup>+Γ(*t*−*T*)/2</sup> into (★) of [Integrating factor and the branching-ratio bound](tut:06#box-cascade-key) for a two-level atom and show that *P*<sub>abs</sub> = 1 − *e*<sup>−Γ*T*</sup>. Evaluate it for Γ*T* = 3 and Γ*T* = 5. Why can no other photon shape of the same duration do better?
 
 <details>
 <summary>Answers</summary>
@@ -751,10 +612,7 @@ This mode is a grid solver. During strong laser/RF pulses, `electron_orbitals.ht
 - **4.** The full state is (1/√2)(\|0⟩\|2p, −1⟩ + \|1<sub>σ⁺</sub>⟩\|1s, 0⟩). The two atomic states are tagged by orthogonal photon states, so ignoring the photon (tracing it out) multiplies every interference term by ⟨0\|1<sub>σ⁺</sub>⟩ = 0: the atom alone is a 50/50 mixture with no beats. Measuring the photon in the (\|0⟩ ± \|1⟩)/√2 basis and keeping only the "+" (or only the "−") outcomes erases the which-path tag, and the beats reappear within that subset.
 - **5.** Simulating millions of cycles one by one in real time would take hours, so the app compresses the photon: the same shape, with the decay rate raised until the photon lasts five lifetimes in 24 cycles, which keeps single light oscillations and Bohmian trajectories visible. The note still prints the true physical quantities of the upper level: the lifetime τ = 1.595 ns, the natural number of cycles (about 3.94 × 10⁶), the linewidth and the branching ratio.
 - **6.** 3p can decay to 1s or to 2s. A photon coming from 1s can fill 3p only through the 1s channel, while 3p drains through both, so the absorption cannot exceed the fraction of 3p's decays that go to 1s, about 88% (the note shows 87.6% for the app's finite photon). The roughly 20% for 2s is the chance that the atom ever ends in 2s, counting decays during the photon's arrival and the later decay of the excited atom. It is a different question from the 87.6% snapshot, so the two numbers need not add up to 100%.
-- **7.** At Power = 1 the readout stays small: this is the shortest ionization-safe π-pulse, with an estimated continuum loss below about 0.6%. At Power = 16 the field is 4 times the safe field (ℰ₀ ≈ 10× ℰ<sub>OBI</sub>(2)), the electron cycles through 2p, and a second 10.204 eV photon lifts it above the ionization threshold (REMPI), so the readout rises to several percent. The only change between the two demos is the Power, which sets the peak field.
-- **P1.** ℰ<sub>OBI</sub> = 1/16, 1/256, 1/1296, 1/4096 a.u. for *n* = 1–4, i.e. about 3.2 × 10¹⁰, 2.0 × 10⁹, 4.0 × 10⁸, and 1.3 × 10⁸ V/m. The ratio between *n* = 1 and *n* = 4 is 4⁴ = **256**: a larger orbital is both less tightly bound (13.6 eV for 1s, only 0.85 eV for *n* = 4) and reaches farther out, where a given field lowers the barrier more.
-- **P2.** (a) The note reports the true single-photon odds from the cascade model (§§6.1–6.3). A photon in the matched, time-reversed mode has the same Lorentzian half-width Γ/2 as the atom, and the two widths add, so absorption falls off as Γ²/(Γ² + Δω²) = 1/(1 + `det`²/4) = **80%** at `det = 1` (the app's truncated photon gives 81.4%), as in the table of §6.2. That curve is twice as wide as the atom's natural line. **[Stretch aside]** A weak steady laser would trace out only the natural line, 1/(1 + `det`²), which is just 50% at `det = 1`. (b) For `2s → 3p`, the photon can fill 3p only through the channel back to 2s, while 3p drains through both of its channels, mostly into 1s. So its absorption can never exceed the branching ratio Γ<sub>3p→2s</sub>/Γ<sub>tot</sub> ≈ 0.22/1.90 ≈ **12%** (the branching-ratio table in [§6.3](tut:06#conditioned-on-absorption); rates in 10⁸ s⁻¹, and the note shows 11.8%).
-- **P3.** With Γ<sub>*b*</sub> = Γ<sub>tot</sub> = Γ, (★) reads *c*<sub>*e*</sub>(*T*) = −√Γ *C* ∫₀<sup>*T*</sup> *e*<sup>−Γ(*T*−*t*)/2</sup> *e*<sup>+Γ(*t*−*T*)/2</sup> *dt* = −√Γ *C* ∫₀<sup>*T*</sup> *e*<sup>−Γ(*T*−*t*)</sup> *dt* = −√Γ *C* (1 − *e*<sup>−Γ*T*</sup>)/Γ. Squaring and inserting *C*² = Γ/(1 − *e*<sup>−Γ*T*</sup>) gives *P*<sub>abs</sub> = 1 − *e*<sup>−Γ*T*</sup>: **95.0%** for Γ*T* = 3 and **99.3%** for Γ*T* = 5. By the Cauchy–Schwarz inequality every photon of duration *T* obeys *P*<sub>abs</sub> ≤ 1 − *e*<sup>−Γ*T*</sup>, with equality only when ξ has the same shape as the listening weight *e*<sup>−Γ(*T*−*t*)/2</sup>, i.e. for the time-reversed photon.
-- **P4.** The barrier top is at *z*<sub>top</sub> = 1/√ℰ₀ = 1/0.05 = **20 *a*₀**, with height *U*<sub>max</sub> = −2√ℰ₀ = **−0.1 Ha ≈ −2.7 eV**. Shell energies *E*<sub>*n*</sub> = −1/(2*n*²) are −0.5 Ha (*n* = 1) and −0.125 Ha (*n* = 2), both below the top, so those shells stay bound classically; *E*₃ = −0.056 Ha and every higher shell lie above it and can spill over. The same follows from the thresholds: ℰ<sub>OBI</sub>(2) = 0.0039 > 0.0025 > ℰ<sub>OBI</sub>(3) = 0.00077 a.u. In SI the field is 0.0025 × 5.142 × 10¹¹ ≈ **1.3 × 10⁹ V/m**.
+- **P1.** (a) The note reports the true single-photon odds from the cascade model (§§6.1–6.3). A photon in the matched, time-reversed mode has the same Lorentzian half-width Γ/2 as the atom, and the two widths add, so absorption falls off as Γ²/(Γ² + Δω²) = 1/(1 + `det`²/4) = **80%** at `det = 1` (the app's truncated photon gives 81.4%), as in the table of §6.2. That curve is twice as wide as the atom's natural line. **[Stretch aside]** A weak steady laser would trace out only the natural line, 1/(1 + `det`²), which is just 50% at `det = 1`. (b) For `2s → 3p`, the photon can fill 3p only through the channel back to 2s, while 3p drains through both of its channels, mostly into 1s. So its absorption can never exceed the branching ratio Γ<sub>3p→2s</sub>/Γ<sub>tot</sub> ≈ 0.22/1.90 ≈ **12%** (the branching-ratio table in [§6.3](tut:06#conditioned-on-absorption); rates in 10⁸ s⁻¹, and the note shows 11.8%).
+- **P2.** With Γ<sub>*b*</sub> = Γ<sub>tot</sub> = Γ, (★) reads *c*<sub>*e*</sub>(*T*) = −√Γ *C* ∫₀<sup>*T*</sup> *e*<sup>−Γ(*T*−*t*)/2</sup> *e*<sup>+Γ(*t*−*T*)/2</sup> *dt* = −√Γ *C* ∫₀<sup>*T*</sup> *e*<sup>−Γ(*T*−*t*)</sup> *dt* = −√Γ *C* (1 − *e*<sup>−Γ*T*</sup>)/Γ. Squaring and inserting *C*² = Γ/(1 − *e*<sup>−Γ*T*</sup>) gives *P*<sub>abs</sub> = 1 − *e*<sup>−Γ*T*</sup>: **95.0%** for Γ*T* = 3 and **99.3%** for Γ*T* = 5. By the Cauchy–Schwarz inequality every photon of duration *T* obeys *P*<sub>abs</sub> ≤ 1 − *e*<sup>−Γ*T*</sup>, with equality only when ξ has the same shape as the listening weight *e*<sup>−Γ(*T*−*t*)/2</sup>, i.e. for the time-reversed photon.
 
 </details>

@@ -27,7 +27,7 @@ You do **not** need to read this chapter from start to finish. The other chapter
 | Section | Tool | Where the tutorial uses it |
 | :--- | :--- | :--- |
 | T1 | Complex numbers, Euler's formula | Ch1 (phase factors, real orbitals, beats), Ch2 §2.3 (Larmor rotation), Ch3 (polarization), Ch4 (selection rules), Ch5 (Rabi amplitudes), Ch6 §6.2–6.3 (squared moduli, cross terms) |
-| T2 | Partial derivatives, ∇, ∇·, ∇×, ∇², product rules | Ch1 §1.1 (kinetic energy), §1.4 (probability current), §1.5 (quantum potential, rate of change along a path), Ch2 §2.1 (vector potential), §2.2 (∂/∂φ), Ch6 §6.4 (saddle point), Ch9 §9.1 |
+| T2 | Partial derivatives, ∇, ∇·, ∇×, ∇², product rules | Ch1 §1.1 (kinetic energy), §1.4 (probability current), §1.5 (quantum potential, rate of change along a path), Ch2 §2.1 (vector potential), §2.2 (∂/∂φ), Ch5 §5.5 (saddle point), Ch9 §9.1 |
 | T3 | First-order linear ODEs, integrating factor, uniqueness of paths | Ch1 §1.1 (stationary states), §1.5 (non-crossing paths), Ch4 §4.2 (decay), Ch5 §5.1 (phase clocks), Ch6 §6.1–6.2 (photon absorption, linewidth) |
 | T4 | Coupled 2×2 equations, eigenvalues | Ch5 §5.1 (Rabi oscillations), §5.3 (detuning), §5.4 (three-level E1 and M1 ladders), Ch9 §9.3 (3s–3d mixing) |
 | T5 | Spherical and cylindrical coordinates, radial Laplacian, the angular eigenvalue | Ch1 §1.1 (centrifugal barrier), §1.4, §1.5, Ch2 §2.2, Ch4 §4.1, Ch9 (angle form of *Y*<sub>*l*</sub><sup>*m*</sup>) |
@@ -35,7 +35,7 @@ You do **not** need to read this chapter from start to finish. The other chapter
 | T7 | Operators, eigenvalues, Dirac notation | Every chapter |
 | T8 | Fourier ideas, time–bandwidth, Lorentzian | Ch3 §3.4 (bandwidth), Ch4 §4.2 (sinc² window), Ch5 §5.3 (detuning), Ch6 §6.2 (linewidth) |
 | T9 | Cross product, angular momentum | Ch1 §1.1, Ch2 §2.0–2.3 (Lorentz force, magnetic moment, Zeeman effect, Larmor precession), Ch3 §3.1 (Bohr orbit), Ch4 §4.3–4.4, Ch9 §9.1 |
-| T10 | Field-tilted potentials (bonus) | Ch6 §6.4 (over-the-barrier ionization) |
+| T10 | Field-tilted potentials (bonus) | Ch5 §5.5 (over-the-barrier ionization) |
 
 ---
 
@@ -190,7 +190,7 @@ which is the beat formula (Re *e*<sup>−*iu*</sup> = cos *u* by Euler).
 
 ## T2. Partial derivatives, ∇, ∇·, ∇×, ∇² and the product rules {#T2}
 
-*Used in:* [Chapter 1](tut:01) §1.1 (the kinetic-energy operator −½∇²), §1.4 (the continuity equation ∂ρ<sub>prob</sub>/∂*t* + ∇·**J** = 0 and its derivation), §1.5 (the quantum potential, and the rate of change seen by a moving Bohmian dot); [Chapter 2](tut:02) §2.1 (**B** = ∇ × **A**, minimal coupling), §2.2 (chain rule for ∂/∂φ); [Chapter 6](tut:06) §6.4 (the saddle point of a field-tilted Coulomb potential); [Chapter 9](tut:09) §9.1 (∇·**A** = 0 when expanding (**p** + **A**)²).
+*Used in:* [Chapter 1](tut:01) §1.1 (the kinetic-energy operator −½∇²), §1.4 (the continuity equation ∂ρ<sub>prob</sub>/∂*t* + ∇·**J** = 0 and its derivation), §1.5 (the quantum potential, and the rate of change seen by a moving Bohmian dot); [Chapter 2](tut:02) §2.1 (**B** = ∇ × **A**, minimal coupling), §2.2 (chain rule for ∂/∂φ); [Chapter 5](tut:05) §5.5 (the saddle point of a field-tilted Coulomb potential); [Chapter 9](tut:09) §9.1 (∇·**A** = 0 when expanding (**p** + **A**)²).
 
 **The idea.** Quantum waves live in 3D, so they depend on *x*, *y* and *z* at once. We need derivatives that look in one direction at a time, and then a few ways to combine them. Two kinds of quantity appear. A **number field** (also called a scalar field) assigns one number to every point in space, like the temperature in a room or the density \|ψ\|² of an orbital. A **vector field** assigns an arrow to every point, like the wind velocity or the probability current **J** (the flow of probability, [Chapter 1](tut:01) §1.4).
 
@@ -321,7 +321,7 @@ The two dot-product terms are equal and cancel.
 
 > (average of the 6 neighbours) − *f* ≈ (*h*²/6) ∇²*f*
 
-So ∇²*f* is proportional to how far the neighbours' average sits above *f*. This is also how computers evaluate ∇² on a grid (the app's radial TDSE solver, [Chapter 6](tut:06) §6.5, uses a refined three-point version of this neighbour difference, the Numerov stencil, along the radial direction).
+So ∇²*f* is proportional to how far the neighbours' average sits above *f*. This is also how computers evaluate ∇² on a grid (the app's radial TDSE solver, [Chapter 6](tut:06) §6.4, uses a refined three-point version of this neighbour difference, the Numerov stencil, along the radial direction).
 
 **Step 6 — Zero divergence of the Coulomb field, and the divergence theorem.** Take **E** = **r**/*r*³ = (*x*, *y*, *z*)/*r*³ with *r* = √(*x*² + *y*² + *z*²). Differentiating *r*² = *x*² + *y*² + *z*² with respect to *x* gives 2*r* ∂*r*/∂*x* = 2*x*, so ∂*r*/∂*x* = *x*/*r*. The quotient rule then gives ∂(*x*/*r*³)/∂*x* = 1/*r*³ − 3*x*²/*r*⁵. Adding the *y* and *z* versions gives 3/*r*³ − 3(*x*² + *y*² + *z*²)/*r*⁵ = 3/*r*³ − 3/*r*³ = 0 for *r* ≠ 0: all the "source" sits at *r* = 0, where the charge is (Gauss's law). Gluing many tiny boxes together cancels every interior face in pairs, giving the **divergence theorem**: the total outflow through a closed surface equals ∫ (∇ · **J**) *dV* over the volume inside. It is the 3D version of the fundamental theorem of calculus.
 
@@ -1821,7 +1821,7 @@ This coupled pair is solved like the T4 oscillator: differentiating the first an
 
 ## T10. Field-tilted potentials (bonus) {#T10}
 
-*Used in:* [Chapter 6](tut:06) §6.4 (over-the-barrier ionization threshold ℰ<sub>OBI</sub> = 1/(16*n*⁴)).
+*Used in:* [Chapter 5](tut:05) §5.5 (over-the-barrier ionization threshold ℰ<sub>OBI</sub> = 1/(16*n*⁴)).
 
 **The idea.** A static electric field of strength ℰ adds a straight-line ramp to the electron's potential energy. Here we point the field toward −*z*. The electron is negative, so it is pushed the opposite way, toward +*z*: its potential-energy ramp runs **downhill toward +*z***. (In [T7](tut:08#T7) the field points along +*z* instead, which gives *V* = +ℰ*z*.) Along the *z* axis, in atomic units, the potential energy is then
 
@@ -1879,7 +1879,7 @@ Full algebra: [1D maximum check, 3D saddle point, and quantum caveats](tut:08#bo
 
 So (0, 0, 1/√ℰ) is a true 3D saddle point, the lowest pass out of the Coulomb well: any escape route off the axis has to climb higher.
 
-**Step 3 — Why this is only an estimate.** The calculation treats the electron as a classical marble at the unperturbed energy *E*<sub>*n*</sub>. Three effects change the real threshold somewhat: the field itself shifts the energy level (the **Stark shift**); a quantum electron can **tunnel** through the barrier before it drops all the way, so ionization starts below ℰ<sub>OBI</sub> (slowly at first); and in an oscillating laser pulse ([Chapter 6](tut:06) §6.4) the field reverses direction every half cycle, so what matters is the peak field ℰ₀ reached during the pulse. The 1/(16*n*⁴) formula is still the standard first estimate and gets the steep *n*-dependence right.
+**Step 3 — Why this is only an estimate.** The calculation treats the electron as a classical marble at the unperturbed energy *E*<sub>*n*</sub>. Three effects change the real threshold somewhat: the field itself shifts the energy level (the **Stark shift**); a quantum electron can **tunnel** through the barrier before it drops all the way, so ionization starts below ℰ<sub>OBI</sub> (slowly at first); and in an oscillating laser pulse ([Chapter 5](tut:05) §5.5) the field reverses direction every half cycle, so what matters is the peak field ℰ₀ reached during the pulse. The 1/(16*n*⁴) formula is still the standard first estimate and gets the steep *n*-dependence right.
 
 **Check (*n* = 1):** ℰ<sub>OBI</sub> = 1/16 gives *z*<sub>max</sub> = 1/√(1/16) = 4 *a*₀ and *V*<sub>max</sub> = −2(1/4) = −½ Ha = *E*₁. For *n* = 2, 1/256 ≈ 0.0039 a.u. gives *z*<sub>max</sub> = 16 *a*₀ and *V*<sub>max</sub> = −2/16 = −⅛ Ha = *E*₂. ✓
 
