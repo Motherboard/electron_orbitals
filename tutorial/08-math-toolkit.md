@@ -79,7 +79,7 @@ and, for dividing, 1/*z* = *z*\* / \|*z*\|² (multiply top and bottom by *z*\*).
 
 **Worked example 2 (interference).** Add two equal arrows with relative phase χ: \|1 + *e*<sup>*i*χ</sup>\|² = (1 + *e*<sup>−*i*χ</sup>)(1 + *e*<sup>*i*χ</sup>) = 1 + *e*<sup>*i*χ</sup> + *e*<sup>−*i*χ</sup> + 1 = **2 + 2 cos χ**. At χ = 0° the result is 4 (constructive: double the amplitude, four times the probability). At χ = 180° it is 0 (destructive: the arrows cancel).
 
-The same arithmetic decides where two superposed orbitals reinforce and where they cancel ([Chapter 1](tut:01) §1.2). Take \|2p, +1⟩ and \|2p, −1⟩; a **ket** \|…⟩ is just a label for a state ([T7](tut:08#T7)). At a relative phase of `180°` they give the 2p<sub>*x*</sub> lobes, and at `0°` the 2p<sub>*y*</sub> lobes. Here is why. The two orbitals carry the azimuthal factors *e*<sup>+*i*φ</sup> and *e*<sup>−*i*φ</sup>, so the phase difference between their arrows changes as you go round the *z* axis. The lobes point where the arrows line up. The Phase slider adds a fixed extra angle, which turns this lobe pattern round the axis. The signs follow the Condon–Shortley convention of [Chapter 1](tut:01) §1.2.
+The same arithmetic decides where two superposed orbitals reinforce and where they cancel ([Chapter 1](tut:01) §1.2). Take \|2p, +1⟩ and \|2p, −1⟩; a **ket** \|…⟩ is just a label for a state ([T7](tut:08#T7)). At a relative phase of `180°` they give the 2p<sub>*x*</sub> lobes, and at `0°` the 2p<sub>*y*</sub> lobes. Here is why. With the Condon–Shortley signs of [Chapter 1](tut:01) §1.2, the two orbitals carry the azimuthal factors −*e*<sup>+*i*φ</sup> and +*e*<sup>−*i*φ</sup>. The phase difference between their arrows changes as you go round the *z* axis, and the lobes point where the arrows line up. The Phase slider adds a fixed extra angle, which turns the pattern round the axis. At `0°` the arrows cancel along *x* (φ = 0) and line up along *y* (φ = 90°), giving 2p<sub>*y*</sub>. At `180°` the slider flips the sign of one term, so the arrows line up along *x*, giving 2p<sub>*x*</sub>.
 
 ```figure
 {"kind": "euler-phasor", "caption": "Watch the arrow e^(iθ) go round the unit circle: its horizontal shadow is cos θ and its vertical shadow is sin θ. Pause at θ = 90° and read off e^(iπ/2) = i.", "omega": 1}
@@ -652,7 +652,7 @@ Two dots mean the second derivative, *d*²/*dt*². This is the equation of a **h
 
 Population flows back and forth: the **Rabi oscillation**. With the **pulse area** Θ = Ω*t* this is Chapter 5's *P*₂ = sin²(Θ/2): Θ = π moves everything to \|2⟩, Θ = 2π brings it back.
 
-**Detuned drive.** Now let the light be out of tune. The **detuning** Δ = ω<sub>L</sub> − ω₀ is the light's angular frequency ω<sub>L</sub> minus the atom's transition angular frequency ω₀. With Δ ≠ 0 the population still oscillates, but faster, at the rate *W* = √(Ω² + Δ²). The largest population ever reached in \|2⟩ is Ω²/(Ω² + Δ²), so it never reaches 100%:
+**Detuned drive.** Now let the light be out of tune. The **detuning** Δ = ω<sub>L</sub> − ω₀ is the light's angular frequency ω<sub>L</sub> minus the atom's transition angular frequency ω₀. With Δ ≠ 0 the population still oscillates, but faster, at the **generalized Rabi frequency** *W* = √(Ω² + Δ²). [Chapter 5](tut:05) §5.3 and the Bloch-sphere figure below call it Ω̃. The largest population ever reached in \|2⟩ is Ω²/(Ω² + Δ²), so it never reaches 100%:
 
 > *P*₂(*t*) = [Ω²/(Ω² + Δ²)] sin²(*W t*/2)
 
@@ -684,7 +684,7 @@ Expanding det(*M* − λ*I*) along the first row with this rule:
 
 Setting −λ³ + 2λ = λ(2 − λ²) = 0 gives λ = 0, +√2, −√2. The √2 here is the √2 in Chapter 5's Θ = √2 π.
 
-The state of a two-level atom can be drawn as an arrow on a sphere, the **Bloch sphere**: the ground state at the north pole, the excited state at the south pole, and a resonant pulse turns the arrow about a horizontal axis. In the first figure below, Γ is the spontaneous-decay rate of [T3](tut:08#T3).
+In the first figure below, Γ is the spontaneous-decay rate of [T3](tut:08#T3). The second figure draws the state of a two-level atom as an arrow on a sphere, the **Bloch sphere**: the ground state at the north pole, the excited state at the south pole. A resonant pulse turns the arrow about a horizontal axis.
 
 ```figure
 {"kind": "two-level-diagram", "caption": "The two-level model: ground |1⟩ and excited |2⟩ separated by ω0, a laser at ω_L detuned by Δ, and spontaneous decay at rate Γ."}
@@ -1023,7 +1023,7 @@ The same relation holds in SI units, since it relates energies to energies. So t
 
 - **The radial integral.** Near the nucleus a rising power of distance pushes the curve upward, while further out the exponential fall-off pulls it down. The exponential always wins in the end, so the curve rises to a single hump and dies smoothly to zero—making the total area out to infinity finite. A more tightly bound orbital decays faster, squeezing the hump inward and shrinking the total area steeply.
 - **Odd integrands.** An odd function is a mirror image with a sign flip: every patch of positive area on one side of the origin has a matching patch of negative area on the opposite side. Add them up and they cancel to zero, no calculation needed.
-- **Selection rules from symmetry.** The light's push enters the transition integral as the factor *z*, which is odd under **r** → −**r**. For 1s → 2s the product (even)(odd)(even) is odd, so contributions from opposite sides of the nucleus cancel and the integral is zero. For 1s → 2p it is (even)(odd)(odd), which is even, so the integral survives. This is the Laporte rule of [Chapter 4](tut:04) §4.3: 1s → 2p is allowed, 1s → 2s is forbidden.
+- **Selection rules from symmetry.** The light's push enters the transition integral as the factor *z*, which is odd under **r** → −**r**. For 1s → 2s the product (even)(odd)(even) is odd, so contributions from opposite sides of the nucleus cancel and the integral is zero. For 1s → 2p it is (even)(odd)(odd), which is even. Then nothing forces the two sides to cancel, and for 2p<sub>*z*</sub> the integral is indeed nonzero. This is the Laporte rule of [Chapter 4](tut:04) §4.3: 1s → 2p is allowed, 1s → 2s is forbidden.
 
 ```figure
 {"kind": "odd-even", "caption": "x²e^(−x²) is even: both halves are positive and equal, so the integral is twice the right half (√π/2 ≈ 0.886 over the whole line).", "fn": "x2gauss"}
@@ -1209,9 +1209,9 @@ Chapters 4 and 9 use a consequence, the **cos θ step**. A field along *z* bring
 
 The orbital also changes a little, but that alters the energy only at the next order. The rule works while the shift is small compared with the gap to any level that *V* can mix in.
 
-When several orbitals share one energy (a degenerate level), first find the combinations of them that *V* does not mix; each shifts by its own average. For example, put hydrogen's *n* = 2 level in an electric field of strength ℰ along *z*. The field picks the two sp hybrids (\|2s⟩ ± \|2p₀⟩)/√2. One moves down by 3ℰ and its mirror image moves up by 3ℰ (atomic units). 2p₊₁ and 2p₋₁ stay put.
+When several orbitals share one energy (a degenerate level), first find the combinations of them that *V* does not mix; each shifts by its own average. For example, put hydrogen's *n* = 2 level in an electric field of strength ℰ along +*z*. The electron's charge is −1, so its potential energy is *V* = +ℰ*z*. The field picks the two sp hybrids (\|2s⟩ ± \|2p₀⟩)/√2. 2p₊₁ and 2p₋₁ stay put.
 
-The field mixes 2s and 2p₀, which have opposite parity. So the superpositions (\|2s⟩ ± \|2p₀⟩)/√2 have no definite parity. They do have a dipole (⟨*z*⟩ = ∓3 *a*₀), so their energies shift in proportion to the field, by ∓3ℰ. This is the **linear Stark effect**. Chapter 9 uses the same rule for the diamagnetic shift. See [Nudging an energy level](tut:08#box-t7-perturb-picture).
+The field mixes 2s and 2p₀, which have opposite parity. So the superpositions (\|2s⟩ ± \|2p₀⟩)/√2 have no definite parity. They do have a dipole (⟨*z*⟩ = ∓3 *a*₀), so their energies shift in proportion to the field, by ∓3ℰ (atomic units). This is the **linear Stark effect**. Chapter 9 applies the same first-order perturbation rule to the diamagnetic *B*² shift. See [Nudging an energy level](tut:08#box-t7-perturb-picture).
 
 <details>
 <summary>Level 1 · Picture: functions as arrows {#box-t7-arrows}</summary>
@@ -1874,8 +1874,8 @@ Full algebra: [1D maximum check, 3D saddle point, and quantum caveats](tut:08#bo
 5. Threshold: set −2√ℰ = −1/(2*n*²). Then √ℰ = 1/(4*n*²); squaring, ℰ<sub>OBI</sub> = 1/(16*n*⁴).
 
 **Step 2 — The 3D saddle point.** In 3D, *V*(**r**) = −1/*r* − ℰ*z* with *r* = √(*x*² + *y*² + *z*²) and ∂*r*/∂*x* = *x*/*r*.
-1. First derivatives: ∂*V*/∂*x* = *x*/*r*³, ∂*V*/∂*y* = *y*/*r*³, ∂*V*/∂*z* = *z*/*r*³ − ℰ. On the *z* axis (*x* = *y* = 0, *r* = *z*) the first two vanish and the third is Step 1's 1/*z*² − ℰ, so the gradient is zero at (0, 0, *z*<sub>max</sub>).
-2. Second derivatives (quotient rule): ∂²*V*/∂*x*² = 1/*r*³ − 3*x*²/*r*⁵ and ∂²*V*/∂*z*² = 1/*r*³ − 3*z*²/*r*⁵. At (0, 0, *z*<sub>max</sub>) these are ∂²*V*/∂*x*² = ∂²*V*/∂*y*² = +1/*z*<sub>max</sub>³ > 0 (curved upward sideways) and ∂²*V*/∂*z*² = 1/*z*<sub>max</sub>³ − 3/*z*<sub>max</sub>³ = −2/*z*<sub>max</sub>³ < 0 (curved downward along the field).
+1. First derivatives: ∂*V*/∂*x* = *x*/*r*³, ∂*V*/∂*y* = *y*/*r*³, ∂*V*/∂*z* = *z*/*r*³ − ℰ. On the positive *z* axis (*x* = *y* = 0, *r* = *z*) the first two vanish and the third is Step 1's 1/*z*² − ℰ, so the gradient is zero at (0, 0, *z*<sub>max</sub>).
+2. Second derivatives (quotient rule): ∂²*V*/∂*x*² = 1/*r*³ − 3*x*²/*r*⁵ and ∂²*V*/∂*z*² = 1/*r*³ − 3*z*²/*r*⁵, while the mixed derivatives are ∂²*V*/∂*x*∂*y* = −3*xy*/*r*⁵, ∂²*V*/∂*x*∂*z* = −3*xz*/*r*⁵ and ∂²*V*/∂*y*∂*z* = −3*yz*/*r*⁵. At (0, 0, *z*<sub>max</sub>) every mixed derivative vanishes (since *x* = *y* = 0), so the axis-by-axis test of [T2](tut:08#T2) applies: ∂²*V*/∂*x*² = ∂²*V*/∂*y*² = +1/*z*<sub>max</sub>³ > 0 (curved upward sideways) and ∂²*V*/∂*z*² = 1/*z*<sub>max</sub>³ − 3/*z*<sub>max</sub>³ = −2/*z*<sub>max</sub>³ < 0 (curved downward along the field).
 
 So (0, 0, 1/√ℰ) is a true 3D saddle point, the lowest pass out of the Coulomb well: any escape route off the axis has to climb higher.
 
