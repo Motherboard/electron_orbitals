@@ -1,6 +1,12 @@
 # 7. Atomic Units, Visualization Geometry & Model Scope
 
-This reference chapter collects what you may want to look up while using `electron_orbitals.html`: how the atomic units used inside the app relate to the laboratory units chemists use (§7.1), how the 3D atom is drawn on a flat screen (§7.2), what the model computes exactly and what it deliberately leaves out (§7.3), a chapter roadmap (§7.4), and a glossary with a symbol table (§7.5).
+This reference chapter collects what you may want to look up while using `electron_orbitals.html`. Each section stands on its own, so you can jump straight to the one you need:
+
+- §7.1: how the atomic units used inside the app relate to the laboratory units chemists use;
+- §7.2: how the 3D atom is drawn on a flat screen;
+- §7.3: what the model computes exactly and what it deliberately leaves out;
+- §7.4: a chapter roadmap;
+- [§7.5](tut:07#glossary): a glossary and a symbol table.
 
 ---
 
@@ -8,41 +14,48 @@ This reference chapter collects what you may want to look up while using `electr
 
 Chemists already pick units that fit the job: bond lengths in ångströms rather than metres, reaction energies in kJ/mol or eV rather than joules. Atomic units go one step further and measure everything with the atom's own natural ruler, energy scale and clock. The numbers for hydrogen then come out close to 1: the ground-state energy is −½ hartree (1 hartree = 27.2 eV), and the most probable electron–proton distance in 1s is exactly 1 bohr (the Bohr radius, 0.529 Å). Quantum-chemistry programs print total energies in hartrees for the same reason.
 
-In SI units, Schrödinger's equation for hydrogen carries four constants: *ħ* = 1.0546 × 10⁻³⁴ J·s (the reduced Planck constant), *m*<sub>e</sub> = 9.1094 × 10⁻³¹ kg (the electron mass), *e* = 1.6022 × 10⁻¹⁹ C (the elementary charge), and ε₀ = 8.8542 × 10⁻¹² F/m (the vacuum permittivity, which sets the strength of the Coulomb attraction through the combination *e*²/(4πε₀)). Atomic units choose the units of mass, charge, length and time so that *ħ* = *m*<sub>e</sub> = *e* = 4πε₀ = 1. All four constants then drop out of the equations, and the atom's natural length, the **Bohr radius** *a*₀ = 4πε₀*ħ*²/(*m*<sub>e</sub>*e*²), becomes exactly 1. Going back to laboratory units is bookkeeping: multiply the atomic-unit number by the conversion factor in the table below. (Every displayed equation in this tutorial is tagged **(SI)** or **(a.u.)**, so you always know which system is in use.)
+In SI units, Schrödinger's equation for hydrogen carries four constants:
+
+- *ħ* = 1.0546 × 10⁻³⁴ J·s, the reduced Planck constant;
+- *m*<sub>e</sub> = 9.1094 × 10⁻³¹ kg, the electron mass;
+- *e* = 1.6022 × 10⁻¹⁹ C, the elementary charge;
+- ε₀ = 8.8542 × 10⁻¹² F/m, the vacuum permittivity. It sets the strength of the Coulomb attraction through the combination *e*²/(4πε₀).
+
+Atomic units choose the units of mass, charge, length and time so that *ħ* = *m*<sub>e</sub> = *e* = 4πε₀ = 1. All four constants then drop out of the equations. The atom's natural length, the **Bohr radius** *a*₀ = 4πε₀*ħ*²/(*m*<sub>e</sub>*e*²), becomes exactly 1. To go back to laboratory units, multiply the atomic-unit number by the conversion factor in the table below. Every displayed equation in this tutorial is tagged **(SI)** or **(a.u.)**, so you always know which system is in use.
 
 ### Where the bohr and the hartree come from {#box-ch7-units}
 
-Two effects compete when the electron sits close to the proton. Its Coulomb energy, about −*e*²/(4πε₀*a*) at a distance *a*, drops the closer it gets. But squeezing its wave into a region of size *a* raises its kinetic energy to about *ħ*²/(*m*<sub>e</sub>*a*²): a smaller region forces a shorter wavelength, as for a particle in a box (the uncertainty principle, [§1.5](tut:01#no-collapse)). The total energy is lowest where squeezing (the kinetic cost) and attraction (the Coulomb gain) roughly balance. So we set the two terms equal: as an estimate this fixes only the order of magnitude, but it is exactly what defines the atomic units *a*₀ and *E*<sub>h</sub>:
+Two effects compete when the electron sits close to the proton. Its Coulomb energy, about −*e*²/(4πε₀*a*) at a distance *a*, drops the closer it gets. But squeezing its wave into a region of size *a* raises its kinetic energy to about *ħ*²/(*m*<sub>e</sub>*a*²). A smaller region forces a shorter wavelength, as for a particle in a box (the uncertainty principle, [§1.5](tut:01#no-collapse)). The total energy is lowest where the kinetic cost of squeezing and the Coulomb gain of attraction roughly balance. So set the two terms equal. As an estimate of the atom's size this is only rough, but the same equation is the exact definition of the atomic units *a*₀ and *E*<sub>h</sub>:
 
 > *ħ*²/(*m*<sub>e</sub>*a*₀²) = *e*²/(4πε₀*a*₀) &nbsp; gives &nbsp; *a*₀ = 4πε₀*ħ*²/(*m*<sub>e</sub>*e*²) = 0.529 Å &nbsp;&nbsp; (SI)
 
-That size is the Bohr radius, and the common size of the two energies there, *E*<sub>h</sub> = *e*²/(4πε₀*a*₀) = *ħ*²/(*m*<sub>e</sub>*a*₀²) = 27.2 eV, is the hartree: the Coulomb energy of an electron and a proton one Bohr radius apart. The exact solution of Chapter 1 agrees with this rough balance: the 1s orbital's most probable radius is *a*₀, its average kinetic energy is +½ *E*<sub>h</sub>, its average Coulomb energy is −*E*<sub>h</sub>, and its total energy is −½ *E*<sub>h</sub> = −13.6 eV. (Keeping the factor ½ in the kinetic estimate, *ħ*²/(2*m*<sub>e</sub>*a*²), puts the true minimum of the sum of the two terms exactly at *a*₀: in atomic units, d/d*a* [1/(2*a*²) − 1/*a*] = 0 gives *a* = 1.)
+That size is the Bohr radius. At *a*₀ the two energies are equal in size, *E*<sub>h</sub> = *e*²/(4πε₀*a*₀) = *ħ*²/(*m*<sub>e</sub>*a*₀²) = 27.2 eV. This energy is the hartree: the Coulomb energy of an electron and a proton one Bohr radius apart. The exact solution of Chapter 1 agrees with this rough balance: the 1s orbital's most probable radius is *a*₀, its average kinetic energy is +½ *E*<sub>h</sub>, its average Coulomb energy is −*E*<sub>h</sub>, and its total energy is −½ *E*<sub>h</sub> = −13.6 eV. (A slightly better kinetic estimate, *ħ*²/(2*m*<sub>e</sub>*a*²), puts the lowest point of the total exactly at *a*₀. In atomic units the total is 1/(2*a*²) − 1/*a*, and its slope d/d*a* = −1/*a*³ + 1/*a*² is zero at *a* = 1.)
 
-Every other atomic unit combines *a*₀, *E*<sub>h</sub>, *ħ* and *e* so that the physical dimensions come out right (first column of the table below). Time is *ħ*/*E*<sub>h</sub>. Speed is *a*₀ divided by that time, which works out to α*c* with α ≈ 1/137 the fine-structure constant, so light moves at about 137 atomic units of speed. Electric field is energy per length per charge, *E*<sub>h</sub>/(*ea*₀), which is the proton's own field at one Bohr radius. The magnetic unit *ħ*/(*ea*₀²) is the field whose magnetic force on a charge moving at one atomic unit of speed equals the electric force of one atomic unit of field.
+Every other atomic unit combines *a*₀, *E*<sub>h</sub>, *ħ* and *e* so that the physical dimensions come out right (first column of the table below). Time is *ħ*/*E*<sub>h</sub>. Speed is *a*₀ divided by that time, which works out to α*c*. Here α ≈ 1/137 is the **fine-structure constant**, a pure number that measures how strong electromagnetic forces are. So light moves at about 137 atomic units of speed. Electric field is energy per length per charge, *E*<sub>h</sub>/(*ea*₀), which is the proton's own field at one Bohr radius. The magnetic unit is *ħ*/(*ea*₀²). A charge moving at one atomic unit of speed through this field feels the same force as a charge at rest in one atomic unit of electric field.
 
 ### Conversion factors used by the app
 
-Whenever the UI shows energies, durations, fields or intensities, it multiplies the internal atomic-unit numbers by these conversion factors (CODATA 2018 values, which the app uses; the 2022 revision changes none of the digits shown). Time prefixes used below: 1 as (attosecond) = 10⁻¹⁸ s, 1 fs (femtosecond) = 10⁻¹⁵ s, 1 ps (picosecond) = 10⁻¹² s.
+Whenever the app shows energies, durations, fields or intensities, it multiplies its internal atomic-unit numbers by these conversion factors. They are the CODATA 2018 values (the internationally recommended set of physical constants); the 2022 update changes none of the digits shown. Time prefixes used below: 1 as (attosecond) = 10⁻¹⁸ s, 1 fs (femtosecond) = 10⁻¹⁵ s, 1 ps (picosecond) = 10⁻¹² s.
 
 | Physical quantity | 1 atomic unit (a.u.) | Chemistry / lab interpretation |
 | :--- | :--- | :--- |
 | **Length** (*a*₀, the bohr) | 5.29177 × 10⁻¹¹ m (**0.529177 Å**) | Bohr radius: the most probable electron–proton distance in 1s (§1.1). The size of the region drawn on the canvas is described in §7.2. |
-| **Energy** (*E*<sub>h</sub>, the hartree, written Ha) | **27.2114 eV** (2625.50 kJ/mol, 627.509 kcal/mol, 219 474.6 cm⁻¹) | Ground state *E*₁ = −0.5 Ha = −13.6057 eV (clamped nucleus, §7.3; the real atom's ionization energy is 13.598 eV). |
+| **Energy** (*E*<sub>h</sub>, the hartree, written Ha) | **27.2114 eV** (2625.50 kJ/mol, 627.509 kcal/mol, 219 474.6 cm⁻¹) | Ground state *E*₁ = −0.5 Ha = −13.6057 eV, with the proton held fixed (the clamped nucleus, §7.3). The real atom's ionization energy is 13.598 eV. |
 | **Time** (*ħ*/*E*<sub>h</sub>) | **2.41888 × 10⁻¹⁷ s** (24.1888 as) | Attosecond electron timescale: one orbit of the old circular-orbit picture of 1s (the Bohr model, [§3.1](tut:03#dipole-approximation)) takes 2π a.u. ≈ 152 as. One optical cycle (one oscillation of the light wave) of Lyman-α light, the 1s ↔ 2p line of hydrogen, lasts 0.41 fs; laser pulses last fs to ps. |
 | **Speed** (*a*₀*E*<sub>h</sub>/*ħ*) | 2.18769 × 10⁶ m/s | Bohr-model 1s speed ([§3.1](tut:03#dipole-approximation)), about 0.7% of light speed. |
 | **Electric dipole** (*ea*₀) | **2.54175 D** (8.47835 × 10⁻³⁰ C·m) | Polar-molecule scale (H₂O: 1.85 D ≈ 0.73 *ea*₀). The 1s → 2p transition dipole (along *z*, to 2p,0) has size 0.745 *ea*₀ = 1.89 D ([§4.1](tut:04#transition-dipole)). |
 | **Electric field** (*E*<sub>h</sub>/*ea*₀) | **5.14221 × 10¹¹ V/m** (51.42 V/Å) | The proton's own field at 1 *a*₀. A field of 1/16 a.u. ≈ 3.21 V/Å is enough to pull a 1s electron over the Coulomb barrier (ℰ<sub>OBI</sub>, [§6.4](tut:06#obi)). |
 | **Magnetic field** (*ħ*/*ea*₀²) | **2.35052 × 10⁵ T** | Displayed in T / kT and a.u.; lab magnets (1–20 T) are below 10⁻⁴ a.u. |
-| **Laser intensity** *I* | **3.50945 × 10¹⁶ W/cm²** | Cycle-averaged intensity *I* = ½ *c* ε₀ ℰ₀² (SI) = ℰ₀² × 3.509 × 10¹⁶ W/cm² for a peak field ℰ₀ in a.u. (ℰ₀ = 1 gives 3.509 × 10¹⁶ W/cm²). |
+| **Laser intensity** *I* | **3.50945 × 10¹⁶ W/cm²** | Intensity averaged over one optical cycle: *I* = ½ *c* ε₀ ℰ₀² (SI), where ℰ₀ is the peak field. With ℰ₀ in a.u., *I* = ℰ₀² × 3.509 × 10¹⁶ W/cm². |
 | **Fine-structure constant** α | 1 / 137.035999 (no units) | Dimensionless strength of the electromagnetic coupling; the speed of light in a.u. is *c* = 1/α ≈ 137.036. |
 
-The Bohr magneton μ<sub>B</sub>, the natural unit of an orbital magnetic moment, equals ½ a.u. (energy per field) = 5.788 × 10⁻⁵ eV/T, so the orbital Zeeman shift is *m* *B*<sub>*z*</sub>/2 Ha with *B*<sub>*z*</sub> in a.u. ([§2.2](tut:02)).
+The **Bohr magneton** μ<sub>B</sub> is the natural unit of an orbital magnetic moment, the strength of the tiny magnet made by the circulating electron. In atomic units it is ½ (energy per field), which is 5.788 × 10⁻⁵ eV/T. So the orbital Zeeman shift is *m* *B*<sub>*z*</sub>/2 Ha, with *B*<sub>*z*</sub> in a.u. ([§2.2](tut:02)).
 
 ### Worked conversions
 
 - **Hydrogen ground state.** *E*₁ = −0.5 Ha. With the table factors, −0.5 × 27.2114 = −13.6057 eV, −0.5 × 2625.50 = −1312.75 kJ/mol, and −0.5 × 219 474.6 = −109 737 cm⁻¹. These are clamped-nucleus values (the proton is treated as infinitely heavy); the real atom's ionization energy is 13.598 eV, which is 1312.0 kJ/mol, the familiar textbook figure. In words: tearing the electron completely off one mole of hydrogen atoms takes about 1312 kJ.
 - **Lyman-α.** The line is the 1s → 2p jump, from −1/2 Ha to −1/8 Ha, an energy of 3/8 Ha = 0.375 × 27.2114 = 10.204 eV. In words: ultraviolet light of 10.2 eV is what lifts the electron from 1s to 2p.
-- **Fields.** An electric field of 1/16 a.u. is 51.42/16 = 3.21 V/Å. A magnetic field of 10 T is 10/(2.35052 × 10⁵) = 4.25 × 10⁻⁵ a.u. In words: 3.21 V/Å is the field strong enough to pull a 1s electron over the Coulomb barrier (the Electric field row), while a 10 T laboratory magnet is only about 4 × 10⁻⁵ of the atomic unit of magnetic field, so its Zeeman shifts are tiny compared with the eV gaps between levels.
+- **Fields.** An electric field of 1/16 a.u. is 51.42/16 = 3.21 V/Å. A magnetic field of 10 T is 10/(2.35052 × 10⁵) = 4.25 × 10⁻⁵ a.u. In words: 3.21 V/Å is strong enough to pull a 1s electron over the Coulomb barrier (the Electric field row). A 10 T laboratory magnet is only about 4 × 10⁻⁵ of the atomic unit of magnetic field. Its Zeeman shifts are therefore tiny compared with the eV gaps between levels.
 
 ---
 
@@ -52,14 +65,14 @@ The Bohr magneton μ<sub>B</sub>, the natural unit of an orbital magnetic moment
 A screen is flat, so the app must choose a direction to look from. The `Rotate` slider turns the atom by an angle about the vertical *z*-axis (`−180°` to `+180°`), and the `Tilt` slider tilts it by an angle *p* (`−90° ≤ p ≤ +90°`, default `35°`). Turning the atom one way is equivalent to moving the camera round it the other way, so the bullets below also speak of the viewing direction. At `Rotate = 0°`, a point (*x*, *y*, *z*) lands on the screen by ordinary trigonometry:
 - **Screen horizontal** = *x*
 - **Screen vertical** = *y* sin *p* + *z* cos *p*
-- **Depth away from you** = *y* cos *p* − *z* sin *p* (larger values are farther away; the view has no perspective, so depth only decides which dots are drawn on top and how large and bright they look)
+- **Depth away from you** = *y* cos *p* − *z* sin *p*. Larger values are farther away. Far parts are not drawn smaller (there is no perspective), so depth only decides which dots are drawn on top and how large and bright they look.
 
 Thus (at `Rotate = 0°`):
-- **Tilt = 0°** (cos *p* = 1, sin *p* = 0): you look along +*y* from the −*y* side and see the *xz*-plane with the *z*-axis vertical—best for radial nodes, polar nodal cones, and *z*-oscillating dipoles.
-- **Tilt = 90°** (cos *p* = 0, sin *p* = 1): you look straight down from +*z* onto the *xy*-plane (points at −*z* are farthest)—best for circular *m* ≠ 0 currents, Larmor rotation, 2p<sub>*x*</sub> rotation, and circular σ⁺/σ⁻ polarization.
+- **Tilt = 0°** (cos *p* = 1, sin *p* = 0): you look along +*y* from the −*y* side and see the *xz*-plane with the *z*-axis vertical—best for radial nodes, the cone-shaped nodes of orbitals such as 3d,0, and superpositions that slosh up and down along *z*.
+- **Tilt = 90°** (cos *p* = 0, sin *p* = 1): you look straight down from +*z* onto the *xy*-plane (points at −*z* are farthest)—best for the circular currents of *m* ≠ 0 orbitals, the turning of orbitals in a magnetic field (Larmor rotation), and circularly polarized σ⁺/σ⁻ light.
 - Changing `Rotate` swings the viewing direction horizontally around the *z*-axis (the same as turning the atom the other way). For example, `Rotate = −75°` views the *yz*-plane from nearly the +*x* side, and `Rotate = 165°` views the *xz*-plane from nearly the +*y* side.
 
-The next two demos show the same physics, different view: each state is best seen from the direction that suits it.
+The next two demos show two different states, each from the direction that suits it.
 
 ```demo
 {
@@ -77,7 +90,7 @@ The next two demos show the same physics, different view: each state is best see
 ```demo
 {
   "label": "1s + 2p,0 seen from the side (Tilt = 0°)",
-  "caption": "Seen from the side with the z-axis vertical, the 1s + 2p,0 superposition sloshes up and down along z, the view that suits z-oscillating dipoles. Same physics as a circulating orbital, different view.",
+  "caption": "Seen from the side with the z-axis vertical, the 1s + 2p,0 superposition sloshes up and down along z, the view that suits a dipole oscillating along z.",
   "states": [
     {"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0},
     {"n": 2, "l": 1, "m": 0, "amp": 1, "phaseDeg": 0}
@@ -91,15 +104,15 @@ The next two demos show the same physics, different view: each state is best see
 ```
 
 ### How the Density Overlay Works: Column Projection vs. 2D Slice
-When **Density overlay** is checked, the canvas shades probability density with an **indigo glow**. Its **opacity** (0 = fully transparent, 1 = fully solid) is 0 at nodes and in empty space and rises steadily to at most 0.54 at the densest point, so bright orbital lobes stand out without hiding the colored Bohmian electron dots. The mode selector beside **Density overlay** offers two complementary views:
+When **Density overlay** is checked, the canvas shades probability density with an **indigo glow**. Its **opacity** (0 = fully transparent, 1 = fully solid) is 0 where the density shown is zero and rises steadily to at most 0.54 where it is highest. The cap of 0.54 lets bright lobes stand out without hiding the colored electron dots. The mode selector beside **Density overlay** offers two complementary views:
 
-- **Column projection ∫\|ψ\|² *dz*<sub>cam</sub> (default):** Like an X-ray picture of the cloud, each pixel adds up \|ψ\|² along your whole line of sight (*z*<sub>cam</sub> is the distance along that line, the depth above). The app divides this column density ρ<sub>2D</sub> by a reference value ρ<sub>ref</sub> to get a relative density *w* = ρ<sub>2D</sub>/ρ<sub>ref</sub>, and takes a square root so that faint regions still show:
+- **Column projection ∫\|ψ\|² *dz*<sub>cam</sub> (default):** This works like an X-ray picture of the cloud: each pixel adds up \|ψ\|² along your whole line of sight. (*z*<sub>cam</sub> measures distance along that line; it is the depth defined above.) The sum is the **column density** ρ<sub>2D</sub>. The app divides it by a reference value ρ<sub>ref</sub> to get a relative density *w* = ρ<sub>2D</sub>/ρ<sub>ref</sub> between 0 and 1. It then takes a square root, so that faint regions still show:
 
 > opacity = min(0.54, 0.54 √*w*)
 
-Because the electron dots are positions drawn in 3D from \|ψ(*x*, *y*, *z*)\|² and flattened onto the screen in exactly the same way, their crowding on screen matches this column density: glow and dots agree. The price is that a node is filled in by the bright regions in front of and behind it. For 2s in Column projection, the opacity is 0.54 at the bright centre, about 0.24 at the peak of the outer ring, and about 0.21 at the radial node (about 80% of the ring's peak). The node is almost as bright as the ring beside it, so it nearly disappears, and you need 2D slice to see it; compare the two 2s demos below, "2s node in Column projection" and "2s node in 2D slice".
+Because the electron dots are positions drawn in 3D from \|ψ(*x*, *y*, *z*)\|² and flattened onto the screen in exactly the same way, their crowding on screen matches this column density: glow and dots agree. The price is that a node is filled in by the bright regions in front of it and behind it. For 2s, the column density over the radial node is still nearly 80% of its value at the peak of the outer ring (and about 15% of the bright centre). After the square root, the opacity is 0.54 at the centre, about 0.24 on the ring and about 0.21 over the node. So the node is almost as bright as the ring beside it and nearly disappears. To see it, switch to 2D slice. Compare the two 2s demos below, "2s node in Column projection" and "2s node in 2D slice".
 
-- **2D slice \|ψ\|²:** Like cutting a fruit in half, this shows \|ψ\|² only on the flat plane through the nucleus that faces you (depth = 0, i.e. *y* cos *p* − *z* sin *p* = 0). Here *w* is the slice density divided by a reference density, and a stronger compression (power 0.30 instead of the square root's 0.5) keeps diffuse outer shells (2s, 3s, 3p) visible alongside dense cores:
+- **2D slice \|ψ\|²:** Like cutting a fruit in half, this shows \|ψ\|² only on the flat plane through the nucleus that faces you (depth = 0, i.e. *y* cos *p* − *z* sin *p* = 0). Here *w* is the slice density divided by a reference density. The app then raises *w* to the power 0.30 instead of the square root's 0.5. This lifts faint values even more, so the spread-out outer parts of 2s, 3s and 3p stay visible next to the dense region near the nucleus:
 
 > opacity = min(0.54, 0.54 [min(1, *w*)]<sup>0.30</sup>)
 
@@ -116,7 +129,7 @@ If the app simply made the brightest pixel fully lit in every frame, a beating s
 
 > ρ<sub>ref</sub> = largest value on the screen of ( Σ<sub>*k*</sub> \|*c*<sub>*k*</sub>\| √ρ<sub>*k*</sub> )²
 
-This never depends on the phases, and the real column density never exceeds it, by a triangle inequality for functions (the Minkowski inequality; see [the triangle inequality for functions](tut:08#box-t7-triangle)): the "length" √(∫\|*f*\|² *dz*) of a sum of two functions is at most the sum of their lengths, just as for arrows. Expanding \|*f* + *g*\|² gives \|*f*\|² + \|*g*\|² plus a cross term 2 Re(*f*\* *g*), and the Cauchy–Schwarz inequality ([T7 · Operators, eigenvalues & Dirac notation](tut:08#T7)) caps the integral of that cross term:
+This reference never depends on the phases. The real column density never exceeds it, because of a triangle inequality for functions (the Minkowski inequality; see [the triangle inequality for functions](tut:08#box-t7-triangle)). It says that the "length" √(∫\|*f*\|² *dz*) of a sum of two functions is at most the sum of their lengths, just as for arrows. To see why, expand \|*f* + *g*\|²: it gives \|*f*\|² + \|*g*\|² plus a cross term 2 Re(*f*\* *g*). The Cauchy–Schwarz inequality ([T7 · Operators, eigenvalues & Dirac notation](tut:08#T7)) caps the integral of that cross term:
 
 > ∫\|*f* + *g*\|² *dz* ≤ ∫\|*f*\|² *dz* + ∫\|*g*\|² *dz* + 2 √(∫\|*f*\|² *dz*) √(∫\|*g*\|² *dz*) = ( √(∫\|*f*\|² *dz*) + √(∫\|*g*\|² *dz*) )²
 
@@ -161,7 +174,7 @@ Applied to *f* = *c*₁ψ₁, *g* = *c*₂ψ₂ (and repeated for more component
 ```demo
 {
   "label": "Nodal anatomy: 3d,0 slice without trails (Tilt = 0°)",
-  "caption": "Switching the overlay to 2D slice |ψ|² with Trails off highlights the dark 3d,0 nodal cones separating glowing axial and toroidal lobes.",
+  "caption": "Switching the overlay to 2D slice |ψ|² with Trails off highlights the dark 3d,0 nodal cones that separate the glowing lobes along the z-axis from the doughnut-shaped ring around it.",
   "states": [{"n": 3, "l": 2, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0,
   "tilt": 0,
@@ -192,7 +205,7 @@ Applied to *f* = *c*₁ψ₁, *g* = *c*₂ψ₂ (and repeated for more component
 ### Particle Colors, Depth, Trails, Time Scaling & UI Ranges
 The canvas shows a region of space around the nucleus, the **view box**, whose radius *R*<sub>box</sub> (the view-box radius, called `E` in the source code) is chosen so that a little more than 99.5% of the electron cloud (of \|ψ\|²) lies inside it. Bigger orbitals therefore get a bigger view box.
 
-- **Color by cylindrical radius ρ<sub>cyl</sub> = √(*x*² + *y*²) (distance from the *z*-axis):** Dots grade from orange-red near the *z*-axis through green/cyan to blue-violet, reached at 80% of the view-box radius *R*<sub>box</sub> (dots farther out stay blue-violet). *(The status bar abbreviates ρ<sub>cyl</sub> as `ρ`.)*
+- **Color by distance from the *z*-axis, ρ<sub>cyl</sub> = √(*x*² + *y*²) (the cylindrical radius):** Dots near the *z*-axis are orange-red. Farther out they turn green, then cyan, and reach blue-violet at 80% of *R*<sub>box</sub>; dots beyond that stay blue-violet. *(The status bar abbreviates ρ<sub>cyl</sub> as `ρ`.)*
 - **Depth cueing:** Dots closer to the viewer are drawn on top and appear slightly larger and brighter.
 - **`Trails`:** Each moving dot leaves a fading tail along roughly its last 0.7 s of on-screen motion, drawn in the dot's color, so the direction of probability flow is visible at a glance. Dots that do not move, such as those of a real orbital like 2p<sub>*x*</sub> or 2p,0 at *B*<sub>*z*</sub> = 0, leave no trail.
 - **Adaptive `Speed`:** The `Speed` slider (0.1×–3×, default 0.8×) multiplies an automatic time scale chosen so that motion always stays readable.
@@ -200,13 +213,13 @@ The canvas shows a region of space around the nucleus, the **view box**, whose r
   - Superpositions with large energy gaps beat quickly (quantum beats, [Chapter 1](tut:01)): the density oscillates at the angular frequency Δ*E*/*ħ*, just Δ*E* in atomic units. The app advances less time per frame for them.
 - **Superposition & electron-count controls:**
   - The orbital selectors span *n* = 1–7, and the `Electrons` slider sets how many dots are drawn (`50–600`, default `220`).
-  - Each component row shows its weight normalized, so that the weights add up to 100%.
-  - If the same (*n*, *l*, *m*) appears in two rows, the app first adds their amplitudes (they interfere) and then renormalizes the distinct states. For example, two equal-amplitude copies of the same state at `0°` and `180°` cancel everywhere and display `ψ = 0`.
+  - Each component row shows its weight as a percentage. The app rescales the weights so they add up to 100% (it *normalizes* them).
+  - If the same (*n*, *l*, *m*) appears in two rows, the app first adds their amplitudes, so the two copies interfere. It then rescales the result so the weights add up to 100% again. For example, two equal-amplitude copies of the same state at `0°` and `180°` cancel everywhere and display `ψ = 0`.
 
 ```demo
 {
   "label": "Pure Bohmian trails (overlay off)",
-  "caption": "Turning Density overlay off isolates the 3D trails (the Bohmian pilot-wave paths) and the color-by-ρ depth cues in a 1s + 2p,+1 superposition.",
+  "caption": "Turning Density overlay off leaves only the dots and their trails (the Bohmian paths), colored by distance from the z-axis and shaded by depth, in a 1s + 2p,+1 superposition.",
   "states": [
     {"n": 1, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0},
     {"n": 2, "l": 1, "m": 1, "amp": 1, "phaseDeg": 0}
@@ -221,44 +234,48 @@ The canvas shows a region of space around the nucleus, the **view box**, whose r
 
 ---
 
-## 7.3 What Is Exact vs. What Is Approximated
+## 7.3 What Is Exact vs. What Is Approximated {#model-scope}
 
-Every model leaves something out. `electron_orbitals.html` keeps the core quantum mechanics of one hydrogen atom and solves it either exactly or with converged numerical methods, but it deliberately drops several real effects so the atom stays simple enough to animate in a browser. Knowing which is which tells you which on-screen numbers you can compare with a spectroscopy table; the closing table of this section sums it up. Unfamiliar terms are explained in the glossary and symbol table ([§7.5](tut:07#glossary)).
+Every model leaves something out. `electron_orbitals.html` keeps the core quantum mechanics of one hydrogen atom. It solves it either exactly or numerically, with steps small enough that the answer no longer changes (a *converged* result). It deliberately drops several real effects, so that the atom stays simple enough to animate in a browser. Knowing which is which tells you which on-screen numbers you can compare with a spectroscopy table; the table at the end of this section sums it up. Unfamiliar terms are explained in the glossary and symbol table ([§7.5](tut:07#glossary)).
 
-The app has two ways of shining light on the atom, and this section refers to them by name. **Coherent EM wave** drives the atom with a classical oscillating field of a chosen Power, Duration and detuning (see [Chapter 5](tut:05)). **Single photon** sends one photon, as a time-compressed wavepacket, and animates the branch in which it is absorbed (see [Chapter 6](tut:06)).
+The app has two ways of shining light on the atom, and this section refers to them by name. **Coherent EM wave** drives the atom with a classical oscillating field. You choose its Power, its Duration and its detuning, the offset of its frequency from resonance (see [Chapter 5](tut:05)). **Single photon** sends one photon, shortened in time so the animation stays watchable (simplification 4 below). It shows only the outcome in which the atom absorbs the photon (see [Chapter 6](tut:06)).
 
 - **Exact within the model:**
-  - The orbitals ψ<sub>*nlm*</sub> for *n* = 1–7 and their energies *E*<sub>*n*</sub> = −1/(2*n*²) Ha from the non-relativistic Schrödinger equation (§1.1; ignoring relativity is a good approximation because the electron moves at under 1% of light speed), and the transition dipoles that decide which lines light can drive (exact E1 and M1 matrix elements, Chapter 4 and §2.4).
+  - The orbitals ψ<sub>*nlm*</sub> for *n* = 1–7 and their energies *E*<sub>*n*</sub> = −1/(2*n*²) Ha (§1.1). They come from the Schrödinger equation without relativity, which is a good approximation because the electron moves at under 1% of light speed.
+  - The transition dipoles that decide which lines light can drive: the exact electric-dipole (E1) and magnetic-dipole (M1) matrix elements (Chapter 4 and §2.4).
   - Free evolution between pulses: each component of a superposition turns its phase clock at its own energy, including the linear Zeeman shift *mB*<sub>*z*</sub>/2, so quantum beats and Larmor rotation are exact.
-  - The Bohmian velocity **v** = Im(∇ψ/ψ) + **A** of each dot (§1.5, §2.1), computed from the current wavefunction (the exact one between pulses, the solver's one during a pulse) and integrated with the fourth-order Runge–Kutta (RK4) method, a standard step-by-step numerical scheme (with an adaptive step during pulses). The dots remain an interpretation-based visual aid: their statistics match \|ψ\|², but individual paths cannot be measured (§1.5).
+  - The Bohmian velocity **v** = Im(∇ψ/ψ) + **A** of each dot (§1.5, §2.1). It is computed from the current wavefunction: the exact one between pulses, the solver's one during a pulse. The dots are moved with the fourth-order Runge–Kutta (RK4) method, a standard step-by-step numerical scheme; during pulses the app adjusts the step size as it goes. The dots remain a visual aid based on one interpretation of quantum mechanics: their statistics match \|ψ\|², but individual paths cannot be measured (§1.5).
   - Spontaneous decay rates Γ = *A*<sub>21</sub> and natural lifetimes τ from the standard Weisskopf–Wigner formula ([§4.2](tut:04#einstein-coefficients)); for 2p this gives the measured τ = 1.60 ns.
 
 - **Solved numerically (converged, not exact):**
   - **Coherent EM wave:**
-    - What it solves: the time-dependent Schrödinger equation (TDSE) with the full oscillating field, without the rotating-wave approximation.
+    - What it solves: the time-dependent Schrödinger equation (TDSE) with the full oscillating field. It does not use the rotating-wave approximation (RWA), a common shortcut explained in §5.1.
     - What this therefore captures: coupling to other shells, **AC Stark shifts** (levels pushed up or down by the light's own oscillating field), and ionization.
-    - Numerical details: a finite radial grid that keeps angular momentum up to *L*<sub>max</sub> ≤ 7 (≤ 11 with the **B² term**), and an absorbing edge that removes probability leaving the atom ([§6.5](tut:06#solvers)).
-    - Safety: at `Power ≤ 1` or with the `1π` button (see [How the App Sets Θ](tut:05#ch5-app-theta)), the estimated loss of probability to ionization is about 0.6% or less, including Zeeman-shifted photon energies at *B*<sub>*z*</sub> ≠ 0.
-  - **Single photon:** a weak-field model ([§6.5](tut:06#solvers)) that uses the rotating-wave approximation (RWA, §5.1) and lets exactly one photon be exchanged between the initial and the target level, over *n* = 1–7. It leaves out ionization, because the time-compressed photon (24 cycles, simplification 4 below, [§6.2](tut:06#time-compression)) has an artificially strong field that would ionize the atom unrealistically, and it leaves out two-photon steps. The amplitudes follow a closed-form formula. To move the dots, the solver adds a small extra flow (a correction current δ**J**) so that probability is exactly conserved ([§6.5](tut:06#solvers)).
+    - Numerical details: the wavefunction is stored on a finite grid of radii and keeps angular momentum up to *L*<sub>max</sub> ≤ 7 (≤ 11 with the **B² term**). An absorbing edge removes probability that leaves the atom ([§6.5](tut:06#solvers)).
+    - Safety: at `Power ≤ 1` or with the `1π` button (see [How the App Sets Θ](tut:05#ch5-app-theta)), the estimated loss of probability to ionization is about 0.6% or less. This also holds when a magnetic field (*B*<sub>*z*</sub> ≠ 0) shifts the photon energies.
+  - **Single photon:** a weak-field model ([§6.5](tut:06#solvers)) that uses the RWA. It lets exactly one photon be exchanged between the initial and the target level, over *n* = 1–7. It leaves out ionization: the time-compressed photon (24 cycles; simplification 4 below and [§6.2](tut:06#time-compression)) has an artificially strong field, which would ionize the atom unrealistically. It also leaves out two-photon steps. The amplitudes come from a ready-made formula rather than step-by-step solving. To move the dots, the solver adds a small extra flow (a correction current δ**J**) so that probability is exactly conserved ([§6.5](tut:06#solvers)).
 
 - **Intentional physical simplifications:**
-  1. **Spinless orbital hydrogen:** Electron spin (*s* = ½, *g*<sub>s</sub> ≈ 2.0023) is left out, and with it the spin–orbit **fine structure** (which splits 2p into 2p<sub>3/2</sub> and 2p<sub>1/2</sub> by 4.5 × 10⁻⁵ eV), the **Lamb shift** (a tiny quantum-electrodynamics shift that lifts 2s above 2p<sub>1/2</sub> by 4.4 × 10⁻⁶ eV), and **hyperfine structure** (coupling of the electron and proton spins, the origin of the 21 cm radio line). At *B*<sub>*z*</sub> = 0 every state of a shell *n* therefore has exactly the same energy here.
+  1. **Spinless orbital hydrogen:** Electron spin (*s* = ½, with spin *g*-factor *g*<sub>s</sub> ≈ 2.0023) is left out. With it go three small splittings, so at *B*<sub>*z*</sub> = 0 every state of a shell *n* has exactly the same energy here:
+     - **fine structure**, from the coupling of the electron's spin to its orbital motion (spin–orbit coupling); it splits 2p into 2p<sub>3/2</sub> and 2p<sub>1/2</sub> by 4.5 × 10⁻⁵ eV;
+     - the **Lamb shift**, a tiny quantum-electrodynamics effect that lifts 2s above 2p<sub>1/2</sub> by 4.4 × 10⁻⁶ eV;
+     - **hyperfine structure**, the coupling of the electron and proton spins, which gives the 21 cm radio line.
   2. **Linear Zeeman model by default:**
      - Kept and omitted: the app keeps the linear Zeeman shift +*mB*<sub>*z*</sub>/2 and the Larmor vector potential **A**, but omits the quadratic diamagnetic term ⅛*B*<sub>*z*</sub>²ρ<sub>cyl</sub>².
-     - Lab range `±20 T` (the default range of the **Field B<sub>z</sub>** slider): this is the app's modelling cap, not a laboratory limit (steady magnets reach about 45 T). It is chosen because up to 20 T the omitted term moves every line between shells *n* ≤ 7 by at most about half the bandwidth of a 400-cycle pulse (the spread of photon energies in a pulse; see [Bandwidth](tut:07#glossary) in the glossary), so such a pulse cannot tell the difference ([Chapter 9](tut:09) §9.2). The slow Zeeman lines *inside* a shell (transitions between levels of the same shell, §2.4) are more sensitive: for them the term can matter below 20 T in shells *n* ≥ 3.
-     - **Toy range** (switched on automatically by demos above 20 T) unlocks `±0.10 a.u.` (`±23.5 kT`) and beyond, with a note under the slider naming the shells the missing term would disturb. At the Toy-range fields of the Chapter 2 demos (0.1–0.6 a.u., i.e. 23.5–141 kT, far beyond the ~45 T of the strongest steady laboratory magnets) the omitted term is *not* small for *n* ≥ 2: for 2p, ±1 at 0.1 a.u. it is already ~60% of the linear shift (§2.2), so treat those demos as qualitative.
+     - Lab range `±20 T` (the default range of the **Field B<sub>z</sub>** slider). This is the app's modelling cap, not a laboratory limit: steady magnets reach about 45 T. Up to 20 T, the omitted term moves every line between shells *n* ≤ 7 by at most about half the bandwidth of a 400-cycle pulse. (The bandwidth is the spread of photon energies in a pulse; see [Bandwidth](tut:07#glossary) in the glossary.) So such a pulse cannot tell the difference ([Chapter 9](tut:09) §9.2). Lines *inside* one shell (the slow Zeeman transitions between levels of the same *n*, §2.4) are more sensitive. For them the term can matter below 20 T in shells *n* ≥ 3.
+     - **Toy range** unlocks `±0.10 a.u.` (`±23.5 kT`) and beyond; demos that need more than 20 T switch it on automatically. A note under the slider names the shells that the missing term would disturb. The Chapter 2 demos use 0.1–0.6 a.u. (23.5–141 kT), far beyond the strongest steady laboratory magnets (about 45 T). At such fields the omitted term is *not* small for *n* ≥ 2: for 2p, ±1 at 0.1 a.u. it is already about 60% of the linear shift (§2.2). Treat those demos as qualitative.
      - The **B² term** checkbox adds the term back as field-dressed states (states recomputed with the quadratic term included; Coherent EM wave only; see Chapter 9).
-  3. **Dipole approximation:** The light's electric field is treated as uniform across the atom, because visible and ultraviolet wavelengths are thousands of times larger than the atom ([§3.1](tut:03#dipole-approximation)). The app keeps the electric-dipole (E1) coupling **r**·**ℰ** (with **ℰ** the light's electric field) and, for radio-frequency magnetic resonance, the M1 coupling **B**₁·**L**/2. It drops the light's much weaker magnetic and electric-quadrupole (E2) couplings, which come from the field's small variation across the atom.
-  4. **Time-compressed single photons:** Real excited states live for millions to hundreds of millions of **optical cycles** (one optical cycle is one oscillation of the light wave: 0.41 fs for Lyman-α, 121.5 nm / *c*): about 4 × 10⁶ for 1s → 2p, about 6 × 10⁸ for 2p → 7s. In Single photon mode the photon is a pulse whose amplitude grows exponentially, like an emission played backwards ([Chapter 6](tut:06)).
-     - What is real: the mode displays the exact physical total decay rate Γ<sub>tot</sub>, the lifetime τ, *N* (the photon's length in optical cycles), and the branching ratio.
+  3. **Dipole approximation:** The light's electric field is treated as uniform across the atom, because visible and ultraviolet wavelengths are thousands of times larger than the atom ([§3.1](tut:03#dipole-approximation)). The app keeps the electric-dipole (E1) coupling **r**·**ℰ**, where **ℰ** is the light's electric field. For radio-frequency magnetic resonance it also keeps the magnetic-dipole (M1) coupling **B**₁·**L**/2, where **B**₁ is the oscillating magnetic field. It drops the light's much weaker magnetic and electric-quadrupole (E2) couplings. These come from the small change of the field across the atom.
+  4. **Time-compressed single photons:** Real excited states live for millions to hundreds of millions of **optical cycles**. One optical cycle is one oscillation of the light wave: 121.5 nm / *c* = 0.41 fs for Lyman-α. The excited level lives about 4 × 10⁶ cycles for the 1s → 2p line and about 6 × 10⁸ for 2p → 7s. In Single photon mode the photon is a pulse whose amplitude grows exponentially, like an emission played backwards ([Chapter 6](tut:06)).
+     - What is real: the mode displays the exact physical total decay rate Γ<sub>tot</sub>, the lifetime τ, *N* (the photon's length in optical cycles), and the branching ratio (the share of decays that lead back to the starting level).
      - What the animation does: it compresses the exponentially growing pulse to 24 cycles so each optical cycle stays visible ([§6.2](tut:06#time-compression)).
   5. **Classical light, conditioned display, branch match & post-pulse projection:**
-     - **Classical light:** Neither mode shows spontaneous emission during a pulse. **Coherent EM wave** treats the light as a classical oscillating field acting on a quantum atom (a *semiclassical* model), so the atom has no empty space to emit into; the downward `stim. emit` options model emission stimulated by the incoming light. **Single photon** mode counts decay only in the odds it prints.
-     - **Conditioned display:** **Single photon** mode shows the dynamics *conditioned on absorption*: the animation always ends 100% in the target state, while the real absorption odds (at most the branching ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub>, falling off as a Lorentzian with detuning), including **Raman scattering** (the atom ending in a different lower level), are reported in the note ([§6.3](tut:06#entanglement)).
-     - **Branch match:** If the light cannot drive part of your initial superposition or polarization, the app animates only the part it can drive and reports how much that was (Branch match). Precisely, when only part of the initial superposition or of the polarization **ε** can couple within the photon's linewidth, the simulator animates only the part that can couple: the active electron states and **ε**<sub>int</sub> (the part of the polarization that interacts). A complete description would follow the entangled atom + photon state, or the atom's mixed state once the photon is ignored ([§6.3](tut:06#entanglement)).
-     - **Post-pulse projection:** When a pulse finishes, the bound components with amplitude \|*c*\| > 0.14 (about 2% population) form the new superposition, and electron dots that escaped beyond 1.25 *R*<sub>box</sub> (ionized outliers) are redrawn from the remaining bound density, so that the next pulse starts from a valid bound state.
+     - **Classical light:** Neither mode shows spontaneous emission during a pulse. **Coherent EM wave** treats the light as a classical oscillating field acting on a quantum atom (a *semiclassical* model). The light is a given field, not a set of photons, so the model has no empty light modes into which the atom could emit a new photon on its own. The downward `stim. emit` options model emission stimulated by the incoming light. **Single photon** mode counts decay only in the odds it prints.
+     - **Conditioned display:** **Single photon** mode shows only the runs in which the photon is absorbed (the dynamics *conditioned on absorption*). So the animation always ends 100% in the target state. The real odds are printed in the note ([§6.3](tut:06#entanglement)). They are at most the branching ratio Γ<sub>*b*</sub>/Γ<sub>tot</sub> and fall off with detuning along a Lorentzian line shape. The note also covers **Raman scattering**, in which the atom ends in a different lower level.
+     - **Branch match:** If the light cannot drive part of your initial superposition or polarization, the app animates only the part it can drive. That part is made of the electron states that the photon can reach within its linewidth and **ε**<sub>int</sub>, the part of the polarization **ε** that interacts. The Branch match readout reports how large it was. A complete description would follow the entangled atom + photon state, or the atom's mixed state once the photon is ignored ([§6.3](tut:06#entanglement)).
+     - **Post-pulse projection:** When a pulse finishes, the bound components with amplitude \|*c*\| > 0.14 (about 2% population) form the new superposition. Electron dots that escaped beyond 1.25 *R*<sub>box</sub> (ionized electrons) are redrawn from the remaining bound density. So the next pulse starts from a valid bound state.
   6. **Infinite nuclear mass (clamped nucleus, *m*<sub>p</sub> → ∞):** The app uses the bare electron mass *m*<sub>e</sub> rather than hydrogen's reduced mass μ = *m*<sub>e</sub>*m*<sub>p</sub>/(*m*<sub>e</sub> + *m*<sub>p</sub>), omitting a tiny correction that scales every energy by μ/*m*<sub>e</sub> = 0.99946 (−0.054%). This reduced-mass effect is slightly different for each isotope and is what separates hydrogen and deuterium lines. **Every energy in this tutorial uses the clamped-nucleus convention:** *E*<sub>*n*</sub> = −1/(2*n*²) Ha = −13.6057/*n*² eV. Where a real-atom value is quoted, it is labelled as such: for example Lyman-α is 10.204 eV ↔ 121.50 nm in the clamped model but 121.57 nm for the real atom (vacuum), and H<sub>α</sub> is 656.11 nm clamped vs. 656.47 nm real (vacuum) or 656.28 nm real (in air). The real atom's ionization energy is 13.598 eV rather than 13.6057 eV.
-  7. **Only one electron, no molecules:** There is no electron–electron repulsion, so there are no shielding or penetration effects. In hydrogen every *l* of a shell has the same energy (2s = 2p, apart from the tiny splittings of item 1); in many-electron atoms shielding and penetration lift this degeneracy and the Madelung filling order applies, but neither is modelled here. There are no molecules or bonds. See [§1.6](tut:01#many-electron) for what changes in many-electron atoms.
+  7. **Only one electron, no molecules:** There is no electron–electron repulsion, so there are no shielding or penetration effects. In hydrogen every *l* of a shell has the same energy (2s = 2p, apart from the tiny splittings of item 1); in many-electron atoms shielding and penetration lift this degeneracy, and the Madelung (*n* + *l*) filling order of general chemistry applies. Neither is modelled here. There are no molecules or bonds. See [§1.6](tut:01#many-electron) for what changes in many-electron atoms.
 
 ### Can I compare it with a table of hydrogen data?
 
@@ -272,7 +289,13 @@ The app has two ways of shining light on the atom, and this section refers to th
 
 ## 7.4 Chapter Roadmap & Study Index
 
-Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapter 9](tut:09) extends Chapter 2 to strong magnetic fields. Throughout the tutorial, derivations sit in collapsible zoom boxes nested three deep, so you can stop at whatever depth suits you: **Level 1 · Picture** (words only, no equations) opens into **Level 2 · Key idea** (the physical argument in a few key equations), which opens into **Level 3 · Full derivation** (every step, starting with a **You need:** line and ending with a ✓ check). A short result may stop at a **Level 2 · Key idea** box with no Level 3 below it. [Chapter 8](tut:08), the **Math Toolkit**, is the companion appendix: each **You need:** line links to the toolkit section (complex numbers, ∇, differential equations, Fourier transforms, …) that the proof relies on. <!-- lint-ignore: level-ref -->
+Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapter 9](tut:09) extends Chapter 2 to strong magnetic fields. Throughout the tutorial, derivations sit in collapsible zoom boxes nested three deep, each inside the one before. You can stop at whatever depth suits you:
+
+- **Level 1 · Picture**: words and pictures, with hardly any equations. <!-- lint-ignore: level-ref -->
+- **Level 2 · Key idea**: the physical argument in a few key equations. <!-- lint-ignore: level-ref -->
+- **Level 3 · Full derivation**: every step. It starts with a **You need:** line and ends with a ✓ check. <!-- lint-ignore: level-ref -->
+
+A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](tut:08), the **Math Toolkit**, is the companion appendix. Each **You need:** line links to the toolkit section (complex numbers, ∇, differential equations, Fourier transforms, …) that the proof relies on. <!-- lint-ignore: level-ref -->
 
 | Chapter | Question it answers | Index terms | Key Demos to Revisit |
 | :--- | :--- | :--- | :--- |
@@ -280,9 +303,9 @@ Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapt
 | [**2. Magnetic Fields, the Zeeman Effect & Larmor Precession**](tut:02) | What does a magnetic field do to an orbital (Zeeman splitting, Larmor rotation, NMR shielding)? | Minimal coupling **p** − *q***A**, diamagnetic NMR/Lenz shielding, Zeeman shifts *mB*<sub>*z*</sub>/2, Larmor precession, intra-shell E1 and intra-orbital M1 | Rotating and reversing `2p_x`, precessing \|2p, *m*<sub>*x*</sub> = +1⟩, competing flows in `2p,−1`, `B_z = 0.1` Zeeman E1 ladder and M1 resonance |
 | [**3. Light, Polarization & Time-Dependent Fields**](tut:03) | What is light as an oscillating field, and what does its polarization mean for the atom? | *c* = λν, dipole limit *ka*₀ ≪ 1, complex **ε**, **x̂** = (σ⁺ + σ⁻)/√2, elliptical helicity, envelopes & bandwidth, *I* ∝ ℰ₀² vs. Ω<sub>R</sub> ∝ √*I* | Circular `σ⁺`/`σ⁻`, elliptical `1 : 0.4i`, tilted 3D `(−x+z)/√2` polarization |
 | [**4. Light–Electron Interactions, Einstein Coefficients & Angular Momentum Conservation**](tut:04) | Which transitions can light drive, how fast do excited atoms decay, and what do the selection rules say? | Transition dipoles ⟨ψ₂\|**r**\|ψ₁⟩, Lyman/Balmer/Paschen series, Einstein *A*<sub>21</sub>/*B*<sub>12</sub>, partial vs. total lifetimes, Laporte rule, Δ*l* = ±1 & Δ*m* = 0, ±1, angular momentum carried by polarized light | Blocked vs. allowed `2p,+1 + σ⁻` (downward vs. `3d,0`), stimulated emission |
-| [**5. Coherent EM Pulses: Rabi Oscillations, Detuning & Bright/Dark States**](tut:05) | How does a resonant light pulse flip the electron between orbitals, and what changes off resonance? | RWA, Bloch sphere, pulse area Θ, which grows in proportion to the duration *T* up to the reference duration *T*<sub>ref</sub> and roughly as √*T* beyond it (at the ionization-safe field), bright/dark `2p_x`/`2p_y`, red vs. blue detuning, spin-1 SU(2) | `π/2`, `π`, `2π` *m*-flip (`~99.8%` at 400 cyc, Power 1), `-1.5 bw` red detuning, `B_z` M1 flip |
+| [**5. Coherent EM Pulses: Rabi Oscillations, Detuning & Bright/Dark States**](tut:05) | How does a resonant light pulse flip the electron between orbitals, and what changes off resonance? | RWA, Bloch sphere, pulse area Θ and how it grows with Duration, bright/dark `2p_x`/`2p_y`, red vs. blue detuning, spin-1 SU(2) | `π/2`, `π`, `2π` *m*-flip (`~99.8%` at 400 cyc, Power 1), `-1.5 bw` red detuning, `B_z` M1 flip |
 | [**6. Single-Photon Wavepackets, Entanglement, Ionization & the TDSE Solver**](tut:06) | What does one photon do to the atom, when does light ionize it, and how does the app solve the equations? | Time-reversed *e*<sup>+Γ*t*/2</sup> absorption, Lorentzian linewidth, **ε → ε**<sub>int</sub> projection, atom–photon entanglement, mixtures vs. \|0⟩±\|1⟩ erasure, over-the-barrier threshold field ℰ<sub>OBI</sub> & REMPI, Numerov/CN/RK4/CAP solver | Time-reversed `1s → 2p,+1`, Zeeman-resolved 50% `x → σ⁻`, weak-*B* 100% `2p_x`, Lorentzian `−1.5 Γ/2`, strong-field ionization (`Power = 16`) |
-| [**7. Atomic Units, Visualization Geometry & Model Scope**](tut:07) | How do atomic units convert to laboratory units, how is the 3D atom drawn, and what does the model leave out? | CODATA atomic-unit conversions and where they come from, `Tilt` projection trig, root-compressed glow opacity (projection vs. 2D slice), trails, clamped-nucleus energies, model boundaries, glossary & symbol table | `2s` node in projection vs. slice, `3d,0` nodal slice, top-down `2p_x`, `2p,+1` from above, `1s + 2p,0` from the side, pure trails view |
+| [**7. Atomic Units, Visualization Geometry & Model Scope**](tut:07) | How do atomic units convert to laboratory units, how is the 3D atom drawn, and what does the model leave out? | CODATA atomic-unit conversions and where they come from, `Tilt` projection trig, square-root glow opacity (projection vs. 2D slice), trails, clamped-nucleus energies, model boundaries, glossary & symbol table | `2s` node in projection vs. slice, `3d,0` nodal slice, top-down `2p_x`, `2p,+1` from above, `1s + 2p,0` from the side, pure trails view |
 | [**8. Math Toolkit: Complex Numbers, Vector Calculus, ODEs & Fourier Ideas**](tut:08) | Which mathematical tools do the derivations use, and where can I learn them? | Complex numbers & Euler, ∇ and divergence, ODEs & integrating factor, coupled oscillators, spherical coordinates, radial integrals & parity, operators & Dirac notation, Fourier & Lorentzian, cross product, field-tilted potentials (bonus) | Interactive figures (phasor, flux box, Bloch sphere, …) |
 | [**9. Strong Magnetic Fields: The Diamagnetic B² Term**](tut:09) | What changes when the magnetic field is so strong that the quadratic term can no longer be ignored? | Expanding (**p** + **A**)²: the quadratic term *B*²ρ<sub>cyl</sub>²/8, its *B*²*n*⁴ growth, why the slider caps at ±20 T, fine-structure crossover, *s*–*d* mixing, field-dressed states, the Landau regime and magnetic length, blue-shifted lines in magnetic white dwarfs | Linear-only vs. dressed `2s` at 23.5 kT, dressed `3d,0` at 4.7 kT, `3s` cigar, dressed `1s → 2p,+1` π-pulse |
 
@@ -290,7 +313,7 @@ Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapt
 
 - Orbital shapes and flow: [Chapter 1](tut:01) → [Chapter 2](tut:02) (then Chapter 9 for very strong fields).
 - Spectroscopy and selection rules: [Chapter 3](tut:03) → [Chapter 4](tut:04).
-- Light pulses: [Chapter 5](tut:05) → [Chapter 6](tut:06) (Chapter 8 for the math behind them).
+- Light pulses: after [Chapter 3](tut:03) and [Chapter 4](tut:04), go on to [Chapter 5](tut:05) → [Chapter 6](tut:06) (Chapter 8 for the math behind them).
 
 ---
 
@@ -301,34 +324,37 @@ Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapt
 | **Atomic units (a.u.)** | Units in which *ħ* = *m*<sub>e</sub> = *e* = 4πε₀ = 1; lengths in Bohr radii (0.529 Å), energies in hartrees (27.2 eV) (§7.1). | all |
 | **Bandwidth (spectral)** | The spread of frequencies in a pulse. A pulse lasting *T* has a bandwidth of about 2π/*T* (the **time–bandwidth** relation), so short pulses are spectrally broad. | Ch 3, 5–9 |
 | **Bloch sphere** | Picture of any two-level state as an arrow on a sphere; pulses rotate the arrow. | Ch 5, 7, 8 |
-| **Bohmian (pilot-wave) mechanics** | An interpretation that adds particle positions guided by ψ. It gives the same measurable predictions as standard quantum mechanics; used here only for the moving dots. | Ch 1, 2, 4, 6–8 |
+| **Bohmian (pilot-wave) mechanics** | An interpretation of quantum mechanics in which the electron also has a definite position at every moment, steered by ψ. It gives the same measurable predictions as standard quantum mechanics; used here only for the moving dots. | Ch 1, 2, 4, 6–8 |
 | **Bohr frequency** | ω₀ = (*E*₂ − *E*₁)/*ħ*: the angular frequency of a photon that exactly bridges two levels, and the rate at which a superposition of them beats. | Ch 1, 4, 5, 6 |
+| **Bohr magneton μ<sub>B</sub>** | The natural unit of an orbital magnetic moment, *eħ*/(2*m*<sub>e</sub>) (SI) = ½ a.u. = 5.788 × 10⁻⁵ eV/T; the "BM" quoted for transition-metal complexes. | Ch 2, 7 |
+| **Bohr model** | The old (1913) picture of the electron on circular orbits. It gets hydrogen's energies right but not the shapes of orbitals; the tutorial uses it only for rough sizes and speeds. | Ch 1, 3, 7, 9 |
 | **Born rule** | \|ψ\|² is the probability density for finding the electron at a point. | Ch 1 |
 | **Branch match** | App readout in Single photon mode: the fraction of the initial state and polarization that can couple to the chosen transition; only that part is animated. | Ch 3, 4, 6, 7 |
 | **Branching ratio** | The fraction of an excited level's decays that go to one particular lower level, Γ<sub>*b*</sub>/Γ<sub>tot</sub>. | Ch 3, 4, 6, 7 |
-| **Bright / dark state** | Combinations of orbitals that a given polarization can / cannot couple to. | Ch 5, 7 |
+| **Bright / dark state** | Combinations of orbitals that light of a given polarization can / cannot drive (excite or de-excite). | Ch 5, 7 |
 | **Canonical vs. kinetic momentum** | The kinetic (mechanical) momentum is mass × velocity, *m*<sub>e</sub>**v**. In a magnetic field the momentum that quantum mechanics writes as −*iħ*∇ is the canonical momentum **p** = *m*<sub>e</sub>**v** + *q***A** (SI), which also counts momentum stored in the field. | Ch 2 |
-| **Cascaded (input–output) model** | The quantum-optics model behind Single photon mode: the photon feeds the upper level through one input channel, while that level drains through all of its decay channels. | Ch 6 |
+| **Cascaded (input–output) model** | The quantum-optics model behind Single photon mode: the photon feeds the upper level through one input channel, while that level drains through all of its decay channels. | Ch 6, 8 |
 | **Cauchy–Schwarz inequality** | \|∫*f*<sup>∗</sup>*g* *dt*\|² ≤ ∫\|*f*\|² *dt* · ∫\|*g*\|² *dt*: an overlap is never bigger than the two sizes allow (like \|cos θ\| ≤ 1 for the angle between two vectors). | Ch 1, 6–8 |
 | **Centrifugal barrier** | The repulsive term *l*(*l* + 1)/(2*r*²) (a.u.) in the effective radial potential; it keeps electrons with *l* ≥ 1 away from the nucleus. | Ch 1, 2, 8 |
 | **Clamped nucleus / reduced mass** | Treating the proton as infinitely heavy, as the app does. The real atom's reduced mass μ scales every energy by 0.99946 (§7.3). | Ch 1, 3–7 |
 | **Coherent / coherence** | A superposition is coherent when its parts keep a definite relative phase, so they interfere (beats, sloshing); a mixture has no such phase. For light, see **Fock state / coherent state**. | all |
 | **Column density** | The probability of finding the electron along a whole line of sight, ∫\|ψ\|² added up along the line; the Column projection overlay shades each pixel by it (§7.2). | Ch 1, 7, 8 |
-| **Commutator** | [*Â*, *B̂*] = *ÂB̂* − *B̂Â*; zero when the order of two operations does not matter. *L*<sub>*x*</sub>, *L*<sub>*y*</sub>, *L*<sub>*z*</sub> do not commute, so (for *l* ≥ 1) only one of them can have a sharp value at a time. | Ch 1, 8 |
+| **Commutator** | [*Â*, *B̂*] = *ÂB̂* − *B̂Â*; zero when the order of two operations does not matter. *L*<sub>*x*</sub>, *L*<sub>*y*</sub>, *L*<sub>*z*</sub> do not commute, so (for *l* ≥ 1) only one of them can have a definite value at a time. | Ch 1, 8 |
 | **Complex absorbing potential (CAP)** | A damping zone at the edge of the solver's grid that soaks up ionized probability instead of letting it bounce back. | Ch 6, 7 |
-| **Condon–Shortley convention** | A standard sign choice for the complex orbitals *Y*<sub>*l*</sub><sup>*m*</sup>; it decides whether 2p<sub>*x*</sub> is a sum or a difference of *m* = ±1. | Ch 1–3, 5, 6 |
+| **Condon–Shortley convention** | A standard sign choice for the complex orbitals *Y*<sub>*l*</sub><sup>*m*</sup>; it decides whether 2p<sub>*x*</sub> is a sum or a difference of *m* = ±1. | Ch 1–3, 5, 6, 8 |
 | **Continuity equation** | "Probability is neither created nor destroyed, only moved": ∂ρ<sub>prob</sub>/∂*t* + ∇·**J** = 0. | Ch 1, 2, 6, 8 |
 | **Continuum** | The unbound (positive-energy) states above the ionization limit; probability that moves there means ionization. | Ch 3–6, 8, 9 |
+| **Coupling** | A term in the energy that links two states (or the atom and the light), so that one can turn into the other; "light couples 1s to 2p" means it can drive that transition. | all |
 | **Cyclotron frequency ω<sub>c</sub>** | The rate *eB*/*m*<sub>e</sub> (SI; simply *B* in a.u.) at which a free electron circles in a magnetic field: twice the Larmor frequency. | Ch 2, 9 |
-| **Degenerate** | Different states with the same energy. | Ch 1, 2, 4, 6, 8, 9 |
+| **Degenerate** | Describes different states that have the same energy (in hydrogen, for example, 2s and 2p). | Ch 1, 2, 4, 6–9 |
 | **Detuning** | How far the light's frequency is from the atom's resonance frequency. The app's `det` slider counts it in units of `bw`, the pulse bandwidth: Γ<sub>tot</sub>/2 (Γ<sub>sim</sub>/2 in the compressed animation) in Single photon mode and 2π/*T* in Coherent EM wave mode. | Ch 2–9 |
 | **Diamagnetic (B²) term** | The energy *B*²ρ<sub>cyl</sub>²/8 (a.u.) that a magnetic field adds on top of the linear Zeeman shift; it raises every level and squeezes orbitals toward the field axis. Off by default, added by the **B² term** checkbox. | Ch 2, 4, 7–9 |
-| **Diamagnetism** | Induced circulation that opposes an applied magnetic field; the source of the diamagnetic part of NMR shielding. | Ch 2, 9 |
+| **Diamagnetism** | A circulating current that a magnetic field induces in the electron cloud and that opposes the field; the source of the diamagnetic part of NMR shielding. | Ch 2, 9 |
 | **Dipole approximation** | Treating the light's electric field as uniform across the atom; valid because the wavelength is thousands of times the atom's size. | Ch 3–5, 7 |
 | **Dressed state** | An energy eigenstate *in* the field, labelled by the field-free orbital it overlaps most (\|2s, 0⟩ becomes \|2s, 0⟩<sub>*B*</sub>); at weak fields it is the state that grows smoothly out of that orbital. | Ch 7–9 |
 | **E1 / M1** | Electric-dipole / magnetic-dipole transitions, driven by an oscillating electric field **ℰ** / magnetic field **B**₁. | Ch 2–5, 7–9 |
 | **Eigenstate / eigenvalue** | A state that an operator only rescales; the scale factor is the eigenvalue (for *Ĥ*, the energy). For a matrix, the same idea gives eigenvectors. | all |
-| **Einstein *A*<sub>21</sub>, *B*<sub>12</sub>, *B*<sub>21</sub> coefficients** | *A*<sub>21</sub> is the rate of spontaneous emission; *B*<sub>12</sub> and *B*<sub>21</sub> turn the light's spectral energy density into rates of absorption and stimulated emission. | Ch 4, 5, 7 |
+| **Einstein *A*<sub>21</sub>, *B*<sub>12</sub>, *B*<sub>21</sub> coefficients** | *A*<sub>21</sub> is the rate of spontaneous emission; *B*<sub>12</sub> and *B*<sub>21</sub> turn the light's energy per unit frequency (its spectral energy density) into rates of absorption and stimulated emission. | Ch 4–8 |
 | **Elliptical polarization / helicity** | Light whose field tip traces an ellipse; it is a mix of σ⁺ and σ⁻, and its helicity tells which circular part dominates. | Ch 3, 4, 7, 8 |
 | **Entanglement** | A joint state of two systems (here atom + photon) that cannot be written as "atom state × photon state". | Ch 6, 7 |
 | **Envelope / carrier** | The carrier is the fast oscillation at the light frequency; the envelope is the slow rise and fall of its amplitude. | Ch 3, 5–8 |
@@ -338,58 +364,63 @@ Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapt
 | **Fourier transform** | Rewriting a signal in time as a sum of pure frequencies; it gives a pulse's spectrum. | Ch 3, 6–8 |
 | **FWHM** | Full width at half maximum: the width of a peak measured where it has fallen to half its height. | Ch 3, 4, 6, 8 |
 | **Gauge / symmetric gauge** | Many vector potentials **A** describe the same magnetic field; picking one is choosing a gauge, and nothing measurable depends on the choice. The app uses the symmetric gauge **A** = ½ **B** × **r**, a whirlpool centred on the nucleus. | Ch 2, 8 |
-| **Generalized Rabi frequency Ω̃** | Ω̃ = √(Ω<sub>R</sub>² + Δω²): off resonance, population cycles faster than at resonance but never completely, peaking at Ω<sub>R</sub>²/Ω̃². | Ch 5, 8 |
+| **Generalized Rabi frequency Ω̃** | Ω̃ = √(Ω<sub>R</sub>² + Δω²): Off resonance, the population cycles faster than at resonance but never fully: the largest excited population is Ω<sub>R</sub>²/Ω̃². | Ch 5, 8 |
 | **Guidance equation** | The Bohmian rule *d***X**/*dt* = **J**/\|Ψ\|²: each dot moves with the local flow velocity of probability. | Ch 1 |
-| **Hamilton–Jacobi equation** | The classical-mechanics equation for the "action" *S*; Bohmian mechanics rewrites the Schrödinger equation as this equation plus the quantum potential. | Ch 1 |
+| **Hamilton–Jacobi equation** | The classical-mechanics equation for the "action" *S*; Bohmian mechanics rewrites the Schrödinger equation as this equation plus one extra term, Bohm's quantum potential. | Ch 1 |
 | **Hamiltonian *Ĥ*** | The total-energy operator. | Ch 1, 2, 4–6, 8, 9 |
 | **Hermitian** | The kind of operator that represents a measurable quantity (energy, *L*<sub>*z*</sub>, …): its eigenvalues are real numbers. Technically, it can be moved from one side of an overlap to the other, ⟨φ\|*Â*ψ⟩ = ⟨*Â*φ\|ψ⟩, and its eigenstates can be chosen orthogonal. | Ch 8 |
 | **Homodyne detection** | Measuring a light field by interfering it with a reference laser. | Ch 6 |
-| **Hybrid orbital** | A same-shell combination such as 2s ± 2p<sub>*z*</sub> (sp) whose cloud points to one side; used to describe bonding in molecules. | Ch 1, 7, 8 |
+| **Hybrid orbital** | A same-shell combination such as 2s ± 2p<sub>*z*</sub> (sp) whose cloud points to one side; used to describe bonding in molecules. | Ch 1, 7–9 |
 | **Integrating factor** | The trick for *dy*/*dt* + *ky* = *g*(*t*): multiply by *e*<sup>*kt*</sup> so the left side becomes one derivative, *d*(*y e*<sup>*kt*</sup>)/*dt*. | Ch 6–8 |
 | **Ionization** | The electron leaves the atom for the continuum; in the app the probability that moves onto the solver's absorbing edge counts as ionization ([§6.4](tut:06#obi)). | all |
 | **Landau regime** | Fields so strong that the electron is held sideways mainly by the field, within about one magnetic length ℓ<sub>*B*</sub> = 1/√*B* a.u. of the axis, and the atom becomes a cigar along **B**. | Ch 7, 9 |
-| **Laporte rule** | Parity selection rule: E1 transitions must change parity (for one electron Δ*l* must be odd, which together with angular-momentum conservation leaves Δ*l* = ±1; g ↔ u in centrosymmetric molecules). | Ch 4, 7, 8 |
+| **Laporte rule** | Parity selection rule: E1 transitions must change parity (for one electron Δ*l* must be odd, which together with angular-momentum conservation leaves Δ*l* = ±1; g ↔ u in molecules with a centre of symmetry). | Ch 4, 7, 8 |
 | **Larmor frequency / precession** | Rate at which a magnetic field makes orbital motion precess (turn steadily about **B**): ω<sub>Larmor</sub> = *eB*/(2*m*<sub>e</sub>) in SI, = *B*<sub>*z*</sub>/2 in atomic units. | Ch 2, 3, 5–9 |
 | **Lorentzian** | The line shape 1/[1 + (Δω/half-width)²] produced by exponential decay. | Ch 3, 5–8 |
 | **Lyman / Balmer / Paschen series** | Hydrogen lines that end on (or, in absorption, start from) *n* = 1 (ultraviolet) / *n* = 2 (visible) / *n* = 3 (infrared). | Ch 1–4, 6–8 |
-| **Madelung (*n* + *l*) rule** | General chemistry's filling order: subshells fill in order of increasing *n* + *l*, lower *n* first on ties. A rule of thumb for many-electron atoms; in hydrogen every *l* of a shell has the same energy. | Ch 1 |
+| **Madelung (*n* + *l*) rule** | General chemistry's filling order: subshells fill in order of increasing *n* + *l*, lower *n* first on ties. A rule of thumb for many-electron atoms; in hydrogen every *l* of a shell has the same energy. | Ch 1, 7 |
 | **Matrix element** | An integral such as ⟨ψ₂\|**r**\|ψ₁⟩ that measures how strongly an interaction links two states; zero means the transition is forbidden. | Ch 4, 5, 7–9 |
 | **Minimal coupling** | The rule that a magnetic field enters through the momentum, **p** → **p** − *q***A** (**p** + **A** for the electron in a.u.); it produces both the Zeeman and the diamagnetic terms. | Ch 2, 7–9 |
 | **Mixed state / density matrix** | A statistical mixture ("this state OR that one") as opposed to a coherent superposition; written as a matrix ρ̂. | Ch 1, 6, 7 |
 | **Mode matching** | Shaping the incoming photon to exactly the pattern, in space and time, that the atom would emit; the app assumes it is perfect. | Ch 6 |
-| **Natural linewidth** | The intrinsic width of a spectral line, set by the upper level's lifetime: a Lorentzian whose FWHM is Γ in angular frequency, i.e. Γ/2π in Hz (Lyman-α: 99.8 MHz). Gas-phase lines are broadened further, e.g. by the Doppler effect. | Ch 3, 4, 6–8 |
+| **Natural linewidth (lifetime broadening)** | The intrinsic width of a spectral line, set by the upper level's lifetime: a Lorentzian whose FWHM is Γ in angular frequency, i.e. Γ/2π in Hz (Lyman-α: 99.8 MHz). Gas-phase lines are broadened further, e.g. by the Doppler effect. | Ch 3, 4, 6–8 |
 | **Node (radial / angular)** | A surface where ψ = 0: a sphere (radial node) or a plane or cone (angular node). An *nl* orbital has *n* − *l* − 1 radial and *l* angular nodes. | Ch 1, 7, 8 |
 | **Normal vs. anomalous Zeeman effect** | Normal: each line splits into an evenly spaced triplet (Δ*m* = 0, ±1), as in this spinless model and in real hydrogen well above 1 T. Anomalous: in weaker fields the electron's spin, coupled to its orbit, splits lines into more components. | Ch 2 |
 | **Normalized / orthogonal / orthonormal** | Total probability 1 / zero overlap between two states / both together. | all |
 | **Numerov, Crank–Nicolson, Runge–Kutta (RK4)** | Standard step-by-step numerical methods used by the app's solvers (for the radial equation, the time steps, and the moving dots). | Ch 6–8 |
 | **Operator** | A rule that turns one function into another (e.g. "differentiate"); every measurable quantity has one. | all |
-| **Optical cycle** | One oscillation of the light wave: 0.41 fs for Lyman-α. A photon or pulse is described by its length *N* in optical cycles (§7.3). | Ch 3–8 |
+| **Optical cycle** | One oscillation of the light wave: 0.41 fs for Lyman-α. A photon or pulse is described by its length *N* in optical cycles (§7.3). | Ch 2–8 |
 | **Oscillator strength *f*** | Dimensionless strength of an absorption line, proportional to the area under the band. | Ch 4 |
-| **Over-the-barrier ionization (OBI)** | Ionization when a strong field lowers the Coulomb barrier below the electron's level; estimated threshold ℰ<sub>OBI</sub> = 1/(16*n*⁴). | Ch 6–8 |
+| **Over-the-barrier ionization (OBI)** | Ionization when a strong field lowers the Coulomb barrier below the electron's level; estimated threshold ℰ<sub>OBI</sub> = 1/(16*n*⁴) in a.u. | Ch 6–8 |
 | **Paramagnetism** | Lowering of the energy by turning a magnetic moment along the field (the linear Zeeman term −**μ** · **B**), so the sample is pulled into the field; the opposite of diamagnetism. In NMR, the orbital-mixing (Ramsey) part of shielding is also called paramagnetic. | Ch 2, 9 |
 | **Parity** | Whether a wavefunction keeps (even, g) or flips (odd, u) its sign when **r** → −**r**; an orbital with angular momentum *l* has parity (−1)<sup>*l*</sup>. | Ch 2–5, 7–9 |
 | **Partial trace** | Averaging over (ignoring) one part of a joint system. | Ch 6 |
-| **Penetration and shielding** | In many-electron atoms, inner electrons screen (shield) part of the nuclear charge. An *s* electron penetrates closer to the nucleus than a *p* or *d* electron of the same shell, feels more of the charge, and lies lower in energy. | Ch 1 |
-| **Perturbation theory (first order)** | Estimating the effect of a small extra energy *V* by averaging it over the unchanged state, Δ*E* ≈ ⟨ψ\|*V*\|ψ⟩ (for transitions: keeping the starting amplitude ≈ 1). Valid while the shift is small compared with the gap to the states *V* mixes in; for degenerate states (zero gap) one must first find the right combinations within the degenerate set, as for 3s–3d mixing in Ch 9. | Ch 2, 4, 8, 9 |
-| **Population inversion** | More population in the upper level than in the lower one; a π pulse inverts a two-level atom completely. Lasers need it. | Ch 4, 5, 8 |
-| **Post-selection** | Keeping only the runs in which a chosen outcome happened; Single photon mode animates the post-selected branch in which the photon was absorbed. | Ch 6, 7 |
+| **Penetration and shielding** | In many-electron atoms, inner electrons screen (shield) part of the nuclear charge. An *s* electron penetrates closer to the nucleus than a *p* or *d* electron of the same shell, feels more of the charge, and lies lower in energy. | Ch 1, 7 |
+| **Perturbation theory (first order)** | Estimating the effect of a small extra energy *V* by averaging it over the unchanged state: Δ*E* ≈ ⟨ψ\|*V*\|ψ⟩. For transitions, the same idea keeps the starting amplitude ≈ 1. It works while the shift is small compared with the energy gap to the states that *V* mixes in. For states with equal energy (zero gap) one must first pick the right combinations, as for 3s–3d mixing in Ch 9. | Ch 2, 4, 8, 9 |
+| **Phase clock** | The tutorial's picture of the factor *e*<sup>−*iEt*/*ħ*</sup>: each energy state carries a clock hand that turns at a rate set by its energy. | Ch 1, 2, 5–8 |
+| **Polarization** | The direction in which the light's electric field oscillates: along a line (linear) or around a circle (circular, σ⁺/σ⁻). | Ch 1–8 |
+| **Population inversion** | More population in the upper level than in the lower one; a π pulse inverts a two-level atom completely. Lasers need it. | Ch 4, 5 |
+| **Post-selection** | Keeping only the runs in which a chosen outcome happened; Single photon mode animates the post-selected branch in which the photon was absorbed. | Ch 3, 6, 7 |
 | **Power broadening** | A strong drive excites the atom over a wider range of detunings (roughly ±Ω<sub>R</sub>), so the line looks broader. | Ch 5 |
-| **Power, 1π (app controls)** | `Power` sets the strength of the light field in Coherent EM wave mode (`Power = 1` is a π pulse that stays ionization-safe), and the `1π` button sets the pulse area to π ([How the App Sets Θ](tut:05#ch5-app-theta)). | Ch 2–7 |
+| **Power, 1π (app controls)** | `Power` sets the strength of the light field in Coherent EM wave mode. `Power = 1` keeps the field ionization-safe and gives a π pulse (Θ = π) at the reference duration *T*<sub>ref</sub>; longer pulses at `Power = 1` give a larger Θ. The `1π` button sets the pulse area to π, choosing `Power ≤ 1` and lengthening the Duration if needed ([How the App Sets Θ](tut:05#ch5-app-theta)). | Ch 2–7, 9 |
+| **Probability current (J)** | Where and how fast probability flows: probability per unit area per unit time, like a river's flow through a window. | Ch 1, 2, 6–8 |
 | **Pulse area Θ** | Field strength × duration, scaled by the transition dipole; Θ = π fully inverts a two-level atom. | Ch 2, 3, 5–9 |
-| **Quantization axis** | The chosen reference axis (conventionally *z*) whose angular-momentum component (*L*<sub>*z*</sub> = *mħ*) labels the basis states; arbitrary at *B* = 0, fixed by **B** when a magnetic field is on. | Ch 1, 2, 3, 5 |
+| **Quantization axis** | The chosen reference axis (conventionally *z*) whose angular-momentum component (*L*<sub>*z*</sub> = *mħ*) labels the basis states; arbitrary at *B* = 0, fixed by **B** when a magnetic field is on. | Ch 1–3, 5, 7 |
 | **Quantum beats** | Time oscillation of \|ψ\|² in a superposition of different energies, at frequency Δ*E*/*h*. | Ch 1–3, 5–8 |
 | **Rabi frequency / oscillation** | Rate at which resonant light cycles population between two levels; off resonance see **generalized Rabi frequency**. | Ch 2–5, 7, 8 |
 | **Raman scattering** | The atom absorbs a photon and emits a different one, ending in a different lower level. | Ch 6, 7 |
+| **Red / blue (shift, detuning)** | Toward lower / higher frequency (longer / shorter wavelength). Light is *red-detuned* when its frequency is below the atom's line and *blue-detuned* when above; a line that moves to higher energy is *blue-shifted*. | Ch 3, 5–9 |
 | **REMPI** | Resonance-enhanced multiphoton ionization: absorb one photon into a real level, then another to ionize. | Ch 6, 7 |
 | **Resonance** | The light's photon energy matches an energy gap, *ħ*ω = Δ*E*; absorption is strongest there. | Ch 2–9 |
 | **Rotating frame** | A viewpoint that turns along with the drive (or the precession). In it a resonant oscillating field looks steady, which makes resonance and the RWA easy to see. | Ch 2, 5, 6, 8 |
-| **Rotating-wave approximation (RWA)** | Dropping the rapidly oscillating "counter-rotating" term near resonance. | Ch 2, 4–8 |
+| **Rotating-wave approximation (RWA)** | A shortcut used near resonance: keep the part of the light's field that turns along with the electron's phase, and drop the "counter-rotating" part, whose effect averages out quickly. | Ch 2, 4–8 |
 | **Rydberg constant (*R*<sub>∞</sub> vs. *R*<sub>H</sub>)** | *R*<sub>∞</sub> = 109 737 cm⁻¹ is the value for an infinitely heavy nucleus (what the app uses); real hydrogen has *R*<sub>H</sub> = *R*<sub>∞</sub> μ/*m*<sub>e</sub> = 109 678 cm⁻¹. Both round to 1.097 × 10⁷ m⁻¹. | Ch 1, 4 |
 | **Rydberg series** | All lines that share the same lower shell (Lyman, Balmer, …); they crowd together toward the series limit, the energy that ionizes the atom from that shell. | Ch 1 |
-| **Selection rules** | Conditions for a nonzero transition dipole (Δ*l* = ±1, Δ*m* = 0, ±1, Δ*S* = 0). | Ch 1, 3–6, 8, 9 |
+| **Selection rules** | Conditions for a nonzero transition dipole (Δ*l* = ±1, Δ*m* = 0, ±1, Δ*S* = 0). | all |
 | **σ⁺ / σ⁻ / π light** | Circular counterclockwise / clockwise (about +*z*), and linear along *z*; they change *m* by +1 / −1 / 0 on absorption. | Ch 2–7, 9 |
+| **Singlet / triplet** | Two-electron spin states with total spin 0 (one state) or 1 (three states). Light cannot change the spin in an E1 transition, so singlet ↔ triplet lines are "spin-forbidden". (The Zeeman *triplet* of Ch 2 is a different thing: three spectral lines.) | Ch 4, 5 |
 | **Slater determinant** | The antisymmetric way of writing a state of two or more electrons, which builds in the Pauli principle. | Ch 1 |
-| **Spherical harmonic *Y*<sub>*l*</sub><sup>*m*</sup>** | The angular part of an orbital. | Ch 1, 4, 6, 8, 9 |
+| **Spherical harmonic *Y*<sub>*l*</sub><sup>*m*</sup>** | The angular part of an orbital. | Ch 1, 2, 4, 6, 8, 9 |
 | **Spin-orbital** | A spatial orbital times a spin state (up or down): the one-electron building block of many-electron wavefunctions. | Ch 1 |
 | **Spontaneous / stimulated emission** | Emission by an excited atom on its own / triggered by incoming light of the same frequency (the new photon copies the incoming one, the principle of the laser). | Ch 2–8 |
 | **Stark effect / AC Stark shift** | Shift and mixing of energy levels by an electric field; with the oscillating field of light it is called the AC Stark shift. | Ch 1, 6, 7, 8 |
@@ -397,11 +428,11 @@ Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapt
 | **Strang splitting** | Advancing one time step in a symmetric half–full–half order of the Hamiltonian's parts, which keeps the error small; used by the Coherent EM wave solver. | Ch 6 |
 | **SU(2)** | The mathematical group of quantum rotations; "spin-1 SU(2)" = three levels that rotate like *l* = 1. | Ch 5, 7 |
 | **Superposition** | A sum of states with complex weights *c*<sub>*k*</sub>; \|*c*<sub>*k*</sub>\|² is the probability of finding state *k*. | all |
-| **TDSE / TISE** | Time-dependent / time-independent Schrödinger equation. | Ch 1, 5–9 |
+| **TDSE / TISE** | Time-dependent / time-independent Schrödinger equation. | Ch 1, 4–9 |
 | **Thomas–Reiche–Kuhn sum rule** | The oscillator strengths of all transitions out of the ground state (including into the continuum) add up to the number of electrons, 1 for hydrogen; Lyman-α alone carries about 42%. | Ch 4 |
 | **Toy range (app control)** | An optional magnetic-field range in atomic units (±0.10 a.u. by default) for visualization only, beyond the 20 T laboratory range of the slider ([Chapter 9](tut:09)). | Ch 2, 5–7, 9 |
-| **Transform-limited pulse** | A pulse with no phase drift (chirp), so its spectrum is as narrow as its duration allows; for a Gaussian pulse Δν · Δ*t* = 2 ln 2/π ≈ 0.441 (both widths FWHM). | Ch 3, 8 |
-| **Transition dipole** | The matrix element ⟨ψ₂\|**r**\|ψ₁⟩ (times the charge); its size sets how strongly light drives a transition, and its direction which polarization works. | Ch 2, 4, 5, 7–9 |
+| **Transform-limited pulse** | A pulse with no phase drift (chirp), so its spectrum is as narrow as its duration allows; for a Gaussian pulse Δν · Δ*t* = 2 ln 2/π ≈ 0.441 (both widths FWHM). | Ch 8 |
+| **Transition dipole** | The matrix element ⟨ψ₂\|**r**\|ψ₁⟩ (times the charge); its size sets how strongly light drives a transition, and its direction which polarization works. | Ch 2–5, 7–9 |
 | **Tunnelling** | Quantum leakage through an energy barrier the particle cannot classically climb; in a strong field it lets the electron escape even below the over-the-barrier threshold. | Ch 6, 8 |
 | **Uncertainty principle** | Δ*x* Δ*p*<sub>*x*</sub> ≥ *ħ*/2: confining the electron raises its kinetic energy, which is why atoms have a finite size. | Ch 1, 3, 7–9 |
 | **Unitary** | A change (time evolution, change of basis) that preserves total probability and all overlaps. | Ch 1, 6, 8 |
@@ -490,7 +521,7 @@ Physics has more quantities than alphabets have letters, so some letters do doub
 | Γ, Γ<sub>tot</sub>, Γ<sub>*b*</sub>, Γ<sub>sim</sub> | Decay rate (an excited population falls as *e*<sup>−Γ*t*</sup>); total rate through all channels; rate back into the photon's channel; time-compressed rate 5/*T* used on screen. Unrelated: Γ(*s*) is the Gamma function in Ch 8 T6. | Ch 3–8 |
 | Δ, Δω, δ | Detuning: light frequency minus atomic frequency (Δ, Δω, and δ in Ch 8 T8). Exception: Ch 6 §6.5 writes δ = ω₀ − ω<sub>L</sub> = −Δω. The units of the app's `det` slider are explained in the glossary entry **Detuning**. | Ch 2–9 |
 | Δ | "Change in": Δ*E*, Δ*m*; Δ*E*<sub>dia</sub> and Δ*E*<sub>fs</sub> are the diamagnetic shift and the fine-structure gap. | all |
-| δ<sub>*jk*</sub> | Kronecker delta (1 if *j* = *k*, else 0). | Ch 4, 8 |
+| δ<sub>*jk*</sub> | Kronecker delta (1 if *j* = *k*, else 0). | Ch 1, 4, 8 |
 | ε, **ε**, ε₀ | **ε** is the light's polarization vector (**ε**<sub>±</sub>, **ε**<sub>int</sub>); ε₀ the vacuum permittivity; plain ε in Beer–Lambert the molar absorptivity (and in Ch 8 T7 a small perturbation parameter). | Ch 1–8 |
 | θ, φ, **φ̂** | Polar and azimuthal angles; **φ̂** is the unit vector circling the *z*-axis. | Ch 1–6, 8, 9 |
 | ϑ | Mixing angle of two coupled states (tan 2ϑ = 2*V*/Δ*E*). | Ch 9 |
