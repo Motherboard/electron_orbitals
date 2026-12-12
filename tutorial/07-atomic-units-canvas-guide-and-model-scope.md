@@ -329,7 +329,7 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Bloch sphere** | Picture of any two-level state as an arrow on a sphere; pulses rotate the arrow. | Ch 5, 7, 8 |
 | **Bohmian (pilot-wave) mechanics** | An interpretation of quantum mechanics in which the electron also has a definite position at every moment, steered by ψ. It gives the same measurable predictions as standard quantum mechanics; used here only for the moving dots. | Ch 1, 2, 4, 6–8 |
 | **Bohr frequency** | ω₀ = (*E*₂ − *E*₁)/*ħ*: the angular frequency of a photon that exactly bridges two levels, and the rate at which a superposition of them beats. | Ch 1, 4, 5, 6 |
-| **Bohr magneton μ<sub>B</sub>** | The natural unit of an orbital magnetic moment, *eħ*/(2*m*<sub>e</sub>) (SI) = ½ a.u. = 5.788 × 10⁻⁵ eV/T; the "BM" quoted for transition-metal complexes. | Ch 2, 7 |
+| **Bohr magneton μ<sub>B</sub>** | The natural unit of an orbital magnetic moment, *eħ*/(2*m*<sub>e</sub>) (SI) = ½ a.u. = 5.788 × 10⁻⁵ eV/T; the "BM" quoted for transition-metal complexes. | Ch 1, 2, 7 |
 | **Bohr model** | The old (1913) picture of the electron on circular orbits. It gets hydrogen's energies right but not the shapes of orbitals; the tutorial uses it only for rough sizes and speeds. | Ch 1, 3, 7, 9 |
 | **Born rule** | \|ψ\|² is the probability density for finding the electron at a point. | Ch 1 |
 | **Branch match** | App readout in Single photon mode: the fraction of the initial state and polarization that can couple to the chosen transition; only that part is animated. | Ch 3, 4, 6, 7 |
@@ -345,6 +345,7 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Commutator** | [*Â*, *B̂*] = *ÂB̂* − *B̂Â*; zero when the order of two operations does not matter. *L*<sub>*x*</sub>, *L*<sub>*y*</sub>, *L*<sub>*z*</sub> do not commute, so (for *l* ≥ 1) only one of them can have a definite value at a time. | Ch 1, 8 |
 | **Complex absorbing potential (CAP)** | A damping zone at the edge of the solver's grid that soaks up ionized probability instead of letting it bounce back. | Ch 6, 7 |
 | **Condon–Shortley convention** | A standard sign choice for the complex orbitals *Y*<sub>*l*</sub><sup>*m*</sup>; it decides whether 2p<sub>*x*</sub> is a sum or a difference of *m* = ±1. | Ch 1–3, 5, 6, 8 |
+| **Contextual (result)** | A measured value that the measurement itself produces rather than reveals. In Bohmian mechanics, momentum, angular momentum and spin results are contextual: they depend on the measuring setup and on where the particle started. | Ch 1 |
 | **Continuity equation** | "Probability is neither created nor destroyed, only moved": ∂ρ<sub>prob</sub>/∂*t* + ∇·**J** = 0. | Ch 1, 2, 6, 8 |
 | **Continuum** | The unbound (positive-energy) states above the ionization limit; probability that moves there means ionization. | Ch 3–6, 8, 9 |
 | **Coupling** | A term in the energy that links two states (or the atom and the light), so that one can turn into the other; "light couples 1s to 2p" means it can drive that transition. | all |
@@ -382,12 +383,14 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Lorentzian** | The line shape 1/[1 + (Δω/half-width)²] produced by exponential decay. | Ch 3, 5–8 |
 | **Lyman / Balmer / Paschen series** | Hydrogen lines that end on (or, in absorption, start from) *n* = 1 (ultraviolet) / *n* = 2 (visible) / *n* = 3 (infrared). | Ch 1–4, 6–8 |
 | **Madelung (*n* + *l*) rule** | General chemistry's filling order: subshells fill in order of increasing *n* + *l*, lower *n* first on ties. A rule of thumb for many-electron atoms; in hydrogen every *l* of a shell has the same energy. | Ch 1, 7 |
+| **Magnetic moment μ** | The strength and direction of a tiny magnet. For a current loop it is current × area; for the electron's orbital flow it is −*e*/(2*m*<sub>e</sub>) times the average angular momentum, so −*m* μ<sub>B</sub> along *z* for an orbital with quantum number *m*. | Ch 1, 2, 7–9 |
 | **Matrix element** | An integral such as ⟨ψ₂\|**r**\|ψ₁⟩ that measures how strongly an interaction links two states; zero means the transition is forbidden. | Ch 4, 5, 7–9 |
 | **Minimal coupling** | The rule that a magnetic field enters through the momentum, **p** → **p** − *q***A** (**p** + **A** for the electron in a.u.); it produces both the Zeeman and the diamagnetic terms. | Ch 2, 7–9 |
 | **Mixed state / density matrix** | A statistical mixture ("this state OR that one") as opposed to a coherent superposition; written as a matrix ρ̂. | Ch 1, 6, 7 |
 | **Mode matching** | Shaping the incoming photon to exactly the pattern, in space and time, that the atom would emit; the app assumes it is perfect. | Ch 6 |
 | **Natural linewidth (lifetime broadening)** | The intrinsic width of a spectral line, set by the upper level's lifetime: a Lorentzian whose FWHM is Γ in angular frequency, i.e. Γ/2π in Hz (Lyman-α: 99.8 MHz). Gas-phase lines are broadened further, e.g. by the Doppler effect. | Ch 3, 4, 6–8 |
 | **Node (radial / angular)** | A surface where ψ = 0: a sphere (radial node) or a plane or cone (angular node). An *nl* orbital has *n* − *l* − 1 radial and *l* angular nodes. | Ch 1, 7, 8 |
+| **Nonlocality (Bohmian)** | In Bohmian mechanics, each particle's velocity depends on where all the others are at the same instant, however far away. It never shows up as a usable signal, so the predictions still agree with relativity. | Ch 1 |
 | **Normal vs. anomalous Zeeman effect** | Normal: each line splits into an evenly spaced triplet (Δ*m* = 0, ±1), as in this spinless model and in real hydrogen well above 1 T. Anomalous: in weaker fields the electron's spin, coupled to its orbit, splits lines into more components. | Ch 2 |
 | **Normalized / orthogonal / orthonormal** | Total probability 1 / zero overlap between two states / both together. | all |
 | **Numerov, Crank–Nicolson, Runge–Kutta (RK4)** | Standard step-by-step numerical methods used by the app's solvers (for the radial equation, the time steps, and the moving dots). | Ch 6–8 |
@@ -406,15 +409,17 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Post-selection** | Keeping only the runs in which a chosen outcome happened; Single photon mode animates the post-selected branch in which the photon was absorbed. | Ch 3, 6, 7 |
 | **Power broadening** | A strong drive excites the atom over a wider range of detunings (roughly ±Ω<sub>R</sub>), so the line looks broader. | Ch 5 |
 | **Power, 1π (app controls)** | `Power` sets the strength of the light field in Coherent EM wave mode. `Power = 1` keeps the field ionization-safe and gives a π pulse (Θ = π) at the reference duration *T*<sub>ref</sub>; longer pulses at `Power = 1` give a larger Θ. The `1π` button sets the pulse area to π, choosing `Power ≤ 1` and lengthening the Duration if needed ([How the App Sets Θ](tut:05#ch5-app-theta)). | Ch 3–7, 9 |
-| **Probability current (J)** | Where and how fast probability flows: probability per unit area per unit time, like a river's flow through a window. | Ch 1, 2, 6–8 |
+| **Probability current (J)** | Where and how fast probability flows: probability per unit area per unit time, like a river's flow through a window. Multiplied by the electron's charge −*e* it is a real electric current, **J**<sub>elec</sub>, which makes the orbital magnetic moment. | Ch 1, 2, 6–8 |
 | **Pulse area Θ** | Field strength × duration, scaled by the transition dipole; Θ = π fully inverts a two-level atom. | Ch 5–9 |
 | **Quantization axis** | The chosen reference axis (conventionally *z*) whose angular-momentum component (*L*<sub>*z*</sub> = *mħ*) labels the basis states; arbitrary at *B* = 0, fixed by **B** when a magnetic field is on. | Ch 1–3, 5, 7 |
 | **Quantum beats** | Time oscillation of \|ψ\|² in a superposition of different energies, at frequency Δ*E*/*h*. | Ch 1–3, 5–8 |
+| **Quantum potential** | In Bohmian mechanics, the extra energy term *Q*<sub>quant</sub> set by how sharply the wave's amplitude bends. It holds the 1s dots still and stores the kinetic energy that a momentum measurement later turns into motion. | Ch 1, 7, 8 |
 | **Rabi frequency / oscillation** | Rate at which resonant light cycles population between two levels; off resonance see **generalized Rabi frequency**. | Ch 3–5, 7, 8 |
 | **Raman scattering** | The atom absorbs a photon and emits a different one, ending in a different lower level. | Ch 6, 7 |
 | **Red / blue (shift, detuning)** | Toward lower / higher frequency (longer / shorter wavelength). Light is *red-detuned* when its frequency is below the atom's line and *blue-detuned* when above; a line that moves to higher energy is *blue-shifted*. | Ch 5–9 |
 | **REMPI** | Resonance-enhanced multiphoton ionization: absorb one photon into a real level, then another to ionize. | Ch 5, 7 |
 | **Resonance** | The light's photon energy matches an energy gap, *ħ*ω = Δ*E*; absorption is strongest there. | Ch 2–9 |
+| **Ring current** | A circulation of π electrons around an aromatic ring driven by an applied magnetic field. Its magnet shields the inside of the ring and deshields the outside, which is why benzene's protons appear near 7.3 ppm in ¹H NMR. | Ch 1, 2 |
 | **Rotating frame** | A viewpoint that turns along with the drive (or the precession). In it a resonant oscillating field looks steady, which makes resonance and the RWA easy to see. | Ch 5, 6, 8 |
 | **Rotating-wave approximation (RWA)** | A shortcut used near resonance: keep the part of the light's field that turns along with the electron's phase, and drop the "counter-rotating" part, whose effect averages out quickly. | Ch 4–8 |
 | **Rydberg constant (*R*<sub>∞</sub> vs. *R*<sub>H</sub>)** | *R*<sub>∞</sub> = 109 737 cm⁻¹ is the value for an infinitely heavy nucleus (what the app uses); real hydrogen has *R*<sub>H</sub> = *R*<sub>∞</sub> μ/*m*<sub>e</sub> = 109 678 cm⁻¹. Both round to 1.097 × 10⁷ m⁻¹. | Ch 1, 4 |
@@ -424,13 +429,16 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Singlet / triplet** | Two-electron spin states with total spin 0 (one state) or 1 (three states). Light cannot change the spin in an E1 transition, so singlet ↔ triplet lines are "spin-forbidden". (The Zeeman *triplet* of Ch 2 is a different thing: three spectral lines.) | Ch 4, 5 |
 | **Slater determinant** | The antisymmetric way of writing a state of two or more electrons, which builds in the Pauli principle. | Ch 1 |
 | **Spherical harmonic *Y*<sub>*l*</sub><sup>*m*</sup>** | The angular part of an orbital. | Ch 1, 2, 4, 6, 8, 9 |
+| **Spin magnetization M** | Spin per unit volume times −*e*/*m*<sub>e</sub>. Its curl is the spin part of the electric current, and its total is the spin's magnetic moment, one Bohr magneton for an electron (*g* = 2). | Ch 1 |
 | **Spin-orbital** | A spatial orbital times a spin state (up or down): the one-electron building block of many-electron wavefunctions. | Ch 1 |
 | **Spontaneous / stimulated emission** | Emission by an excited atom on its own / triggered by incoming light of the same frequency (the new photon copies the incoming one, the principle of the laser). | Ch 4–8 |
 | **Stark effect / AC Stark shift** | Shift and mixing of energy levels by an electric field; with the oscillating field of light it is called the AC Stark shift. | Ch 1, 5–8 |
 | **Stationary state** | An energy eigenstate: its \|ψ\|² does not change in time. | Ch 1, 5, 6, 8, 9 |
+| **Stern–Gerlach magnet** | A magnet with a strongly non-uniform field that pushes atoms up or down according to their magnetic moment, sorting a beam by *L*<sub>*z*</sub> (or spin). | Ch 1 |
 | **Strang splitting** | Advancing one time step in a symmetric half–full–half order of the Hamiltonian's parts, which keeps the error small; used by the Coherent EM wave solver. | Ch 6 |
 | **SU(2)** | The mathematical group of quantum rotations; "spin-1 SU(2)" = three levels that rotate like *l* = 1. | Ch 5, 7 |
 | **Superposition** | A sum of states with complex weights *c*<sub>*k*</sub>; \|*c*<sub>*k*</sub>\|² is the probability of finding state *k*. | all |
+| **Surreal trajectories** | Bohmian paths in a double slit with a which-slit detector that pass through one slit while the detector at the other slit fires; the detector records the branch of the wave, not the particle's path. | Ch 1 |
 | **TDSE / TISE** | Time-dependent / time-independent Schrödinger equation. | Ch 1, 4–9 |
 | **Thomas–Reiche–Kuhn sum rule** | The oscillator strengths of all transitions out of the ground state (including into the continuum) add up to the number of electrons, 1 for hydrogen; Lyman-α alone carries about 42%. | Ch 4 |
 | **Toy range (app control)** | An optional magnetic-field range in atomic units (±0.10 a.u. by default) for visualization only, beyond the 20 T laboratory range of the slider ([Chapter 9](tut:09)). | Ch 2, 5–7, 9 |
@@ -444,6 +452,7 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **View box (*R*<sub>box</sub>)** | The region around the nucleus shown on the canvas, with radius *R*<sub>box</sub> chosen so that a little more than 99.5% of the electron cloud lies inside it (§7.2). | Ch 6, 7 |
 | **Virial theorem** | For a stationary state bound by the Coulomb force, the average kinetic energy equals minus the total energy (½ Ha for 1s). | Ch 1, 3, 8 |
 | **Wavepacket** | A pulse of finite length built from a spread of frequencies (or a localized lump built from a spread of wavelengths). | Ch 4–7 |
+| **Weak measurement** | A measurement coupled so gently that each system is barely disturbed; averaged over many identically prepared systems, a weak velocity reading followed by a sharp position reading maps the average flow velocity at each point. | Ch 1 |
 | **Weisskopf–Wigner theory** | The quantum-electrodynamics calculation of the spontaneous emission rate Γ = *A*<sub>21</sub>. | Ch 4–7 |
 | **Zeeman effect** | Splitting of energy levels by a magnetic field, by *m* μ<sub>B</sub> *B*. | Ch 2–9 |
 
@@ -459,7 +468,7 @@ Physics has more quantities than alphabets have letters, so some letters do doub
 | **A** | Vector potential (a helper field with **B** = ∇ × **A**). Always bold (in the product rules of Ch 1 and Ch 8, **A** is any vector field). | Ch 1–3, 6–9 |
 | *A*<sub>21</sub> | Einstein coefficient for spontaneous emission from level 2 to level 1 (a rate; equals Γ when 2 has only one decay channel). Always subscripted. | Ch 4–8 | <!-- lint-ignore: level-ref -->
 | Abs | Absorbance in the Beer–Lambert law, Abs = ε *c* ℓ. | Ch 4 |
-| 𝒜 | Area (of a current loop or a surface). | Ch 2, 8 |
+| 𝒜 | Area (of a current loop or a surface). | Ch 1, 2, 8 |
 | **B**, *B*<sub>*z*</sub> | Static magnetic field; *B*<sub>*z*</sub> is its *z* component (the **Field B<sub>z</sub>** slider; Ch 9 writes it simply as *B*). | Ch 2–9 |
 | **B**₁(*t*) | Oscillating magnetic field: the RF field that drives M1 transitions, or the magnetic part of a light wave (Ch 3). | Ch 3–7 |
 | *B*<sub>12</sub>, *B*<sub>21</sub> | Einstein coefficients for absorption (1 → 2) and stimulated emission (2 → 1). Always subscripted. | Ch 4, 5, 7 |
@@ -476,20 +485,20 @@ Physics has more quantities than alphabets have letters, so some letters do doub
 | *f* | Oscillator strength of a line (Ch 4); otherwise a generic function *f*(*t*) in a derivation. | Ch 1–4, 6, 8 |
 | *g* | A generic function in derivations; in Ch 5, the coupling on one rung of the spin-1 ladder (Θ = ∫ 2*g* *dt*). | Ch 1, 4–6, 8 |
 | *g*₁, *g*₂ | Degeneracies (number of states) of levels 1 and 2. | Ch 4 |
-| *g*<sub>s</sub> | Electron spin *g*-factor ≈ 2.0023 (spin is left out of the model). | Ch 2, 7 |
+| *g*<sub>s</sub> | Electron spin *g*-factor ≈ 2.0023 (spin is left out of the model); Ch 1's spin-current derivation gives its leading value *g* = 2. | Ch 1, 2, 7 |
 | \|*g*⟩, \|*e*⟩ | Ground and excited state of a two-level system (Ch 5 calls them \|1⟩ and \|2⟩). | Ch 6 |
 | \|bright⟩, \|dark⟩ | The combination of orbitals that the light couples to, and the one it cannot couple to. | Ch 5 |
 | *Ĥ*, *Ĥ*₀, *H* | Hamiltonian (total-energy operator); *Ĥ*₀ is the atom without light (or without the magnetic field, Ch 2). Without the hat, *H* is the same operator written as a small matrix (Ch 8, T4). | Ch 1, 2, 4–6, 8, 9 |
 | *h*, *ħ* | Planck's constant and *ħ* = *h*/2π (= 1 a.u.). | all |
-| *I* | Light intensity (W/cm²). In the current-loop picture of Ch 2, the electric current. *I*<sub>*n*</sub> is a radial integral in Ch 4; in det(*M* − λ*I*) (Ch 5, 8) *I* is the identity matrix. | Ch 2–8 |
-| **J**, δ**J** | Probability current density (where probability flows); δ**J** is the single-photon solver's correction current. | Ch 1, 2, 6–8 |
+| *I* | Light intensity (W/cm²). In the current-loop pictures of Ch 1 and 2, the electric current. *I*<sub>*n*</sub> is a radial integral in Ch 4; in det(*M* − λ*I*) (Ch 5, 8) *I* is the identity matrix. | Ch 1–8 |
+| **J**, δ**J**, **J**<sub>elec</sub>, **J**<sub>spin</sub> | Probability current density (where probability flows); δ**J** is the single-photon solver's correction current; **J**<sub>elec</sub> = −*e***J** is the electric current density; **J**<sub>spin</sub> is the spin part of the current (Ch 1). | Ch 1, 2, 6–8 |
 | *K*, ⟨*K*⟩ | Kinetic energy and its average. (Not *T*.) | Ch 1, 3, 8 |
 | *k*, **k** | Wavenumber 2π/λ and wavevector of light (in Ch 1, of a matter plane wave); *k*<sub>B</sub> is Boltzmann's constant; *k* is also a counting index (*c*<sub>*k*</sub>). | Ch 1, 3, 4 |
 | **L**, *L*<sub>*z*</sub> | Orbital angular momentum vector and its *z* component. | all |
 | *L*, *L*<sub>max</sub> | Multipole order in the solver; largest *l* kept on the TDSE grid. | Ch 6, 7 |
 | *l*, *m* | Orbital and magnetic quantum numbers. Not to be confused with masses *m*<sub>e</sub>, *m*<sub>p</sub> or the spin projection *m*<sub>*s*</sub>. | all |
 | ℓ, ℓ<sub>*B*</sub> | Beer–Lambert path length (Ch 4); the electron's sideways width in a strong field, and the magnetic length ℓ<sub>*B*</sub> = 1/√*B* a.u. (Ch 9). | Ch 4, 9 |
-| *M* | The coupling matrix of the three-level (spin-1) ladder. | Ch 5, 8 |
+| *M*, **M** | The coupling matrix of the three-level (spin-1) ladder (Ch 5, 8); in bold, the spin magnetization (Ch 1). | Ch 1, 5, 8 |
 | *m*<sub>γ</sub> | The light's own angular-momentum number (0 for π, ±1 for σ<sup>±</sup>). | Ch 4 |
 | *N* | Number of optical cycles in a photon (*N*<sub>sim</sub> = 24 shown on screen) or laser pulse. In Ch 4, *N*₁, *N*₂ are level populations; in the bucket picture (Ch 6, 8), the water level or population; in Ch 1, a normalization constant or electron count. | Ch 1, 3–9 |
 | *n* | Principal quantum number (shell). | all |
@@ -497,10 +506,10 @@ Physics has more quantities than alphabets have letters, so some letters do doub
 | **p**, *p* | **p** is momentum. In Ch 7, *p* is the `Tilt` angle. | Ch 1, 2, 4, 7–9 |
 | *Q*<sub>quant</sub> | Bohm's quantum potential. | Ch 1 |
 | *q* | Electric charge (*q* = −*e* for the electron). For light, the polarization component that changes *m* by Δ*m* = *q* = 0, ±1. In Ch 8 (T3), *q*(*t*) is also a generic source term. | Ch 2–4, 6, 8 |
-| *R*<sub>*nl*</sub>(*r*), *R*<sub>H</sub>, *R*<sub>∞</sub>, *R*<sub>box</sub>, *R* | Radial wavefunction; Rydberg constant of real hydrogen and of an infinitely heavy nucleus; view-box radius; fill rate in the bucket picture (Ch 6, 8). | Ch 1, 2, 4, 6–9 |
+| *R*<sub>*nl*</sub>(*r*), *R*<sub>H</sub>, *R*<sub>∞</sub>, *R*<sub>box</sub>, *R* | Radial wavefunction; Rydberg constant of real hydrogen and of an infinitely heavy nucleus; view-box radius; fill rate in the bucket picture (Ch 6, 8); the amplitude \|Ψ\| in Ch 1's Bohmian derivations. | Ch 1, 2, 4, 6–9 |
 | **r**, *r* | Position vector of the electron and its distance from the nucleus. | all |
 | *S* | Phase (action) of the wavefunction, Ψ = \|Ψ\| *e*<sup>*iS*/*ħ*</sup> (in Ch 8, any field inside a chain rule). Δ*S* = 0 in Ch 4 is the total-spin selection rule for molecules. | Ch 1, 4, 8 |
-| *s*, *m*<sub>*s*</sub>, **s** | Electron spin ½, its projection, and the spin vector (all left out of the model). | Ch 1, 2, 7 |
+| *s*, *m*<sub>*s*</sub>, **s**, **S** | Electron spin ½, its projection, and the spin vector (all left out of the model). In Ch 1's spin-current derivation, **s**(**r**) is the spin density (spin per unit volume) and **S** the spin vector. | Ch 1, 2, 7 |
 | *s*(**r**, *t*) | Source term in the single-photon solver's continuity equation, ∇·δ**J** = −*s*. | Ch 6 |
 | *T*, *T*<sub>ref</sub> | Pulse or photon duration; *T*<sub>ref</sub> is the duration of the shortest ionization-safe π-pulse (54 cycles for `1s → 2p`). | Ch 3, 5–8 |
 | *T*<sub>th</sub> | Temperature (Planck's law, thermal equilibrium). | Ch 4 |
@@ -509,6 +518,7 @@ Physics has more quantities than alphabets have letters, so some letters do doub
 | *V*, *V*<sub>eff</sub> | Coulomb potential energy −1/*r* and the effective radial potential. *V*<sub>*jk*</sub> in Ch 4 and *V* in Ch 9 (see ϑ) are matrix elements of an interaction that couples two states; in Ch 3, *V* is a voltage. | Ch 1, 3, 4, 8, 9 |
 | **v** | Bohmian velocity Im(∇ψ/ψ) + **A**. In Ch 8 (Lorentz force), the velocity of a moving charge; in Ch 5, **v**<sub>±</sub>, **v**<sub>0</sub> are eigenvectors of the spin-1 ladder. | Ch 1–3, 5–9 |
 | *W*, *W*<sub>12</sub> | Generalized Rabi frequency √(Ω² + Δ²) (Ch 8; Ch 5 writes it Ω̃). *W*<sub>12</sub> is an absorption probability per second (Ch 4). | Ch 4, 8 |
+| **W** | Any smooth vector field whose curl is added to the probability current; it changes Bohmian paths but no prediction (Ch 1). | Ch 1 |
 | *w* | Relative density that sets the overlay glow's opacity. | Ch 7 |
 | **X**(*t*) | Position of a Bohmian electron dot. | Ch 1, 2, 6 |
 | *Y*<sub>*l*</sub><sup>*m*</sup> | Spherical harmonic (angular part of an orbital). | Ch 1, 4, 6, 8, 9 |

@@ -31,7 +31,7 @@ SCHEMES: Dict[str, Dict[int, Set[str]]] = {
     },
 }
 
-DEFAULT_VECTORS = "r,p,J,X,v,L,A,B,E,F,k,φ,μ,Ω,ε,d,a,b,τ,s,ℰ"
+DEFAULT_VECTORS = "r,p,J,X,v,L,A,B,E,F,k,φ,μ,Ω,ε,d,a,b,τ,s,ℰ,M,S,W"
 
 # Regex patterns
 FENCE_RE = re.compile(r"^\s*```")
