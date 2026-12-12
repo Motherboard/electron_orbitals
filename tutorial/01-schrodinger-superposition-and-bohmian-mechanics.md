@@ -1370,10 +1370,10 @@ Combined with Unsöld's theorem ([Proof of Unsöld's theorem and operator struct
 <summary>Level 1 · Picture: why the inner 2s lobe escapes shielding {#box-penetration-picture}</summary>
 
 ```figure
-{"kind": "radial-distribution", "state": "2p", "caption": "P(r) for hydrogen 2p: almost no probability close to the nucleus, with the peak at 4 a0. Set Shell radius r to 1 a0, then switch the orbital to 2s: the shaded probability rises from 0.4% to 3.4%, because of the small 2s inner peak at 0.76 a0."}
+{"kind": "radial-distribution", "state": "2p", "r": 1, "caption": "P(r) for hydrogen 2p: almost no probability close to the nucleus, with the peak at 4 a0. The shell radius starts at r = 1 a0. Switch the orbital to 2s: the shaded probability rises from 0.37% to 3.43%, because of the small 2s inner peak at 0.76 a0."}
 ```
 
-Inner electrons **shield** the nucleus: they form a screen of negative charge around it, so an outer electron that stays outside the screen feels only a weakened pull. A 2p electron stays far out: the figure shows almost no 2p probability near the nucleus. A 2s electron has a small extra lobe close to the nucleus, inside the screen, where it is much less shielded and feels a stronger pull. (At the slider's starting mark, 2 *a*₀, the two orbitals happen to hold about the same 5%, so compare them closer in.)
+Inner electrons **shield** the nucleus: they form a screen of negative charge around it, so an outer electron that stays outside the screen feels only a weakened pull. A 2p electron stays far out: the figure shows almost no 2p probability near the nucleus. A 2s electron has a small extra lobe close to the nucleus, inside the screen, where it is much less shielded and feels a stronger pull. (Farther out, at 2 *a*₀, the two orbitals happen to hold exactly the same 5.3%, which is why the figure starts closer in.)
 
 That brief visit to the core is what lowers 2s below 2p in energy.
 
