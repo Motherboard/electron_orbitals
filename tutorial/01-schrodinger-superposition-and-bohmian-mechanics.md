@@ -1401,7 +1401,7 @@ That brief visit to the core is what lowers 2s below 2p in energy.
 8. **[Core]** Write the ground-state electron configuration of oxygen and count its unpaired electrons, using the Pauli principle and Hund's rule.
 9. **[Core]** Using the *P*(*r*) picture of 2s and 2p, explain why 2s lies below 2p in a lithium atom.
 10. **[Stretch]** *(From optional §1.5.)* In words, why do the Bohmian dots stay distributed like \|Ψ\|² at every moment?
-11. **[Stretch]** At one instant during a quantum beat, probability enters through its left face at 0.30 per unit time and leaves through its right face at 0.25 per unit time; the other faces carry nothing. How fast does the probability inside the box change at that instant, and what does that say about the divergence of **J** there?
+11. **[Stretch]** At one instant during a quantum beat, probability enters a tiny box through its left face at 0.30 per unit time and leaves through its right face at 0.25 per unit time; the other faces carry nothing. How fast does the probability inside the box change at that instant, and what does that say about the divergence of **J** there?
 
 ### Pen-and-Paper Practice
 - **P1 [Core].** How many radial nodes, angular nodes, and total nodes does a **4d** orbital have?
