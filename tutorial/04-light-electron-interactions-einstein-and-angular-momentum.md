@@ -16,7 +16,7 @@ Everything spectroscopy measures, from UV-Vis bands and fluorescence lifetimes t
 
 ## 4.1 The Light–Electron Interaction & Transition Dipole Integral {#transition-dipole}
 
-Light's electric field **ℰ**(*t*) oscillates in time, and [§3.1](tut:03#dipole-approximation) showed that it is practically uniform across the atom. In this field the electron (charge *q* = −*e*) gains a potential energy *U* = −*q***r** · **ℰ**(*t*) = +*e* **r** · **ℰ**(*t*), where **r** is the electron's position measured from the nucleus. Adding this energy to Chapter 1's time-dependent Schrödinger equation gives the **electric-dipole (E1)** coupling: light acts on the atom through its electric field (previewed in [Chapter 2](tut:02)). In the equation, *Ĥ*₀ is the field-free hydrogen Hamiltonian of Chapter 1: the energy operator, kinetic energy plus the −1/*r* attraction to the nucleus. In atomic units (*e* = *ħ* = *m*<sub>e</sub> = 1) it reads:
+Light's electric field **ℰ**(*t*) oscillates in time, and [§3.1](tut:03#dipole-approximation) showed that it is practically uniform across the atom. In this field the electron (charge *q* = −*e*) gains a potential energy *U* = −*q***r** · **ℰ**(*t*) = +*e* **r** · **ℰ**(*t*), where **r** is the electron's position measured from the nucleus. Adding this energy to Chapter 1's time-dependent Schrödinger equation gives the **electric-dipole (E1)** coupling: light acts on the atom through its electric field. In the equation, *Ĥ*₀ is the field-free hydrogen Hamiltonian of Chapter 1: the energy operator, kinetic energy plus the −1/*r* attraction to the nucleus. In atomic units (*e* = *ħ* = *m*<sub>e</sub> = 1) it reads:
 
 > *i* ∂ψ/∂*t* = [ *Ĥ*₀ + **r** · **ℰ**(*t*) ] ψ &nbsp;&nbsp; (electric dipole, E1) &nbsp;&nbsp; (a.u.)
 
@@ -585,7 +585,7 @@ because Euler's formula gives *e*<sup>*i*2π*k*</sup> = cos 2π*k* + *i* sin 2π
 >
 > - **Parity never changes:** in **L** = **r** × **p** both **r** and **p** flip sign under **r** → −**r**, so **L** has even parity and M1 transitions never change parity. In fact **L** only reshuffles the *m*-components of one orbital, so M1 transitions obey Δ*n* = 0, Δ*l* = 0 with *l* ≥ 1 ([T9 · Cross product & angular momentum](tut:08#T9)).
 > - **Much slower:** for Zeeman M1 transitions, the rate carries α⁵ instead of α³. That extra α² ≈ 5 × 10⁻⁵, together with differences in the matrix elements, makes spontaneous M1 decay typically 10⁴–10⁶ times slower than an E1 transition of the same energy.
-> - **Where to read more:** §2.4 of [Chapter 2](tut:02) covers the new E1 and M1 transitions inside one shell that a magnetic field opens up.
+> - **Where to read more:** §5.4 of [Chapter 5](tut:05) drives the new E1 and M1 transitions inside one shell that a magnetic field opens up.
 
 ---
 

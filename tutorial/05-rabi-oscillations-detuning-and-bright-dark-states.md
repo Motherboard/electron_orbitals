@@ -6,10 +6,11 @@ Einstein's rate equations (coefficients *A*<sub>21</sub>, *B*<sub>12</sub>, *B*<
 > - A steady, coherent laser does not just "excite" an atom. It pushes population **up and back down** in a smooth cycle called **Rabi oscillation**.
 > - The outcome depends on the **pulse area** Θ, which grows with field strength × duration: Θ = π moves everything to the upper level, Θ = π/2 makes a 50/50 mix, and Θ = 2π brings it all back. NMR spectrometers use the same idea: their "90° pulse" is Θ = π/2 and their "180° pulse" is Θ = π.
 > - If the laser frequency misses the atom's resonance (the laser is **detuned**), the population cycles faster but never moves over completely. The farther off, the less gets excited.
+> - In a magnetic field the sublevels of one shell form an evenly spaced three-level **ladder**. One pulse at the Larmor frequency drives both steps at once, and turning the whole ladder over takes √2 times the pulse area of a two-level flip: the mathematics of NMR on a spin-1 nucleus (§5.4).
 > - Light of a given polarization couples to only one combination of the upper orbitals, the **bright state**. Combinations it cannot "see" are **dark states**. A state that is part bright and part dark can behave surprisingly: linearly polarized light can flip *m* = +1 to *m* = −1.
 > - **Why chemists care:** pulsed NMR and EPR use exactly this coherent control of two levels. So do lasers, which need more population in the upper level than in the lower one, and coherent-control spectroscopy, which steers molecules with shaped light pulses. This chapter treats one electron in hydrogen. It ignores spontaneous decay and **dephasing** (the gradual loss of a fixed phase between the two amplitudes) during the pulse. Real molecules lose that phase faster and have many more levels ([Chapter 7](tut:07) lists what the model leaves out).
 >
-> **First read:** for a first pass, read the main text of §5.1 (through the milestone pulse areas) with its demos, the setup and demo of §5.2, the main text of §5.3, and the opening and demo of §5.4. The highlighted results (*P*₂ = sin²(Θ/2), the Bloch sphere, the generalized Rabi formula) and the demos matter more than the derivations, and you can skip the "(app details)" box in "How the App Sets Θ" at first. Pictures and derivations sit in collapsible **Level 1 · Picture** → **Level 2 · Key idea** → **Level 3 · Full derivation** boxes. <!-- lint-ignore: level-ref -->
+> **First read:** for a first pass, read the main text of §5.1 (through the milestone pulse areas) with its demos, the setup and demo of §5.2, the main text of §5.3, and the opening of §5.4 with its two demos. The highlighted results (*P*₂ = sin²(Θ/2), the Bloch sphere, the generalized Rabi formula) and the demos matter more than the derivations, and you can skip the "(app details)" box in "How the App Sets Θ" at first. Pictures and derivations sit in collapsible **Level 1 · Picture** → **Level 2 · Key idea** → **Level 3 · Full derivation** boxes. <!-- lint-ignore: level-ref -->
 
 ---
 
@@ -442,13 +443,25 @@ So *b̈*₂ = −(Ω̃/2)² *b*₂ with Ω̃ = √(Ω<sub>R</sub>² + Δω²): a
 
 ---
 
-## 5.4 Magnetic Resonance on a Three-Level Ladder (Spin-1, Zeeman M1 Flips)
+## 5.4 Three-Level Ladders in a Magnetic Field: Zeeman E1 & M1 Resonance
 
-The same ideas work for three levels at once. [Chapter 2, §2.4](tut:02) already used this three-level flip in the app; this section explains why it works. Here the pulse drives the three *m* sublevels of the 2p shell (*l* = 1). The model has no electron spin. An RF (radio-frequency) or microwave wave drives the ladder through its oscillating magnetic field **B**₁(*t*). This field is weak and perpendicular to the static field *B*<sub>*z*</sub>. It acts on the orbit's angular momentum **L** through the magnetic-dipole (**M1**) energy ½ **B**₁(*t*) · **L** of Chapter 4. That is why *m* changes by ±1 while *n* and *l* stay the same.
+The same ideas work for three levels at once. A static magnetic field *B*<sub>*z*</sub> ([Chapter 2](tut:02)) shifts each sublevel's energy by *mB*<sub>*z*</sub>/2. Sublevels whose *m* differ by 1 then form an equally spaced **ladder**: neighbouring rungs are one Larmor frequency, *B*<sub>*z*</sub>/2, apart, the rate at which the orbit's angular momentum precesses about the field. A wave at exactly that frequency is therefore resonant with *both* steps at once, and it drives three levels together.
 
-In a magnetic field *B*<sub>*z*</sub> ≠ 0, the three sublevels **\|2p, +1⟩, \|2p, 0⟩, \|2p, −1⟩** split into an equally spaced ladder. Neighbouring rungs are one Larmor frequency, *B*<sub>*z*</sub>/2, apart: the rate at which the orbit's angular momentum precesses about the field ([Chapter 2](tut:02)). An RF wave at exactly that frequency is therefore resonant with *both* steps at once.
+Without the field, such transitions inside one shell do not exist. In our spinless model at *B*<sub>*z*</sub> = 0, **2s** and **2p** have exactly the same energy, *E*₂ = −1/8 Ha. A transition between them would need a photon of zero energy, so there is no spectral line to drive. *(In real hydrogen two tiny effects left out here, fine structure and the ~1.06 GHz Lamb shift, split 2s and 2p slightly even at zero field; [Chapter 1](tut:01) mentions both.)* A field *B*<sub>*z*</sub> ≠ 0 shifts the *m* = ±1 sublevels by ±*B*<sub>*z*</sub>/2 and leaves **\|2s, 0⟩** and **\|2p, 0⟩** together at *E*₂. The gaps of size *B*<sub>*z*</sub>/2 that open up give two ladders inside the second shell:
+- an **M1 ladder**, \|2p, +1⟩ ↔ \|2p, 0⟩ ↔ \|2p, −1⟩: the three sublevels of 2p, driven by an oscillating *magnetic* field **B**₁(*t*);
+- an **E1 ladder**, \|2p, +1⟩ ↔ \|2s, 0⟩ ↔ \|2p, −1⟩: driven by the oscillating *electric* field of light.
 
-Three levels that behave exactly like an angular momentum of size *l* = 1 (*m* = +1, 0, −1) form a **spin-1** system. "Spin-1" is the general name for any angular momentum 1. Here it is the orbital *l* = 1 of the 2p shell, not the electron's own spin. The same mathematics describes other spin-1 systems that chemists meet: a deuterium nucleus in NMR (its nuclear spin is 1), or a molecule in a **triplet** state in EPR (two unpaired electrons with parallel spins). In each case the pulse area plays the role of the NMR flip angle. **SU(2)** is the mathematicians' name for the group of quantum rotations, so "spin-1 SU(2)" simply means "a three-level system that rotates exactly like an *l* = 1 angular momentum".
+Three levels that behave exactly like an angular momentum of size *l* = 1 (*m* = +1, 0, −1) form a **spin-1** system. "Spin-1" is the general name for any angular momentum 1. In the M1 ladder it is the orbital *l* = 1 of the 2p shell, not the electron's own spin; the E1 ladder follows the same mathematics because its two steps are spaced and coupled equally. The same mathematics describes other spin-1 systems that chemists meet: a deuterium nucleus in NMR (its nuclear spin is 1), or a molecule in a **triplet** state in EPR (two unpaired electrons with parallel spins). In each case the pulse area plays the role of the NMR flip angle. **SU(2)** is the mathematicians' name for the group of quantum rotations, so "spin-1 SU(2)" simply means "a three-level system that rotates exactly like an *l* = 1 angular momentum".
+
+### The M1 Ladder: Magnetic Resonance Inside the 2p Subshell
+
+NMR and EPR spectrometers flip spins in a static field *B*<sub>*z*</sub> by adding a small oscillating field **B**₁(*t*), made by a coil and perpendicular to *z*. A radio-frequency (RF) or microwave field does the same to the orbit's angular momentum **L**. This tutorial calls the magnetic-dipole (**M1**) transitions it drives **intra-orbital** Zeeman transitions: they stay inside one subshell (one *n* and *l*). The coupling energy is the orbital magnet's energy −**μ** · **B**₁ ([Chapter 2](tut:02#magnetism-primer), and the M1 summary in [Chapter 4](tut:04)):
+
+> *Ĥ*<sub>M1</sub>(*t*) = ½ **B**₁(*t*) · **L̂** &nbsp;&nbsp; (a.u.)
+
+**L̂** only turns an orbital's angular pattern; it never changes the radial shape or *l*. So M1 couples only sublevels of one (*n*, *l*) subshell, and a **B**₁ perpendicular to *z* changes *m* by ±1. States with *l* = 0 have **L** = **0**, so they have no M1 transitions. When a `Zeeman M1` transition is selected, the **Polarization** sliders set the direction of **B**₁(*t*) instead of **ℰ**(*t*). With **σ⁺** (for *B*<sub>*z*</sub> > 0) the field drives **\|2p, +1⟩ ↔ \|2p, 0⟩ ↔ \|2p, −1⟩**. *(In the transition menu, the two intra-shell options appear as `2p → 2s (Δm=-1, Zeeman E1)` and `2p → 2p (m: 1→0, Zeeman M1)`.)*
+
+Why σ⁺? For *B*<sub>*z*</sub> > 0, **L** precesses counterclockwise at ω<sub>Larmor</sub> ([Chapter 2](tut:02#magnetism-primer)), the same sense as σ⁺. A field turning *with* the precession stays in step with **L** and keeps tipping it, like pushing a swing at the right moment every time: that is resonance. A σ⁻ field turns the opposite way, so relative to the precessing **L** it spins at 2ω<sub>Larmor</sub> and its pushes nearly cancel, leaving only a tiny off-resonant wobble. The app's coupling readout counts only the part of the field that turns in step with the precession, so for σ⁻ it reports no coupling.
 
 Ride a merry-go-round that turns along with the circularly polarized **B**₁ field and the field looks frozen: on resonance it stands still along *x*, and the Zeeman splitting drops out of the picture (the rotating-frame idea of [Rotating frame and the generalized Rabi frequency Ω̃](tut:05#box-rotating-frame)). All that remains is a coupling proportional to *L*<sub>*x*</sub>. We write it as a table of "which level is connected to which", a 3×3 matrix ([T4](tut:08#T4)), listing the levels in the order +1, 0, −1. In that order, ½ *L*<sub>*x*</sub> is
 
@@ -456,14 +469,18 @@ Ride a merry-go-round that turns along with the circularly polarized **B**₁ fi
 
 Row *k* of *M* lists the levels that level *k* is coupled to: each level talks only to its neighbours (the 1s), never directly from *m* = +1 to *m* = −1 (the 0s).
 
-**Why Θ = √2 π, not π, for the full flip?** The app's Θ readout is computed for a *single* rung, as if one neighbouring pair (say \|2p, +1⟩ ↔ \|2p, 0⟩) were an isolated two-level system. For such a lone pair, Θ = π would be a complete flip. In the ladder, both rungs are driven at once with equal strength. The amplitude has two rungs to cross instead of one, so the flip needs more area than π. It needs less than 2π, though, because the middle level passes amplitude on while it is still receiving it. The exact factor is √2, which comes from the three-level coupling pattern ([Eigenvalues and populations of the ladder matrix M](tut:05#box-spin1-ladder)). Turning **L** completely upside down, from \|2p, +1⟩ to \|2p, −1⟩, therefore needs Θ = √2 π ≈ 1.414π. In the app that is `Duration = 10 cyc` and `Power = 2`, which gives 100.0% transfer into \|2p, −1⟩. Chapter 2 (§2.4) found the same √2 for its E1 ladder.
-
-The demo below uses *B*<sub>*z*</sub> = 0.1 a.u. (≈ 23.5 kT, far beyond any laboratory magnet), so it switches on the **Toy range** of the field slider by itself. In a laboratory field the ladder flips in exactly the same way, only at a much lower frequency: the orbital ladder runs at about 14 GHz per tesla, so about 280 GHz at 20 T (millimetre waves, the short-wavelength end of the microwave range). For comparison, a free-electron spin (*g* ≈ 2) runs at about 28 GHz per tesla. That is why the most common EPR spectrometers, which use 9 GHz microwaves ("X-band"), work at roughly 0.33 T. This model has no electron spin, so it does not reproduce EPR spectra.
+**Why Θ = √2 π, not π, for the full flip?** The app's Θ readout is computed for a *single* rung, as if one neighbouring pair (say \|2p, +1⟩ ↔ \|2p, 0⟩) were an isolated two-level system. For such a lone pair, Θ = π would be a complete flip. In the ladder, both rungs are driven at once with equal strength. The amplitude has two rungs to cross instead of one, so the flip needs more area than π. It needs less than 2π, though, because the middle level passes amplitude on while it is still receiving it. The exact factor is √2, which comes from the three-level coupling pattern ([Eigenvalues and populations of the ladder matrix M](tut:05#box-spin1-ladder)). Turning **L** completely upside down, from \|2p, +1⟩ to \|2p, −1⟩, therefore needs Θ = √2 π ≈ 1.414π. In the app that is `Duration = 10 cyc` and `Power = 2`, which gives 100.0% transfer into \|2p, −1⟩. Put another way, the ladder turns through an angle β = Θ/√2, and the full flip is β = π. The E1 ladder of the next subsection obeys the same √2.
 
 <details>
-<summary>Level 1 · Picture: a ladder turns more slowly than a single rung</summary>
+<summary>Level 1 · Picture: the ladder as an arrow being tipped over {#box-ch2-ladder-arrow}</summary>
 
-In a two-level pair, the drive moves amplitude back and forth along a single rung. In a three-level ladder, the middle level \|2p, 0⟩ is coupled to **both** neighbours at once, so amplitude passes through it on the way from top to bottom. If the two rungs were flipped one after the other, the trip from top to bottom would take two single-rung flips, twice the pulse area. Because the middle level hands amplitude on while it is still receiving it, the two steps overlap, and the whole trip takes only √2 (about 1.41) times the pulse area of a single-rung flip. The three levels together behave like one angular-momentum arrow that the drive tips over steadily; turning it fully upside down, from \|2p, +1⟩ to \|2p, −1⟩, is that √2-times-longer trip. Halfway through, when the arrow lies on its side, the middle level holds half of the population and the two outer levels a quarter each.
+In a two-level pair, the drive moves amplitude back and forth along a single rung. In a three-level ladder, the middle level \|2p, 0⟩ is coupled to **both** neighbours at once, so amplitude passes through it on the way from top to bottom. If the two rungs were flipped one after the other, the trip from top to bottom would take two single-rung flips, twice the pulse area. Because the middle level hands amplitude on while it is still receiving it, the two steps overlap, and the whole trip takes only √2 (about 1.41) times the pulse area of a single-rung flip.
+
+The three levels together behave like one arrow. Think of the electron's angular momentum as an arrow: pointing up the *z*-axis in the *m* = +1 level and down in the *m* = −1 level. The σ⁺ pulse tips the arrow smoothly through the rotation angle β. Tipping by 90° lays the arrow on its side. Its average *z*-component is then zero, but a sideways arrow is not the middle level on its own: it is a superposition with half in the middle level and a quarter at each end. (In the M1 case this sideways arrow is the \|2p, *m*<sub>*x*</sub> = +1⟩ state of [§2.3](tut:02#larmor-superpositions).) Tipping by 180° turns it completely upside down, putting 100% into *m* = −1: that is the √2-times-longer trip.
+
+```figure
+{"kind": "rabi-bloch", "caption": "This figure shows an isolated two-level pair, not the three-level ladder. The arrow starts at |1⟩ (north pole) and a π-pulse turns it fully to |2⟩ (south pole); the curve is the population of |2⟩. In a three-level ladder the same kind of turning is √2 times slower, and the populations follow the spin-1 formulas of this section.", "detuning": 0}
+```
 
 <details>
 <summary>Level 2 · Key idea: why the 3-level ladder rotates at β = Θ/√2 {#box-spin1-key}</summary>
@@ -525,7 +542,7 @@ The start state \|2p,+1⟩ = (1, 0, 0) equals ½*v*<sub>+</sub> + (1/√2)*v*<su
 
 (using 1 ± cos β = 2 cos²(β/2) or 2 sin²(β/2)).
 
-**Step 10 — Populations.** Squaring the three amplitudes gives the spin-1 rotation populations quoted in Chapter 2 (§2.4):
+**Step 10 — Populations.** Squaring the three amplitudes gives the spin-1 rotation populations:
 
 > *P*<sub>+1</sub> = cos⁴(β/2), &nbsp;&nbsp; *P*<sub>0</sub> = ½ sin²β, &nbsp;&nbsp; *P*<sub>−1</sub> = sin⁴(β/2)
 
@@ -536,6 +553,14 @@ The start state \|2p,+1⟩ = (1, 0, 0) equals ½*v*<sub>+</sub> + (1/√2)*v*<su
 </details>
 
 </details>
+
+**`Single photon` mode is different.** It models one step only. It shows only the branch in which that step happens, here the one in which the photon is emitted; the app does not compute the odds of that branch. So the M1 step ends at **100% \|2p, 0⟩** and never continues into \|2p, −1⟩.
+
+Why is this hard with real light? In a light wave the magnetic field is weak: *B*₁ = ℰ/*c*. So an M1 coupling μ<sub>B</sub>*B*₁ is only about 1/270 of a typical E1 coupling *ea*₀ℰ. (The ratio is α/2, where α ≈ 1/137 is the fine-structure constant.) NMR and EPR coils avoid this by producing **B**₁ directly. The app sets the `Power` scale separately for each line, so the M1 demo looks as fast as the E1 one.
+
+In molecules and complexes, the orbital angular momentum is largely "quenched" by the electric fields of the neighboring atoms, which is why EPR and NMR address spin rather than orbital resonance.
+
+The demo below uses *B*<sub>*z*</sub> = 0.1 a.u. (≈ 23.5 kT, far beyond any laboratory magnet), so it switches on the **Toy range** of the field slider by itself. In a laboratory field the ladder flips in exactly the same way, only at a much lower frequency: the orbital ladder runs at about 14 GHz per tesla, so about 280 GHz at 20 T (millimetre waves, the short-wavelength end of the microwave range). For comparison, a free-electron spin (*g* ≈ 2) runs at about 28 GHz per tesla. That is why the most common EPR spectrometers, which use 9 GHz microwaves ("X-band"), work at roughly 0.33 T. This model has no electron spin, so it does not reproduce EPR spectra.
 
 ```demo
 {
@@ -559,6 +584,58 @@ The start state \|2p,+1⟩ = (1, 0, 0) equals ½*v*<sub>+</sub> + (1/√2)*v*<su
 }
 ```
 
+### The E1 Ladder: Light Drives 2p, +1 → 2s, 0 → 2p, −1
+
+The oscillating electric field **ℰ**(*t*) of light drives **E1 (electric-dipole)** transitions. Because \|2s, 0⟩ and \|2p, 0⟩ stay degenerate, only the Δ*m* = ±1 steps have a nonzero frequency. At *B*<sub>*z*</sub> = 0.1 a.u. (~23.5 kT), **\|2p, +1⟩** sits +1.36 eV (+0.05 Ha) above **\|2s, 0⟩**, while **\|2p, −1⟩** sits 1.36 eV (0.05 Ha) below **\|2s, 0⟩**.
+
+In our simplified linear-Zeeman model (dropping ⅛*B*<sub>*z*</sub>²ρ<sub>cyl</sub>², which would shift the spacing by ~10% at *B*<sub>*z*</sub> = 0.1 a.u.):
+- **Equal spacing:** \|2s, 0⟩ lies **exactly halfway** between \|2p, +1⟩ and \|2p, −1⟩, so the three levels are equally spaced by *B*<sub>*z*</sub>/2.
+- **Resonance:** both gaps are *B*<sub>*z*</sub>/2, so both steps share one transition frequency, ω₀ = ω<sub>Larmor</sub> = *B*<sub>*z*</sub>/2. Resonant light turns at exactly the Larmor frequency.
+- **Equal coupling:** the strength of a light-driven step is measured by its **transition dipole** (Chapter 4). Both steps have the same transition dipole for circular light, **3.00 a.u.**, so light drives them equally. *(Side note: \|⟨2s, 0\| **r** · **ε**<sub>+</sub><sup>∗</sup> \|2p, +1⟩\| = 3.00 *a*₀, whereas \|⟨2s, 0\|*x*\|2p, +1⟩\| = 3/√2 ≈ 2.12 *a*₀.)*
+- **Direction of the population flow:** **σ⁺** light tuned to ω₀ = ω<sub>Larmor</sub> is resonant with both steps at once. It drives an **equally spaced three-level ladder**, `|2p,+1⟩ ↔ |2s,0⟩ ↔ |2p,-1⟩`, with equal couplings. Each σ⁺ photon carries +1 unit of angular momentum. When the atom hands such a photon to the light by stimulated emission, its own *m* drops by 1. So, starting from the top rung \|2p, +1⟩, the wave pushes population *down* the ladder, from *m* = +1 to 0 to −1. The transition menu marks this line `stim. emit`.
+
+In **Coherent EM wave** mode, each line has a reference duration ([How the App Sets Θ](tut:05#ch5-app-theta)). For this line it is `13 cyc`, its shortest ionization-safe π-pulse. At that duration, `Power = 1` is calibrated to Θ = π. The field amplitude grows as √Power, so Θ = π√Power at `13 cyc`.
+
+This ladder has the same equal couplings as the M1 ladder, so it turns in the same way: through the angle β = Θ/√2 (see [the ladder as an arrow being tipped over](tut:05#box-ch2-ladder-arrow)). Moving everything from top to bottom means β = π. That needs √2 more field amplitude than a π-pulse, i.e. `Power = 2`. The populations after the pulse are the spin-1 formulas of [Why the 3-level ladder rotates at β = Θ/√2](tut:05#box-spin1-key):
+
+> *P*<sub>+1</sub> = cos⁴(β/2), &nbsp;&nbsp; *P*<sub>0</sub> = ½ sin²β, &nbsp;&nbsp; *P*<sub>−1</sub> = sin⁴(β/2), &nbsp;&nbsp; β = Θ/√2
+
+where *P*<sub>+1</sub>, *P*<sub>0</sub>, *P*<sub>−1</sub> are the populations of \|2p, +1⟩, \|2s, 0⟩, \|2p, −1⟩ (they add up to 1, since ½ sin²β = 2 sin²(β/2) cos²(β/2)). The three cases below are exactly these formulas:
+- **Half-power (`Power = 0.5`, Θ = π/√2, tipping angle β = π/2):** A 13-cycle **Coherent EM wave** **σ⁺** pulse moves the population into an exact **50% / 25% / 25%** split (~50% \|2s, 0⟩, ~25% \|2p, +1⟩, ~25% \|2p, −1⟩). Check: cos⁴(π/4) = (1/√2)⁴ = ¼, ½ sin²(π/2) = ½, sin⁴(π/4) = ¼.
+- **Power = 1 (`13 cyc`): a π-pulse for an isolated pair overshoots the ladder** (Θ = π in `Coherent EM wave`, β = π/√2): the ladder turns past the halfway point, ending at ~3.9% \|2p, +1⟩, ~31.7% \|2s, 0⟩, and ~64.5% \|2p, −1⟩. Check: β = π/√2 ≈ 2.221 rad (127.3°), β/2 ≈ 1.111 rad; cos(β/2) ≈ 0.444 gives cos⁴ ≈ 0.039; sin β ≈ 0.796 gives ½ sin²β ≈ 0.317; sin(β/2) ≈ 0.896 gives sin⁴ ≈ 0.645.
+- **Double power (`Power = 2`, Θ = √2 π ≈ 1.41π, tipping angle β = π in `Coherent EM wave`):** Transfers **100%** cleanly from \|2p, +1⟩ right through \|2s, 0⟩ into \|2p, −1⟩! Check: sin⁴(π/2) = 1, the other two are 0. *(App details: at 13 cyc, Power = 2 triggers the panel's conservative Power > 1 multiphoton caution, though this resonant σ⁺ pulse stays 100% bound with zero ionization; or set Duration = 19 cyc, Power = 0.94 to stay below Power = 1.)*
+
+In `Single photon` mode the E1 step stops at **100% \|2s, 0⟩**, for the same reason as the M1 step.
+
+<details>
+<summary>How demo presets name transitions (app details)</summary>
+
+Demo presets store each transition as `n₁|l₁|n₂|l₂|Δm`; for example, `2|1|2|0|-1` is the 2p → 2s step with Δ*m* = −1. This is only a storage format; you pick transitions from the menu in the UI.
+
+</details>
+
+```demo
+{
+  "label": "Zeeman intra-shell E1 ladder: 2p,+1 → 2s,0 (half-power peak)",
+  "caption": "At B_z = 0.1 a.u., |2s,0⟩ sits midway between |2p,+1⟩ and |2p,-1⟩ in our linear-Zeeman model. A 13-cyc, Power = 0.5 σ⁺ pulse (Θ = π/√2) puts ~50% into |2s,0⟩ and ~25% each into |2p,±1⟩!",
+  "states": [{"n": 2, "l": 1, "m": 1, "amp": 1, "phaseDeg": 0}],
+  "B": 0.1,
+  "tilt": 45,
+  "speed": 0.8,
+  "trails": true,
+  "overlay": true,
+  "interaction": {
+    "mode": "wave",
+    "transition": "2|1|2|0|-1",
+    "pol": "sp",
+    "duration": 13,
+    "detuning": 0,
+    "power": 0.5,
+    "fire": true
+  }
+}
+```
+
 ---
 
 ### Quick Self-Check (Try in the Controls)
@@ -566,6 +643,8 @@ The start state \|2p,+1⟩ = (1, 0, 0) equals ½*v*<sub>+</sub> + (1/√2)*v*<su
 2. **[Core]** In the **2π *m*-flip**, what happens if you accidentally drive **\|2p, +1⟩** with **z-polarized** light at the `2p ↔ 1s` frequency instead of **x-polarized** light? Why does *m* = +1 stay completely untouched? (Hint: check the Δ*m* = 0 selection rule!)
 3. **[Core]** What made the 10-cycle blue-detuned pulse (`+1.5 bw` on `1s → 2p`) leak into 3p, and would a 54-cycle pulse at `+1.5 bw` leak too?
 4. **[Core]** Set `1s → 2p`, σ⁺ light, `Power = 4` and `Duration = 54`, then predict before you run it: what does the Θ readout show, and what ends up in the upper level?
+5. **[Core]** *(The §5.4 demos fire a pulse as soon as you load them. For this question and the next, set the state back to \|2p, +1⟩ first.)* Start in **\|2p, +1⟩** with `B_z = 0.1 a.u.`, for example from the setup of the "Exact SU(2) M1 flip" demo. Pick **`2p → 2p (m: 1→0, Zeeman M1)`** in the transition menu, then switch the polarization from **σ⁺** to **σ⁻**. Why does the panel now report no *resonant* M1 coupling? And why is σ⁻ strongly suppressed, but not exactly zero, in the full dynamics? *(Hint: for `B_z > 0`, Larmor precession is counterclockwise. Compare the turning sense of σ⁺ and σ⁻ with it, and note the 2ω<sub>Larmor</sub> mismatch.)*
+6. **[Core]** Starting from **\|2p, +1⟩** with `B_z = 0.1 a.u.` and the settings of the "Zeeman intra-shell E1 ladder" demo (`2p → 2s (Δm=-1, Zeeman E1)`, `σ⁺`, `13 cyc`), increase **Power** from `0.5` to `2` before firing. Just like the M1 spin-1 flip, what state takes nearly 100% of the population at `Power = 2`?
 
 ### Pen-and-Paper Practice
 - **P1.** **[Core]** A resonant pulse gives Θ = π/3. What fraction of the population ends up in the upper level?
@@ -581,6 +660,8 @@ The start state \|2p,+1⟩ = (1, 0, 0) equals ½*v*<sub>+</sub> + (1/√2)*v*<su
 - **2.** *z*-polarized light only drives Δ*m* = 0. From \|2p, +1⟩ that would need a 1s state with *m* = +1, which does not exist, so the coupling is exactly zero and the atom is untouched.
 - **3.** Leakage is set by the pulse bandwidth and by how close the carrier lands to the next line, not by the sign of the detuning. A 10-cycle pulse has `bw` ≈ ω₀/10 ≈ 1.02 eV, so `+1.5 bw` puts the laser at 11.73 eV, only 0.36 eV below the 1s → 3p line (12.09 eV) and well inside that bandwidth. The TDSE therefore also drives 1s → 3p and leaks population into \|3p, +1⟩ (about 1% at Power = 1 and about 4% at Power = 4 in the app), more than the off-resonant 2p level itself receives at Power = 1. A 54-cycle pulse has `bw` ≈ 0.19 eV, so `+1.5 bw` is only about 0.28 eV above 2p (10.49 eV) and roughly 1.6 eV below 3p; it stays essentially two-level (3p stays below 0.05% in the app). Red detuning from 1s never approaches another line, since no 1s line lies below 2p, so the red-detuned demo (54 cycles at `−1.5 bw`, 9.92 eV, Power = 1) returns ~99% to \|1s⟩.
 - **4.** The Θ readout shows 2.00π (√4 times π, since Θ grows as √Power), so the pulse is a 2π-pulse and the atom returns to \|1s⟩ with essentially nothing left in the upper level. Because Power > 1 exceeds the ionization-safe field, the app warns of about 2.4% continuum loss, and the run ends with ~97.5% in \|1s⟩.
+- **5.** For *B*<sub>*z*</sub> > 0 the Larmor precession is counterclockwise, the same sense as σ⁺. A magnetic field rotating *with* the precession looks stationary in the rotating frame and can tip **L** steadily: that is resonance. A σ⁻ field rotates the *opposite* way, so in the rotating frame it spins at 2ω<sub>Larmor</sub> and its push averages out. The panel's coupling readout counts only the co-rotating, resonant part of the coupling (the rotating-wave approximation of §5.1), so for σ⁻ it reports zero coupling (a selection-rule mismatch), and in `Single photon` mode it also disables **Send photon**. In exact dynamics only a tiny off-resonant wobble remains.
+- **6.** **\|2p, −1⟩**. At `Power = 2` the pulse area is Θ = √2 π, which is exactly the full π rotation of the three-level ladder (rotation angle Θ/√2 = π), so the population passes through \|2s, 0⟩ and ends 100% in \|2p, −1⟩.
 - **P1.** *P*₂ = sin²(π/6) = (½)² = **25%**.
 - **P2.** The peak is Ω<sub>R</sub>²/(Ω<sub>R</sub>² + Δω²) = 1/2 = **50%**, reached when ½√2 Ω<sub>R</sub>*t* = π/2.
 - **P3.** \|2p, +1⟩ = (\|bright⟩ + \|dark⟩)/√2. A π-pulse sends the whole bright half down to \|1s, 0⟩ and leaves the dark half alone, so **50%** ends in \|1s, 0⟩ and 50% stays in \|dark⟩ = (\|2p, +1⟩ + \|2p, −1⟩)/√2, which splits as **25%** in \|2p, +1⟩ and **25%** in \|2p, −1⟩.

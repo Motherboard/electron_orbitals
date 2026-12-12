@@ -165,7 +165,7 @@ The app answers with the light pulses of Chapters 3–5. A pulse of light does n
 
 At 20 T even the widest *n* = 7 cloud rises by only about 1.2 × 10⁻⁴ eV. Mixing among that shell's states raises this to 1.3 × 10⁻⁴ eV. That is about half the bandwidth of a 400-cycle pulse on the 6 → 7 line. The line itself moves by less, because its lower level in shell 6 rises too. So 20 T is the edge of the safe range for *n* = 7, not a wide margin. Every lower shell passes more easily. That is why the **Field B<sub>z</sub>** slider covers **±20 T** by default, about the field of a high-end research NMR magnet. Up to that field the linear Zeeman model is accurate for lines between shells.
 
-The exception is the very slow transitions between sub-levels of the same shell (Chapter 2, §2.4). Their frequency is the Zeeman splitting itself, so it shrinks with the field, and their bandwidth shrinks with it. For them the B² term can already be noticeable below 20 T, in shells *n* ≥ 3.
+The exception is the very slow transitions between sub-levels of the same shell (Chapter 5, §5.4). Their frequency is the Zeeman splitting itself, so it shrinks with the field, and their bandwidth shrinks with it. For them the B² term can already be noticeable below 20 T, in shells *n* ≥ 3.
 
 <details>
 <summary>Level 1 · Picture: why a pulse cannot see the missing term at 20 T</summary>
@@ -187,7 +187,7 @@ This uses the unmixed states. In the app's spinless model shell 7 is exactly deg
 
 The line still moves by less than that, because its lower level in shell 6 shifts up too: even from the least-shifted mixed shell-6 state (⟨ρ<sub>cyl</sub>²⟩ = 417 *a*₀²) the line moves by 0.96 × ½ Δω. So 20 T is the edge of the safe range for *n* = 7 rather than a comfortable margin.
 
-Lower shells pass with room to spare (the ratio is 0.30 for *n* = 6 and 0.014 for *n* = 4), because the shift falls as *n*⁴ while the line frequency grows. The warning text under the **Field B<sub>z</sub>** slider uses the same test with the spread of ⟨ρ<sub>cyl</sub>²⟩ inside the shell (what splits and mixes it), which is smaller still. This test covers the lines between shells; the slow Zeeman lines inside a shell (Chapter 2, §2.4) have a frequency, and so a bandwidth, that shrinks with the field itself, so for them the B² term can matter below 20 T in shells *n* ≥ 3.
+Lower shells pass with room to spare (the ratio is 0.30 for *n* = 6 and 0.014 for *n* = 4), because the shift falls as *n*⁴ while the line frequency grows. The warning text under the **Field B<sub>z</sub>** slider uses the same test with the spread of ⟨ρ<sub>cyl</sub>²⟩ inside the shell (what splits and mixes it), which is smaller still. This test covers the lines between shells; the slow Zeeman lines inside a shell (Chapter 5, §5.4) have a frequency, and so a bandwidth, that shrinks with the field itself, so for them the B² term can matter below 20 T in shells *n* ≥ 3.
 
 </details>
 
@@ -487,7 +487,7 @@ Because every level moves, spectral lines move too. For the σ⁺ line 1s → 2p
 
 The excited state rises much more than the compact ground state, so the line moves to higher photon energy (a **blue shift**). The shift grows roughly as *B*²: 0.17 eV at 0.05 a.u. and 0.59 eV at 0.1 a.u. That is a little less than four times as much, because the dressed 2p<sub>+1</sub> squeezes and so feels less of the bowl. Astronomers use such shifts, together with the Zeeman splittings, to measure the fields of magnetic white dwarfs.
 
-With **B² term** on, **Coherent EM wave** pulses are tuned and calibrated on the dressed states. The app finds the new resonance from the dressed energies. It finds the new π-pulse strength (the pulse area Θ of [Chapter 5](tut:05)) from the dressed [transition dipole](tut:04#transition-dipole). During the pulse the simulation includes the full B² term (details in [§9.5](tut:09#ch9-dressed-states)). **Single photon** mode ([Chapter 6](tut:06)) and Zeeman **M1** lines ([Chapter 2](tut:02), §2.4) are unavailable while the term is on, because their odds and rates are built on the field-free hydrogen states.
+With **B² term** on, **Coherent EM wave** pulses are tuned and calibrated on the dressed states. The app finds the new resonance from the dressed energies. It finds the new π-pulse strength (the pulse area Θ of [Chapter 5](tut:05)) from the dressed [transition dipole](tut:04#transition-dipole). During the pulse the simulation includes the full B² term (details in [§9.5](tut:09#ch9-dressed-states)). **Single photon** mode ([Chapter 6](tut:06)) and Zeeman **M1** lines ([Chapter 5](tut:05), §5.4) are unavailable while the term is on, because their odds and rates are built on the field-free hydrogen states.
 
 ```demo
 {

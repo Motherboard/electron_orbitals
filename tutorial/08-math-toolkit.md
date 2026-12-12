@@ -29,7 +29,7 @@ You do **not** need to read this chapter from start to finish. The other chapter
 | T1 | Complex numbers, Euler's formula | Ch1 (phase factors, real orbitals, beats), Ch2 §2.3 (Larmor rotation), Ch3 (polarization), Ch4 (selection rules), Ch5 (Rabi amplitudes), Ch6 §6.2–6.3 (squared moduli, cross terms) |
 | T2 | Partial derivatives, ∇, ∇·, ∇×, ∇², product rules | Ch1 §1.1 (kinetic energy), §1.4 (probability current), §1.5 (quantum potential, rate of change along a path), Ch2 §2.1 (vector potential), §2.2 (∂/∂φ), Ch6 §6.4 (saddle point), Ch9 §9.1 |
 | T3 | First-order linear ODEs, integrating factor, uniqueness of paths | Ch1 §1.1 (stationary states), §1.5 (non-crossing paths), Ch4 §4.2 (decay), Ch5 §5.1 (phase clocks), Ch6 §6.1–6.2 (photon absorption, linewidth) |
-| T4 | Coupled 2×2 equations, eigenvalues | Ch5 §5.1 (Rabi oscillations), §5.3 (detuning), §5.4 (three-level ladder), Ch2 §2.4, Ch9 §9.3 (3s–3d mixing) |
+| T4 | Coupled 2×2 equations, eigenvalues | Ch5 §5.1 (Rabi oscillations), §5.3 (detuning), §5.4 (three-level E1 and M1 ladders), Ch9 §9.3 (3s–3d mixing) |
 | T5 | Spherical and cylindrical coordinates, radial Laplacian, the angular eigenvalue | Ch1 §1.1 (centrifugal barrier), §1.4, §1.5, Ch2 §2.2, Ch4 §4.1, Ch9 (angle form of *Y*<sub>*l*</sub><sup>*m*</sup>) |
 | T6 | Radial integrals, odd and even functions, the virial theorem | Ch1 §1.1 (normalization, ⟨*r*⟩), §1.2 (sp hybrid), Ch3 §3.1 (virial theorem), Ch4 §4.1 (radial integrals), §4.3 (parity rule), Ch5 §5.1, Ch9 §9.2–9.3 (⟨*r*²⟩, parity) |
 | T7 | Operators, eigenvalues, Dirac notation | Every chapter |
@@ -634,7 +634,7 @@ Full algebra: [Uniqueness from a growth bound, and where it fails](tut:08#box-t3
 
 ## T4. Coupled 2×2 equations → oscillator; 3×3 eigenvalues {#T4}
 
-*Used in:* [Chapter 5](tut:05) §5.1 (Rabi oscillations *P*₂ = sin²(Θ/2)), §5.3 (detuning), §5.4 (the three-level ladder and why the full flip needs Θ = √2 π); [Chapter 2](tut:02) §2.4 (the same √2 for the E1 ladder); [Chapter 9](tut:09) §9.3 (2×2 mixing of 3s and 3d) and §9.5 (diagonalizing the field-dressed Hamiltonian).
+*Used in:* [Chapter 5](tut:05) §5.1 (Rabi oscillations *P*₂ = sin²(Θ/2)), §5.3 (detuning), §5.4 (the three-level M1 and E1 ladders and why the full flip needs Θ = √2 π); [Chapter 9](tut:09) §9.3 (2×2 mixing of 3s and 3d) and §9.5 (diagonalizing the field-dressed Hamiltonian).
 
 **The idea.** When light drives a transition between two levels \|1⟩ and \|2⟩, each amplitude feeds the other. (A ket \|…⟩ is just a label for a state, see [T7](tut:08#T7).) The **Rabi frequency** Ω (written Ω<sub>R</sub> in Chapter 5) measures how strongly the light couples the two levels. It is proportional to the light's electric-field amplitude. Take the simplest case: the light is exactly in tune with the atom (**resonance**), and Ω is constant. Chapter 5 §5.1 also makes the **rotating-wave approximation**: it keeps only the part of the light's push that turns along with the atom's own phase. Then the two amplitudes obey the pair below, where a dot over a symbol means *d*/*dt*:
 
