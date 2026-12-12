@@ -18,10 +18,10 @@ Laser pulses and single photons drive the electronic transitions that spectrosco
 
 *(Notation: in this chapter the script letter **ℰ** always means an **electric field**, and *E* always means an **energy**, such as a photon energy *hν* or a level *E*<sub>*n*</sub>. The app's readouts print the peak field ℰ₀ as "E0".)*
 
-- **Coulomb's law and the electric field:** two charges push or pull each other with a force that weakens as the square of their distance; the electron–proton attraction is hydrogen's potential from Chapter 1. Every charge surrounds itself with an **electric field ℰ**: an arrow at each point giving the force per unit charge that another charge placed there would feel (units of ℰ: V/m).
-- **A uniform field tilts the energy landscape:** in a uniform field pointing along +*z*, the electron's energy rises toward +*z*, so the field pulls the electron cloud toward −*z*.
+- **Coulomb's law and the electric field:** two charges push or pull each other with a force that weakens as the square of their distance; the electron–proton attraction is hydrogen's potential from Chapter 1. Every charge surrounds itself with an **electric field ℰ**: an arrow at each point giving the force per unit charge that another charge placed there would feel (units of ℰ: V/m). For scale, the proton's field one Bohr radius away is 5.14 × 10¹¹ V/m.
+- **A uniform field tilts the energy landscape:** in a **uniform** field (equal, parallel arrows everywhere) pointing along +*z*, the electron's energy rises toward +*z*, so the field pulls the electron cloud toward −*z*.
 - **Electric dipole moment:** separated + and − charge form a **dipole moment d** (in debye), whose energy is lowest when it lines up with the field, as polar molecules do.
-- **Light is a traveling electromagnetic wave:** oscillating electric and magnetic fields moving at the speed of light, *c* ≈ 2.998 × 10⁸ m/s ([Maxwell 1865](https://doi.org/10.1098/rstl.1865.0008)). Frequency ν times wavelength λ is *c*. Each photon carries energy *E* = *hν* = *hc*/λ. A handy form is *E* in eV ≈ 1239.84 / (λ in nm) ([Planck 1901](https://doi.org/10.1002/andp.19013090310); [Einstein 1905](https://doi.org/10.1002/andp.19053220607)).
+- **Light is a traveling electromagnetic wave:** oscillating electric and magnetic fields moving at the speed of light, *c* ≈ 2.998 × 10⁸ m/s ([Maxwell 1865](https://doi.org/10.1098/rstl.1865.0008)). At a fixed point the field swings back and forth ν times per second; this is the **frequency**, in Hz. At a fixed instant, neighboring crests are a **wavelength** λ apart. The wave moves one wavelength per cycle, so frequency times wavelength is *c*. Each photon carries energy *E* = *hν* = *hc*/λ, where *h* is Planck's constant, 6.626 × 10⁻³⁴ J·s. A handy form is *E* in eV ≈ 1239.84 / (λ in nm) ([Planck 1901](https://doi.org/10.1002/andp.19013090310); [Einstein 1905](https://doi.org/10.1002/andp.19053220607)).
 - **Brightness is intensity:** the **intensity** *I* of light is the energy it delivers per second per unit area (W/cm²). It grows as the **square** of the field's peak value ℰ₀, the wave's **amplitude** (§3.4).
 - **The spectrum and the chemistry it probes:**
 
@@ -39,13 +39,11 @@ Pictures and formulas: [Field arrows, tilted landscapes and dipoles](tut:03#box-
 <details>
 <summary>Level 1 · Picture: field arrows, tilted landscapes and dipoles {#box-primer-picture}</summary>
 
-Picture the electric field as a weather map of wind arrows: at every point an arrow shows which way, and how hard, a small positive charge placed there would be pushed. Around the proton the arrows point straight outward and grow longer as you come closer. For scale, the proton's field one Bohr radius away is 5.14 × 10¹¹ V/m.
+Picture the electric field as a weather map of wind arrows: at every point an arrow shows which way, and how hard, a small positive charge placed there would be pushed. Around the proton the arrows point straight outward and grow longer as you come closer.
 
-A **uniform** field is a set of equal, parallel arrows; take them pointing along +*z*. For the electron it acts like a tilted table: its energy landscape slopes uphill toward +*z*, so the electron cloud slides toward −*z*, the downhill side. A light wave rocks this tilt back and forth, of order 10¹⁵ times per second for visible and ultraviolet light.
+For the electron, a uniform field along +*z* acts like a tilted table whose downhill side is −*z*. A light wave rocks this tilt back and forth, of order 10¹⁵ times per second for visible and ultraviolet light.
 
 A dipole in a field behaves like a compass needle: it turns until it lines up with the arrows, because that is its lowest-energy position. Physicists' **d** points from the negative toward the positive charge, opposite to the crossed arrow many general-chemistry books draw.
-
-For light itself: the electric (**ℰ**) and magnetic (**B**) fields are perpendicular to each other and to the direction of travel. At a fixed point the field swings back and forth ν times per second; this is the **frequency**, in Hz. At a fixed instant, neighboring crests are a **wavelength** λ apart. The wave moves one wavelength per cycle, so *c* = λν. The photon energy *hν* uses Planck's constant *h* = 6.626 × 10⁻³⁴ J·s.
 
 <details>
 <summary>Level 2 · Key idea: Coulomb's law, the tilted potential and the dipole energy {#box-primer-formulas}</summary>
@@ -63,14 +61,14 @@ For light itself: the electric (**ℰ**) and magnetic (**B**) fields are perpend
 ## 3.1 Electromagnetic Waves & the Electric Dipole Approximation {#dipole-approximation}
 
 ### Classical EM Wave Essentials
-Light is an electromagnetic wave whose electric and magnetic fields oscillate together. The words and symbols used from here on (frequency, wavelength, the spectroscopist's wavenumber in cm⁻¹, the pulse envelope) and the chapter's units are in [The language of light waves](tut:03#box-wave-language).
+Light is an electromagnetic wave whose electric and magnetic fields oscillate together. Besides the frequency ν and wavelength λ of §3.0, infrared and UV spectroscopists count how many crests fit into one centimeter: the **wavenumber** ν̃ in cm⁻¹, which is 10⁷ divided by the wavelength in nm. Physicists like to count in radians instead of whole cycles, so they also use an *angular* frequency ω<sub>L</sub> and an *angular* wavenumber *k*, each 2π times larger.
+
+Light often comes in pulses. Inside a pulse the field swings back and forth very fast, but the size of the swings rises and falls slowly. That slow outline is the pulse's **envelope** ℰ(*t*) (plain ℰ, not bold). It switches the pulse on and off over a duration *T* and peaks at the amplitude ℰ₀. The fast swing inside it is the **carrier**, at frequency ω<sub>L</sub>. A picture, the symbols and the chapter's units are in [The language of light waves](tut:03#box-wave-language).
 
 <details>
 <summary>Level 1 · Picture: the language of light waves {#box-wave-language}</summary>
 
-Think of a long row of buoys bobbing on a swell. How often each buoy bobs is the **frequency** ν; how far apart neighboring crests are is the **wavelength** λ. Infrared and UV spectroscopists also count how many crests fit into one centimeter: the **wavenumber** ν̃ in cm⁻¹, which is 10⁷ divided by the wavelength in nm. Physicists like to count in radians instead of whole cycles, so they also use an *angular* frequency ω<sub>L</sub> and an *angular* wavenumber *k*, each 2π times larger.
-
-**Pulse envelope ℰ(*t*)** (plain ℰ, not bold): inside a pulse the field swings back and forth very fast, but the size of the swings rises and falls slowly. The envelope is that slow outline. It switches the pulse on and off over a duration *T* and peaks at the **peak amplitude** ℰ₀ (§3.4). The fast swing inside it is the **carrier**, at frequency ω<sub>L</sub>.
+Think of a long row of buoys bobbing on a swell. How often each buoy bobs is the frequency, how far apart neighboring crests are is the wavelength, and how many crests fit into a centimeter is the wavenumber. A pulse is a short stretch of swell on a calm sea: the waves grow, peak and die away, and the outline of their heights is the envelope.
 
 <details>
 <summary>Level 2 · Key idea: wave quantities and complex bookkeeping {#box-wave-bookkeeping}</summary>
@@ -160,7 +158,7 @@ A plus sign, cos(*kx* + ω<sub>L</sub>*t*), gives a wave moving toward −*x* in
 <details>
 <summary>Level 1 · Picture: how fast does the electron move? {#box-electron-speed}</summary>
 
-The electron's speed is set by a balance: the proton's electric pull bends its path, and quantization fixes its minimum angular momentum. Together they pin the electron's speed to a tiny fraction—about 1/137 (the fine-structure constant α)—of the speed of light. That small ratio is why magnetic forces from light are about 137 times weaker than electric ones on an atom.
+The electron's speed is set by a balance: the proton's electric pull bends its path, and quantization fixes its minimum angular momentum. Together they pin the electron's speed to a tiny fraction—about 1/137 (the fine-structure constant α)—of the speed of light.
 
 <details>
 <summary>Level 2 · Key idea: the Bohr speed v₁ = αc</summary>
@@ -207,14 +205,12 @@ The light's companion magnetic field is **B**₁ = (**k̂** × **ℰ**) / *c*. I
 
 </details>
 
-Because a transition's rate grows as the square of the push, magnetically driven (**M1**) transitions are roughly 10⁴–10⁵ times slower than electrically driven (**E1**) ones; M1 matters only where E1 is impossible, as in NMR and EPR ([When the magnetic push matters](tut:03#box-m1)).
+The rate of a transition grows as the *square* of the push that drives it, so the 137-fold weakness of the magnetic push is squared in the rate. Transitions driven by the magnetic field are called **magnetic-dipole (M1)** transitions. Those driven by the electric field **ℰ** are **electric-dipole (E1)** transitions. M1 transitions are very roughly 137², or 10⁴–10⁵, times slower than E1 ones. So whenever an E1 transition is allowed, it wins by orders of magnitude, even for low-frequency Zeeman transitions such as 2s ↔ 2p in a magnetic field (Chapter 5, §5.4). M1 takes over only where E1 is impossible, as in NMR and EPR ([When the magnetic push matters](tut:03#box-m1)).
 
 <details>
 <summary>Level 1 · Picture: when the magnetic push matters {#box-m1}</summary>
 
-The rate of a transition grows as the *square* of the push that drives it, so the weak magnetic push matters even more for rates. Transitions driven by the magnetic field are called **magnetic-dipole (M1)** transitions. Those driven by the electric field **ℰ** are **electric-dipole (E1)** transitions. M1 transitions are very roughly 1/α² ~ 10⁴–10⁵ times slower than E1 ones. So whenever an E1 transition is allowed, it wins by orders of magnitude. This includes low-frequency Zeeman transitions such as 2s ↔ 2p in a magnetic field (Chapter 5, §5.4).
-
-M1 takes over only where E1 is impossible. An orbital's **parity** says whether it keeps its sign (*s*, *d*: even) or flips it (*p*, *f*: odd) when every point is reflected through the nucleus to the opposite side. E1 needs Δ*l* = ±1, which changes the parity (Chapter 4 derives this rule). That is impossible inside one subshell, the set of orbitals with the same *n* and *l*. So M1 matters for transitions inside one (*n*, *l*) subshell, with no change in *n* or *l*, for example 2p, +1 ↔ 2p, 0 when *B*<sub>*z*</sub> ≠ 0. This tutorial calls these **intra-orbital Zeeman transitions**. NMR and EPR use the same magnetic driving on spins instead of orbitals: a radio-frequency (RF) coil or a microwave cavity applies an oscillating **B**₁(*t*) that flips nuclear spins (NMR) or electron spins (EPR) between their Zeeman levels (Chapter 5, §5.4).
+An orbital's **parity** says whether it keeps its sign (*s*, *d*: even) or flips it (*p*, *f*: odd) when every point is reflected through the nucleus to the opposite side. E1 needs Δ*l* = ±1, which changes the parity (Chapter 4 derives this rule). That is impossible inside one subshell, the set of orbitals with the same *n* and *l*. So M1 matters for transitions inside one (*n*, *l*) subshell, with no change in *n* or *l*, for example 2p, +1 ↔ 2p, 0 when *B*<sub>*z*</sub> ≠ 0. This tutorial calls these **intra-orbital Zeeman transitions**. NMR and EPR use the same magnetic driving on spins instead of orbitals: a radio-frequency (RF) coil or a microwave cavity applies an oscillating **B**₁(*t*) that flips nuclear spins (NMR) or electron spins (EPR) between their Zeeman levels (Chapter 5, §5.4).
 
 </details>
 
@@ -226,9 +222,7 @@ The light then acts on the electron only through its dipole energy (§3.0), so t
 <details>
 <summary>Level 1 · Picture: a cork on a long ocean swell {#box-cork}</summary>
 
-A cork floating on a swell hundreds of metres long does not feel the shape of the wave; it just rises and falls as a whole. The atom is the cork: a Lyman-α wavelength (121.5 nm) is about 2300 times the Bohr radius (0.0529 nm), and the red Balmer-α wavelength (656 nm, the *n* = 2 → 3 line) about 12,400 times, so every part of the electron cloud feels the same field at the same moment. The field changes by less than 1% across the 1s cloud, and by a few percent at most across an excited orbital.
-
-The same reasoning covers molecules. Even a large molecule such as a protein (a few nm across) is far smaller than UV-Vis wavelengths (200–700 nm), so the dipole approximation also covers UV-Vis spectroscopy. It fails for X-rays and for objects comparable in size to the wavelength.
+A cork floating on a swell hundreds of metres long does not feel the shape of the wave; it just rises and falls as a whole. The atom is the cork. Even the red Balmer-α wavelength (656 nm, the *n* = 2 → 3 line) is about 12,400 Bohr radii (*a*₀ = 0.0529 nm), so every part of the electron cloud feels the same field at the same moment. Across an excited orbital, much larger than 1s, the field still changes by a few percent at most. Even a large molecule such as a protein (a few nm across) is far smaller than UV-Vis wavelengths (200–700 nm).
 
 <details>
 <summary>Level 2 · Key idea: putting in the numbers for Lyman-α</summary>
@@ -270,7 +264,7 @@ At first glance, a field that depends on position **r** (measured from the origi
 
 **Step 5 — the dipole energy.** The energy of a dipole in a field is *U* = −**d** · **ℰ**, and the electron (charge −*e* at **r**) has **d** = −*e***r**, so *U* = −(−*e***r**) · **ℰ**(*t*) = +*e* **r** · **ℰ**(*t*): two minus signs make a plus.
 
-**Check:** λ/*a*₀ = 121.5/0.0529 ≈ 2300, the "2300 Bohr radii" of the cork picture, and *ka*₀ = 2π/2300 ≈ 0.0027. Evaluating directly, \|*e*<sup>0.0027*i*</sup> − 1\| = 0.0027 to four digits, so the linear approximation is essentially exact here. ✓
+**Check:** λ/*a*₀ = 121.6/0.0529 ≈ 2300, the "2,300 Bohr radii" of §3.1, and *ka*₀ = 2π/2300 ≈ 0.0027. Evaluating directly, \|*e*<sup>0.0027*i*</sup> − 1\| = 0.0027 to four digits, so the linear approximation is essentially exact here. ✓
 
 </details>
 
@@ -284,20 +278,18 @@ At first glance, a field that depends on position **r** (measured from the origi
 
 Why do physicists and spectroscopists describe polarization with **complex** numbers, even though **ℰ**(*t*) is real? Because a complex number holds two things at once: an **amplitude** (how big the swing is) and a **phase delay** (how late that axis reaches its peak). The **polarization vector** **ε** holds one such number for each axis *x*, *y* and *z*, and you set its amplitudes and phase angles with the app's polarization sliders.
 
-**The result.** Each component of the real field is a cosine with its own amplitude and its own delay. This is exactly how the app computes the field. How the complex numbers become these cosines, and a factor ½ that differs between textbooks, are in [Each component is a turning arrow and its shadow](tut:03#box-turning-arrow).
+Each component, labeled by its axis *j* (*x*, *y* or *z*), has an amplitude \|ε<sub>*j*</sub>\| and a phase angle χ<sub>*j*</sub> (Greek "chi"), which you enter in degrees with the sliders. We avoid the letter φ because φ is already the orbitals' azimuthal angle. The polarization panel automatically rescales your slider amplitudes so that their squares add up to 1. Inside the envelope, each component of the real field then swings as a cosine with its own amplitude and its own delay, ℰ<sub>*j*</sub>(*t*) ∝ \|ε<sub>*j*</sub>\| cos(ω<sub>L</sub>*t* − χ<sub>*j*</sub>). This is exactly how the app computes the field.
+
+Subtracting the phase angle makes it a **phase delay**: an axis with 0° phase peaks right at the start of the cycle, whereas an axis with 90° phase reaches its peak a quarter-cycle **later**. How the complex numbers become these cosines, and a factor ½ that differs between textbooks, are in [Each component is a turning arrow and its shadow](tut:03#box-turning-arrow).
 
 <details>
 <summary>Level 1 · Picture: each component is a turning arrow and its shadow {#box-turning-arrow}</summary>
-
-Each component, labeled by its axis *j* (*x*, *y* or *z*), has an amplitude \|ε<sub>*j*</sub>\| and a phase angle χ<sub>*j*</sub> (Greek "chi"), which you enter in degrees with the UI sliders. We avoid the letter φ because φ is already the orbitals' azimuthal angle. The polarization panel automatically rescales your slider amplitudes so that \|ε<sub>*x*</sub>\|² + \|ε<sub>*y*</sub>\|² + \|ε<sub>*z*</sub>\|² = 1. Inside the envelope, each component of the field then swings as ℰ<sub>*j*</sub>(*t*) ∝ \|ε<sub>*j*</sub>\| cos(ω<sub>L</sub>*t* − χ<sub>*j*</sub>).
 
 Think of each complex field component as an arrow turning steadily in the complex plane. Taking the real part means looking only at its horizontal shadow, which swings smoothly back and forth as a cosine. The phase angle χ<sub>*j*</sub> simply sets where the arrow starts, shifting *when* that axis reaches its peak. The same cosine is also the sum of two half-length arrows turning in opposite directions: their vertical shadows cancel and their horizontal shadows add. That is where the factor ½ in the different textbook conventions comes from.
 
 ```figure
 {"kind": "euler-phasor", "caption": "The horizontal shadow of the turning arrow is the cosine. Taking Re[...] keeps only this shadow, and a phase just changes the starting angle.", "omega": 1}
 ```
-
-*(Quick check—why does subtracting the phase angle act as a **phase delay**? An axis with 0° phase peaks right at the start of the cycle, whereas an axis with 90° phase reaches its peak a quarter-cycle **later**.)*
 
 **Convention: the factor ½.** In this tutorial ℰ₀ is the peak of the envelope. For linearly polarized light it is also the **peak** field. (Circular light with the same ℰ₀ and the same intensity turns at a constant length ℰ₀/√2, §3.3.) Some textbooks use a field amplitude half as large as ours. Check which one a source means before comparing field strengths, intensities, or Rabi frequencies (how fast light swings the electron between orbitals, [Chapter 5](tut:05)). The origin of the ½ is in [Two counter-rotating halves and the factor ½](tut:03#box-two-halves).
 
@@ -359,20 +351,16 @@ The second half is often abbreviated "+ c.c." (complex conjugate). Each half car
 </details>
 
 ### Linear Polarization (*x*, *y*, *z*)
-When every axis has phase 0° (or some have 180°, which just flips that axis), all axes swing in lockstep and the field swings back and forth along one fixed line. This is **linear polarization**:
-- **z (π-polarization):** the field swings along the quantization axis *z*. This is the atom's chosen *z*-direction, which defines *m* ([§1.2](tut:01#axis-eigenstates)) and is the direction a magnetic field points (Chapter 2).
-- **x or y (σ-type linear polarization, transverse to *z*):** the field swings in the *xy*-plane.
+When every axis has phase 0° (or some have 180°, which just flips that axis), all axes swing in lockstep and the field swings back and forth along one fixed line. This is **linear polarization**. The labels come from spectroscopy and are unrelated to π and σ molecular orbitals:
+- **z (π-polarization, π for *parallel* to *z*):** the field swings along the quantization axis *z*. This is the atom's chosen *z*-direction, which defines *m* ([§1.2](tut:01#axis-eigenstates)) and is the direction a magnetic field points (Chapter 2).
+- **x or y (σ-type linear polarization, σ from the German *senkrecht*, *perpendicular* to *z*):** the field swings in the *xy*-plane.
 
-Where the names π and σ come from, which way such beams travel, and the formulas are in [Linear light swings along one line](tut:03#box-linear).
+Starting from 1s, linear *x* light excites 2p<sub>*x*</sub>. That orbital is a 50:50 superposition of \|2p, +1⟩ and \|2p, −1⟩ (see [§1.2](tut:01#condon-shortley) for how *p*<sub>*x*</sub> is built from *m* = ±1); §3.3 shows why linear light produces exactly this superposition. A rope picture, which way such beams travel, and the formulas are in [Linear light swings along one line](tut:03#box-linear).
 
 <details>
 <summary>Level 1 · Picture: linear light swings along one line {#box-linear}</summary>
 
 Shake one end of a long rope up and down and every bit of it moves along the same vertical line: that is linear polarization. Shake it sideways and the line is horizontal. If two helpers shake along *x* and along *z* exactly in step, or exactly half a cycle apart, their motions add up to a swing along one tilted line, such as the 45° line between −*x* and +*z*.
-
-The labels come from spectroscopy. (In spectroscopy π stands for *parallel* to the *z* axis; it is unrelated to π molecular orbitals.) (σ comes from the German *senkrecht*, *perpendicular* to *z*; it is unrelated to σ molecular orbitals.)
-
-Starting from 1s, linear *x* light excites 2p<sub>*x*</sub>. That orbital is a 50:50 combination of \|2p, +1⟩ and \|2p, −1⟩ (see [§1.2](tut:01#condon-shortley) for how *p*<sub>*x*</sub> is built from *m* = ±1); §3.3 shows why linear light produces exactly this mix.
 
 Light always swings across its direction of travel, never along it. So a *z*-polarized (π) wave travels in the *xy*-plane, and an *x*-polarized beam can travel along ±*z*, ±*y*, or any direction in the *yz*-plane. Circular σ⁺/σ⁻ light in the *xy*-plane, by contrast, must travel along ±*z*.
 
@@ -393,14 +381,14 @@ For π light **ℰ**(*t*) points along the quantization axis **ẑ**. Because th
 
 </details>
 
-The demos use the app's two light modes: **Coherent EM wave**, a classical pulse, and **Single photon**, which animates only the outcome in which the photon is absorbed and reports the real odds in text. Watch the **vector gizmo** in the canvas's bottom-left corner ([Watching a pulse in the app](tut:03#box-watching)).
+The demos use the app's two ways of shining light on the atom. **Coherent EM wave** mode simulates a classical light wave: a smooth pulse whose Duration and Power you choose. It shows everything the pulse does, including a small fraction of the electron that may leak into the **continuum**, the free-electron states above the ionization limit. **Single photon** mode simulates one photon. One photon is either absorbed or not, so the animation shows only the outcome in which it is absorbed, at 100%. Showing only one chosen outcome is called **post-selection**. A text note reports the real odds of absorption.
+
+When a pulse runs in the demos below, watch the **vector gizmo** (a small 3D arrow plot) in the bottom-left corner of the canvas. It plots the light's electric field divided by its peak value (or the light's magnetic field during an M1 pulse, §3.1), so the arrow shrinks and grows with the envelope. How it looks at different **Tilt** settings is in [Watching a pulse in the app](tut:03#box-watching).
 
 <details>
 <summary>Level 1 · Picture: watching a pulse in the app {#box-watching}</summary>
 
-The demos below use the app's two ways of shining light on the atom. **Coherent EM wave** mode simulates a classical light wave: a smooth pulse whose Duration and Power you choose. It shows everything the pulse does, including a small fraction of the electron that may leak into the **continuum**, the free-electron states above the ionization limit. **Single photon** mode simulates one photon. One photon is either absorbed or not, so the animation shows only the outcome in which it is absorbed, at 100%. Showing only one chosen outcome is called **post-selection**. A text note reports the real odds of absorption.
-
-When a pulse runs in the demos below, watch the **vector gizmo** (a small 3D arrow plot) in the bottom-left corner of the canvas. It plots the normalized 3D field **ℰ**(*t*)/ℰ₀ (or the light's magnetic field **B**₁(*t*)/*B*₁,₀ during an M1 pulse inside one subshell, §3.1), so the arrow shrinks and grows with ℰ(*t*)/ℰ₀. It uses the same **Tilt** viewing control as the orbital: `Tilt = 0°` is an edge-on view of the *xz*-plane, with the *y*-axis pointing directly into and out of the screen, and `Tilt = 90°` looks down the *z*-axis. So circular σ⁺/σ⁻ motion in the *xy*-plane (§3.3) looks purely flat left–right until you tilt up toward `Tilt = 90°`. The canvas controls are described in [Chapter 7](tut:07).
+In symbols the gizmo shows **ℰ**(*t*)/ℰ₀, or **B**₁(*t*)/*B*₁,₀ during an M1 pulse. It uses the same **Tilt** viewing control as the orbital: `Tilt = 0°` is an edge-on view of the *xz*-plane, with the *y*-axis pointing directly into and out of the screen, and `Tilt = 90°` looks down the *z*-axis. So circular σ⁺/σ⁻ motion in the *xy*-plane (§3.3) looks purely flat left–right until you tilt up toward `Tilt = 90°`. The canvas controls are described in [Chapter 7](tut:07).
 
 </details>
 
@@ -503,7 +491,7 @@ A 270° delay (the same angle as −90°) makes the field sweep from +*x* toward
 <details>
 <summary>Level 1 · Picture: σ⁺ and σ⁻ versus left and right {#box-handedness}</summary>
 
-This can be skipped on a first read. σ⁺ and σ⁻ are fixed by the atom's +*z* quantization axis: counterclockwise and clockwise as seen from +*z*. They do not depend on the direction the beam travels. This label decides whether *m* goes up or down on absorption. Optics and circular-dichroism books say "left" and "right", and two opposite conventions are in use, so check which one a source uses. Both conventions start from the **helicity**: the sense of rotation of the field about the direction of travel. For a beam travelling along +*z*, σ⁺ light has **positive helicity**: a receiver facing the oncoming light sees the field turn counterclockwise, and its angular momentum (+*ħ* per photon) points along the beam ([Poynting 1909](https://doi.org/10.1098/rspa.1909.0060); [Beth 1936](https://doi.org/10.1103/PhysRev.50.115)). The two conventions name that same light as follows:
+This can be skipped on a first read. Two opposite "left"/"right" conventions are in use, so check which one a source uses. Both conventions start from the **helicity**: the sense of rotation of the field about the direction of travel. For a beam travelling along +*z*, σ⁺ light has **positive helicity**: a receiver facing the oncoming light sees the field turn counterclockwise, and its angular momentum (+*ħ* per photon) points along the beam ([Poynting 1909](https://doi.org/10.1098/rspa.1909.0060); [Beth 1936](https://doi.org/10.1103/PhysRev.50.115)). The two conventions name that same light as follows:
 
 | Beam direction | σ⁺ helicity | Traditional optics (receiver facing the source, clockwise = "right") | IEEE and particle physics (right-hand thumb along the beam) |
 | :--- | :--- | :--- | :--- |
@@ -513,19 +501,17 @@ This can be skipped on a first read. σ⁺ and σ⁻ are fixed by the atom's +*z
 </details>
 
 ### Linear Light Is a Superposition of Opposite Circular Polarizations
-**The result.** For a beam travelling along *z*, linearly polarized light is an equal mix of σ⁺ and σ⁻ light, added with a fixed relative phase: a superposition, in the sense of Chapter 1, of the two opposite senses of rotation. This is the starting point of **circular dichroism (CD)** spectroscopy, where chiral molecules absorb the left- and right-circular halves of the light differently.
-
-Other settings make the field's tip trace an ellipse. This **elliptical polarization** is an unequal mix of σ⁺ and σ⁻: `x = 1 at 0°`, `y = 0.4 at 90°` is about **84.5% σ⁺ and 15.5% σ⁻** ([An ellipse is a big circle plus a small opposite circle](tut:03#box-ellipse)).
-
-<details>
-<summary>Level 1 · Picture: an ellipse is a big circle plus a small opposite circle {#box-ellipse}</summary>
+**The result.** For a beam travelling along *z*, linearly polarized light is an equal superposition, in the sense of Chapter 1, of σ⁺ and σ⁻ light: the two opposite senses of rotation, added with a fixed relative phase. This is the starting point of **circular dichroism (CD)** spectroscopy, where chiral molecules absorb the left- and right-circular halves of the light differently.
 
 The *x* and *y* slider settings decide the shape of the field's path:
 - equal *x* and *y* amplitudes with a ±90° delay give a circle (σ⁺ or σ⁻);
 - any amplitudes with a delay of 0° or 180° (or with one component equal to zero) give a straight line, the linear polarization of §3.2;
-- everything else, including unequal amplitudes with a ±90° delay, gives **elliptical polarization**: the field's tip traces an ellipse, and the σ⁺ and σ⁻ parts get unequal weights.
+- everything else, including unequal amplitudes with a ±90° delay, gives **elliptical polarization**: the field's tip traces an ellipse.
 
-The *z* amplitude slider adds a third component and tilts the line or ellipse out of the *xy*-plane.
+The *z* amplitude slider adds a third component and tilts the line or ellipse out of the *xy*-plane. Elliptical light is an unequal superposition of σ⁺ and σ⁻: `x = 1 at 0°`, `y = 0.4 at 90°` is about **84.5% σ⁺ and 15.5% σ⁻** ([An ellipse is a big circle plus a small opposite circle](tut:03#box-ellipse)).
+
+<details>
+<summary>Level 1 · Picture: an ellipse is a big circle plus a small opposite circle {#box-ellipse}</summary>
 
 Two arrows turning in opposite directions add up to a tip that traces an ellipse. If they have equal length, the ellipse squashes flat into a line (linear light). If one is longer, the ellipse is fat and turns the way the longer arrow turns. For `x = 1`, `y = 0.4 at 90°` the counterclockwise (σ⁺) arrow has length 1.4 and the clockwise (σ⁻) arrow length 0.6 (both divided by √2). The share of each helicity is its squared length divided by the total.
 
@@ -680,20 +666,16 @@ The tilted demo produces 0.5\|2p,+1⟩ − 0.5\|2p,−1⟩ + (1/√2)\|2p,0⟩. 
 
 ## 3.4 Envelopes, Spectral Bandwidth & Intensity {#bandwidth}
 
-A light pulse is a fast oscillation whose size rises and falls slowly; that slow outline is the pulse's **envelope** ([The language of light waves](tut:03#box-wave-language)). Each light mode of §3.2 uses its own envelope shape.
+The two light modes of §3.2 give their pulses different envelopes (§3.1). **Coherent EM wave** mode turns the field on and off smoothly with a sin²(π*t*/*T*) bump of duration *T*. **Single photon** mode uses an envelope that rises exponentially and stops abruptly at *T*: an excited atom's exponential decay run backwards ([Stobińska et al. 2009](https://doi.org/10.1209/0295-5075/86/14007); [Aljunid et al. 2013](https://doi.org/10.1103/PhysRevLett.111.103001); [Chapter 6](tut:06)). The exact shapes and the detuning unit are in [Pulse Shapes and the Detuning Control](tut:05#ch5-detuning-control).
 
 **The result (time–bandwidth rule, quoted).** A pulse that lasts only a finite time *T* cannot contain just one frequency. The shorter the pulse, the wider its spread of frequencies around its center frequency. This spread is the pulse's **bandwidth** Δω ([Gabor 1946](https://doi.org/10.1049/ji-3-2.1946.0074)). Roughly, bandwidth times duration is a fixed number, so a pulse of *N* optical cycles has a spectral width of about 1/*N* of its center frequency. A 10-cycle pulse has a spectral width of about 10% of its center frequency.
 
-So femtosecond (10⁻¹⁵ s) laser pulses always contain a broad band of colors: a 10 fs pulse at 800 nm spans roughly 100 nm (see P2 below). Read backwards, a short-lived excited state gives a broad, **Lorentzian** spectral line: **lifetime broadening**. Converting frequency to energy turns the same rule into the energy–time relation: energy spread times duration is about Planck's constant *h* ([Short pulses need many frequencies](tut:03#box-short-pulses)).
+So femtosecond (10⁻¹⁵ s) laser pulses always contain a broad band of colors: a 10 fs pulse at 800 nm spans roughly 100 nm (see P2 below). Read backwards, the same rule shapes spectral lines. A slowly decaying wave (like an excited atom emitting light) is almost a pure frequency, with a narrow spectrum whose width is set by its decay rate. So a short-lived excited state gives a broad spectral line: **lifetime broadening**. The line's shape is the **Lorentzian**, which has broader "wings" than a bell curve. It is the shape of the natural line of an isolated atom, and also of lines broadened by collisions in a gas (pressure broadening). Converting frequency to energy turns the same rule into the energy–time relation: energy spread times duration is about Planck's constant *h*. Why short pulses need many frequencies is pictured in [Short pulses need many frequencies](tut:03#box-short-pulses).
 
 <details>
 <summary>Level 1 · Picture: short pulses need many frequencies {#box-short-pulses}</summary>
 
-The app uses a different envelope in each light mode of §3.2. **Coherent EM wave** mode turns the field on and off smoothly with a sin²(π*t*/*T*) bump of duration *T*. **Single photon** mode uses an envelope that rises exponentially and stops abruptly at *T*: an excited atom's exponential decay run backwards ([Stobińska et al. 2009](https://doi.org/10.1209/0295-5075/86/14007); [Aljunid et al. 2013](https://doi.org/10.1103/PhysRevLett.111.103001); [Chapter 6](tut:06)). The exact shapes and the detuning unit are in [Pulse Shapes and the Detuning Control](tut:05#ch5-detuning-control).
-
 A pure frequency is a wave that never starts and never stops. To build a finite pulse that turns on and off, you combine waves of slightly different frequencies that line up in the middle and **cancel** each other at the edges. To drift out of step and cancel within a shorter time, those waves must differ more widely in frequency—so fewer optical cycles always mean a broader spread of frequencies.
-
-A slowly decaying wave (like an excited atom emitting light) is almost a pure frequency, with a narrow spectrum whose width is set by its decay rate. Its spectral shape is the **Lorentzian**, which has broader "wings" than a bell curve. It is the shape of the natural line of an isolated atom, and also of lines broadened by collisions in a gas (pressure broadening).
 
 ```figure
 {"kind": "fourier-pulse", "caption": "Drag the duration slider. Fewer cycles in time give a wider spectrum: the readout shows that width times duration stays roughly constant.", "cycles": 10, "envelope": "sin2"}
@@ -781,18 +763,16 @@ the Lorentzian.
 </details>
 
 ### Intensity & the Power Slider
-Brighter light means a stronger field. The **intensity** *I* is the energy the light delivers per second through a unit area. It grows as the square of the peak field ℰ₀, for linear, circular and elliptical light alike. The intensity is displayed next to the **Power** slider (`Power` scales *I* linearly). Ordinary sunlight only gently rocks an atom; fields comparable to the proton's own pull need intense laser pulses.
+Brighter light means a stronger field: the intensity *I* (§3.0) grows as the square of the peak field ℰ₀, for linear, circular and elliptical light alike. The intensity is displayed next to the **Power** slider (`Power` scales *I* linearly). For scale, noon sunlight (about 0.1 W/cm²) corresponds to a field of roughly 0.9 kV/m, about 6 × 10⁸ times weaker than one atomic unit of field (the proton's own field at one Bohr radius, §3.0). Ordinary light only gently rocks an atom; fields near 1 a.u. need intense laser pulses near 10¹⁶ W/cm².
 
 The atom responds to the field amplitude ℰ₀, not to the intensity: the dipole energy +*e* **r** · **ℰ**(*t*) (§3.1) grows in proportion to the field. Since ℰ₀ ∝ √*I* ∝ √`Power`, doubling the field takes **4× the Power**. [Chapter 5](tut:05) shows what a resonant pulse of a given field and duration does to the atom, and how the app's pulse-area (Θ) readout and **1π** button use the Power and Duration sliders.
 
-The formula and its numbers are in [Why doubling the field takes four times the power](tut:03#box-power-picture).
+Why the intensity grows as the field squared, and the formula, are in [Why doubling the field takes four times the power](tut:03#box-power-picture).
 
 <details>
 <summary>Level 1 · Picture: why doubling the field takes four times the power {#box-power-picture}</summary>
 
-Intensity is energy delivered per second per unit area. Because the energy stored in an electric field grows as the field strength **squared** (just as the energy of a stretched spring grows as the stretch squared), doubling the field requires four times the intensity—4× the Power.
-
-For scale, noon sunlight (about 0.1 W/cm²) corresponds to a field of roughly 0.9 kV/m, about 6 × 10⁸ times weaker than one atomic unit of field (the proton's own field at one Bohr radius, §3.0): ordinary light only gently rocks an atom, and fields near 1 a.u. need intense laser pulses near 10¹⁶ W/cm².
+The energy stored in an electric field grows as the field strength **squared**, just as the energy of a stretched spring grows as the stretch squared. The light carries that energy, so its intensity grows as the field squared too.
 
 <details>
 <summary>Level 2 · Key idea: intensity I = ½cε₀ℰ₀²</summary>
@@ -855,7 +835,7 @@ Full algebra: [Evaluating I = ½cε₀ℰ₀²](tut:03#box-area-intensity).
 
 - **1.** *ka*₀ = 2π*a*₀/λ: for λ = 3000 nm, *ka*₀ ≈ 1.1 × 10⁻⁴, about 25 times smaller than for Lyman-α (2.7 × 10⁻³), so the field is even more uniform across the atom. For hard X-rays (λ ≈ 0.1 nm), *ka*₀ ≈ 3: the field changes sign *within* the atom, so it cannot be treated as uniform.
 - **2.** At ω<sub>L</sub>*t* = 90°: ℰ<sub>*x*</sub> ∝ cos 90° = 0 and ℰ<sub>*y*</sub> ∝ cos(90° − 270°) = cos(−180°) = −1, so **ℰ** points along **−y**. At 180°: ℰ<sub>*x*</sub> ∝ −1 and ℰ<sub>*y*</sub> ∝ cos(−90°) = 0, so **ℰ** points along **−x**. Going +*x* → −*y* → −*x* is **clockwise** viewed from +*z*: σ⁻.
-- **3.** Linear *x* light is a 50 : 50 mix of σ⁺ and σ⁻ (**x̂** = (**ε**<sub>+</sub> + **ε**<sub>−</sub>)/√2). It excites 2p<sub>*x*</sub> = (−\|2p, +1⟩ + \|2p, −1⟩)/√2, an equal-weight combination of *m* = +1 and *m* = −1.
+- **3.** Linear *x* light is a 50 : 50 superposition of σ⁺ and σ⁻ (**x̂** = (**ε**<sub>+</sub> + **ε**<sub>−</sub>)/√2). It excites 2p<sub>*x*</sub> = (−\|2p, +1⟩ + \|2p, −1⟩)/√2, an equal-weight combination of *m* = +1 and *m* = −1.
 - **4.** The linear *x* demo gives 2p<sub>*x*</sub>, the 50 : 50 superposition of \|2p, +1⟩ and \|2p, −1⟩ (the dumbbell along *x*). The σ⁺ demo gives \|2p, +1⟩ alone, because a σ⁺ photon raises *m* by 1.
 - **5.** **Single photon** mode: it shows the absorbed (post-selected) branch at 100% and reports the real odds in text. **Coherent EM wave** mode is not post-selected.
 - **6.** *I* = 0.1 W/cm² = 1000 W/m², so ℰ₀ = √(2*I*/(*c*ε₀)) = √(2000 / (2.998 × 10⁸ × 8.854 × 10⁻¹²)) ≈ **870 V/m** (about 0.9 kV/m).
