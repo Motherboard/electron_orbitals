@@ -2,7 +2,7 @@
 
 Chapter 2 treated a magnetic field with one term: the energy of the orbital magnet **μ** = −**L**/2 in the field, which shifts each level by *mB*/2. This **linear Zeeman** picture works very well for low-lying levels and for ordinary spectra in laboratory magnets. A second term grows as the *square* of the field (it is **quadratic** in *B*). It starts to matter only for highly excited states or in the very strongest fields. In still stronger fields it takes over, and atoms change shape ([Garstang 1977](https://doi.org/10.1088/0034-4885/40/2/001)).
 
-For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed ones about 100 T. Magnetic white dwarf stars have 10²–10⁵ T, and neutron stars about 10⁸ T (table in [§9.6](tut:09#ch9-where-fields-exist)). This chapter explains where the quadratic term comes from, when it matters, and what the app shows when you switch it on with the **B² term** checkbox.
+For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed ones about 100 T. Magnetic white dwarf stars have about 0.1 T up to 10⁵ T, and most neutron stars 10⁸–10⁹ T (table in [§9.6](tut:09#ch9-where-fields-exist)). This chapter explains where the quadratic term comes from, when it matters, and what the app shows when you switch it on with the **B² term** checkbox.
 
 > **In a Nutshell:**
 > - In a field *B* along *z*, the electron's energy gains *mB*/2 (linear Zeeman) **and** *B*²ρ<sub>cyl</sub>²/8 (diamagnetic), where ρ<sub>cyl</sub> is the distance from the field axis.
@@ -535,8 +535,8 @@ With **B² term** on, **Coherent EM wave** pulses are tuned and calibrated on th
 |---|---|---|
 | Strongest steady laboratory magnets ([Hahn et al. 2019](https://doi.org/10.1038/s41586-019-1293-1)) | ~45 T | 2 × 10⁻⁴ |
 | Strongest non-destructive pulsed magnets | ~100 T | 4 × 10⁻⁴ |
-| Magnetic white dwarfs ([Ferrario et al. 2015](https://doi.org/10.1007/s11214-015-0152-0)) | 10²–10⁵ T | 4 × 10⁻⁴–0.4 |
-| Neutron stars ([Lai 2001](https://doi.org/10.1103/RevModPhys.73.629)) | ~10⁸ T | ~400 |
+| Magnetic white dwarfs ([Ferrario et al. 2015](https://doi.org/10.1007/s11214-015-0152-0)) | ~0.1–10⁵ T | 4 × 10⁻⁷–0.4 |
+| Neutron stars, most radio pulsars ([Lai 2001](https://doi.org/10.1103/RevModPhys.73.629)) | 10⁸–10⁹ T | 400–4000 |
 | Magnetars ([Kaspi & Beloborodov 2017](https://doi.org/10.1146/annurev-astro-081915-023329)) | 10¹⁰–10¹¹ T | 4 × 10⁴–4 × 10⁵ |
 
 The atomic unit of field, 2.35 × 10⁵ T, is where the magnetic length equals the Bohr radius and the cyclotron frequency equals the ground state's orbital frequency. Around and above it even the ground state is squeezed into a cigar, as on neutron stars ([Lai 2001](https://doi.org/10.1103/RevModPhys.73.629)). The spectra of magnetic white dwarfs, full of shifted and split hydrogen lines, were decoded with dressed-state calculations like the one sketched in §9.5, run in much larger bases ([Rösner et al. 1984](https://doi.org/10.1088/0022-3700/17/1/010); [Greenstein et al. 1985](https://doi.org/10.1086/184427)).
