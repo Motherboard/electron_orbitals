@@ -33,7 +33,7 @@ The text is written for chemistry students and is layered so each reader can sto
 Consequences for writers:
 
 - **The main text must stand alone for tier 1.** State each result and what it means in words; put the reasoning in boxes. Never make the main text depend on something only derived inside a box, or on a term defined only inside a box: a reader who opens no box at all must still meet every term before it is used. Level 1 boxes give tier 1 pictures and examples; they are never the only place where a term the main text uses is defined (see "Definitions stay in the spine" in [§3 Main text](#main-text--tier-1-spine)).
-- **The main text is short, and the math lives in boxes.** Most of a chapter's text belongs inside boxes. The main text is a spine a first-year student can read straight through without being put off; it follows the rules in [§3 Main text](#main-text--tier-1-spine).
+- **One home for every paragraph.** The main text carries the core explanation, in words and in full prose, written once: everything a first-year reader needs to follow the chapter. The math and the optional material (extra pictures, worked numbers, caveats, history, app details) live in boxes. A box never repeats the main text, and the main text never summarizes a box. The main text follows the rules in [§3 Main text](#main-text--tier-1-spine).
 - **Chemistry first.** Tie physics to what chemists use: orbitals and nodes, *P*(*r*), shielding, hybrids, spectra, NMR/EPR, UV-Vis, crystal fields. Point out where hydrogen is special (2s/2p degeneracy, one electron) and what changes in many-electron atoms and molecules.
 - **Self-check tags.** **[Core]** questions are answerable from the main text and Level 1 pictures, and are written without calculus, operators or complex exponentials; **[Stretch]** questions need a Level 2 or 3 box. Every question gets an answer in the chapter's `Answers` box.
 
@@ -58,8 +58,9 @@ The summary must match `Level N · Label: Title` exactly: the word `Level`, a sp
 
 - **Contains:** what the section is about, each result stated in words (with a number where a chemist would want one), why it matters for chemistry, the demos to try, and links to the boxes that explain more.
 - **Must not contain:** the Level 1 ban list (calculus symbols ∇ ∂ ∫ ∑ Σ and d/dx, hatted operators, complex exponentials, "Step N"), and no displayed equations at all. Inline general-chemistry formulas are fine in moderation (*E*<sub>*n*</sub> = −13.6 eV/*n*², Δ*E* = *hν*, the Rydberg formula), up to about three `=` signs per `##` section.
-- **Length:** about 350 words of main text per `##` section (and for the chapter introduction before the first section). Everything else goes into a box: pictures, analogies, worked numbers and caveats into **Level 1 · Picture** boxes, and the argument and its equations into Level 2 and 3 boxes. Tier 1 still reads the Level 1 boxes, so a Level 1 box is the right home for tier-1 material that would make the main text long, but not for definitions (next bullet).
-- **Definitions stay in the spine.** Every term, symbol or app control that the main text uses must be defined in the main text of this chapter or of an earlier one. A Level 1 box may picture, illustrate or qualify a term, but it must never be the only place where a term used by this or a later chapter's main text is defined. When the budget is tight, move an example or a caveat out, not a definition.
+- **Length (soft guide):** about 650 words of main text per `##` section (and for the chapter introduction before the first section). It is a prompt to check, not a target: a longer section usually means part of it is optional and belongs in a **Level 1 · Picture** box. A section that genuinely needs more words says why on its heading, `## N.M Title <!-- lint-ignore: main-length — reason -->`; the linter ignores a bare `<!-- lint-ignore: main-length -->` and reports it.
+- **One home.** Each piece of tier-1 text lives in exactly one place. The core explanation is in the main text, including reference tables a chemist would use. A Level 1 box holds only optional material: an extra picture or analogy, worked numbers, a caveat, history. The main text may point to a box ("for worked numbers, see …") but never summarizes it, and a box never restates the main text above it. Do not write a short summary in the main text with the full version in a box underneath.
+- **Definitions stay in the spine.** Every term, symbol or app control that the main text uses must be defined in the main text of this chapter or of an earlier one. A Level 1 box may picture, illustrate or qualify a term, but it must never be the only place where a term used by this or a later chapter's main text is defined. If a section grows long, move an example or a caveat out, not a definition.
 - **Moving equations out.** When a displayed equation leaves the main text, keep the result in a sentence of words there, and put the equation in a Level 2 box that sits inside a Level 1 box (write the Level 1 box if there is none). Never drop an equation: move it.
 - **Links to deeper boxes** use the box's title as their label, so a title with symbols is allowed in a link. Prefer box titles in words where a main-text link names them.
 - Chapters 7 (reference) and 8 (the Math Toolkit) are exempt.
@@ -68,9 +69,8 @@ The linter checks these rules in its default run (rules `main-math`, `main-eq`, 
 
 ### Level 1 · Picture — tier 1
 
-- **Contains:** an analogy, a picture, a figure, the result in words.
+- **Contains:** an analogy, a picture, a figure, the result in words. It adds to the main text and never repeats it (see "One home" in [§3 Main text](#main-text--tier-1-spine)).
 - **Must not contain:** calculus symbols (∇ ∂ ∫ ∑ Σ, d/dx), operators with hats (Ĥ, L̂), complex exponentials (e<sup>iθ</sup>), "Step N", displayed equations, more than about two `=` signs. Use only symbols already defined in the main text (*n*, *l*, *m*, *r*, …).
-- **Length:** about 250 words of the box's own text. A box much longer than that, or longer than its section's main text, usually holds a Level 2 argument that belongs in a Key idea box, an "(app details)" note, or a second picture that deserves its own box.
 - Interactive ```` ```figure ```` blocks are welcome here.
 
 ### Level 2 · Key idea — tier 2
@@ -183,7 +183,7 @@ State these wherever they matter, and keep them consistent across chapters:
 
 - The renderer strips `<!-- … -->` comments.
 - `<!-- lint-ignore: level-ref -->` is acceptable only on prose that explains the capitalized `Level N` box labels themselves (the "First read" and "How to read the boxes" notes, and the Chapter 7 roadmap; lowercase physics phrases like "level 1/2" do not trigger it unless paired with a box noun like "level 2 box").
-- Any other suppression needs a written reason next to it. `nest-parent` should never be suppressed. The linter ignores a bare `<!-- lint-ignore: nest-parent -->` and reports it; it only honours `<!-- lint-ignore: nest-parent — reason -->`.
+- Any other suppression needs a written reason next to it. `nest-parent` should never be suppressed. The linter ignores a bare `<!-- lint-ignore: nest-parent -->` and reports it; it only honours `<!-- lint-ignore: nest-parent — reason -->`. `main-length` works the same way: only `<!-- lint-ignore: main-length — reason -->` on the section heading is honoured.
 
 ### Demos and figures
 
@@ -202,7 +202,7 @@ State these wherever they matter, and keep them consistent across chapters:
    ```
    It must report `0 error(s), 0 warning(s)`. `--outline` prints the box tree, which is handy for checking nesting.
 
-   The default run includes the §3 main-text rules: `main-math` (calculus, operators, complex exponentials or "Step N" outside boxes or in a **[Core]** question), `main-eq` (a displayed equation outside boxes), `main-equals` (more than `--max-main-equals`, default 3, `=` signs in a section's main text) and `main-length` (more than `--max-main-words`, default 350, words in a section's main text). Chapters 07 and 08 are skipped (`--main-text-exempt`). `--no-main-text` turns these rules off, for debugging only; a chapter must pass with them on.
+   The default run includes the §3 main-text rules: `main-math` (calculus, operators, complex exponentials or "Step N" outside boxes or in a **[Core]** question), `main-eq` (a displayed equation outside boxes), `main-equals` (more than `--max-main-equals`, default 3, `=` signs in a section's main text) and `main-length` (a soft guide: more than `--max-main-words`, default 650, words in a section's main text, unless the heading carries `<!-- lint-ignore: main-length — reason -->`; a bare ignore is reported as `lint-ignore-reason`). Chapters 07 and 08 are skipped (`--main-text-exempt`). `--no-main-text` turns these rules off, for debugging only; a chapter must pass with them on.
 
    Two stricter checks are opt-in because they are not yet clean across the chapters:
    - `--require-units` flags every display equation without `(SI)`/`(a.u.)`, including pure math identities.

@@ -1340,6 +1340,56 @@ test('main-text rules (default on): math, displayed equations, = budget and word
   });
 });
 
+test('main-length is a soft guide of 650 words by default; a reasoned lint-ignore on the heading lifts it, a bare one is reported', () => {
+  const para = (n) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ');
+  const lines = [
+    '# 1. Lengths',
+    '',
+    '## 1.1 Under the guide',
+    '',
+    para(400),
+    '',
+    '## 1.2 Over the guide',
+    '',
+    para(700),
+    '',
+    '## 1.3 Over, with a reason <!-- lint-ignore: main-length — one worked table the chapter needs -->',
+    '',
+    para(700),
+    '',
+    '<!-- lint-ignore: main-length — reason on the line above the heading -->',
+    '## 1.4 Over, reason on the line above',
+    '',
+    para(700),
+    '',
+    '## 1.5 Over, bare ignore <!-- lint-ignore: main-length -->',
+    '',
+    para(700),
+  ];
+  const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
+  withTempChapter('01-lengths.md', lines.join('\n'), (filePath) => {
+    const res = runLinter([filePath, '--strict']);
+    const diags = parseDiagnostics(res.stdout);
+    const length = diags.filter((d) => d.rule === 'main-length');
+    assert.deepEqual(length.map((d) => d.line), [ln('## 1.2 Over'), ln('## 1.5 Over')], res.stdout);
+    assert.match(length[0].msg, /has 700 words \(guide: about 650\)/);
+    assert.match(length[0].msg, /lint-ignore: main-length — reason/);
+    assert.deepEqual(
+      diags.filter((d) => d.rule === 'lint-ignore-reason').map((d) => d.line),
+      [ln('## 1.5 Over')],
+      res.stdout,
+    );
+    assert.equal(res.status, 1, '--strict fails on the warnings');
+
+    const custom = parseDiagnostics(runLinter([filePath, '--max-main-words', '350']).stdout);
+    assert.deepEqual(
+      custom.filter((d) => d.rule === 'main-length').map((d) => d.line),
+      [ln('## 1.1 Under'), ln('## 1.2 Over'), ln('## 1.5 Over')],
+      '--max-main-words still sets the guide',
+    );
+  });
+});
+
 test('main-math: continuation lines of a [Core] item inherit its status until the next item, blank line or heading', () => {
   const lines = [
     '# 1. Exercises',
