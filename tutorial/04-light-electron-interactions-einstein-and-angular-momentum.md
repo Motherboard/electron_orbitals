@@ -6,9 +6,9 @@ Everything spectroscopy measures, from UV-Vis bands and fluorescence lifetimes t
 > - How strongly light connects two orbitals is set by one integral over both orbitals, the **transition dipole**. If it is zero, the transition is "forbidden".
 > - Hydrogen's lines follow the **Rydberg formula**, grouped into the Lyman (UV), Balmer (visible) and Paschen (IR) series.
 > - Light is absorbed, causes **stimulated emission**, or is emitted **spontaneously**. Einstein's coefficients *A*<sub>21</sub>, *B*<sub>12</sub> and *B*<sub>21</sub> link the three. *A*<sub>21</sub> sets the excited-state **lifetime**; *B*<sub>12</sub> sets how strongly the line shows up in an absorption spectrum.
-> - **Selection rules (§4.3):** Δ*l* = ±1 and Δ*m* = 0, ±1, because each photon carries one unit *ħ* of angular momentum and the orbital's **parity** must flip ([Where the selection rules come from](tut:04#box-rules-glance)). In molecules the total spin also stays the same (Δ*S* = 0): light does not flip the electron spin.
+> - **Selection rules (§4.3):** Δ*l* = ±1 and Δ*m* = 0, ±1, because each photon carries one unit *ħ* of angular momentum and the orbital's **parity** must flip ([Where the selection rules come from](tut:04#box-rules-glance)). In absorption, σ⁺ light raises *m* by one, σ⁻ lowers it and π leaves it. In molecules the total spin also stays the same (Δ*S* = 0): light does not flip the electron spin.
 
-> **First read:** the main text of §4.1 (the transition dipole and the spectral series), the meaning of *A* and *B* in §4.2, the selection rules at the start of §4.3, and §4.4 on how each photon's angular momentum picks the change in *m*. The decay-rate calculation in §4.2 and the proofs in §4.3 can wait.
+> **First read:** the main text of §4.1 (the transition dipole and the spectral series), the meaning of *A* and *B* in §4.2, the selection rules at the start of §4.3, and §4.4 on how each photon's angular momentum picks the change in *m*.
 
 **How to read this chapter:** the main text gives each result and what it means. Click a **Level 1 · Picture** box for the physical picture without algebra, a **Level 2 · Key idea** box inside it for the argument in a few key equations, and a **Level 3 · Full derivation** box for every algebraic step starting from the tools you need (linking to the [Math Toolkit](tut:08)). <!-- lint-ignore: level-ref -->
 
@@ -20,7 +20,7 @@ Light's electric field oscillates in time and is practically uniform across the 
 
 How strongly does light connect an initial orbital ψ₁ to a final orbital ψ₂? The answer is the **transition dipole** **d**<sub>21</sub>, one integral over all space for each direction *x*, *y*, *z*. It measures the charge oscillation of a superposition of ψ₁ and ψ₂: 1s + 2p₀ sloshes up and down along *z* (Chapter 1 §1.3), a little oscillating dipole that light's oscillating field can grab, while 1s + 2s only breathes in and out. If **d**<sub>21</sub> is zero, light of any polarization cannot drive the transition in the E1 approximation.
 
-The integral splits into a **radial** piece, which sets the **size** of the coupling (1.2903 *a*₀ for 1s ↔ 2p), and an **angular** piece, which decides **whether** it is zero (the **selection rules** of §4.3). For 1s → 2p₀ with *z*-polarized light they give about 0.745 *a*₀, close to the size of a water molecule's dipole ([What the transition dipole measures](tut:04#box-dipole-picture)).
+The integral splits into a **radial** piece, which sets the **size** of the coupling (1.2903 *a*₀ for 1s ↔ 2p), and an **angular** piece, which decides **whether** it is zero (the **selection rules** of §4.3). For 1s → 2p₀ with *z*-polarized light they give about 0.745 *a*₀. Times the electron's charge, that is a dipole of about 1.9 debye, close to a water molecule's 1.85 D ([What the transition dipole measures](tut:04#box-dipole-picture)).
 
 Compare the two superpositions in the simulator: the first has a nonzero dipole, the second has none.
 
@@ -68,8 +68,6 @@ Compare the two superpositions in the simulator: the first has a nonzero dipole,
 {"kind": "radial-distribution", "state": "2p", "caption": "Switch between 1s and 2p: the 1s curve peaks at 1 bohr and the 2p curve at 4 bohr; the dipole integral collects its value in the region between the two peaks."}
 ```
 
-**Meaning:** **d**<sub>21</sub> sets the size of the charge oscillation that a superposition of ψ₁ and ψ₂ makes. Chapter 1 §1.3 showed that 1s + 2p₀ sloshes up and down along *z* at the Lyman-α frequency, a little oscillating dipole, while 1s + 2s only breathes in and out. An oscillating dipole is exactly what an oscillating electric field can grab: light can drive ψ₁ → ψ₂ only if the superposition sloshes. If **d**<sub>21</sub> = **0**, light of any polarization cannot drive the transition in the E1 approximation.
-
 **Where a factor 1/√3 comes from.** From 1s, the squared angular couplings into the 2p orbitals add up to 1. No direction in space is special, so each of the three directions *x*, *y*, *z* gets an equal share, 1/3. *z*-polarized light uses only the *z* direction, so for 1s → 2p₀ the squared angular factor is 1/3 and the factor itself is 1/√3 ≈ 0.577. The same "one direction out of three" returns in §4.2; the integral itself is done in the check of [Parity of the spherical harmonics and the **r** → −**r** relabelling](tut:04#box-parity-rule).
 
 **Example.** For 1s → 2p₀ with *z*-polarized light, the radial size 1.2903 *a*₀ times the angular factor 1/√3 gives a transition dipole of about **0.745 *a*₀**. Times the electron's charge, that is a dipole of about 1.9 debye (1 *e a*₀ = 2.54 D), close to the permanent dipole moment of a water molecule (1.85 D).
@@ -98,7 +96,7 @@ The coupling strength is the **transition dipole matrix element** **d**<sub>21</
 <details>
 <summary>Level 2 · Key idea: factoring the dipole integral into radial and angular parts {#box-dipole-factoring}</summary>
 
-Each hydrogen orbital is a radial part times an angular shape, as in Chapter 1: ψ<sub>*nlm*</sub> = *R*<sub>*nl*</sub>(*r*) *Y*<sub>*l*</sub><sup>*m*</sup>(θ, φ). In spherical coordinates a small volume is *d*³*r* = *r*² sin θ *dr* *d*θ *d*φ. So this 3D integral separates cleanly into two pieces. Writing **r** = *r* **r̂** and using the spherical volume element *d*³*r* = *r*² sin θ *dr* *d*θ *d*φ collects *r* × *r*² = *r*³ and separates the 3D transition dipole into a radial integral times an angular integral (*R*<sub>*nl*</sub> are the real radial functions, *Y*<sub>*l*</sub><sup>*m*</sup> the spherical harmonics):
+Each hydrogen orbital is a radial part times an angular shape, as in Chapter 1: ψ<sub>*nlm*</sub> = *R*<sub>*nl*</sub>(*r*) *Y*<sub>*l*</sub><sup>*m*</sup>(θ, φ). Writing **r** = *r* **r̂** and using the spherical volume element *d*³*r* = *r*² sin θ *dr* *d*θ *d*φ collects *r* × *r*² = *r*³ and separates the 3D transition dipole into a radial integral times an angular integral (*R*<sub>*nl*</sub> are the real radial functions, *Y*<sub>*l*</sub><sup>*m*</sup> the spherical harmonics):
 
 > **d**<sub>21</sub> = [ ∫₀<sup>∞</sup> *r*³ *R*<sub>*n*₂*l*₂</sub> *R*<sub>*n*₁*l*₁</sub> *dr* ] × [ ∫₀<sup>π</sup>∫₀<sup>2π</sup> [*Y*<sub>*l*₂</sub><sup>*m*₂</sup>]<sup>∗</sup> **r̂** *Y*<sub>*l*₁</sub><sup>*m*₁</sup> sin θ *d*θ *d*φ ] &nbsp;&nbsp; (a.u.)
 
@@ -204,8 +202,8 @@ Unlike molecular vibrational IR spectroscopy, **Δ*n* is unrestricted** in elect
 
 ## 4.2 Einstein Coefficients (*A*<sub>21</sub>, *B*<sub>12</sub>, *B*<sub>21</sub>) {#einstein-coefficients}
 
-In 1917, before Schrödinger's equation even existed, Albert Einstein analyzed a two-level atom bathed in **blackbody radiation**: the thermal light that fills a closed, hot cavity, like the glow inside an oven ([Einstein 1917](https://archive.org/details/per_physikalische-zeitschrift_physikalische-zeitschrift_1917-03-15_6)). He showed that **three** radiative processes must operate simultaneously:
-1. **Absorption** (1 → 2), with coefficient *B*<sub>12</sub>. In chemistry, *B*<sub>12</sub> sets the integrated UV-Vis absorption and the **oscillator strength** of a band.
+In 1917 Albert Einstein analyzed a two-level atom bathed in **blackbody radiation**, the thermal light that fills a closed, hot cavity ([Einstein 1917](https://archive.org/details/per_physikalische-zeitschrift_physikalische-zeitschrift_1917-03-15_6)). He showed that **three** radiative processes must operate simultaneously:
+1. **Absorption** (1 → 2), with coefficient *B*<sub>12</sub>. In chemistry, *B*<sub>12</sub> sets how strong its UV-Vis band is, measured by the **oscillator strength**.
 2. **Stimulated emission** (2 → 1), with coefficient *B*<sub>21</sub>: an incoming photon triggers the atom to emit a clone photon with the same frequency, phase, direction, and polarization.
 3. **Spontaneous emission** (2 → 1), with coefficient *A*<sub>21</sub>, occurring even in dark vacuum. It sets the natural **fluorescence lifetime**.
 
@@ -247,7 +245,7 @@ All three coefficients are proportional to the square of the transition dipole o
 </details>
 
 ### Einstein's Relations
-The three coefficients are not independent: thermal equilibrium at every temperature ties them together. Absorption and stimulated emission are the same process run in opposite directions, and how strongly a line absorbs fixes how fast its upper level emits ([Detailed balance between two levels](tut:04#box-detailed-balance)). All three grow with the square of the transition dipole of §4.1, so a strong absorber is a fast emitter. Spontaneous emission also speeds up steeply with frequency: ultraviolet excited states live nanoseconds, NMR spins practically never emit, and stimulated emission makes lasers ([Fast UV decay, slow NMR, and lasers](tut:04#box-einstein-practice)).
+The three coefficients are not independent: thermal equilibrium at every temperature ties them together. Absorption and stimulated emission are the same process run in opposite directions, equally strong per quantum state, and how strongly a line absorbs fixes how fast its upper level emits ([Detailed balance between two levels](tut:04#box-detailed-balance)). All three grow with the square of the transition dipole of §4.1, so a strong absorber is a fast emitter. Spontaneous emission also speeds up steeply with frequency: ultraviolet excited states live nanoseconds, NMR spins practically never emit, and stimulated emission makes lasers ([Fast UV decay, slow NMR, and lasers](tut:04#box-einstein-practice)).
 
 <details>
 <summary>Level 1 · Picture: detailed balance between two levels {#box-detailed-balance}</summary>
@@ -325,7 +323,7 @@ Physically: at huge light intensity the stimulated terms dominate, and they must
 <details>
 <summary>Level 1 · Picture: fast UV decay, slow NMR, and lasers {#box-einstein-practice}</summary>
 
-**What this means in practice:** *A*<sub>21</sub>/*B*<sub>21</sub> grows as ω³, and *A*<sub>21</sub> itself scales as ω₀³ times \|**d**<sub>21</sub>\|². So at comparable dipole strength, decay speeds up steeply with frequency. At high frequency (UV), spontaneous emission is fast, so excited states live only nanoseconds. At radio frequencies (NMR), spontaneous emission is practically absent: the frequency is low and the nuclear magnetic dipole is tiny. Nuclear spins relax instead through their surroundings, the spin–lattice (*T*₁) and spin–spin (*T*₂) relaxation of NMR. Stimulated emission has its own payoff: the emitted photon is an identical clone of the incoming one, which is the principle of laser action. A laser needs more atoms *per quantum state* in the upper level than in the lower one (a **population inversion**), which ordinary thermal populations never give.
+At the same transition dipole, the spontaneous rate *A*<sub>21</sub> grows as the cube of the light's frequency, so decay speeds up steeply with frequency. At high frequency (UV), spontaneous emission is fast, so excited states live only nanoseconds. At radio frequencies (NMR), spontaneous emission is practically absent: the frequency is low and the nuclear magnetic dipole is tiny. Nuclear spins relax instead through their surroundings, the spin–lattice (*T*₁) and spin–spin (*T*₂) relaxation of NMR. Stimulated emission has its own payoff: the emitted photon is an identical clone of the incoming one, which is the principle of laser action. A laser needs more atoms *per quantum state* in the upper level than in the lower one (a **population inversion**), which ordinary thermal populations never give.
 
 </details>
 
@@ -338,25 +336,23 @@ Physically: at huge light intensity the stimulated terms dominate, and they must
 <details>
 <summary>Level 2 · Key idea: oscillator strength from the transition dipole {#box-oscillator-strength}</summary>
 
-> **Connecting to a UV-Vis Spectrum: Oscillator Strength *f* and Beer–Lambert:**
-> - Chemists summarize a line's strength by the dimensionless **oscillator strength**. For absorption from a non-degenerate lower level such as 1s (atomic units): *f* = ⅔ Δ*E* \|**d**<sub>21</sub>\|², summed over the upper level's *m* states. For hydrogen Lyman-α (1s → 2p) the angular parts sum to 1, Δ*E* = 3/8 Ha, and *f* = ⅔ × (3/8) × 1.2903² ≈ **0.416**: a strong, fully allowed line. For a one-electron atom the oscillator strengths of all transitions out of the ground state (including those that ionize the atom) add up to exactly 1 (the Thomas–Reiche–Kuhn sum rule: [Thomas 1925](https://doi.org/10.1007/BF01558908); [Reiche & Thomas 1925](https://doi.org/10.1007/BF01328494); [Kuhn 1925](https://doi.org/10.1007/BF01328322)), so Lyman-α alone carries about 42% of hydrogen's total absorption. Forbidden transitions have *f* ≈ 0; weak, "partly forbidden" bands have *f* ~ 10⁻³–10⁻⁵.
-> - In solution, **Beer–Lambert** absorbance is Abs = ε *c* ℓ (molar absorptivity ε in L mol⁻¹ cm⁻¹, not to be confused with the polarization vector **ε**; concentration *c*, path length ℓ). Absorbance is defined by Abs = −log₁₀(*I*/*I*₀), the logarithm of incident over transmitted light intensity, so Abs = 0.5 lets 10<sup>−0.5</sup>, about 32%, of the light through. The area under an absorption band measures *f* directly: *f* ≈ 4.32 × 10⁻⁹ ∫ ε(ν̃) *d*ν̃ (ν̃ is the wavenumber in cm⁻¹, as in [Chapter 3](tut:03)). So a large transition dipole means a large ε and a strong band.
-
-For absorption from a non-degenerate lower level, in atomic units:
+For absorption from a non-degenerate lower level such as 1s, summed over the upper level's *m* states, in atomic units:
 
 > *f* = ⅔ Δ*E* \|**d**<sub>21</sub>\|² &nbsp;&nbsp; (a.u.)
+
+For hydrogen Lyman-α (1s → 2p) the angular parts sum to 1 and Δ*E* = 3/8 Ha, so *f* = ⅔ × (3/8) × 1.2903² ≈ **0.416**. The area under a measured band gives *f* directly: *f* ≈ 4.32 × 10⁻⁹ ∫ ε(ν̃) *d*ν̃, with the molar absorptivity ε in L mol⁻¹ cm⁻¹ and the wavenumber ν̃ in cm⁻¹ ([Chapter 3](tut:03)).
 
 </details>
 
 </details>
 
 ### The Spontaneous Decay Rate Γ = *A*<sub>21</sub> (Weisskopf–Wigner)
-An excited atom emits even in darkness, because empty space is never quite empty. The **decay rate** Γ, the probability per second of emitting, grows as the cube of the frequency times the square of the transition dipole. Hydrogen's 2p level decays at 6.27 × 10⁸ per second, a **lifetime** of 1.6 ns ([Spontaneous decay and the 2p lifetime](tut:04#box-decay-picture)). A level with several ways down lives shorter: 3s lives 158 ns, 3p only 5.3 ns ([Partial and total lifetimes](tut:04#box-partial-total)). The **Single photon** panel shows these numbers.
+An excited atom emits even in darkness, because empty space is never quite empty. The **decay rate** Γ, the probability per second of emitting, grows as the cube of the frequency times the square of the transition dipole. Hydrogen's 2p level decays at 6.27 × 10⁸ per second, a **lifetime** of 1.6 ns ([Spontaneous decay and the 2p lifetime](tut:04#box-decay-picture)). A level with several ways down lives shorter: 3p can drop to 1s or 2s and lives 5.3 ns, while 3s, with only one way down, lives 158 ns ([Partial and total lifetimes](tut:04#box-partial-total)). The **Single photon** panel shows these numbers.
 
 <details>
 <summary>Level 1 · Picture: spontaneous decay and the 2p lifetime {#box-decay-picture}</summary>
 
-Why does an excited atom in total darkness emit at all? The answer comes from **quantum electrodynamics (QED)**, the quantum theory of light ([Dirac 1927](https://doi.org/10.1098/rspa.1927.0039)). Even empty space holds every possible light wave (each one is called a **mode**) in its lowest-energy state. These **vacuum fluctuations** nudge an excited atom into emitting. **Weisskopf–Wigner theory** is the QED calculation of the resulting rate and of the exponential decay it produces ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). Einstein's relation gives the same rate without QED: compute *B*<sub>21</sub> from the Schrödinger equation and multiply by *ħ*ω₀³/(π²*c*³) (see [*B*₁₂ from the Schrödinger equation and *A*₂₁ from Einstein's relation](tut:04#box-a21-from-b12)).
+Why does an excited atom in total darkness emit at all? The answer comes from **quantum electrodynamics (QED)**, the quantum theory of light ([Dirac 1927](https://doi.org/10.1098/rspa.1927.0039)). Even empty space holds every possible light wave (each one is called a **mode**) in its lowest-energy state. These **vacuum fluctuations** nudge an excited atom into emitting. **Weisskopf–Wigner theory** is the QED calculation of the resulting rate and of the exponential decay it produces ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). Einstein's relation gives the same rate without QED: compute *B*<sub>21</sub> from the Schrödinger equation and multiply by Einstein's frequency factor (see [*B*₁₂ from the Schrödinger equation and *A*₂₁ from Einstein's relation](tut:04#box-a21-from-b12)).
 
 **In words:** the decay rate grows as the cube of the transition frequency times the square of the transition dipole. The **decay rate** Γ is the probability per second that the excited atom emits; it equals *A*<sub>21</sub> when there is a single way down.
 
@@ -510,9 +506,9 @@ The animation shows the branch where the photon is absorbed (or stimulates emiss
 
 ---
 
-## 4.3 Deriving the Selection Rules (Δ*l* = ±1 and Δ*m* = 0, ±1)
+## 4.3 The Selection Rules (Δ*l* = ±1 and Δ*m* = 0, ±1)
 
-Why are some transitions bright and others strictly forbidden? The angular integral of §4.1 vanishes unless *l* changes by exactly one, Δ*l* = ±1, and *m* changes by the photon's own *z*-component: Δ*m* = 0 for π (*z*-polarized) light, +1 for σ⁺ and −1 for σ⁻ absorption. **Meaning:** an electric-dipole photon carries exactly one unit of angular momentum, so *l* can change by at most one. The dipole coupling also changes sign when space is turned inside out, which forces the orbital's parity to flip, so *l* cannot stay the same ([Where the selection rules come from](tut:04#box-rules-glance)).
+Why are some transitions bright and others strictly forbidden? The angular integral of §4.1 vanishes unless *l* changes by exactly one, Δ*l* = ±1, and *m* changes by the photon's own *z*-component: Δ*m* = 0 for π (*z*-polarized) light, +1 for σ⁺ and −1 for σ⁻ absorption. **Meaning:** an electric-dipole photon carries exactly one unit of angular momentum, so *l* can change by at most one. The dipole coupling also changes sign when space is turned inside out, which forces the orbital's parity to flip, so *l* cannot stay the same ([Where the selection rules come from](tut:04#box-rules-glance)). Light's much weaker magnetic field drives **magnetic-dipole (M1)** transitions with different rules ([Magnetic-dipole (M1) transitions in a nutshell](tut:04#box-m1)).
 
 <details>
 <summary>Level 1 · Picture: where the selection rules come from {#box-rules-glance}</summary>
@@ -538,12 +534,12 @@ The angular integral of §4.1 vanishes unless both of these hold:
 </details>
 
 ### 1. Parity (Laporte) Rule: Why Δ*l* = ±1
-Every hydrogen orbital is either **even** or **odd** when you turn space inside out (sending every point through the nucleus to the opposite side): s and d orbitals are even, p and f orbitals odd. This symmetry is called **parity**. The position itself is odd, so the transition dipole vanishes unless the two orbitals have **opposite parity** ([Laporte 1924](https://doi.org/10.1007/BF01327582)), which rules out an unchanged *l*. The photon's single unit of angular momentum lets *l* change by at most one. Together, only a change of exactly one is electric-dipole allowed, so **1s → 2s** and **1s → 3d** are E1-forbidden ([Odd integrands cancel](tut:04#box-odd-integrands)). Chemists call this parity rule the **Laporte rule** and apply it to molecules, together with a spin rule that explains slow phosphorescence ([Chemistry connection — Laporte and spin rules in molecules](tut:04#box-laporte-molecules)).
+Every hydrogen orbital is either **even** or **odd** when you turn space inside out (sending every point through the nucleus to the opposite side): s and d orbitals are even, p and f orbitals odd. This symmetry is called **parity**. The position itself is odd, so the transition dipole vanishes unless the two orbitals have **opposite parity** ([Laporte 1924](https://doi.org/10.1007/BF01327582)), which rules out an unchanged *l*. So only a change of exactly one is E1-allowed, so **1s → 2s** and **1s → 3d** are E1-forbidden ([Odd integrands cancel](tut:04#box-odd-integrands)). Chemists call this parity rule the **Laporte rule** and apply it to molecules, together with a spin rule that explains slow phosphorescence ([Chemistry connection — Laporte and spin rules in molecules](tut:04#box-laporte-molecules)).
 
 <details>
 <summary>Level 1 · Picture: odd integrands cancel {#box-odd-integrands}</summary>
 
-Two separate facts then restrict Δ*l*:
+Two separate facts restrict Δ*l*:
 
 - **Parity says Δ*l* must be odd** (*l*₁ + *l*₂ odd). The position vector **r** itself is odd, and an integrand that is odd overall integrates to zero over all space, so ψ₁ and ψ₂ must have **opposite parity** ([Laporte 1924](https://doi.org/10.1007/BF01327582)).
 - **Angular momentum says \|Δ*l*\| ≤ 1.** The photon brings one unit of angular momentum, and the length of a sum of two arrows lies between their difference and their sum (the **triangle rule**). Adding an arrow of length 1 to an arrow of length *l*₁ therefore gives a length between \|*l*₁ − 1\| and *l*₁ + 1, which allows Δ*l* = −1, 0 or +1.
@@ -562,8 +558,6 @@ More examples: [T6 · Radial integrals & odd/even symmetry](tut:08#T6).
 <summary>Level 2 · Key idea: why same-parity orbitals have zero transition dipole</summary>
 
 Every hydrogen orbital is either **even** or **odd** when you turn space inside out (**r** → −**r**, sending every point through the nucleus to the opposite side): ψ<sub>*nlm*</sub>(−**r**) = (−1)<sup>*l*</sup> ψ<sub>*nlm*</sub>(**r**). So s and d orbitals are even, p and f orbitals odd; this symmetry is called **parity**.
-
-**Together:** parity removes Δ*l* = 0, so only Δ*l* = ±1 is electric-dipole allowed (so **1s → 2s** and **1s → 3d** are E1-forbidden!). Both halves are proved in [Parity of the spherical harmonics and the **r** → −**r** relabelling](tut:04#box-parity-rule). Chemists call this parity rule the **Laporte rule** and apply it to molecules (see [Chemistry connection — Laporte and spin rules in molecules](tut:04#box-laporte-molecules)).
 
 Under spatial inversion **r** → −**r** (every point sent through the nucleus to the opposite side), every orbital scales by its parity (−1)<sup>*l*</sup> while **r** flips sign, so the dipole integrand *f*(**r**) = ψ₂<sup>∗</sup>(**r**) **r** ψ₁(**r**) obeys:
 
@@ -629,8 +623,8 @@ Together, every component of the angular integral can be nonzero only if \|*l*�
 
 </details>
 
-### 2. Azimuthal Proof of Δ*m* = 0, ±1
-The **azimuthal angle** φ measures how far around the *z*-axis a point sits. Each orbital carries a phase that turns *m* times as you go once around the *z*-axis (Chapter 1), and the light adds turns of its own: none for π light, one for σ⁺, one the other way for σ⁻. The integral over φ is zero unless all the turns cancel. **Result:** π light leaves *m* unchanged, σ⁺ absorption raises it by one and σ⁻ absorption lowers it by one ([The φ-integral as a spinning clock hand](tut:04#box-clock-hand)). In stimulated emission the emitted photon copies the incoming one and carries its angular momentum away, so *m* changes the opposite way (§4.4).
+### 2. Azimuthal Rule: Why Δ*m* = 0, ±1
+The **azimuthal angle** φ measures how far around the *z*-axis a point sits. Each orbital carries a phase that turns *m* times as you go once around the *z*-axis (Chapter 1), and the light adds turns of its own: none for π light, one for σ⁺, one the other way for σ⁻. The integral over φ is zero unless all the turns cancel. **Result:** π light leaves *m* unchanged, σ⁺ absorption raises it by one and σ⁻ absorption lowers it by one ([The φ-integral as a spinning clock hand](tut:04#box-clock-hand)). In stimulated emission the extra photon carries the angular momentum away, so *m* changes the opposite way (§4.4).
 
 <details>
 <summary>Level 1 · Picture: the φ-integral as a spinning clock hand {#box-clock-hand}</summary>
@@ -712,7 +706,7 @@ because Euler's formula gives *e*<sup>*i*2π*k*</sup> = cos 2π*k* + *i* sin 2π
 
 - **What it is:** M1 means that the light couples to the atom through its magnetic field **B**<sub>1</sub>(*t*) instead of its electric field. In this spinless model it matters only when *B*<sub>*z*</sub> ≠ 0 splits the *m* sublevels of one subshell. An oscillating magnetic field can then drive transitions *within one subshell* (Δ*n* = 0, Δ*l* = 0), called "intra-orbital" transitions. (In real atoms and molecules, M1 also drives the spin flips of NMR and EPR.) The orbiting electron is a tiny magnet ([Chapter 2](tut:02)), and the light's oscillating magnetic field tugs on it; the coupling is written out in [The M1 coupling and its rules](tut:04#box-m1-coupling).
 - **Parity never changes:** the electron's orbital angular momentum keeps its direction when space is turned inside out, so M1 transitions never change parity. They only reshuffle the *m*-components of one subshell with *l* ≥ 1.
-- **Much slower:** for Zeeman M1 transitions, the rate carries α⁵ instead of α³. That extra α² ≈ 5 × 10⁻⁵, together with differences in the matrix elements, makes spontaneous M1 decay typically 10⁴–10⁶ times slower than an E1 transition of the same energy.
+- **Much slower:** an M1 rate carries two extra powers of the fine-structure constant α ≈ 1/137 of [Chapter 3](tut:03), a factor α² ≈ 5 × 10⁻⁵. Together with differences in the matrix elements, this makes spontaneous M1 decay typically 10⁴–10⁶ times slower than an E1 transition of the same energy.
 - **Where to read more:** §5.4 of [Chapter 5](tut:05) drives the new E1 and M1 transitions inside one shell that a magnetic field opens up.
 
 <details>
@@ -737,7 +731,7 @@ Those φ-integrals express a conservation law. A photon is a **spin-1** particle
 - **σ⁺ light** carries **+*ħ*** along the +*z*-axis, whichever way along the *z*-axis it travels (Chapter 3 §3.3). In **absorption** (1s → 2p) the atom gains it, so *m* rises by one. In **stimulated emission** (2p → 1s) a second, identical σ⁺ photon carries another +*ħ* away, so the atom's *m* drops by one: σ⁺ light stimulates **\|2p, +1⟩ → \|1s, 0⟩**. σ⁻ light cannot, because it would leave the atom with *m* = +2, and an *s* orbital has only *m* = 0.
 - **σ⁻ light** carries **−*ħ***: the mirror image of σ⁺.
 - **π (*z*) light** carries no angular momentum along *z*, so *m* stays the same.
-- **x or y linear light** is an equal mix of σ⁺ and σ⁻ and makes a standing orbital, 2p<sub>*x*</sub> or 2p<sub>*y*</sub>, which does not circulate.
+- **x or y linear light** is an equal superposition of σ⁺ and σ⁻ and makes a standing orbital, 2p<sub>*x*</sub> or 2p<sub>*y*</sub>, which does not circulate.
 
 <details>
 <summary>Level 1 · Picture: how the photon's angular momentum is passed on {#box-photon-spin}</summary>
@@ -932,7 +926,7 @@ In hydrogen, levels with the same *n* but different *l* share one energy (§4.1)
 5. **[Core]** Why do hydrogen's **3s** and **3p** levels have very different lifetimes?
 6. **[Stretch]** (Uses Chapter 2.) How would turning on *B*<sub>*z*</sub> change the degeneracy of *3d,0* and *3s,0* from question 3?
 7. **[Stretch]** Why does *x*-polarized light drive both Δ*m* = +1 and Δ*m* = −1 from 1s, and what is ⟨*L*<sub>*z*</sub>⟩ in the resulting state? (See [The φ-integral for π, σ⁺ and σ⁻ light](tut:04#box-phi-integral).)
-8. **[Stretch]** Combine the angular factor 1/√3 with the radial integral 1.2903 *a*₀ to get ⟨2p₀\|*z*\|1s⟩, and check that its square equals 1/3 × 1.2903². Then put the radial integral 1.2903 (not ⟨2p₀\|*z*\|1s⟩) and the angular factor 1/3 into the atomic-unit decay-rate formula of §4.2 (ω₀ = 3/8 Ha) to recover Γ for Lyman-α in s⁻¹.
+8. **[Stretch]** Combine the angular factor 1/√3 with the radial integral 1.2903 *a*₀ to get ⟨2p₀\|*z*\|1s⟩, and check that its square equals 1/3 × 1.2903². Then put the radial integral 1.2903 (not ⟨2p₀\|*z*\|1s⟩) and the angular factor 1/3 into the atomic-unit formula of [The Weisskopf–Wigner decay-rate formula](tut:04#box-ww-formula) (ω₀ = 3/8 Ha) to recover Γ for Lyman-α in s⁻¹.
 
 ### Pen-and-Paper Practice
 - **P1 [Core].** Use the Rydberg formula to predict the wavelength of the Balmer H<sub>β</sub> line (*n* = 4 → 2).
