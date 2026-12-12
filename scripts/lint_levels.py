@@ -106,6 +106,9 @@ SCHEMELESS_LINK_RE = re.compile(r"\[[^\]\n]+\]\((?://|(?:dx\.)?doi\.org/|www\.|1
 BOLD_SPAN_RE = re.compile(r"\*\*(?!\*)(.+?)\*\*")
 OTHER_SCHEME_LINK_RE = re.compile(r"\[[^\]\n]+\]\(((?!tut:|https?:)[A-Za-z][A-Za-z0-9+.-]*:[^)\s]*)\)")
 REFS_HEADING_RE = re.compile(r"^##\s+References\s*\{#references\}\s*$")
+# Exercise subsections at the end of a chapter; only their [Core] items are main text.
+EXERCISE_HEADING_RE = re.compile(r"^###\s+(?:Quick Self-Check|Pen-and-Paper)", re.IGNORECASE)
+TABLE_RULE_RE = re.compile(r"^\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)*\|?$")
 WIKI_LINK_RE = re.compile(r"(?<!\[)\[\[([^\[\]\n]+)\]\](?!\()")
 LIST_ITEM_RE = re.compile(r"^(?:[-*+]|\d+\.)\s")
 FORWARD_DEFER_RE = re.compile(
@@ -162,6 +165,13 @@ class Config:
     min_l2_eq: int = 0
     max_l1_equals: int = 2
     require_units: bool = False
+    # Opt-in main-text checks (text outside every <details> box): no calculus,
+    # operators, complex exponentials or displayed equations, few '=' signs and
+    # a word budget per `##` section.
+    main_text: bool = False
+    main_text_exempt: Set[str] = field(default_factory=lambda: {"07", "08"})
+    max_main_words: int = 350
+    max_main_equals: int = 3
     vectors: Set[str] = field(
         default_factory=lambda: set(DEFAULT_VECTORS.split(","))
     )
@@ -174,6 +184,16 @@ class Diagnostic:
     path: str
     line: int
     message: str
+
+
+@dataclass
+class MainLine:
+    line: int
+    text: str
+    ignored: Set[str]
+    in_callout: bool
+    section: Tuple[int, str, Set[str]]  # (heading line, heading text, heading ignores)
+    mode: str  # "body", "exercise" or "refs"
 
 
 @dataclass
@@ -682,6 +702,10 @@ class Linter:
         # paragraph or blockquote (the renderer joins those lines); list items
         # and other blocks do not continue.
         bold_open: Optional[Tuple[int, Set[str], str]] = None
+        # Main text (outside every box): current `##` section and its kind
+        main_lines: List[MainLine] = []
+        main_section: Tuple[int, str, Set[str]] = (1, "chapter introduction", set())
+        main_mode = "body"
 
         def _flush_bold() -> None:
             nonlocal bold_open
@@ -779,6 +803,12 @@ class Linter:
             sec_m = SECTION_HEADING_RE.match(trim)
             if sec_m:
                 current_section = (int(sec_m.group(1)), int(sec_m.group(2)))
+            if not all_stack and trim.startswith("#"):
+                if re.match(r"^##\s", trim):
+                    main_section = (line_no, trim, set(active_ignore))
+                    main_mode = "refs" if REFS_HEADING_RE.match(trim) else "body"
+                elif EXERCISE_HEADING_RE.match(trim):
+                    main_mode = "exercise"
 
             # Collect tut: links outside backticks on all non-fenced lines
             nocode_for_links = strip_code_placeholder(clean_line)
@@ -974,6 +1004,10 @@ class Linter:
                 cur_box.own_lines.append((line_no, clean_line, set(active_ignore), in_callout))
                 cur_box.total_own_lines += 1
                 in_l2 = (not cur_box.is_aux) and (cur_box.level == 2)
+            elif not trim.startswith("#"):
+                main_lines.append(
+                    MainLine(line_no, clean_line, set(active_ignore), in_callout, main_section, main_mode)
+                )
 
             # Per-line inline checks
             odd_bold = self.check_line_inline(
@@ -1034,6 +1068,95 @@ class Linter:
             )
 
         self.check_citations(path, lines)
+        if self.cfg.main_text and ch_key not in self.cfg.main_text_exempt:
+            self.check_main_text(path, main_lines)
+
+    def check_main_text(self, path: str, mlines: List[MainLine]) -> None:
+        """Main text is the tier-1 spine: results in words, no calculus/operators/
+        complex exponentials or displayed equations, at most a few '=' signs and
+        a word budget per `##` section. [Core] exercise items get the math checks."""
+        words: Dict[int, int] = {}
+        equals: Dict[int, int] = {}
+        sections: Dict[int, Tuple[int, str, Set[str]]] = {}
+        for ml in mlines:
+            if ml.mode == "refs":
+                continue
+            trim = ml.text.strip()
+            if ml.mode == "exercise" and "[Core]" not in trim:
+                continue
+            nocode = strip_code_placeholder(ml.text)
+            # Links into deeper boxes are named by the box title; don't judge the title here
+            no_box_links = TUT_LINK_RE.sub("LINK", nocode)
+            no_urls = MD_LINK_URL_RE.sub(r"\1", no_box_links)
+            no_stars = no_urls.replace("*", "")
+            no_tags = re.sub(r"<[^>]+>", "", no_stars)
+            exp_hit = find_l1_complex_exp(no_stars)
+            m_forb = L1_FORBIDDEN_RE.search(no_tags)
+            hit = exp_hit or (m_forb.group(0) if m_forb else None)
+            where = "[Core] question" if ml.mode == "exercise" else "Main text"
+            if hit:
+                self.emit(
+                    "ERR",
+                    "main-math",
+                    path,
+                    ml.line,
+                    f"{where} contains {hit!r}; state the result in words and move the math into a Level 2 or 3 box",
+                    ml.ignored,
+                )
+            elif STEP_RE.search(no_tags):
+                self.emit(
+                    "ERR",
+                    "main-math",
+                    path,
+                    ml.line,
+                    f"{where} contains a step-by-step derivation ('Step N'); move it into a Level 3 box",
+                    ml.ignored,
+                )
+            if ml.mode == "exercise":
+                continue
+            sec_line = ml.section[0]
+            sections[sec_line] = ml.section
+            if not ml.in_callout and EQ_LINE_RE.match(re.sub(r"<[^>]+>", "", nocode)):
+                self.emit(
+                    "ERR",
+                    "main-eq",
+                    path,
+                    ml.line,
+                    "Displayed equation in the main text; move it into a Level 2 or 3 box and give the result in words",
+                    ml.ignored,
+                )
+            eq_text = re.sub(r"<sub\b[^>]*>([^<]*)</sub>", r"_\1", no_stars, flags=re.IGNORECASE)
+            eq_text = re.sub(r"<[^>]+>", "", eq_text)
+            eq_text = L1_LABEL_EQ_RE.sub("", eq_text)
+            equals[sec_line] = equals.get(sec_line, 0) + eq_text.count("=")
+            if not TABLE_RULE_RE.match(trim):
+                prose = re.sub(r"<[^>]+>", " ", MD_LINK_URL_RE.sub(r"\1", nocode))
+                words[sec_line] = words.get(sec_line, 0) + len(re.findall(r"[^\s|>*-]\S*", prose))
+        for sec_line, (hl, htext, hign) in sorted(sections.items()):
+            name = htext.lstrip("#").strip()
+            name = ANCHOR_SUFFIX_RE.sub("", name)
+            n_words = words.get(sec_line, 0)
+            if n_words > self.cfg.max_main_words:
+                self.emit(
+                    "WARN",
+                    "main-length",
+                    path,
+                    hl,
+                    f"Main text of {name!r} has {n_words} words (max {self.cfg.max_main_words}); "
+                    "keep the results in words here and move pictures, examples and caveats into Level 1 boxes",
+                    hign,
+                )
+            n_eq = equals.get(sec_line, 0)
+            if n_eq > self.cfg.max_main_equals:
+                self.emit(
+                    "WARN",
+                    "main-equals",
+                    path,
+                    hl,
+                    f"Main text of {name!r} has {n_eq} '=' signs (max {self.cfg.max_main_equals}); "
+                    "move formulas into Level 2 or 3 boxes",
+                    hign,
+                )
 
     def check_citations(self, path: str, lines: List[str]) -> None:
         """Bibliography links: every external link is a well-formed https URL the
@@ -1683,6 +1806,29 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Max '=' signs in a Level 1 box (default: 2)",
     )
     ap.add_argument(
+        "--main-text",
+        action="store_true",
+        help="Check text outside every box: no calculus, operators, complex exponentials or displayed "
+        "equations; at most --max-main-equals '=' and --max-main-words words per ## section",
+    )
+    ap.add_argument(
+        "--max-main-words",
+        type=int,
+        default=350,
+        help="With --main-text: max words of main text per ## section (default: 350)",
+    )
+    ap.add_argument(
+        "--max-main-equals",
+        type=int,
+        default=3,
+        help="With --main-text: max '=' signs in the main text of a ## section (default: 3)",
+    )
+    ap.add_argument(
+        "--main-text-exempt",
+        default="07,08",
+        help="With --main-text: comma-separated chapter numbers to skip (default: 07,08, the reference and toolkit chapters)",
+    )
+    ap.add_argument(
         "--vectors",
         default=DEFAULT_VECTORS,
         help=f"Comma-separated single-letter vector symbols allowed in bold (default: {DEFAULT_VECTORS})",
@@ -1714,6 +1860,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         min_l2_eq=args.min_l2_eq,
         max_l1_equals=args.max_l1_equals,
         require_units=args.require_units,
+        main_text=args.main_text,
+        main_text_exempt={t.strip().zfill(2) for t in args.main_text_exempt.split(",") if t.strip()},
+        max_main_words=args.max_main_words,
+        max_main_equals=args.max_main_equals,
         vectors=vectors_set,
     )
 

@@ -33,8 +33,9 @@ The text is written for chemistry students and is layered so each reader can sto
 Consequences for writers:
 
 - **The main text must stand alone for tier 1.** State each result and what it means in words; put the reasoning in boxes. Never make the main text depend on something only derived inside a box.
+- **The main text is short, and the math lives in boxes.** Most of a chapter's text belongs inside boxes. The main text is a spine a first-year student can read straight through without being put off; it follows the rules in [§3 Main text](#main-text--tier-1-spine).
 - **Chemistry first.** Tie physics to what chemists use: orbitals and nodes, *P*(*r*), shielding, hybrids, spectra, NMR/EPR, UV-Vis, crystal fields. Point out where hydrogen is special (2s/2p degeneracy, one electron) and what changes in many-electron atoms and molecules.
-- **Self-check tags.** **[Core]** questions are answerable from the main text and Level 1 pictures; **[Stretch]** questions need a Level 2 or 3 box. Every question gets an answer in the chapter's `Answers` box.
+- **Self-check tags.** **[Core]** questions are answerable from the main text and Level 1 pictures, and are written without calculus, operators or complex exponentials; **[Stretch]** questions need a Level 2 or 3 box. Every question gets an answer in the chapter's `Answers` box.
 
 ## 3. The zoom-box scheme
 
@@ -50,6 +51,19 @@ Every explanation box is an HTML `<details>` block whose **first line** after `<
 ```
 
 The summary must match `Level N · Label: Title` exactly: the word `Level`, a space, the digit, a space, a middle dot `·`, a space, the label, a colon. The three labels are fixed:
+
+### Main text — tier 1 spine
+
+"Main text" is everything outside a `<details>` box: framing paragraphs, callouts (including **In a Nutshell** and **First read**), section prose, tables and **[Core]** questions. Demo and figure fences, the exercise sections' **[Stretch]** items and the References list are not counted.
+
+- **Contains:** what the section is about, each result stated in words (with a number where a chemist would want one), why it matters for chemistry, the demos to try, and links to the boxes that explain more.
+- **Must not contain:** the Level 1 ban list (calculus symbols ∇ ∂ ∫ ∑ Σ and d/dx, hatted operators, complex exponentials, "Step N"), and no displayed equations at all. Inline general-chemistry formulas are fine in moderation (*E*<sub>*n*</sub> = −13.6 eV/*n*², Δ*E* = *hν*, the Rydberg formula), up to about three `=` signs per `##` section.
+- **Length:** about 350 words of main text per `##` section (and for the chapter introduction before the first section). Everything else goes into a box: pictures, analogies, worked numbers and caveats into **Level 1 · Picture** boxes, and the argument and its equations into Level 2 and 3 boxes. Tier 1 still reads the Level 1 boxes, so a Level 1 box is the right home for tier-1 material that would make the main text long.
+- **Moving equations out.** When a displayed equation leaves the main text, keep the result in a sentence of words there, and put the equation in a Level 2 box that sits inside a Level 1 box (write the Level 1 box if there is none). Never drop an equation: move it.
+- **Links to deeper boxes** use the box's title as their label, so a title with symbols is allowed in a link. Prefer box titles in words where a main-text link names them.
+- Chapters 7 (reference) and 8 (the Math Toolkit) are exempt.
+
+The linter checks these rules with `--main-text` (rules `main-math`, `main-eq`, `main-equals`, `main-length`); see §8.
 
 ### Level 1 · Picture — tier 1
 
@@ -88,7 +102,7 @@ The summary must match `Level N · Label: Title` exactly: the word `Level`, a sp
 2. One or two framing paragraphs.
 3. `> **In a Nutshell:**` callout, the tier-1 take-away in bullets.
 4. `> **First read:** …` callout saying which sections and boxes matter on a first pass.
-5. Numbered sections `## N.M Title` (optionally `{#anchor}`), with `###` subsections. Main text first, then its boxes and demos.
+5. Numbered sections `## N.M Title` (optionally `{#anchor}`), with `###` subsections. A short main text first (see §3 Main text), then its boxes and demos.
 6. `### Quick Self-Check (Try in the Controls)` with **[Core]/[Stretch]** tags.
 7. `### Pen-and-Paper Practice`.
 8. `<details><summary>Answers</summary>` with all answers.
@@ -187,6 +201,7 @@ State these wherever they matter, and keep them consistent across chapters:
    It must report `0 error(s), 0 warning(s)`. `--outline` prints the box tree, which is handy for checking nesting. Two stricter checks are opt-in because they are not yet clean across the chapters:
    - `--require-units` flags every display equation without `(SI)`/`(a.u.)`, including pure math identities.
    - `--min-l2-eq 3` flags Key ideas with fewer than 3 displayed equations.
+   - `--main-text` applies the §3 main-text rules: `main-math` (calculus, operators, complex exponentials or "Step N" outside boxes or in a **[Core]** question), `main-eq` (a displayed equation outside boxes), `main-equals` (more than `--max-main-equals`, default 3, `=` signs in a section's main text) and `main-length` (more than `--max-main-words`, default 350, words in a section's main text). Chapters 07 and 08 are skipped (`--main-text-exempt`). A chapter rewritten to the main-text rules must also pass `python3 scripts/lint_levels.py tutorial/NN-*.md --strict --main-text`. Once every chapter passes, this check becomes part of the default run.
 5. **Rebuild the embedded bundle** so `electron_orbitals.html` matches the Markdown:
    ```bash
    node scripts/rebuild_bundle.mjs
