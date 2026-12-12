@@ -1339,3 +1339,38 @@ test('main-text rules (default on): math, displayed equations, = budget and word
     assert.deepEqual(forced.map((d) => d.rule), ['main-math']);
   });
 });
+
+test('main-math: continuation lines of a [Core] item inherit its status until the next item, blank line or heading', () => {
+  const lines = [
+    '# 1. Exercises',
+    '',
+    '## 1.1 Calm section',
+    '',
+    'Plain words only.',
+    '',
+    '### Quick Self-Check (Try in the Controls)',
+    '',
+    '1. **[Core]** Load the demo and watch the dots.',
+    '   Core continuation: what does ∂ψ/∂t do here?',
+    '2. **[Stretch]** Show the flow vanishes.',
+    '   Stretch continuation may use ∫ freely.',
+    '3. **[Core]** A clean core question,',
+    '   wrapped onto a clean second line.',
+    '',
+    'A note after a blank line ends the item, so it may mention ∇ freely.',
+    '',
+    '### Pen-and-Paper Practice',
+    '- **P1 [Core].** Count the nodes of 4d,',
+    '  then check the sum Σ of radial and angular nodes.',
+    '- **P2 [Stretch].** Use *e*<sup>*i*φ</sup>',
+    '  and ∂/∂φ to show it.',
+  ];
+  const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
+  withTempChapter('01-exercises.md', lines.join('\n'), (filePath) => {
+    const res = runLinter([filePath, '--strict']);
+    const mainMath = parseDiagnostics(res.stdout)
+      .filter((d) => d.rule === 'main-math')
+      .map((d) => d.line);
+    assert.deepEqual(mainMath, [ln('Core continuation'), ln('check the sum Σ')], res.stdout);
+  });
+});
