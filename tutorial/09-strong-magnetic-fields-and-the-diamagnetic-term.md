@@ -18,7 +18,7 @@ For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed 
 
 ## 9.1 Where the B² Term Comes From
 
-Chapter 2 ([§2.0](tut:02#magnetism-primer)) brought the field into quantum mechanics through the **vector potential A**, a helper field from which **B** is obtained. For a uniform field along *z*, **A** is a rigid swirl around the *z*-axis whose speed grows with distance from the axis. The magnet adds this swirl to the electron's motion. In atomic units (where the electron's mass is 1) its velocity is **p** + **A**, its own momentum plus the swirl; the plus sign comes from the electron's negative charge. Chapter 2 explains why **A** sits inside the momentum in [Larmor's theorem, the v × B force, and why A sits inside the momentum](tut:02#box-ch2-larmor-picture).
+Chapter 2 ([§2.0](tut:02#magnetism-primer)) brought the field into quantum mechanics through the **vector potential A**, a helper field from which **B** is obtained. For a uniform field along *z*, **A** is a rigid swirl around the *z*-axis whose speed grows with distance from the axis. The magnet adds this swirl to the electron's motion. In a field, mass times velocity is no longer the momentum operator **p** of Chapter 1 on its own. In atomic units (where the electron's mass is 1) the electron's velocity is **p** + **A**: the momentum operator plus the field's swirl. The plus sign comes from the electron's negative charge. Chapter 2 explains why **A** sits inside the momentum in [Larmor's theorem, the v × B force, and why A sits inside the momentum](tut:02#box-ch2-larmor-picture).
 
 The kinetic energy is half the velocity squared, (**p** + **A**)²/2. We use the same **A** = (*B*/2)(−*y*, *x*, 0) as Chapter 2. Expanding the square gives three pieces:
 
@@ -100,7 +100,7 @@ How far does the bowl raise a level? While the field is too weak to change the c
 - It grows as ***B*²**, so it is negligible in weak fields and explodes in strong ones.
 - ⟨ρ<sub>cyl</sub>²⟩ grows as ***n*⁴**: the radius of a hydrogen orbit grows as about *n*² *a*₀, so its square grows as *n*⁴. Thus ⟨ρ<sub>cyl</sub>²⟩ = 2 *a*₀² for 1s, 24 for 2p<sub>±1</sub>, 28 for 2s, up to about 4800 for *n* = 7 (the 2p and 2s values are derived in [Evaluating ⟨ρ_cyl²⟩ for 2p, ±1 and 2s](tut:02#box-ch2-rho2)).
 
-The same average matters in chemistry. For an atom or ion with many electrons, add ⟨ρ<sub>cyl</sub>²⟩ up over all its electrons. The total sets the atom's **diamagnetic susceptibility**, which measures how strongly a sample is repelled by a magnet. Chemists look up its values for atoms and groups as **Pascal's constants**, for example to correct the measured magnetic moments of complexes. The shift (*B*²/8)⟨ρ<sub>cyl</sub>²⟩ is the same effect seen as an energy. Bigger, looser electron clouds (larger ⟨ρ<sub>cyl</sub>²⟩) respond more strongly, so these constants grow with the size of the atom or ion.
+The same average matters in chemistry. For an atom or ion with many electrons, add ⟨ρ<sub>cyl</sub>²⟩ up over all its electrons. The total sets the atom's **diamagnetic susceptibility**, a negative number whose size measures how strongly a sample is repelled by a magnet. Chemists look up its values for atoms and groups as **Pascal's constants**, for example to correct the measured magnetic moments of complexes. The shift (*B*²/8)⟨ρ<sub>cyl</sub>²⟩ is the same effect seen as an energy. Bigger, looser electron clouds (larger ⟨ρ<sub>cyl</sub>²⟩) respond more strongly, so these constants grow in size (become more negative) with the size of the atom or ion.
 
 <details>
 <summary>Level 1 · Picture: why big orbits feel the bowl so much more {#box-ch9-n4}</summary>
@@ -209,7 +209,7 @@ The info line, the readout text under the picture, shows the dressed state's ene
 | 2p<sub>+1</sub> | +657 meV | 24 → 19 | 6.0 → 4.9 |
 | 2s | +732 meV | 28 → 20 | 14 → 17 |
 
-The compact 1s state barely notices the field. The larger *n* = 2 states shrink toward the axis (smaller ⟨ρ<sub>cyl</sub>²⟩), and 2s even stretches along it (larger ⟨*z*²⟩). Compare each pair of demos side-on (tilt 75°): first 2s without and with the B² term, then 2p<sub>+1</sub>, where the doughnut around the axis is pulled inward.
+The compact 1s state barely notices the field. The larger *n* = 2 states shrink toward the axis (smaller ⟨ρ<sub>cyl</sub>²⟩), and 2s even stretches along it (larger ⟨*z*²⟩). Compare each pair of demos nearly side-on (`Tilt = 15°`): first 2s without and with the B² term, then 2p<sub>+1</sub>, where the doughnut around the axis is pulled inward.
 
 ```demo
 {
@@ -217,7 +217,7 @@ The compact 1s state barely notices the field. The larger *n* = 2 states shrink 
   "caption": "Toy-range field, linear term only: the 2s cloud keeps its field-free spherical shape (⟨ρ_cyl²⟩ = 28, ⟨z²⟩ = 14 a0²). The warning text under the slider says what is missing.",
   "states": [{"n": 2, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0.1,
-  "tilt": 75,
+  "tilt": 15,
   "speed": 0.8,
   "trails": false,
   "overlay": true
@@ -231,7 +231,7 @@ The compact 1s state barely notices the field. The larger *n* = 2 states shrink 
   "states": [{"n": 2, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0.1,
   "dia": true,
-  "tilt": 75,
+  "tilt": 15,
   "speed": 0.8,
   "trails": false,
   "overlay": true
@@ -244,7 +244,7 @@ The compact 1s state barely notices the field. The larger *n* = 2 states shrink 
   "caption": "Toy-range field, linear term only: the 2p₊₁ doughnut around the z-axis keeps its field-free shape (⟨ρ_cyl²⟩ = 24, ⟨z²⟩ = 6.0 a0²).",
   "states": [{"n": 2, "l": 1, "m": 1, "amp": 1, "phaseDeg": 0}],
   "B": 0.1,
-  "tilt": 75,
+  "tilt": 15,
   "speed": 0.8,
   "trails": false,
   "overlay": true
@@ -258,7 +258,7 @@ The compact 1s state barely notices the field. The larger *n* = 2 states shrink 
   "states": [{"n": 2, "l": 1, "m": 1, "amp": 1, "phaseDeg": 0}],
   "B": 0.1,
   "dia": true,
-  "tilt": 75,
+  "tilt": 15,
   "speed": 0.8,
   "trails": false,
   "overlay": true
@@ -278,7 +278,7 @@ Inside a shell, 3s and 3d have exactly the same energy, so nothing resists the b
 
 Picture the diamagnetic bowl as a blend of two shapes: a **perfectly round** part that lifts every orbital without changing its shape (bigger orbitals more), plus a **d-shaped squeeze** that pinches the cloud inward toward the *z*-axis and lets it stretch along the poles (the exact same angular pattern as a 3d<sub>0</sub> orbital). Squeezing a round *s* cloud this way makes it look partly like a *d* cloud—in quantum language, the squeeze **mixes** *s* with *d*. Because 3s and 3d start at exactly the same energy in this model's hydrogen, nothing resists the mixing, so even a small squeeze blends them strongly.
 
-This is the same logic as hybridization: orbitals of the same energy blend when a non-spherical influence acts on them and nothing resists, as in the sp hybrid of [Chapter 1, §1.2](tut:01#condon-shortley). The difference is the symmetry of the influence. An sp hybrid needs an influence that is lopsided (neighbours on one side), whereas the diamagnetic bowl looks the same on both sides of the nucleus, so it blends *s* with *d* and never *s* with *p*.
+This is the same logic as the sp hybrids of hydrogen in a static electric field ([Chapter 1, §1.2](tut:01#condon-shortley)): orbitals of the same energy blend strongly when a non-spherical influence acts on them and nothing resists. The difference is the symmetry of the influence. An electric field is lopsided, lower in energy on one side of the nucleus and higher on the other, so it blends *s* with *p* into lopsided sp hybrids. The diamagnetic bowl looks the same on both sides of the nucleus, so it blends *s* with *d* and never *s* with *p*.
 
 <details>
 <summary>Level 2 · Key idea: selection rules and s–d mixing {#box-ch9-sd-key}</summary>
@@ -339,7 +339,7 @@ and, with the angular factor of Step 3, *V* = (*B*²/8) × 45√10 × (−2√5/
   "caption": "The field-free 3d₀ shape, a ring and two lobes along the z-axis, kept unchanged by the linear Zeeman term. Compare it with the next demo.",
   "states": [{"n": 3, "l": 2, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0.02,
-  "tilt": 75,
+  "tilt": 15,
   "speed": 0.8,
   "trails": false,
   "overlay": true
@@ -353,7 +353,7 @@ and, with the angular factor of Step 3, *V* = (*B*²/8) × 45√10 × (−2√5/
   "states": [{"n": 3, "l": 2, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0.02,
   "dia": true,
-  "tilt": 75,
+  "tilt": 15,
   "speed": 0.8,
   "trails": false,
   "overlay": true
@@ -373,7 +373,7 @@ In real hydrogen, something resists this mixing. The model leaves out electron s
 <details>
 <summary>Level 1 · Picture: two small effects competing</summary>
 
-Inside one shell the bowl does two things: it lifts the states by different amounts (their ⟨ρ<sub>cyl</sub>²⟩ values differ), and its non-round part blends states whose *l* differs by 2, such as 3s and 3d. Fine structure, meanwhile, holds states with different *l* slightly apart in energy. Whichever effect is bigger wins: below the crossover field fine structure wins and *l* stays a good label; above it the field sets the pattern of levels and, from *n* = 3 up, the states mix. Bigger shells cross over at lower fields, because the bowl's effect grows with orbit size while fine structure shrinks.
+Inside one shell the bowl does two things: it lifts the states by different amounts (their ⟨ρ<sub>cyl</sub>²⟩ values differ), and its non-round part blends states whose *l* differs by 2, such as 3s and 3d. Fine structure, meanwhile, splits each shell into closely spaced sub-levels—in particular holding those pairs slightly apart in energy. Whichever effect is bigger wins: below the crossover field fine structure wins and *l* stays a good label; above it the field sets the pattern of levels and, from *n* = 3 up, the states mix. Bigger shells cross over at lower fields, because the bowl's effect grows with orbit size while fine structure shrinks.
 
 <details>
 <summary>Level 2 · Key idea: the crossover fields in the table</summary>
@@ -422,7 +422,7 @@ which is 9.1 × 10⁻⁴ a.u. ≈ 214 T for *n* = 2, about 51 T for *n* = 3 and 
 
 </details>
 
-Below those fields the model, which has no fine structure, gets the tiny splittings wrong once **B² term** is ticked. From *n* = 3 up it also blends orbitals of different *l*, such as 3s and 3d, that real hydrogen keeps apart. The warning text under the slider says when that is the case. Above those fields, and everywhere in the Toy range, leaving out fine structure is harmless.
+Below those fields the model, which has no fine structure, gets the tiny splittings wrong once **B² term** is ticked. From *n* = 3 up it also blends orbitals of different *l*, such as 3s and 3d, that real hydrogen keeps apart. The warning text under the slider says when that is the case. Above those fields—including at the kilotesla fields of the Toy-range demos—leaving out fine structure is harmless.
 
 ### The Landau regime: cigars along the field
 
@@ -467,7 +467,7 @@ That is about 2 a.u. for 1s, 0.25 a.u. for *n* = 2 and 0.07 a.u. for *n* = 3. At
   "states": [{"n": 3, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0.1,
   "dia": true,
-  "tilt": 80,
+  "tilt": 10,
   "speed": 0.8,
   "trails": false,
   "overlay": true
