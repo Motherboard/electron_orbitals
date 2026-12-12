@@ -1220,3 +1220,41 @@ test('bibliography rules: https-only well-formed links, no links in headings/sum
     assert.deepEqual(diags.filter((d) => d.rule === 'cite-list').map((d) => d.msg.includes('no \'## References')), [true]);
   });
 });
+
+test('bibliography placement: no links in fences, display equations or bold spans; no scheme-less targets; References last', () => {
+  const U = 'https://doi.org/10.1000/a';
+  const lines = [
+    '# 3. Placement',
+    '',
+    `Fine in prose ([A 1990](${U})).`,
+    '',
+    `> **Note:** callouts may cite even with = signs ([A 1990](${U})).`,
+    '',
+    `> *E* = 1 ([A 1990](${U})) &nbsp;&nbsp; (a.u.)`,
+    '',
+    `A **bold phrase ([A 1990](${U}))** is refused, but **bold** then ([A 1990](${U})) is fine.`,
+    '',
+    '```demo',
+    `{"label": "x", "caption": "see [A 1990](${U})"}`,
+    '```',
+    '',
+    'Protocol-relative ([B](//doi.org/10.1000/b)), bare host ([C](doi.org/10.1000/c)) and bare DOI ([D](10.1000/d)).',
+    '',
+    '## References {#references}',
+    '',
+    `- A. A. [doi](${U})`,
+    '',
+    '<details>',
+    '<summary>Answers</summary>',
+    '</details>',
+  ];
+  const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
+  withTempChapter('03-place.md', lines.join('\n'), (filePath) => {
+    const res = runLinter([filePath]);
+    const diags = parseDiagnostics(res.stdout);
+    const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
+    assert.deepEqual(at('cite-place'), [ln('> *E* = 1'), ln('A **bold phrase'), ln('"caption"')], res.stdout);
+    assert.deepEqual(at('cite-url'), [ln('Protocol-relative'), ln('Protocol-relative'), ln('Protocol-relative')], res.stdout);
+    assert.deepEqual(at('cite-list'), [ln('<details>')], res.stdout);
+  });
+});

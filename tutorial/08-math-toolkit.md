@@ -1904,7 +1904,7 @@ So (0, 0, 1/√ℰ) is a true 3D saddle point, the lowest pass out of the Coulom
 
 Original papers and accessible reviews cited in this chapter. Links open the paper through its DOI.
 
-- S. Augst et al., "Tunneling ionization of noble gases in a high-intensity laser field," *Phys. Rev. Lett.* 63, 2212 (1989). [doi:10.1103/PhysRevLett.63.2212](https://doi.org/10.1103/PhysRevLett.63.2212)
+- S. Augst, D. Strickland, D. D. Meyerhofer, S. L. Chin, and J. H. Eberly, "Tunneling ionization of noble gases in a high-intensity laser field," *Phys. Rev. Lett.* 63, 2212 (1989). [doi:10.1103/PhysRevLett.63.2212](https://doi.org/10.1103/PhysRevLett.63.2212)
 - M. Born and P. Jordan, "Zur Quantenmechanik" [On quantum mechanics], *Z. Phys.* 34, 858 (1925). [doi:10.1007/BF01328531](https://doi.org/10.1007/BF01328531)
 - P. A. M. Dirac, "A new notation for quantum mechanics," *Math. Proc. Camb. Phil. Soc.* 35, 416 (1939). [doi:10.1017/S0305004100021162](https://doi.org/10.1017/S0305004100021162)
 - V. Fock, "Bemerkung zum Virialsatz" [Remark on the virial theorem], *Z. Phys.* 63, 855 (1930). [doi:10.1007/BF01339281](https://doi.org/10.1007/BF01339281)

@@ -327,7 +327,7 @@ Suppose the atom begins in **\|2p, +1⟩**, and we shine **x-polarized** light r
 
 *x*-polarized light pushes the electron back and forth along *x*. Acting on the round 1s cloud, a push along *x* can only stretch it into the 2p dumbbell along *x*. It cannot produce the dumbbell along *y*. So the light connects 1s only to the *x*-aligned orbital.
 
-That orbital is the combination \|bright⟩ = (1/√2)(\|2p, +1⟩ − \|2p, −1⟩) = −\|2p<sub>*x*</sub>⟩. We call it the **bright state**: the light can "see" it. The perpendicular combination \|dark⟩ = (1/√2)(\|2p, +1⟩ + \|2p, −1⟩) = −*i*\|2p<sub>*y*</sub>⟩ has zero transition dipole along *x* with \|1s, 0⟩ (Chapter 4), so *x*-polarized light cannot touch it: it is a **dark state** ([Alzetta et al. 1976](https://doi.org/10.1007/BF02749417); [Arimondo 1996](https://doi.org/10.1016/S0079-6638%2808%2970531-6)).
+That orbital is the combination \|bright⟩ = (1/√2)(\|2p, +1⟩ − \|2p, −1⟩) = −\|2p<sub>*x*</sub>⟩. We call it the **bright state**: the light can "see" it. The perpendicular combination \|dark⟩ = (1/√2)(\|2p, +1⟩ + \|2p, −1⟩) = −*i*\|2p<sub>*y*</sub>⟩ has zero transition dipole along *x* with \|1s, 0⟩ (Chapter 4), so *x*-polarized light cannot touch it: it is a **dark state**. (The name comes from coherent population trapping, where two laser fields leave atoms in a state that absorbs neither and the fluorescence goes dark: [Alzetta et al. 1976](https://doi.org/10.1007/BF02749417); review: [Arimondo 1996](https://doi.org/10.1016/S0079-6638%2808%2970531-6).)
 
 Three notes:
 - The factors −1 and −*i* come from the sign convention for 2p<sub>*x*</sub> and 2p<sub>*y*</sub> in [§1.2](tut:01#condon-shortley). An overall factor like these never changes any probability.

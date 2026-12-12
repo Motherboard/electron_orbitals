@@ -1735,6 +1735,7 @@ test('tutorial figure blocks, toolkit links and heading anchors render safely', 
   assert.ok(parseTutInline('[q](https://e.x/a?b=1&c=2)').includes('href="https://e.x/a?b=1&amp;c=2"'));
   assert.equal(parseTutInline('[x](https://e.x/a"onmouseover=1)'), '[x](https://e.x/a"onmouseover=1)');
   assert.equal(parseTutInline('[x](javascript:alert(1))'), '[x](javascript:alert(1))');
+  assert.ok(!parseTutInline('[x](https://e.x/\x01y)').includes('tut-ext'), 'control characters are not accepted in URLs');
   const refItem = renderTutMarkdown('- E. Madelung, *Z. Phys.* 40, 322 (1927). [doi:10.1007/BF01400372](https://doi.org/10.1007/BF01400372)', []);
   assert.ok(refItem.includes('<em>Z. Phys.</em> 40, 322 (1927). <a class="tut-ext" href="https://doi.org/10.1007/BF01400372"'), refItem);
 

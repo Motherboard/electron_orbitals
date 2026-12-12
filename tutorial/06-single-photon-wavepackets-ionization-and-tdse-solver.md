@@ -632,7 +632,7 @@ This mode is a grid solver. During strong laser/RF pulses, `electron_orbitals.ht
 Original papers and accessible reviews cited in this chapter. Links open the paper through its DOI.
 
 - B. B. Blinov, D. L. Moehring, L.-M. Duan, and C. Monroe, "Observation of entanglement between a single trapped atom and a single photon," *Nature* 428, 153 (2004). [doi:10.1038/nature02377](https://doi.org/10.1038/nature02377)
-- J. Crank and P. Nicolson, "A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type," *Math. Proc. Camb. Philos. Soc.* 43, 50 (1947). [doi:10.1017/S0305004100023197](https://doi.org/10.1017/S0305004100023197)
+- J. Crank and P. Nicolson, "A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type," *Math. Proc. Camb. Phil. Soc.* 43, 50 (1947). [doi:10.1017/S0305004100023197](https://doi.org/10.1017/S0305004100023197)
 - C. W. Gardiner, "Driving a quantum system with the output field from another driven quantum system," *Phys. Rev. Lett.* 70, 2269 (1993). [doi:10.1103/PhysRevLett.70.2269](https://doi.org/10.1103/PhysRevLett.70.2269)
 - R. J. Glauber, "Coherent and incoherent states of the radiation field," *Phys. Rev.* 131, 2766 (1963). [doi:10.1103/PhysRev.131.2766](https://doi.org/10.1103/PhysRev.131.2766)
 - Y.-H. Kim et al., "Delayed 'choice' quantum eraser," *Phys. Rev. Lett.* 84, 1 (2000). [doi:10.1103/PhysRevLett.84.1](https://doi.org/10.1103/PhysRevLett.84.1)

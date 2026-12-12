@@ -100,7 +100,10 @@ FULL_ALGEBRA_LINK_RE = re.compile(
 FWD_BELOW_RE = re.compile(r"\b(?:demo|figure|example|section|table)s?\s+below\b", re.IGNORECASE)
 BOLD_ITALIC_RE = re.compile(r"(?<!\*)\*\*\*([^*\s][^*]{0,15}?)\*\*\*(?!\*)")
 EXT_LINK_START_RE = re.compile(r"\[[^\]\n]+\]\(https?:", re.IGNORECASE)
-EXT_LINK_RE = re.compile(r"""\[([^\]\n]+)\]\((https://[^\s()<>"'`\\]+)\)""")
+EXT_LINK_RE = re.compile(r"""\[([^\]\n]+)\]\((https://[^\s()<>"'`\\\x00-\x1f]+)\)""")
+# Targets the renderer leaves as literal text because they have no https:// scheme.
+SCHEMELESS_LINK_RE = re.compile(r"\[[^\]\n]+\]\((?://|(?:dx\.)?doi\.org/|www\.|10\.\d{4,}/)", re.IGNORECASE)
+BOLD_SPAN_RE = re.compile(r"\*\*(?!\*)(.+?)\*\*")
 OTHER_SCHEME_LINK_RE = re.compile(r"\[[^\]\n]+\]\(((?!tut:|https?:)[A-Za-z][A-Za-z0-9+.-]*:[^)\s]*)\)")
 REFS_HEADING_RE = re.compile(r"^##\s+References\s*\{#references\}\s*$")
 WIKI_LINK_RE = re.compile(r"(?<!\[)\[\[([^\[\]\n]+)\]\](?!\()")
@@ -1038,15 +1041,21 @@ class Linter:
         matches the chapter's `## References {#references}` list both ways."""
         in_fence = False
         in_comment = False
+        in_callout = False
         in_refs = False
+        refs_closed = False
         refs_line = 0
         body_urls: Dict[str, int] = {}
         ref_urls: Dict[str, int] = {}
         for ln, raw in enumerate(lines, 1):
             if FENCE_RE.match(raw):
                 in_fence = not in_fence
+                in_callout = False
                 continue
             if in_fence:
+                if "](https://" in raw or "](http://" in raw:
+                    self.emit("ERR", "cite-place", path, ln,
+                              "External links may not sit inside a fenced block (demo/figure captions are not linked)")
                 continue
             s = raw
             if in_comment:
@@ -1059,11 +1068,24 @@ class Linter:
                 s = s.split("<!--", 1)[0]
                 in_comment = True
             s = re.sub(r"(`+)(?!`).+?(?<!`)\1(?!`)", "", s)
+            trim = s.strip()
+            if not trim:
+                in_callout = False
+            elif trim.startswith(">"):
+                if CALLOUT_START_RE.match(trim):
+                    in_callout = True
+            else:
+                in_callout = False
             if REFS_HEADING_RE.match(s):
                 in_refs, refs_line = True, ln
                 continue
-            if in_refs and re.match(r"^#{1,2}\s", s):
-                in_refs = False
+            if in_refs and (re.match(r"^#{1,6}\s", trim) or trim.lower().startswith("<details")):
+                in_refs, refs_closed = False, True
+                self.emit("ERR", "cite-list", path, ln,
+                          "'## References {#references}' must be the chapter's last section (after the Answers box)")
+            is_display_eq = (not in_callout and trim.startswith(">")
+                             and bool(EQ_LINE_RE.match(re.sub(r"<[^>]+>", "", trim))))
+            bold_spans = [b.span() for b in BOLD_SPAN_RE.finditer(s)]
             for m in EXT_LINK_START_RE.finditer(s):
                 full = EXT_LINK_RE.match(s, m.start())
                 if not full:
@@ -1074,7 +1096,16 @@ class Linter:
                 if re.match(r"^\s*#{1,6}\s", s) or SUMMARY_LINE_RE.match(s.strip()):
                     self.emit("ERR", "cite-place", path, ln,
                               "External links may not sit in a heading or a <summary> line")
+                elif is_display_eq:
+                    self.emit("ERR", "cite-place", path, ln,
+                              "External links may not sit on a display-equation line; cite in the prose around it")
+                elif any(a < m.start() < b for a, b in bold_spans):
+                    self.emit("ERR", "cite-place", path, ln,
+                              "External links may not sit inside a bold span; move the citation after it")
                 (ref_urls if in_refs else body_urls).setdefault(url, ln)
+            for m in SCHEMELESS_LINK_RE.finditer(s):
+                self.emit("ERR", "cite-url", path, ln,
+                          "Link target has no scheme; write the full https://doi.org/... URL")
             for m in OTHER_SCHEME_LINK_RE.finditer(s):
                 self.emit("ERR", "cite-url", path, ln,
                           f"Link target '{m.group(1)}' is neither tut:NN nor https://")
