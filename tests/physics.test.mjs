@@ -2335,3 +2335,61 @@ test('stepSuperposition and applyPlaybackStep preserve final chunk snapshot unde
     `Superposition trail must record final snapshot t=10 before chunk retirement, got t=${superRes.p0.hist[superRes.p0.hist.length - 1][3]}`
   );
 });
+
+test('radial-distribution figure integrates exactly to the shell radius', () => {
+  const start = SCRIPT_SRC.indexOf("const TF_NS=");
+  const end = SCRIPT_SRC.indexOf("TF_MOUNT['effective-potential']=");
+  assert.ok(start > 0 && end > start, 'Expected TF helpers and the radial-distribution widget');
+  // Minimal DOM: enough for TF.svg/el/ctl/slider/select/readout.
+  const mkEl = (tag) => {
+    const e = { tag, children: [], attrs: {}, listeners: {}, style: {}, textContent: '', innerHTML: '', value: '' };
+    e.setAttribute = (k, v) => { e.attrs[k] = String(v); };
+    e.appendChild = (c) => { e.children.push(c); return c; };
+    e.append = (...cs) => { e.children.push(...cs); };
+    e.addEventListener = (type, fn) => { (e.listeners[type] ||= []).push(fn); };
+    e.fire = (type) => { for (const fn of e.listeners[type] || []) fn({}); };
+    return e;
+  };
+  const document = { createElement: mkEl, createElementNS: (_ns, tag) => mkEl(tag) };
+  const sb = { document, window: {} };
+  vm.runInNewContext(SCRIPT_SRC.slice(start, end) + '\nglobalThis.__rad={TF_MOUNT,TF_RAD,tfRadInside};', sb);
+  const { TF_MOUNT, TF_RAD, tfRadInside } = sb.__rad;
+
+  // Exact P_inside(r) = ∫₀^r r'²R(r')² dr' for normalized hydrogen 2s and 2p (a.u.).
+  const exact = {
+    '2s': (r) => 1 - Math.exp(-r) * (1 + r + r * r / 2 + r ** 4 / 8),
+    '2p': (r) => 1 - Math.exp(-r) * (1 + r + r * r / 2 + r ** 3 / 6 + r ** 4 / 24),
+  };
+  for (const k of ['2s', '2p']) {
+    for (let r = 0; r <= 16; r += 0.37) {
+      assert.ok(Math.abs(tfRadInside(TF_RAD[k], r) - exact[k](r)) < 1e-6, `${k} P_inside(${r})`);
+    }
+  }
+  // r = 2 a0 is not a grid point of the 500-cell plot (h = 0.032); 2s and 2p tie there at 1 − 7e⁻².
+  assert.ok(Math.abs(tfRadInside(TF_RAD['2p'], 2) - (1 - 7 * Math.exp(-2))) < 1e-7);
+
+  const find = (e, pred) => { if (pred(e)) return e; for (const c of e.children) { const f = find(c, pred); if (f) return f; } return null; };
+  const mount = (spec) => {
+    const st = mkEl('div');
+    TF_MOUNT['radial-distribution'](st, spec, {});
+    return {
+      read: () => find(st, (e) => e.tag === 'p').innerHTML.match(/<b>([\d.]+)%<\/b>/)[1],
+      slider: find(st, (e) => e.tag === 'input'),
+      select: find(st, (e) => e.tag === 'select'),
+    };
+  };
+  const w = mount({ state: '2p' });
+  assert.equal(w.read(), '5.27', 'default r = 2 a0, 2p');
+  w.select.value = '2s'; w.select.fire('change');
+  assert.equal(w.read(), '5.27', 'r = 2 a0, 2s');
+  w.slider.value = '1'; w.slider.fire('input');
+  assert.equal(w.read(), '3.43', 'r = 1 a0, 2s');
+  w.select.value = '2p'; w.select.fire('change');
+  assert.equal(w.read(), '0.37', 'r = 1 a0, 2p');
+
+  // Optional "r" key sets the starting shell radius (clamped to the plot range).
+  assert.equal(mount({ state: '2p', r: 1 }).read(), '0.37');
+  assert.equal(mount({ state: '2s', r: 1 }).read(), '3.43');
+  assert.equal(mount({ state: '1s', r: 99 }).read(), '100.00');
+  assert.equal(mount({ state: '2s', r: 'x' }).read(), '5.27', 'non-numeric r falls back to 2 a0');
+});
