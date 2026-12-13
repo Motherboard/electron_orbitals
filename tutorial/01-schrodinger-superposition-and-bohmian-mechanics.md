@@ -103,7 +103,7 @@ Two everyday examples of operators are "take the slope" and "multiply by the dis
 
 ---
 
-## 1.1 Schrödinger's Equation for a Bound Electron <!-- lint-ignore: main-length — four core subsections (the wave equation, stationary states, the quantum-number table with its boundary conditions, nodes, P(r) and average radius, and the canvas guide) that every later section relies on -->
+## 1.1 Schrödinger's Equation for a Bound Electron <!-- lint-ignore: main-length — four core subsections (the wave equation, stationary states, the quantum-number table with its boundary conditions, nodes and P(r), and the canvas guide) that every later section relies on -->
 
 ### From Classical Energy to the Wave Equation
 Electrons diffract like waves, and atoms show only discrete energy levels, so we describe the electron with a **wavefunction** Ψ(**r**, *t*) instead of a path. Its squared size \|Ψ\|² is the **probability per unit volume** of finding the electron at each point (this is the **Born rule**; [Born 1926](https://doi.org/10.1007/BF01397477)).
@@ -228,8 +228,8 @@ Each orbital is a radial part (its change with distance) times an angular part (
 | Quantum number | Allowed values | What it sets | Nodes in a real orbital |
 | :--- | :--- | :--- | :--- |
 | **Principal** *n* | 1, 2, 3, … | the shell: its size and its energy, −13.6 eV/*n*² | *n* − 1 in all |
-| **Angular momentum** *l* | 0, 1, …, *n* − 1, named *s*, *p*, *d*, *f* | the shape, and the size of the orbital angular momentum, √(*l*(*l* + 1)) *ħ* | *l* **angular nodes** (planes or cones through the nucleus); the other *n* − *l* − 1 are **radial nodes** (spheres) |
-| **Magnetic** *m* (the *m*<sub>*l*</sub> of general chemistry) | −*l*, …, +*l* (2*l* + 1 values) | the orientation about the *z*-axis, and the angular momentum *mħ* along it | \|*m*\| of the angular nodes are planes through the *z*-axis; the others are cones or the *xy*-plane |
+| **Angular momentum** *l* | 0, 1, …, *n* − 1, named *s*, *p*, *d*, *f* | the shape | *l* **angular nodes** (planes or cones through the nucleus); the other *n* − *l* − 1 are **radial nodes** (spheres) |
+| **Magnetic** *m* (the *m*<sub>*l*</sub> of general chemistry) | −*l*, …, +*l* (2*l* + 1 values) | the orientation about the *z*-axis, and the angular momentum along it (*m* units of *ħ*) | \|*m*\| of the angular nodes are planes through the *z*-axis; the others are cones or the *xy*-plane |
 
 The *m* = +1 and *m* = −1 orbitals are complex: ring-shaped clouds whose phase swirls around the *z*-axis, counterclockwise for +1 and clockwise for −1. The textbook 2p<sub>*x*</sub> and 2p<sub>*y*</sub> are equal-weight superpositions of the two, in which the swirls cancel to a still dumbbell; a **real orbital** is one with no swirling phase ([§1.2](tut:01#condon-shortley)).
 
@@ -396,7 +396,7 @@ The quadratic *s*² − *s* − *l*(*l*+1) = 0 factors as (*s* − *l* − 1)(*s
 
 </details>
 
-**Density vs. radial distribution:** an *s* orbital's density \|ψ\|² is largest at the nucleus. But its **radial distribution** *P*(*r*), the probability in a thin spherical shell at radius *r*, is zero there, because a tiny shell has almost no volume. For 1s, *P*(*r*) peaks at 1 *a*₀, the **most probable radius**. For 2s it has a small inner peak at about 0.76 *a*₀ and a big outer peak at about 5.24 *a*₀, separated by the radial node at 2 *a*₀. Only about 5.3% of the 2s probability lies inside the node ([Counting the electron shell by shell](tut:01#box-shells-picture)). The average distance, written ⟨*r*⟩ (angle brackets mean the average over many measurements), is ½[3*n*² − *l*(*l* + 1)] *a*₀. For 1s that gives 1.5 *a*₀: the long tail of *P*(*r*) pulls the average beyond the 1 *a*₀ peak.
+**Density vs. radial distribution:** an *s* orbital's density \|ψ\|² is largest at the nucleus. But its **radial distribution** *P*(*r*), the probability in a thin spherical shell at radius *r*, is zero there, because a tiny shell has almost no volume. For 1s, *P*(*r*) peaks at 1 *a*₀, the **most probable radius**. For 2s it has a small inner peak at about 0.76 *a*₀ and a big outer peak at about 5.24 *a*₀, separated by the radial node at 2 *a*₀. Only about 5.3% of the 2s probability lies inside the node ([Counting the electron shell by shell](tut:01#box-shells-picture)). The average distance, written ⟨*r*⟩ (angle brackets mean the average over many measurements), is 1.5 *a*₀ for 1s: the long tail of *P*(*r*) pulls the average beyond the 1 *a*₀ peak. (The general formula is in the quantum-number table of [Separating the orbital, boundary conditions and node anatomy](tut:01#box-qn-key).)
 
 <details>
 <summary>Level 1 · Picture: counting the electron shell by shell {#box-shells-picture}</summary>
@@ -511,7 +511,7 @@ This vanishes at *r* = 0 (where *P* = 0, a minimum) and at *r* = 1 *a*₀, the m
 
 ## 1.2 The Superposition Principle & Real Chemical Orbitals <!-- lint-ignore: main-length — the real-3d table with its slider phases and the sp-hybrid directions are first-year algebra that [Core] Q2 and Q3 rely on -->
 
-Because the Schrödinger equation treats a sum term by term, any weighted sum of solutions is again a solution: the **superposition principle**. Each orbital in the sum keeps its own phase clock, and its weight squared is its share of the probability. The shares add up to 100% ([Shares of a probability pie](tut:01#box-pie-picture)). The **Superposition components** panel normalizes your slider amplitudes so that they do: amplitudes 1 and 1 become 1/√2 each, so each share is ½, or 50%.
+Because the Schrödinger equation treats a sum term by term, any weighted sum of solutions is again a solution: the **superposition principle**. Each orbital in the sum keeps its own phase clock, and its weight squared is its share of the probability. The shares add up to 100% ([Shares of a probability pie](tut:01#box-pie-picture)). The **Superposition components** panel normalizes your slider amplitudes so that they do: two equal amplitudes give each orbital a 50% share.
 
 <details>
 <summary>Level 1 · Picture: shares of a probability pie {#box-pie-picture}</summary>
@@ -673,7 +673,7 @@ using cos(2φ) = cos²φ − sin²φ and sin(2φ) = 2 sin φ cos φ.
 }
 ```
 
-**sp hybrids:** superposing 2s and 2p₀ (that is, 2p<sub>*z*</sub>) with equal amplitudes gives a lopsided orbital. With both phases at 0° (the sum), 7/8 = 87.5% of its probability lies on the −*z* side, and its centre shifts 3 *a*₀ down the *z*-axis. With 180° on 2p₀ (the difference), the big lobe points along +*z* instead. The sum and the difference are the back-to-back pair of sp hybrids on a linear molecule ([Why the hybrid's cloud slides down the axis](tut:01#box-hybrid-picture)).
+**sp hybrids:** superposing 2s and 2p₀ (that is, 2p<sub>*z*</sub>) with equal amplitudes gives a lopsided orbital. With both phases at 0° (the sum), seven eighths (87.5%) of its probability lies on the −*z* side, and its centre shifts 3 *a*₀ down the *z*-axis. With 180° on 2p₀ (the difference), the big lobe points along +*z* instead. The sum and the difference are the back-to-back pair of sp hybrids on a linear molecule ([Why the hybrid's cloud slides down the axis](tut:01#box-hybrid-picture)).
 
 **Is a hybrid a stable state?** A superposition is stationary only if all its parts have the same energy. In the simulator's hydrogen atom 2s and 2p have exactly the same energy (−3.40 eV), so the hybrid is a true stationary state and its cloud never moves. In real hydrogen, tiny energy splittings make a free hybrid slosh toward its mirror image and back within about a nanosecond. In many-electron atoms (Be, B, C, N, …) 2s lies below 2p by several eV, because inner electrons screen the nucleus unevenly (shielding, §1.6). So a free atom is not hybridized. Hybrids earn their keep in molecules, where they point their lobes at bonding partners ([When is an sp hybrid a stable state?](tut:01#box-hybrid-stable)).
 
