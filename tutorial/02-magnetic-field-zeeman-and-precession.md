@@ -10,10 +10,10 @@ Turning up the **Field B<sub>z</sub>** slider switches on a uniform magnetic fie
 > - The field opens **transitions inside one shell** (in hydrogen, e.g. between 2s and 2p, equal in energy without a field). A resonant wave at the matching frequency can drive them ([Chapter 5](tut:05), §5.4).
 > - The fields used in the demos (tens of thousands of tesla) are far beyond any lab magnet. They are chosen so the effects show on screen ([Laboratory scales and the limits of this model](tut:02#box-ch2-lab-scales)).
 >
-> **First read:** the main text and demos of §2.0–2.3. The boxes are optional: <!-- lint-ignore: level-ref -->
-> - a **Level 1 · Picture** box adds a picture, worked numbers or a caveat; <!-- lint-ignore: level-ref -->
-> - a **Level 2 · Key idea** box inside it gives the argument in a few key equations; <!-- lint-ignore: level-ref -->
-> - a **Level 3 · Full derivation** box gives every algebraic step, starting from the tools you need (with links to the [Math Toolkit](tut:08)). <!-- lint-ignore: level-ref -->
+> **First read:** the main text (Level 1) and demos of §2.0–2.3. The boxes are optional: <!-- lint-ignore: level-ref -->
+> - a **Level 1 · Optional** box adds a picture, worked numbers or a caveat; <!-- lint-ignore: level-ref -->
+> - a **Level 2 · Key idea** box, right after the sentence it explains, gives the argument in a few key equations; <!-- lint-ignore: level-ref -->
+> - a **Level 3 · Full derivation** box inside it gives every algebraic step, starting from the tools you need (with links to the [Math Toolkit](tut:08)). <!-- lint-ignore: level-ref -->
 
 **Atomic units.** Equations use the **Hartree atomic units** of Chapter 1, in which *ħ*, *m*<sub>e</sub>, *e* and 4πε₀ are all set to 1, unless they are marked **(SI)**. Energy is measured in **hartrees** (**Ha**, 1 Ha ≈ 27.2114 eV) and length in Bohr radii (*a*₀ ≈ 0.5292 Å). The atomic unit of magnetic field is huge: **1 a.u. = 2.3505 × 10⁵ T** (CODATA 2018 value, as used by the app; [Tiesinga et al. 2021](https://doi.org/10.1103/RevModPhys.93.025010)).
 
@@ -39,7 +39,7 @@ Turning up the **Field B<sub>z</sub>** slider switches on a uniform magnetic fie
 - **The vector potential A (used from §2.1 on):** the Schrödinger equation brings in the field through a helper field **A**, the **vector potential**, not through **B** directly. For a uniform field along *z*, **A** is a whirlpool around the *z*-axis. It points around the axis (counterclockwise seen from +*z*). Its size grows in proportion to the distance from the axis, as ½*B*<sub>*z*</sub> times that distance ([The vector potential as a whirlpool](tut:02#box-ch2-vector-potential) shows why). Many different **A** fields describe the same **B**, and picking one is called choosing a **gauge**. Everything measurable (energies, \|ψ\|², the probability current) comes out the same in every gauge. We use the **symmetric gauge**, the whirlpool centred on the nucleus, because it keeps the atom's symmetry around the *z*-axis, so the orbitals keep their *m* labels.
 
 <details>
-<summary>Level 1 · Picture: field sizes and one orbit's magnet in numbers {#box-ch2-current-loop}</summary>
+<summary>Level 1 · Optional: field sizes and one orbit's magnet in numbers {#box-ch2-current-loop}</summary>
 
 **Field sizes.** Earth's field ≈ 50 μT, a fridge magnet ≈ 5 mT, an NMR magnet about 2–28 T.
 
@@ -77,14 +77,14 @@ Orbitals with different *m* now have different energies. §2.2 derives the same 
 </details>
 
 <details>
-<summary>Level 1 · Picture: aromatic ring currents in ¹H NMR {#box-ch2-ring-currents}</summary>
+<summary>Level 1 · Optional: aromatic ring currents in ¹H NMR {#box-ch2-ring-currents}</summary>
 
 The field drives the π electrons around the ring, a **ring current**, partly through the field's own term in the current (§2.1) and partly by slightly mixing the orbitals. The ring current's magnet opposes the applied field inside the ring and adds to it just outside. So benzene's protons, which sit outside the ring, appear at about 7.3 ppm in ¹H NMR, downfield of ordinary C=C protons (about 5–6 ppm). In the large ring of [18]annulene the protons pointing *into* the ring appear near −3 ppm, while those on the outside sit near +9 ppm.
 
 </details>
 
 <details>
-<summary>Level 1 · Picture: the vector potential as a whirlpool {#box-ch2-vector-potential}</summary>
+<summary>Level 1 · Optional: the vector potential as a whirlpool {#box-ch2-vector-potential}</summary>
 
 **Why a whirlpool.** Two ideas define **A**. The **magnetic flux** through a loop measures how much field passes through it; for a flat loop facing a uniform field it is field × area. The **circulation** of **A** around a closed loop is (the part of **A** that points along the path) × (step length), added up all the way round. The defining rule of **A** is that its circulation around any loop equals the flux through that loop (see [curl as circulation around a small loop](tut:08#box-t2-stokes)).
 
@@ -110,7 +110,7 @@ The app keeps the first two by default; the **B² term** checkbox adds the third
 The word "diamagnetic" names two related things in this chapter. One is the third energy term, which grows as *B*<sub>*z*</sub>² and is off by default. The other is the circulation the field induces in the 1s electron (below), which grows as *B*<sub>*z*</sub> and is always on. Both come from the same **A**.
 
 <details>
-<summary>Level 1 · Picture: three energy terms and an added whirl {#box-ch2-three-terms}</summary>
+<summary>Level 1 · Optional: three energy terms and an added whirl {#box-ch2-three-terms}</summary>
 
 **Where three terms come from.** The kinetic energy is built from the square of the velocity. Adding **A** to the velocity and squaring the sum gives three kinds of term, just as (*a* + *b*)² = *a*² + 2*ab* + *b*². They are the old kinetic energy (*a*²), a cross term (2*ab*) that grows in step with the field, and a term in **A** alone (*b*²). The cross term is the paramagnetic term, the compass-needle energy −**μ** · **B** of §2.0. The **A**-alone term is the diamagnetic term. Because **A** grows with distance from the axis, it costs more the farther the cloud spreads from the axis. Because it is a square, it is never negative.
 
@@ -144,7 +144,7 @@ Full algebra: [Stored momentum, minimal coupling, Zeeman term, and Larmor flow](
 </details>
 
 <details>
-<summary>Level 1 · Picture: Larmor's theorem, the v × B force, and why A sits inside the momentum {#box-ch2-larmor-picture}</summary>
+<summary>Level 1 · Optional: Larmor's theorem, the v × B force, and why A sits inside the momentum {#box-ch2-larmor-picture}</summary>
 
 **Larmor's theorem on a merry-go-round.** Larmor's theorem (§2.1) has a classical picture. Imagine standing on a merry-go-round turning around the field axis. Any moving object on a turntable feels a sideways **Coriolis force** perpendicular to its velocity, which has the same geometric shape as the magnetic Lorentz force. A turning frame gives a sideways push of size 2 × mass × (turning rate) × (speed across the field axis). The magnetic push has size charge × field × (the same speed). The speed drops out, so the pushes cancel for motion in any direction when the turning rate is the electron's charge times the field, divided by twice its mass. A free electron (no nucleus) circles in the same field at the **cyclotron frequency**, charge times field divided by mass, so the Larmor rate is exactly **half** the cyclotron frequency.
 
@@ -274,7 +274,7 @@ which vanishes for every velocity when **Ω** = −*q***B**/(2*m*<sub>e</sub>). 
 2. **Counter-rotating zones in *m* = −1:** for *B*<sub>*z*</sub> > 0 the vortex wins near the *z*-axis, so the flow there is clockwise. Far from the axis the Larmor whirl wins, so the flow is counterclockwise. The two cancel on a **stationary cylinder**, where the vortex speed \|*m*\|/ρ equals the Larmor speed (*B*<sub>*z*</sub>/2)ρ at distance ρ from the axis. For *m* = −1 that means 1/ρ² = *B*<sub>*z*</sub>/2, so the radius is √(2/*B*<sub>*z*</sub>) in atomic units. Seen from +*z*, it is a ring of motionless dots, √8 ≈ 2.83 *a*₀ from the axis in the "Competing flows" demo, at *B*<sub>*z*</sub> = 0.25 a.u.
 
 <details>
-<summary>Level 1 · Picture: two whirlpools on top of each other {#box-ch2-two-whirlpools}</summary>
+<summary>Level 1 · Optional: two whirlpools on top of each other {#box-ch2-two-whirlpools}</summary>
 
 Think of two whirlpools laid on top of each other. The vortex whirlpool is strongest at its core and fades with distance. The Larmor whirlpool is a turntable: it turns at one rate everywhere, so points farther out move faster. Close to the axis the vortex dominates; far away the turntable does. If the two turn in opposite senses (*m* < 0 with *B*<sub>*z*</sub> > 0), there is a distance where they exactly cancel: the stationary cylinder.
 
@@ -386,7 +386,7 @@ The field also settles the choice of quantization axis from [§1.2 · Choosing a
 **How big is the dropped B² term?** Not small at the demo fields. The term is one eighth of *B*<sub>*z*</sub>² times the cloud's average squared distance from the axis. For \|2p, ±1⟩ that distance squared is 24 *a*₀², so the term averages 3*B*<sub>*z*</sub>² in atomic units ([Why the dropped term grows with the cloud's spread from the axis](tut:02#box-ch2-dropped-term) explains the 24). At *B*<sub>*z*</sub> = 0.1 a.u. that is 0.03 Ha, about 60% of the 0.05 Ha linear shift. At 0.25 a.u. (the \|2p, −1⟩ demo) it is 0.1875 Ha (5.10 eV). That is more than both the linear shift and the *n* = 2 binding energy, 0.125 Ha each. The term also moves 2s relative to 2p: 2s rises by 0.5*B*<sub>*z*</sub>² more, which is 0.005 Ha at 0.1 a.u., about 10% of the Zeeman spacing. So the app leaves it out by default, to show Larmor rotation and linear Zeeman splitting cleanly.
 
 <details>
-<summary>Level 1 · Picture: the Zeeman ladder in numbers {#box-ch2-zeeman-ladder}</summary>
+<summary>Level 1 · Optional: the Zeeman ladder in numbers {#box-ch2-zeeman-ladder}</summary>
 
 The table lists the shift for each *m*: the 2p subshell uses *m* = −1 … +1 and the 3d subshell uses *m* = −2 … +2. (In the third column, 1 Ha ≈ 27.211 eV.)
 
@@ -405,7 +405,7 @@ At 0.1 a.u. the omitted B² term is not small (§2.2 sizes it for 2p). For every
 </details>
 
 <details>
-<summary>Level 1 · Picture: a compass needle that points the wrong way {#box-ch2-compass}</summary>
+<summary>Level 1 · Optional: a compass needle that points the wrong way {#box-ch2-compass}</summary>
 
 Picture a compass needle held pointing backwards, against the field: let it go and it swings round, so the backwards position stores energy. The *m* > 0 orbital magnet is such a backwards needle. It cannot swing round, because the field's twist only makes its angular momentum precess (§2.0), so it keeps the higher energy.
 
@@ -466,7 +466,7 @@ using −*i* · *i* = 1. In SI units the eigenvalue is *mħ*.
 </details>
 
 <details>
-<summary>Level 1 · Picture: laboratory scales and the limits of this model {#box-ch2-lab-scales}</summary>
+<summary>Level 1 · Optional: laboratory scales and the limits of this model {#box-ch2-lab-scales}</summary>
 
 **Laboratory magnetic spectroscopy scales.**
 - **¹H NMR (nuclear spin):** The proton resonance frequency is γ<sub>p</sub>/(2π) ≈ 42.58 MHz per tesla, in the radio range. (γ<sub>p</sub>, the proton's **gyromagnetic ratio**, is its magnetic moment divided by its spin angular momentum.) **1.88 T** corresponds to **80 MHz**, **9.39 T** to **400 MHz**, and **14.1 T** to **600 MHz**.
@@ -482,7 +482,7 @@ using −*i* · *i* = 1. In SI units the eigenvalue is *mħ*.
 </details>
 
 <details>
-<summary>Level 1 · Picture: why the dropped term grows with the cloud's spread from the axis {#box-ch2-dropped-term}</summary>
+<summary>Level 1 · Optional: why the dropped term grows with the cloud's spread from the axis {#box-ch2-dropped-term}</summary>
 
 The term ⅛*B*<sub>*z*</sub>²ρ<sub>cyl</sub>² is an energy cost for being far from the field axis. Its average therefore depends on how widely the electron cloud spreads sideways, measured by the average squared distance from the axis, written ⟨ρ<sub>cyl</sub>²⟩. The \|2p, ±1⟩ cloud is a doughnut around the *z*-axis, which keeps more of it away from the axis than a sphere would. But the spherical 2s cloud is larger overall, and size wins: ⟨ρ<sub>cyl</sub>²⟩ = 28 *a*₀² for 2s against 24 *a*₀² for 2p, ±1, so 2s is pushed up a little more.
 
@@ -548,7 +548,7 @@ Here the Zeeman energy shifts of §2.2 and the Larmor rotation of §2.1 turn out
 - For *B*<sub>*z*</sub> < 0, the *m* = ±1 energy ordering swaps, reversing rotation to **clockwise**.
 
 <details>
-<summary>Level 1 · Picture: two phase clocks turning in opposite directions {#box-ch2-phase-clocks}</summary>
+<summary>Level 1 · Optional: two phase clocks turning in opposite directions {#box-ch2-phase-clocks}</summary>
 
 To build this state in the app, give `m = +1` and `m = −1` equal amplitudes with phases `0°` and `180°`. That gives −2p<sub>*x*</sub>, which has the same density as +2p<sub>*x*</sub>.
 

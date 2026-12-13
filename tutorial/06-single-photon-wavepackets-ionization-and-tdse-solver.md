@@ -33,7 +33,7 @@ On a two-level line such as `1s → 2p` (2p decays only to 1s), a time-reversed 
 The model assumes perfect **mode matching**: the photon arrives in exactly the pattern the atom would emit into, the full converging dipole wave. The app makes the same assumption. A real beam aimed at the atom from one side overlaps only part of that pattern, so it is absorbed less.
 
 <details>
-<summary>Level 1 · Picture: a leaky bucket filled by a hose {#box-leaky-bucket}</summary>
+<summary>Level 1 · Optional: a leaky bucket filled by a hose {#box-leaky-bucket}</summary>
 
 Think of the upper level as a **bucket with a hole in the bottom**:
 - The **hose** is the incoming photon. It pours in at a rate set by the photon's shape and by how strongly the photon's channel couples to the atom.
@@ -170,7 +170,7 @@ Electromagnetic coupling is weak: its strength is set by the fine-structure cons
 Animating millions of cycles would take hours. So the app plays the photon **time-compressed**: the same shape, squeezed into 24 animation cycles. It raises the decay rate from Γ<sub>tot</sub> to a much larger **Γ<sub>sim</sub>**, chosen so that the animated photon still lasts five lifetimes. The compression keeps single light oscillations and Bohmian trajectories visible. Its envelope starts at only about 8% of its peak field, surges in the final quarter and snaps off at time *T*. The **Wavepacket** row still shows the true decay rate, linewidth, lifetime, number of cycles and branching ratio. The note repeats the last three ([Time compression and the reported numbers (app details)](tut:06#box-app-time-compression)).
 
 <details>
-<summary>Level 1 · Picture: how long a real photon lasts {#box-photon-length}</summary>
+<summary>Level 1 · Optional: how long a real photon lasts {#box-photon-length}</summary>
 
 A tuning fork rings for a long time because it couples only weakly to the air: it hands its energy over slowly, so its sound is quiet but long-lasting. An excited atom couples to light even more weakly, so it oscillates millions of times while it gives up its energy as one photon.
 
@@ -250,7 +250,7 @@ Across the whole range of the slider, the detuned line gives these fractions of 
 The numbers are symmetric because the formula depends only on `det`². The app's photon is truncated (Γ*T* = 5), which changes them slightly: 81.4% at `det = 1` and 65.1% at `det = −1.5`, instead of 80% and 64%.
 
 <details>
-<summary>Level 1 · Picture: why a fading wave has a Lorentzian spectrum {#box-lorentzian-picture}</summary>
+<summary>Level 1 · Optional: why a fading wave has a Lorentzian spectrum {#box-lorentzian-picture}</summary>
 
 A wave that rings forever has one exact frequency. A wave that fades away within a time of about 1/Γ is a blend of nearby frequencies spread over a range of about Γ: the shorter the ringing, the broader the blend (the **time–bandwidth** trade-off). For a wave that fades *exponentially*, the blend has the bell-like **Lorentzian** shape, with long wings on both sides.
 
@@ -322,7 +322,7 @@ Because \|*e*<sup>−*i*ω<sub>L</sub>*t*</sup>\| = 1, \|*c*<sub>*e*</sub>\|² =
 </details>
 
 <details>
-<summary>Level 1 · Picture: one photon versus a classical pulse {#box-photon-vs-pulse}</summary>
+<summary>Level 1 · Optional: one photon versus a classical pulse {#box-photon-vs-pulse}</summary>
 
 The two demos at the end of this section let you compare: for `1s → 2p,+1` the note reads 99.3% at `Detuning = 0` and about 65% at `Detuning = −1.5`. A classical Θ = π pulse ([Chapter 5](tut:05)) with the same envelope would leave only ~41% in 2p at this detuning. The classical pulse rotates the atom by a fixed angle, and detuning tilts that rotation off course. A single photon carries just one quantum, so there is no angle to over- or under-rotate. *(In warm gas-phase spectra, the spread of atomic and molecular speeds also adds Gaussian **Doppler broadening** on top of this **natural linewidth**.)*
 
@@ -383,7 +383,7 @@ The note below the controls gives the real odds of that outcome, computed from t
 - **The elastic outcome** is the other way. The photon passes by or is re-emitted with the same energy, and the atom ends back where it started.
 
 <details>
-<summary>Level 1 · Picture: the note's numbers for five transitions {#box-note-odds}</summary>
+<summary>Level 1 · Optional: the note's numbers for five transitions {#box-note-odds}</summary>
 
 In the table, "Absorbed" is the upper-level population when the photon has fully arrived. The Raman column counts every decay into another level, both while the photon is still arriving and afterwards.
 
@@ -435,7 +435,7 @@ In **Single photon** mode the atom and the light exchange exactly one photon, be
 Click **Match** beside the polarization chips to set **ε** to the polarization the transition needs. [Four cases of Branch match](tut:06#box-branch-cases) gives worked examples, including the field values of the next two demos.
 
 <details>
-<summary>Level 1 · Picture: four cases of Branch match {#box-branch-cases}</summary>
+<summary>Level 1 · Optional: four cases of Branch match {#box-branch-cases}</summary>
 
 The photon contains a spread of frequencies around the transition frequency ω₀. In the compressed animation its half-width is `bw` = Γ<sub>sim</sub>/2 (Γ<sub>sim</sub> is the compressed decay rate of [§6.2](tut:06#time-compression)). Inside this band the simulator checks which parts of your starting state, and which parts of your polarization, can take part. Branch match is the product of the two fractions. Four cases show how it works:
 - **A spectator orbital.** A **spectator** is a part of the starting state that does not take part in the transition, because it has no transition within `bw` of the chosen line. For example, drive `1s → 3p` starting from `0.98 |1s⟩ + 0.20 |2p⟩`. A ket such as \|1s⟩ is shorthand for an orbital, here the one with *n* = 1, *l* = 0, *m* = 0. The `0.20 |2p⟩` part simply sits there while the photon passes it by (a Zeeman sublevel far off resonance at large *B*<sub>*z*</sub> behaves the same way). In the runs where the photon is absorbed, the atom must have been in 1s, which has weight `0.98² ≈ 96%`. So **Single photon** keeps only the active orbital (`|1s⟩ → |3p⟩`), and Branch match is about 96%. **Coherent EM wave** mode is different. A laser wave is practically unchanged by giving up one photon, so it keeps no record of the absorption. So the `0.20 |2p⟩` spectator stays in the superposition.
@@ -493,7 +493,7 @@ To sum up: the animation shows the absorbed branch, drawn as a coherent superpos
 This part is optional on a first read. It explains why the animation draws one coherent branch ([The atom and the photon share one state](tut:06#box-atom-photon)).
 
 <details>
-<summary>Level 1 · Picture: the atom and the photon share one state {#box-atom-photon}</summary>
+<summary>Level 1 · Optional: the atom and the photon share one state {#box-atom-photon}</summary>
 
 The story needs four words from quantum optics:
 
@@ -511,7 +511,7 @@ If we ignore the photon, the atom alone is no longer in a coherent superposition
 </details>
 
 <details>
-<summary>Level 1 · Picture: a which-way label on every path {#box-which-way}</summary>
+<summary>Level 1 · Optional: a which-way label on every path {#box-which-way}</summary>
 
 Think of water waves leaving two gaps in a barrier. When the two waves keep a fixed phase relation, they overlap into stripes of high and low water (interference). Now attach a small **label** to each wave that says which gap it came from. As soon as such a label exists, the stripes disappear, even if nobody ever reads the label: it is a record of which path was taken, and records of different paths cannot overlap.
 
@@ -647,7 +647,7 @@ This mode is a grid solver. During strong laser/RF pulses, `electron_orbitals.ht
 ---
 
 ### Quick Self-Check (Try in the Controls)
-*(**Core** = answerable from the main text and **Picture** boxes. **Stretch** = uses a **Key idea** or **Full derivation** box, or one of the optional parts: the entanglement part of §6.3 and §6.4.)*
+*(**Core** = answerable from the main text and **Optional** boxes. **Stretch** = uses a **Key idea** or **Full derivation** box, or one of the optional parts: the entanglement part of §6.3 and §6.4.)*
 
 1. **[Core]** Load **Single-photon time-reversed wavepacket (1s → 2p,+1)** and watch the **E(t)** gizmo and the 2p weight. In which part of the pulse does most of the absorption happen, and why does the photon stop abruptly instead of fading out?
 2. **[Core]** Load **Red-detuned single photon (Detuning = −1.5)**, which tunes the photon 1.5 × Γ<sub>tot</sub>/2 below the atom's line. The animation still ends 100% in \|2p, +1⟩, but the note reports about 65%. Which number is the probability that the photon is absorbed, and what does the animation show instead?

@@ -1,6 +1,6 @@
 # AGENTS.md — writing and editing the tutorial
 
-This file is for anyone (human or AI agent) who edits the nine tutorial chapters in `tutorial/`. It explains who the text is for, how the three zoom levels work, the formatting conventions the renderer and linter rely on, and the workflow for shipping a change.
+This file is for anyone (human or AI agent) who edits the nine tutorial chapters in `tutorial/`. It explains who the text is for, how the three levels work, the formatting conventions the renderer and linter rely on, and the workflow for shipping a change.
 
 ## 1. Where the tutorial lives
 
@@ -26,18 +26,26 @@ The text is written for chemistry students and is layered so each reader can sto
 
 | Tier | Reader | Reads | Must be able to |
 | :--- | :--- | :--- | :--- |
-| 1 | First-year general-chemistry student | Main text, callouts, **Level 1 · Picture** boxes, demos | Follow every main-text claim and answer every **[Core]** self-check without opening a Level 2 or 3 box |
+| 1 | First-year general-chemistry student | Level 1: the main text, callouts and demos, plus **Level 1 · Optional** boxes if they like | Follow every main-text claim and answer every **[Core]** self-check without opening a Level 2 or 3 box |
 | 2 | Curious student who wants the "why" | + **Level 2 · Key idea** boxes | See the argument in a handful of equations, each symbol explained |
 | 3 | Student who wants every step | + **Level 3 · Full derivation** boxes and Chapter 8 | Reproduce the result line by line from stated background |
 
 Consequences for writers:
 
-- **The main text must stand alone for tier 1.** State each result and what it means in words; put the reasoning in boxes. Never make the main text depend on something only derived inside a box, or on a term defined only inside a box: a reader who opens no box at all must still meet every term before it is used. Level 1 boxes give tier 1 pictures and examples; they are never the only place where a term the main text uses is defined (see "Definitions stay in the spine" in [§3 Main text](#main-text--tier-1-spine)).
+- **The main text must stand alone for tier 1.** State each result and what it means in words; put the reasoning in boxes. Never make the main text depend on something only derived inside a box, or on a term defined only inside a box: a reader who opens no box at all must still meet every term before it is used. Level 1 · Optional boxes give tier 1 extra pictures and examples; they are never the only place where a term the main text uses is defined (see "Definitions stay in the spine" in [§3 Main text](#main-text--tier-1-spine)).
 - **One home for every paragraph.** The main text carries the core explanation, in words and in full prose, written once: everything a first-year reader needs to follow the chapter. The math and the optional material (extra pictures, worked numbers, caveats, history, app details) live in boxes. A box never repeats the main text, and the main text never summarizes a box. The main text follows the rules in [§3 Main text](#main-text--tier-1-spine).
 - **Chemistry first.** Tie physics to what chemists use: orbitals and nodes, *P*(*r*), shielding, hybrids, spectra, NMR/EPR, UV-Vis, crystal fields. Point out where hydrogen is special (2s/2p degeneracy, one electron) and what changes in many-electron atoms and molecules.
-- **Self-check tags.** **[Core]** questions are answerable from the main text and Level 1 pictures, and are written without calculus, operators or complex exponentials; **[Stretch]** questions need a Level 2 or 3 box. Every question gets an answer in the chapter's `Answers` box.
+- **Self-check tags.** **[Core]** questions are answerable from the main text and Level 1 · Optional boxes, and are written without calculus, operators or complex exponentials; **[Stretch]** questions need a Level 2 or 3 box. Every question gets an answer in the chapter's `Answers` box.
 
-## 3. The zoom-box scheme
+## 3. The three levels
+
+The text has three levels, each inside the one before:
+
+- **Level 1 is the main text.** It is never collapsed: every reader reads all of it. Optional Level 1 material (an extra picture, worked numbers, a caveat, history) goes in a **Level 1 · Optional** box, which starts collapsed. *Optional* means collapsed by default; the main text is the mandatory part of Level 1 and needs no tag.
+- **Level 2 · Key idea** boxes sit inside Level 1: in the main text **right after the sentence they explain**, or inside a Level 1 · Optional box when they explain that box's material.
+- **Level 3 · Full derivation** boxes sit inside a Level 2 box.
+
+So mathematics beyond simple first-year algebra goes in Level 2 or 3, placed right after the sentence it supports, so a curious reader can open it where the question arises.
 
 Every explanation box is an HTML `<details>` block whose **first line** after `<details>` is a one-line summary:
 
@@ -50,25 +58,25 @@ Every explanation box is an HTML `<details>` block whose **first line** after `<
 </details>
 ```
 
-The summary must match `Level N · Label: Title` exactly: the word `Level`, a space, the digit, a space, a middle dot `·`, a space, the label, a colon. The three labels are fixed:
+The summary must match `Level N · Label: Title` exactly: the word `Level`, a space, the digit, a space, a middle dot `·`, a space, the label, a colon. The labels are fixed: `Level 1 · Optional`, `Level 2 · Key idea` and `Level 3 · Full derivation`. Every box starts closed (`<details open>` is an error).
 
 ### Main text — tier 1 spine
 
-"Main text" is everything outside a `<details>` box: framing paragraphs, callouts (including **In a Nutshell** and **First read**), section prose, tables and **[Core]** questions (including the continuation lines of a wrapped **[Core]** item). Demo and figure fences, the exercise sections' **[Stretch]** items and the References list are not counted.
+"Main text" is Level 1's mandatory part: everything outside a `<details>` box: framing paragraphs, callouts (including **In a Nutshell** and **First read**), section prose, tables and **[Core]** questions (including the continuation lines of a wrapped **[Core]** item). Demo and figure fences, the exercise sections' **[Stretch]** items and the References list are not counted.
 
 - **Contains:** what the section is about, each result stated in words (with a number where a chemist would want one), why it matters for chemistry, the demos to try, and links to the boxes that explain more.
 - **Must not contain:** the Level 1 ban list (calculus symbols ∇ ∂ ∫ ∑ Σ and d/dx, hatted operators, complex exponentials, "Step N"), and no displayed equation that uses formal notation: matrix elements ⟨a\|…\|b⟩, Re/Im, complex conjugates, or dot and cross products of bold vectors.
 - **Words and pictures first; first-year algebra only when needed.** Explain in words, pictures, analogies and numbers wherever you can. Use algebra only when it is genuinely needed to make the point clear: when a reader must check a number the text relies on, see where a result comes from, or answer a **[Core]** question. Then use only real-valued algebra that a first-year chemistry student can follow: arithmetic, powers and roots, trig, real exponentials, proportions, or a small table of numbers. For example: *P*₂ = sin²(Θ/2); 1 − *e*<sup>−5</sup> ≈ 99.3%; |μ| = *IA* = *evr*/2. Such a formula may be displayed when that reads better. Never leave a number or formula that the main text uses resting only on a skipped box: show where it comes from, in words if possible and in such algebra if not. Keep it to the few formulas the reader needs, at most about eight `=` signs per `##` section, which is a ceiling, not a target. (A blind A/B read showed that hiding this kind of checkable algebra in Level 2 boxes made chapters harder to follow, while the formal notation the base used made them harder still.)
-- **Length (soft guide):** about 650 words of main text per `##` section (and for the chapter introduction before the first section). It is a prompt to check, not a target: a longer section usually means part of it is optional and belongs in a **Level 1 · Picture** box. A section that genuinely needs more words says why on its heading, `## N.M Title <!-- lint-ignore: main-length — reason -->`; the linter ignores a bare `<!-- lint-ignore: main-length -->` and reports it.
-- **One home.** Each piece of tier-1 text lives in exactly one place. The core explanation is in the main text, including reference tables a chemist would use. A Level 1 box holds only optional material: an extra picture or analogy, worked numbers, a caveat, history. The main text may point to a box ("for worked numbers, see …") but never summarizes it, and a box never restates the main text above it. Do not write a short summary in the main text with the full version in a box underneath.
-- **Definitions stay in the spine.** Every term, symbol or app control that the main text uses must be defined in the main text of this chapter or of an earlier one. A Level 1 box may picture, illustrate or qualify a term, but it must never be the only place where a term used by this or a later chapter's main text is defined. If a section grows long, move an example or a caveat out, not a definition.
-- **Moving equations out.** When an equation beyond first-year algebra leaves the main text, keep the result in a sentence of words there, and put the equation in a Level 2 box that sits inside a Level 1 box (write the Level 1 box if there is none). Never drop an equation: move it.
+- **Length (soft guide):** about 650 words of main text per `##` section (and for the chapter introduction before the first section). It is a prompt to check, not a target: a longer section usually means part of it is optional and belongs in a **Level 1 · Optional** box, or that its mathematics belongs in a Level 2 box. A section that genuinely needs more words says why on its heading, `## N.M Title <!-- lint-ignore: main-length — reason -->`; the linter ignores a bare `<!-- lint-ignore: main-length -->` and reports it.
+- **One home.** Each piece of tier-1 text lives in exactly one place. The core explanation is in the main text, including reference tables a chemist would use. A Level 1 · Optional box holds only optional material: an extra picture or analogy, worked numbers, a caveat, history. The main text may point to a box ("for worked numbers, see …") but never summarizes it, and a box never restates the main text above it. Do not write a short summary in the main text with the full version in a box underneath.
+- **Definitions stay in the spine.** Every term, symbol or app control that the main text uses must be defined in the main text of this chapter or of an earlier one. A Level 1 · Optional box may picture, illustrate or qualify a term, but it must never be the only place where a term used by this or a later chapter's main text is defined. If a section grows long, move an example or a caveat out, not a definition.
+- **Moving equations out.** When an equation beyond first-year algebra leaves the main text, keep the result in a sentence of words there, and put the equation in a Level 2 box placed right after that sentence. Do not write a Level 1 · Optional box just to hold it. Never drop an equation: move it.
 - **Links to deeper boxes** use the box's title as their label, so a title with symbols is allowed in a link. Prefer box titles in words where a main-text link names them.
 - Chapters 7 (reference) and 8 (the Math Toolkit) are exempt.
 
 The linter checks these rules in its default run (rules `main-math`, `main-eq`, `main-equals`, `main-length`); see §8.
 
-### Level 1 · Picture — tier 1
+### Level 1 · Optional — tier 1, collapsed
 
 - **Contains:** an analogy, a picture, a figure, the result in words. It adds to the main text and never repeats it (see "One home" in [§3 Main text](#main-text--tier-1-spine)).
 - **Must not contain:** calculus symbols (∇ ∂ ∫ ∑ Σ, d/dx), operators with hats (Ĥ, L̂), complex exponentials (e<sup>iθ</sup>), "Step N", displayed equations, more than about two `=` signs. Use only symbols already defined in the main text (*n*, *l*, *m*, *r*, …).
@@ -90,9 +98,10 @@ The linter checks these rules in its default run (rules `main-math`, `main-eq`, 
 
 ### Nesting
 
-- Level 1 ⊃ Level 2 ⊃ Level 3: every Level 2 sits **directly inside** a Level 1, every Level 3 directly inside a Level 2.
-- If a Key idea or derivation has no picture above it, **write the missing Level 1 box**; never silence the linter with `<!-- lint-ignore: nest-parent -->`.
-- A Level 1 box may have no Level 2 child, and may have more than one.
+- Level 1 ⊃ Level 2 ⊃ Level 3. Every Level 2 sits in Level 1: either in the main text, right after the sentence it explains, or directly inside a Level 1 · Optional box. Every Level 3 sits directly inside a Level 2.
+- A Level 1 · Optional box never sits inside another box, and a Level 2 never sits inside a Level 2 or 3. Never silence the linter with `<!-- lint-ignore: nest-parent -->`.
+- Do not wrap a Level 2 box in a Level 1 · Optional box whose only job is to hold it; put the Level 2 box after its sentence in the main text instead.
+- A Level 1 · Optional box may have no Level 2 child, and may have more than one.
 
 ### Auxiliary boxes (exempt from the scheme)
 

@@ -292,11 +292,11 @@ The app has two ways of shining light on the atom, and this section refers to th
 
 ## 7.4 Chapter Roadmap & Study Index
 
-Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapter 9](tut:09) extends Chapter 2 to strong magnetic fields. Throughout the tutorial, derivations sit in collapsible zoom boxes nested three deep, each inside the one before. You can stop at whatever depth suits you:
+Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapter 9](tut:09) extends Chapter 2 to strong magnetic fields. Throughout the tutorial, the text comes in three levels, each inside the one before. You can stop at whatever depth suits you:
 
-- **Level 1 · Picture**: words and pictures, with hardly any equations. <!-- lint-ignore: level-ref -->
-- **Level 2 · Key idea**: the physical argument in a few key equations. <!-- lint-ignore: level-ref -->
-- **Level 3 · Full derivation**: every step. It starts with a **You need:** line and ends with a ✓ check. <!-- lint-ignore: level-ref -->
+- **Level 1**: the main text, in words and pictures with only simple algebra. Read all of it. **Level 1 · Optional** boxes, closed until you open them, add an extra picture, worked numbers or a caveat. <!-- lint-ignore: level-ref -->
+- **Level 2 · Key idea**: a box right after the sentence it explains, giving the physical argument in a few key equations. <!-- lint-ignore: level-ref -->
+- **Level 3 · Full derivation**: a box inside a Level 2 box, giving every step. It starts with a **You need:** line and ends with a ✓ check. <!-- lint-ignore: level-ref -->
 
 A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](tut:08), the **Math Toolkit**, is the companion appendix. Each **You need:** line links to the toolkit section (complex numbers, ∇, differential equations, Fourier transforms, …) that the proof relies on. <!-- lint-ignore: level-ref -->
 

@@ -61,7 +61,7 @@ test('clean new-scheme synthetic chapter passes --strict with exit code 0', () =
     'An inline suppression lets **x** stay bold here. <!-- lint-ignore: bold-math -->',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: a spinning phase clock</summary>',
+    '<summary>Level 1 · Optional: a spinning phase clock</summary>',
     '',
     'Think of a unit arrow spinning smoothly at constant length 1. With *E* < 0 the clock turns steadily.',
     '',
@@ -141,7 +141,7 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: unclosed box</summary>',
+    '<summary>Level 1 · Optional: unclosed box</summary>',
     'Still open at EOF.',
     '',
   ].join('\n');
@@ -161,10 +161,10 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
   // 2. nest-parent (nested L1 + orphan L3)
   const nestMd = [
     '<details>',
-    '<summary>Level 1 · Picture: outer picture</summary>',
+    '<summary>Level 1 · Optional: outer picture</summary>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: nested picture</summary>',
+    '<summary>Level 1 · Optional: nested picture</summary>',
     'Not allowed.',
     '</details>',
     '',
@@ -194,7 +194,7 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
   // 3. l1-algebra for ∇, Ĥ, L̂, dP/dr, d²u/dr², d(mv)/dt, e^{iωt}, Step 1
   const l1AlgMd = [
     '<details>',
-    '<summary>Level 1 · Picture: bad algebra inside picture</summary>',
+    '<summary>Level 1 · Optional: bad algebra inside picture</summary>',
     'Here is ∇²ψ in a picture.',
     'And operator Ĥ acting on a state.',
     'Angular momentum operator L\u0302 along z.',
@@ -228,7 +228,7 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
     'Inline code `<!-- lint-ignore: level-ref -->` must NOT suppress Level 3 here.',
     '',
     '<details id="bad-attr">',
-    '<summary>Level 1 · Picture: holder</summary>',
+    '<summary>Level 1 · Optional: holder</summary>',
     '',
     '<details>',
     '<summary>Level 2 · Key idea: holder two</summary>',
@@ -280,7 +280,7 @@ test('all warning rules trigger WARN diagnostics, respect thresholds and --stric
     '> *iħ* ∂Ψ/∂*t* = *Ĥ* Ψ (SI)',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: too many equals</summary>',
+    '<summary>Level 1 · Optional: too many equals</summary>',
     'Here *a* = 1, *b* = 2, and *c* = 3.',
     '',
     '<details>',
@@ -304,7 +304,7 @@ test('all warning rules trigger WARN diagnostics, respect thresholds and --stric
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: second wrapper</summary>',
+    '<summary>Level 1 · Optional: second wrapper</summary>',
     '',
     '<details>',
     '<summary>Level 2 · Key idea: too many equals</summary>',
@@ -387,8 +387,8 @@ test('all warning rules trigger WARN diagnostics, respect thresholds and --stric
     assert.equal(thrRules.has('l2-size'), false);
   });
 
-  // Standalone top-level L2 is now ERR [nest-parent] (every Key idea needs a Picture parent);
-  // Step 1 still triggers l2-pointer only on the stepped one; App details: is aux
+  // A top-level L2 is allowed: it sits in the (never-collapsed) main text right after the
+  // sentence it supports. Step 1 still triggers l2-pointer only on the stepped one; App details: is aux
   const standMd = [
     '<details>',
     '<summary>Level 2 · Key idea: concise standalone</summary>',
@@ -410,12 +410,11 @@ test('all warning rules trigger WARN diagnostics, respect thresholds and --stric
 
   withTempChapter('01-standalone.md', standMd, (filePath) => {
     const res = runLinter(['--no-main-text', filePath]);
-    assert.equal(res.status, 1);
     const diags = parseDiagnostics(res.stdout);
     const nestErrs = diags.filter((d) => d.severity === 'ERR' && d.rule === 'nest-parent');
     const ptrWarns = diags.filter((d) => d.severity === 'WARN' && d.rule === 'l2-pointer');
-    assert.equal(nestErrs.length, 2, `Expected 2 standalone L2 nest-parent errors:\n${res.stdout}`);
-    assert.equal(diags.filter((d) => d.severity === 'ERR').length, 2, `Expected no other errors:\n${res.stdout}`);
+    assert.equal(nestErrs.length, 0, `Top-level L2 boxes are allowed:\n${res.stdout}`);
+    assert.equal(diags.filter((d) => d.severity === 'ERR').length, 0, `Expected no errors:\n${res.stdout}`);
     assert.equal(ptrWarns.length, 1, `Expected only stepped standalone L2 to warn l2-pointer:\n${res.stdout}`);
   });
 });
@@ -458,7 +457,7 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
         '> *L*² / (2*m*<sub>e</sub>*r*²) → *l*(*l*+1) / (2*r*²) (SI → a.u.)',
         '',
         '<details>',
-        '<summary>Level 1 · Picture: shared natural title</summary>',
+        '<summary>Level 1 · Optional: shared natural title</summary>',
         'A picture.',
         '',
         '<details>',
@@ -477,7 +476,7 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
         '</details>',
         '',
         '<details>',
-        '<summary>Level 1 · Picture: displayed equation in L1</summary>',
+        '<summary>Level 1 · Optional: displayed equation in L1</summary>',
         'Even a single displayed equation triggers l1-equations:',
         '',
         '> *V*<sub>eff</sub> = −1/*r*',
@@ -485,13 +484,13 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
         '</details>',
         '',
         '<details>',
-        '<summary>Level 1 · Picture: prose callout in L1</summary>',
+        '<summary>Level 1 · Optional: prose callout in L1</summary>',
         '> **Note:**',
         '> A prose callout with *a* = 1, *b* = 2, *c* = 3 does NOT trigger l1-equations.',
         '</details>',
         '',
         '<details>',
-        '<summary>Level 1 · Picture: you-need inner ignore test</summary>',
+        '<summary>Level 1 · Optional: you-need inner ignore test</summary>',
         '<details>',
         '<summary>Level 2 · Key idea: step-by-step pointer test</summary>',
         'See step-by-step derivation below.',
@@ -512,7 +511,7 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
       [
         '## 2.1 Second {#s21}',
         '<details>',
-        '<summary>Level 1 · Picture: shared natural title</summary>',
+        '<summary>Level 1 · Optional: shared natural title</summary>',
         'Same title in a different chapter must NOT trigger dup-title.',
         '</details>',
         '',
@@ -525,7 +524,7 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
       [
         '## T1 Toolkit {#T1}',
         '<details>',
-        '<summary>Level 1 · Picture: toolkit pic</summary>',
+        '<summary>Level 1 · Optional: toolkit pic</summary>',
         '<details>',
         '<summary>Level 2 · Key idea: toolkit key</summary>',
         'See full derivation.',
@@ -605,7 +604,7 @@ test('second-review regression checks: comment-balance, nested sup/sub, callout 
   // 2. Comprehensive L1 algebra catches: *e*^*i*π, *e*^(-*i*ω_L*t*), literal e^{iωt}, *dL*_z/*dt*, dψ/dτ
   const l1ExtMd = [
     '<details>',
-    '<summary>Level 1 · Picture: extended calculus and complex exp</summary>',
+    '<summary>Level 1 · Optional: extended calculus and complex exp</summary>',
     'Euler: *e*<sup>*i*π</sup> here.',
     'Nested sub in sup: *e*<sup>−*i*ω<sub>L</sub>*t*</sup> here.',
     'Literal caret: e^{iωt} here.',
@@ -625,7 +624,7 @@ test('second-review regression checks: comment-balance, nested sup/sub, callout 
   // 3. pending_ignore before </details> must NOT leak to line after </details>
   const leakMd = [
     '<details>',
-    '<summary>Level 1 · Picture: ignore leak test</summary>',
+    '<summary>Level 1 · Optional: ignore leak test</summary>',
     'Clean picture.',
     '<!-- lint-ignore: level-ref -->',
     '</details>',
@@ -667,7 +666,7 @@ test('second-review regression checks: comment-balance, nested sup/sub, callout 
     '> *ħ* = *m*<sub>e</sub> = *e* = 1',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: wrapper</summary>',
+    '<summary>Level 1 · Optional: wrapper</summary>',
     'A clean picture.',
     '',
     '<details>',
@@ -783,7 +782,7 @@ test('third-review rules: multi-line bold, units on later quote line, ***x***, �
     'Labels: [Wrong label](tut:01#box-later), [§1.4](tut:01#box-later), [Later picture](tut:01#box-later).',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: sums in words</summary>',
+    '<summary>Level 1 · Optional: sums in words</summary>',
     '',
     'Adding Σ<sub>k</sub> terms is not allowed here.',
     '',
@@ -808,7 +807,7 @@ test('third-review rules: multi-line bold, units on later quote line, ***x***, �
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: see the Level 3 box</summary>',
+    '<summary>Level 1 · Optional: see the Level 3 box</summary>',
     '',
     'Words.',
     '',
@@ -833,7 +832,7 @@ test('third-review rules: multi-line bold, units on later quote line, ***x***, �
     '## 1.4 Later',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: later picture {#box-later}</summary>',
+    '<summary>Level 1 · Optional: later picture {#box-later}</summary>',
     '',
     'Words.',
     '',
@@ -862,12 +861,11 @@ test('third-review rules: multi-line bold, units on later quote line, ***x***, �
     assert.deepEqual(at('l3-forward'), [43], `l3-forward:\n${res.stdout}`);
     // level-ref in a box title
     assert.ok(at('level-ref').includes(52), `level-ref in title:\n${res.stdout}`);
-    // nest-parent: unreasoned suppression is not applied (ERR) and is reported; reasoned one is honoured
+    // nest-parent: a bare suppression is still reported; top-level L2 boxes are allowed now
+    // (they sit in the main text after the sentence they support), so neither fixture box fails
     assert.deepEqual(at('lint-ignore-reason'), [58], `lint-ignore-reason:\n${res.stdout}`);
     const nest = diags.filter((d) => d.rule === 'nest-parent');
-    assert.equal(nest.length, 1, `Expected only the unreasoned standalone L2 to fail nest-parent:\n${res.stdout}`);
-    assert.equal(nest[0].severity, 'ERR');
-    assert.equal(nest[0].line, 60);
+    assert.equal(nest.length, 0, `Top-level L2 boxes no longer fail nest-parent:\n${res.stdout}`);
 
     // Opt-in: --require-units flags the untagged equation in the reasoned box; --min-l2-eq 2 flags 1-eq Key ideas
     const resUnits = runLinter(['--no-main-text', filePath, '--require-units']);
@@ -901,7 +899,7 @@ test('fourth-review rules: scaling relations as equations, l2-pointer per L3 chi
     'Labels: [Later](tut:01#box-later), [the later picture](tut:01#box-later), [*Later* picture](tut:01#box-later), [Magnetic length](tut:01#box-mag).',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: scaling picture</summary>',
+    '<summary>Level 1 · Optional: scaling picture</summary>',
     '',
     'Words.',
     '',
@@ -998,14 +996,14 @@ test('fourth-review rules: scaling relations as equations, l2-pointer per L3 chi
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: later picture {#box-later}</summary>',
+    '<summary>Level 1 · Optional: later picture {#box-later}</summary>',
     '',
     'Words.',
     '',
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: the magnetic length {#box-mag}</summary>',
+    '<summary>Level 1 · Optional: the magnetic length {#box-mag}</summary>',
     '',
     'Words.',
     '',
@@ -1084,7 +1082,7 @@ test('fifth-review linter edge cases: bullet-before-Check, formatted Check witho
     'Links: [A<sub>21</sub> from Einstein](tut:01#box-a21) and [x<sup>2</sup> check](tut:01#box-x2).',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: A₂₁ from Einstein {#box-a21}</summary>',
+    '<summary>Level 1 · Optional: A₂₁ from Einstein {#box-a21}</summary>',
     '',
     'Words.',
     '',
@@ -1120,7 +1118,7 @@ test('fifth-review linter edge cases: bullet-before-Check, formatted Check witho
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: x² check {#box-x2}</summary>',
+    '<summary>Level 1 · Optional: x² check {#box-x2}</summary>',
     '',
     'Words.',
     '',
@@ -1289,7 +1287,7 @@ test('main-text rules (default on): math, formal displayed equations, = budget a
     longPara,
     '',
     '<details>',
-    '<summary>Level 1 · Picture: inside a box</summary>',
+    '<summary>Level 1 · Optional: inside a box</summary>',
     '',
     'Box text is not main text.',
     '',

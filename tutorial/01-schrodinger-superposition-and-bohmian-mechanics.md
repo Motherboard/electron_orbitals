@@ -16,12 +16,10 @@ Two layers appear on screen, and it helps to keep them apart. The wavefunctions,
 > - **§1.5 (Bohmian trajectories) can be skipped.** It explains the rule that moves the app's dots. The later chapters only need the idea from §1.4 that the dots flow with the probability current.
 > - Even if you skip the rest of §1.5, read the main text of [Why Doesn't the 1s Electron Fall Into the Proton?](tut:01#no-collapse). It answers a question every chemist asks: why are atoms stable?
 >
-> **How to read the zoom boxes:** explanations and derivations sit in collapsible boxes.
-> - *Level 1 · Picture* gives the physical picture without algebra. <!-- lint-ignore: level-ref -->
-> - *Level 2 · Key idea* gives the argument in a few key equations. <!-- lint-ignore: level-ref -->
-> - *Level 3 · Full derivation* works through every algebraic step, starting from the tools you need. <!-- lint-ignore: level-ref -->
->
-> Open only as deep as you need; the Level 2–3 boxes can wait for a second read. <!-- lint-ignore: level-ref -->
+> **How to read the levels:** the main text is **Level 1**; read all of it. <!-- lint-ignore: level-ref -->
+> - *Level 1 · Optional* boxes add a picture or worked numbers, without algebra. <!-- lint-ignore: level-ref -->
+> - *Level 2 · Key idea* boxes follow the sentence they explain and give the argument in a few equations. <!-- lint-ignore: level-ref -->
+> - *Level 3 · Full derivation* boxes, inside Level 2, give every step. They can wait for a second read. <!-- lint-ignore: level-ref -->
 
 ---
 
@@ -41,7 +39,7 @@ Skim this page now and come back to it when a term first appears; each item is r
 - why the dots stay spread like \|Ψ\|² (**equivariance**): [the guidance law and why the dots stay \|Ψ\|²-distributed](tut:01#box-guidance-key).
 
 <details>
-<summary>Level 1 · Picture: complex numbers as arrows {#box-complex-picture}</summary>
+<summary>Level 1 · Optional: complex numbers as arrows {#box-complex-picture}</summary>
 
 Multiplying a complex number by a pure phase factor turns its arrow without stretching it, the way a clock hand turns without growing. A quarter turn takes the arrow from 1 to *i*, a half turn to −1, and three quarters of a turn to −*i*.
 
@@ -59,7 +57,7 @@ This chapter leans on a few tools from calculus and general chemistry. Here is a
 </details>
 
 <details>
-<summary>Level 1 · Picture: spherical coordinates in 3D {#box-spherical-picture}</summary>
+<summary>Level 1 · Optional: spherical coordinates in 3D {#box-spherical-picture}</summary>
 
 In terms of the Cartesian coordinates, the distance from the nucleus is *r* = √(*x*² + *y*² + *z*²). → [T5 · Spherical & cylindrical coordinates](tut:08#T5)
 
@@ -81,7 +79,7 @@ Full details: [T5 · Spherical & cylindrical coordinates](tut:08#T5).
 </details>
 
 <details>
-<summary>Level 1 · Picture: quantum vocabulary in words {#box-vocab-picture}</summary>
+<summary>Level 1 · Optional: quantum vocabulary in words {#box-vocab-picture}</summary>
 
 Two everyday examples of operators are "take the slope" and "multiply by the distance". A guitar string's standing waves are eigenstates of this kind: each shape comes back as itself times a number.
 
@@ -113,7 +111,7 @@ A classical electron keeps a simple energy budget: kinetic energy from its motio
 Equations use **Hartree atomic units**: the size of a hydrogen atom (the Bohr radius, 0.53 Å) and the hartree energy (27.2 eV) both count as 1. So does the reduced Planck constant *ħ*, which is Planck's constant *h* divided by 2π and the natural unit of angular momentum ([The Schrödinger equation in atomic units](tut:01#box-au-key)).
 
 <details>
-<summary>Level 1 · Picture: energy bookkeeping for a wave {#box-tdse-picture}</summary>
+<summary>Level 1 · Optional: energy bookkeeping for a wave {#box-tdse-picture}</summary>
 
 Picture a guitar string: plucked to a high note, it wiggles tightly, with a short wavelength, and carries more energy than a string sounding a low note. The electron's wave keeps its kinetic-energy books the same way, with curvature in place of pitch.
 
@@ -156,7 +154,7 @@ It is the same equation with every constant equal to 1: −½∇² is the kineti
 A single orbital's whole wave only turns its phase, like a clock hand of fixed length, at a steady rate set by its energy. All bound states turn the same way, faster for deeper, more tightly bound levels. Density depends only on the hand's length, not its direction, so it never changes: a single orbital is a **stationary state** ([A phase clock](tut:01#box-phase-clock)). Superposed orbitals of *different* energies turn at different rates, and the density moves (§1.3).
 
 <details>
-<summary>Level 1 · Picture: a phase clock {#box-phase-clock}</summary>
+<summary>Level 1 · Optional: a phase clock {#box-phase-clock}</summary>
 
 ```figure
 {"kind": "euler-phasor", "caption": "The arrow is e^(iθ): its horizontal shadow is cos θ and its vertical shadow is sin θ, but its length stays exactly 1 however far it turns.", "omega": 1}
@@ -238,7 +236,7 @@ A **node** is a surface on which the wave is exactly zero, so the electron is ne
 Orbitals with *l* ≥ 1 feel a **centrifugal wall**: angular momentum costs extra kinetic energy close to the nucleus, more for larger *l*. So *p*, *d* and *f* densities start from zero at the nucleus and grow only like *r*² (2p) or *r*⁴ (3d), while *s* waves reach right into it ([The centrifugal wall](tut:01#box-centrifugal-picture)).
 
 <details>
-<summary>Level 1 · Picture: why the quantum numbers are whole numbers {#box-qn-picture}</summary>
+<summary>Level 1 · Optional: why the quantum numbers are whole numbers {#box-qn-picture}</summary>
 
 A guitar string can only vibrate in patterns that fit between its fixed ends. The three boundary conditions are the electron's version of those fixed ends, and they likewise allow only whole numbers ([Separating the orbital, boundary conditions and node anatomy](tut:01#box-qn-key)).
 
@@ -271,7 +269,7 @@ Three **boundary conditions** fix the allowed values:
 </details>
 
 <details>
-<summary>Level 1 · Picture: going once around the axis, and testing 1s</summary>
+<summary>Level 1 · Optional: going once around the axis, and testing 1s</summary>
 
 Walk once around the *z*-axis and you arrive back at exactly the same point in space, so the wave must arrive back at exactly the same value. The azimuthal phase wave therefore has to complete a whole number of full turns on the trip around—half a turn or a quarter turn would leave the wave disagreeing with itself at the starting point. That whole number of turns is the quantum number *m*.
 
@@ -327,7 +325,7 @@ So 1s is an exact eigenstate with energy *E*₁ = −½ Ha ≈ −13.61 eV.
 </details>
 
 <details>
-<summary>Level 1 · Picture: the centrifugal wall {#box-centrifugal-picture}</summary>
+<summary>Level 1 · Optional: the centrifugal wall {#box-centrifugal-picture}</summary>
 
 ```figure
 {"kind": "effective-potential", "caption": "Slide l: for l = 0 the well is pure −1/r, but for l ≥ 1 the l(l+1)/2r² term builds a repulsive wall near r = 0 that keeps p, d and f electrons away from the nucleus. The horizontal lines are the energies E_n.", "l": 1}
@@ -399,7 +397,7 @@ The quadratic *s*² − *s* − *l*(*l*+1) = 0 factors as (*s* − *l* − 1)(*s
 **Density vs. radial distribution:** an *s* orbital's density \|ψ\|² is largest at the nucleus. But its **radial distribution** *P*(*r*), the probability in a thin spherical shell at radius *r*, is zero there, because a tiny shell has almost no volume. For 1s, *P*(*r*) peaks at 1 *a*₀, the **most probable radius**. For 2s it has a small inner peak at about 0.76 *a*₀ and a big outer peak at about 5.24 *a*₀, separated by the radial node at 2 *a*₀. Only about 5.3% of the 2s probability lies inside the node ([Counting the electron shell by shell](tut:01#box-shells-picture)). The average distance, written ⟨*r*⟩ (angle brackets mean the average over many measurements), is 1.5 *a*₀ for 1s: the long tail of *P*(*r*) pulls the average beyond the 1 *a*₀ peak. (The general formula is in the quantum-number table of [Separating the orbital, boundary conditions and node anatomy](tut:01#box-qn-key).)
 
 <details>
-<summary>Level 1 · Picture: counting the electron shell by shell {#box-shells-picture}</summary>
+<summary>Level 1 · Optional: counting the electron shell by shell {#box-shells-picture}</summary>
 
 ```figure
 {"kind": "radial-distribution", "caption": "P(r) for 2s: a small inner peak at 0.76 a0, the radial node at 2 a0 and the big outer peak at 5.24 a0. Switch to 1s to see its single peak at 1 a0.", "state": "2s"}
@@ -457,7 +455,7 @@ This vanishes at *r* = 0 (where *P* = 0, a minimum) and at *r* = 1 *a*₀, the m
 - **Overlay modes:** the default `Column projection` adds up the cloud along your line of sight and fills in most nodes. The `2D slice |ψ|²` mode shows a flat cut through the nucleus and exposes them ([Glow, boundary surfaces and overlay modes](tut:01#box-canvas-picture)).
 
 <details>
-<summary>Level 1 · Picture: glow, boundary surfaces and overlay modes {#box-canvas-picture}</summary>
+<summary>Level 1 · Optional: glow, boundary surfaces and overlay modes {#box-canvas-picture}</summary>
 
 - **The glow's brightness:** [Chapter 7 §7.2](tut:07) gives the exact opacity curve, the `Tilt`/`Rotate` projection formulas and the dot color scale.
 - **Two overlay modes:**
@@ -514,7 +512,7 @@ This vanishes at *r* = 0 (where *P* = 0, a minimum) and at *r* = 1 *a*₀, the m
 Because the Schrödinger equation treats a sum term by term, any weighted sum of solutions is again a solution: the **superposition principle**. Each orbital in the sum keeps its own phase clock, and its weight squared is its share of the probability. The shares add up to 100% ([Shares of a probability pie](tut:01#box-pie-picture)). The **Superposition components** panel normalizes your slider amplitudes so that they do: two equal amplitudes give each orbital a 50% share.
 
 <details>
-<summary>Level 1 · Picture: shares of a probability pie {#box-pie-picture}</summary>
+<summary>Level 1 · Optional: shares of a probability pie {#box-pie-picture}</summary>
 
 Think of a superposition's total probability as a single pie equal to 100%, divided into one slice per basis orbital. At any individual point in space, the overlapping waves interfere—making some spots brighter and other spots darker than the plain sum of slices. Yet every local brightening is balanced somewhere else by an equal local darkening, so when you add up probability over all of 3D space, the interference cancels completely and the shares add up to 1.
 
@@ -555,7 +553,7 @@ Textbook orbitals (2p<sub>*x*</sub>, 2p<sub>*y*</sub>, 3d<sub>*x*²−*y*²</sub
 **Lobe signs:** only an orbital's *overall* sign is free: ψ and −ψ give the same \|ψ\|² and describe the same state (a global phase). The *relative* signs of its lobes are fixed, because a wave changes sign every time it crosses a node, so the two lobes of 2p<sub>*z*</sub> must have opposite signs. These signs are invisible in an isolated atom but decide what happens when two atoms approach. Overlapping lobes of the *same sign* build density between the nuclei (a **bonding** combination). Lobes of *opposite sign* cancel and carve a node between them (an **antibonding** combination). Which color means `+` is only a convention (in the 3×3 figure below, indigo marks `+` and red marks `−`).
 
 <details>
-<summary>Level 1 · Picture: cancelling swirl into standing lobes {#box-swirl-picture}</summary>
+<summary>Level 1 · Optional: cancelling swirl into standing lobes {#box-swirl-picture}</summary>
 
 A complex *m* = +1 orbital swirls steadily counterclockwise around the *z*-axis, while *m* = −1 swirls clockwise at the exact same speed. Combine them equally and the opposite swirls cancel, just like two identical waves traveling in opposite directions around a ring form a **standing wave** with fixed crests (the lobes) and fixed still spots (the nodal plane).
 
@@ -678,7 +676,7 @@ using cos(2φ) = cos²φ − sin²φ and sin(2φ) = 2 sin φ cos φ.
 **Is a hybrid a stable state?** A superposition is stationary only if all its parts have the same energy. In the simulator's hydrogen atom 2s and 2p have exactly the same energy (−3.40 eV), so the hybrid is a true stationary state and its cloud never moves. In real hydrogen, tiny energy splittings make a free hybrid slosh toward its mirror image and back within about a nanosecond. In many-electron atoms (Be, B, C, N, …) 2s lies below 2p by several eV, because inner electrons screen the nucleus unevenly (shielding, §1.6). So a free atom is not hybridized. Hybrids earn their keep in molecules, where they point their lobes at bonding partners ([When is an sp hybrid a stable state?](tut:01#box-hybrid-stable)).
 
 <details>
-<summary>Level 1 · Picture: why the hybrid's cloud slides down the axis {#box-hybrid-picture}</summary>
+<summary>Level 1 · Optional: why the hybrid's cloud slides down the axis {#box-hybrid-picture}</summary>
 
 Most of the 2s cloud lives in its big outer shell, where the 2s wave is negative. The 2p₀ wave is positive above the *xy*-plane and negative below it. Add the two: below the plane both are negative there, so they reinforce into a big lobe; above the plane they have opposite signs, so they partly cancel and leave only a small lobe. The cloud's balance point therefore slides down the *z*-axis—by about three Bohr radii—even though each ingredient on its own is perfectly centred on the nucleus.
 
@@ -729,7 +727,7 @@ Full algebra: [Computing the hybrid's average position ⟨z⟩ = −3 a₀](tut:
 </details>
 
 <details>
-<summary>Level 1 · Picture: when is an sp hybrid a stable state? {#box-hybrid-stable}</summary>
+<summary>Level 1 · Optional: when is an sp hybrid a stable state? {#box-hybrid-stable}</summary>
 
 - **The simulator's hydrogen atom:** the hybrid is stationary but not *preferred*. In a field-free atom every direction is equivalent, so a hybrid pointing along +*z* is no more natural than plain 2s or 2p<sub>*x*</sub>.
 - **A real, isolated hydrogen atom:** the sloshing takes 0.1 to 1 ns. Two small effects make the energies slightly different. **Fine structure** splits 2p into an upper and a lower level about 45 μeV, or 11 GHz, apart. It comes from small relativistic corrections, among them the magnetic coupling between the electron's spin and its orbital motion. The **Lamb shift** is a tiny shift of 2s relative to 2p, explained by quantum electrodynamics, the quantum theory of light and charges. It puts 2s about 4.4 μeV, or 1.06 GHz, above the lower 2p level, as first measured by [Lamb & Retherford 1947](https://doi.org/10.1103/PhysRev.72.241). The beat periods for those two splittings are about 0.1 ns and 1 ns. Meanwhile the 2p part of the hybrid decays to 1s, emitting a photon, in 1.6 ns, while 2s survives about 0.12 s.
@@ -775,7 +773,7 @@ The `m_l` menu lists only *z*-axis orbitals. With no magnetic field every direct
 ```
 
 <details>
-<summary>Level 1 · Picture: reading the 3×3 grid and why one menu axis is enough {#box-grid-picture}</summary>
+<summary>Level 1 · Optional: reading the 3×3 grid and why one menu axis is enough {#box-grid-picture}</summary>
 
 The three menu states for 2p (`m_l = −1, 0, +1`) have a definite *z*-component of orbital angular momentum, *L*<sub>*z*</sub> = *m*<sub>*z*</sub>*ħ*. Here *m*<sub>*z*</sub> is the same *m* as before; the subscript names the axis. *L*<sub>*z*</sub> measures how strongly the electron's probability circulates around the *z*-axis (§1.4).
 
@@ -829,7 +827,7 @@ Just as *x* ± *iy* = ρ<sub>cyl</sub> *e*<sup>±*i*φ</sup> carries azimuthal p
 </details>
 
 <details>
-<summary>Level 1 · Picture: one axis at a time, and when a p cloud is round {#box-one-axis-picture}</summary>
+<summary>Level 1 · Optional: one axis at a time, and when a p cloud is round {#box-one-axis-picture}</summary>
 
 > **Wait—with no magnetic field (*B* = 0), shouldn't the electron sit in a superposition of 2p<sub>*x*</sub>, 2p<sub>*y*</sub>, and 2p<sub>*z*</sub>?**  
 > It is tempting to think that combining all three directions should give a spherical cloud. But adding them for **one** electron—(2p<sub>*x*</sub> + 2p<sub>*y*</sub> + 2p<sub>*z*</sub>)/√3 ∝ (*x* + *y* + *z*) *e*<sup>−*r*/2</sup>—just creates **another single dumbbell tilted along the (1, 1, 1) diagonal** (with a flat nodal plane *x* + *y* + *z* = 0). Any single 2p electron points along some axis or plane, set by how the atom was prepared (for example by the polarization of the light that excited it, [Chapter 3](tut:03)). A truly spherical 2p cloud needs the three orientations to add **without wave interference**. That happens when *separate electrons* occupy 2p<sub>*x*</sub>, 2p<sub>*y*</sub> and 2p<sub>*z*</sub> at the same time, as in N (2p³) or Ne (2p⁶); this is **Unsöld's theorem** ([§1.6](tut:01#many-electron)). It also happens when you average over many randomly oriented atoms. A partly filled shell such as carbon's 2p² is *not* spherical on its own; §1.6 explains why.
@@ -890,7 +888,7 @@ Not every different-energy pair produces a dipole: 1s + 2s beats in time too, bu
 More generally, transitions between any two shells *n*₁ < *n*₂ obey the **Rydberg formula** 1/λ = *R*<sub>H</sub> (1/*n*₁² − 1/*n*₂²). The **Rydberg constant** *R*<sub>H</sub> ≈ 1.097 × 10⁷ m⁻¹ is just 13.6 eV divided by *hc*. All lines that share the same lower shell *n*₁ form one **Rydberg series**. As *n*₂ → ∞ the lines crowd together toward a **series limit**, the energy that would ionize the atom from *n*₁. The best-known series are **Lyman** (ending on *n* = 1, UV), **Balmer** (*n* = 2, visible) and **Paschen** (*n* = 3, IR); [Chapter 4](tut:04) covers them in full.
 
 <details>
-<summary>Level 1 · Picture: two clocks beating {#box-beats-picture}</summary>
+<summary>Level 1 · Optional: two clocks beating {#box-beats-picture}</summary>
 
 ```figure
 {"kind": "phase-beats", "caption": "Two phase clocks for 1s and 2p,0 spin at different rates (ΔE = 3/8 Ha). The interference term follows the cosine of the angle between the hands, cos(ΔE·t), which repeats every 2π/ΔE.", "dE": 0.375}
@@ -999,7 +997,7 @@ The current is set by the wave's phase: probability flows the way the phase incr
 - **Complex *m* ≠ 0 orbitals** have a phase that winds around the *z*-axis, so probability, and the dots with it, circulates in a whirlpool, or **vortex**. It turns counterclockwise (seen from +*z*) for *m* > 0 and clockwise for *m* < 0, and it is fastest near the axis. Its speed grows with \|*m*\| and doubles each time the distance from the axis halves ([Why the vortex spins fastest near the axis](tut:01#box-vortex-picture)). This steady circulation is the flow picture of the electron's angular momentum about the *z*-axis.
 
 <details>
-<summary>Level 1 · Picture: which way is uphill? the gradient arrow {#box-gradient-picture}</summary>
+<summary>Level 1 · Optional: which way is uphill? the gradient arrow {#box-gradient-picture}</summary>
 
 ```figure
 {"kind": "gradient-contour", "fn": "hill", "caption": "A hill drawn as a contour map. Drag the point: the orange gradient arrow always crosses the contour line through the point at a right angle and points uphill, toward the top of the hill. The readout gives the steepness, which is the arrow's length."}
@@ -1012,7 +1010,7 @@ In the flow picture the phase of the wave plays the part of the height, and prob
 </details>
 
 <details>
-<summary>Level 1 · Picture: flux through a tiny box {#box-flux-box}</summary>
+<summary>Level 1 · Optional: flux through a tiny box {#box-flux-box}</summary>
 
 ```figure
 {"kind": "flux-box-diagram", "caption": "Probability enters through the left face and leaves through the right face; the difference is what the box loses through that pair of faces."}
@@ -1116,7 +1114,7 @@ The first term is real, so taking the imaginary part removes it, leaving **J** =
 </details>
 
 <details>
-<summary>Level 1 · Picture: why the vortex spins fastest near the axis {#box-vortex-picture}</summary>
+<summary>Level 1 · Optional: why the vortex spins fastest near the axis {#box-vortex-picture}</summary>
 
 Picture the angle φ as the reading on a compass dial centred on the *z*-axis. Close to the axis, a single small step sideways swings the reading through a large angle; far from the axis, the same step barely moves it. A phase that grows steadily with that angle therefore changes most steeply near the axis, and the probability current, which follows the steepness of the phase, races around tight inner circles and drifts slowly around wide outer ones.
 
@@ -1224,7 +1222,7 @@ Now you know why \|2p, +1⟩ swirls around +*z*. Recall from [§1.2](tut:01#axis
 A density can stay frozen while probability flows. In \|2s⟩ + *i*\|2p, 0⟩ both parts have the same energy, so the density is frozen. But the 90° phase offset between them makes the phase differ from place to place. So probability circulates in closed loops in vertical planes through the *z*-axis, and the dots go round with it ([A frozen cloud that still flows](tut:01#box-frozen-flow)).
 
 <details>
-<summary>Level 1 · Picture: a frozen cloud that still flows {#box-frozen-flow}</summary>
+<summary>Level 1 · Optional: a frozen cloud that still flows {#box-frozen-flow}</summary>
 
 Picture a pond whose surface level never changes while the water circulates steadily around closed loops: every patch receives exactly as much water as it loses.
 
@@ -1260,7 +1258,7 @@ The current is real, not a Bohmian invention: it comes straight from the Schröd
 Chemists meet these currents in NMR. A magnetic field sets even real orbitals circulating, and the magnets of those field-driven currents, such as the **ring currents** of aromatic molecules, are what chemical shifts record ([Magnetism Primer](tut:02#magnetism-primer)). All of this assumes no applied field; a field adds a current of its own ([Chapter 2](tut:02)).
 
 <details>
-<summary>Level 1 · Picture: every ring of the swirling cloud is the same little magnet {#box-flow-magnet-picture}</summary>
+<summary>Level 1 · Optional: every ring of the swirling cloud is the same little magnet {#box-flow-magnet-picture}</summary>
 
 Slice the doughnut-shaped cloud of \|2p, +1⟩ into thin rings around the *z*-axis, like an onion cut into rings around a skewer. Each ring is a loop of circulating charge, so each ring is a tiny electromagnet. A loop's magnet grows with the current flowing around it and with the area it encloses. The small inner rings spin fast but enclose little area; the wide outer rings enclose a lot of area but turn slowly.
 
@@ -1335,14 +1333,14 @@ The *x*- and *y*-components vanish: **r** × **φ̂** = (−*z* cos φ, −*z* s
 **De Broglie–Bohm (Bohmian) mechanics** is an *interpretation* that adds an actual 3D electron position **X**(*t*). Ψ(**r**, *t*) guides it by a fixed rule, with no randomness, chosen so that every statistical prediction of quantum mechanics for position measurements is preserved ([de Broglie 1927](https://doi.org/10.1051/jphysrad:0192700805022500); [Bohm 1952](https://doi.org/10.1103/PhysRev.85.166)). Each dot moves with the local flow of probability from §1.4. So dots that start spread like \|Ψ\|² stay spread like \|Ψ\|²: this is **equivariance** ([Dots that ride the flow stay spread like \|Ψ\|²](tut:01#box-guidance-picture)). Nothing in chemistry calculations depends on the individual trajectories; here they serve as a visual aid. Their velocity field, the probability flow of §1.4, is a different matter: it is real and measurable on average ([What the Dots Can and Cannot Tell You](tut:01#bohm-measurement)).
 
 <details>
-<summary>Level 1 · Picture: why the dots are not Bohr orbits {#box-bohm-views}</summary>
+<summary>Level 1 · Optional: why the dots are not Bohr orbits {#box-bohm-views}</summary>
 
 An orbit around the nucleus is the Bohr model, which fails for every atom with more than one electron. It even gets hydrogen's angular momentum wrong: it gives the ground state one unit, *ħ*, where 1s has zero.
 
 </details>
 
 <details>
-<summary>Level 1 · Picture: dots that ride the flow stay spread like \|Ψ\|² {#box-guidance-picture}</summary>
+<summary>Level 1 · Optional: dots that ride the flow stay spread like \|Ψ\|² {#box-guidance-picture}</summary>
 
 Sprinkle fine dust on a river so that the dust is crowded exactly where the water is dense, then let every grain drift with the current right where it sits. Wherever the water piles up, the dust that rode in with it piles up by exactly the same amount, and wherever the water thins out, the dust thins out with it. Because each grain moves with the very water around it, the dust keeps tracking the water's density for as long as you watch.
 
@@ -1424,7 +1422,7 @@ Classically, a bound electron should radiate its energy and spiral into the prot
 The total is lowest near *r* = 1 *a*₀, so the squeezing cost balances the proton's pull at about one Bohr radius ([Squeezing costs energy](tut:01#box-squeeze-picture)). There the total, −0.5 Ha or −13.6 eV, happens to match the exact 1s energy. Second, the density of a stationary state does not oscillate, and only an oscillating charge radiates, so it emits no light. In the Bohmian picture the 1s dots stand still. Yet the electron has +13.61 eV of kinetic energy on average, stored in the curvature of the wave ([The quantum potential holds the 1s dots still](tut:01#box-quantum-potential)).
 
 <details>
-<summary>Level 1 · Picture: squeezing costs energy {#box-squeeze-picture}</summary>
+<summary>Level 1 · Optional: squeezing costs energy {#box-squeeze-picture}</summary>
 
 Everything in this picture is standard quantum mechanics; [The quantum potential holds the 1s dots still](tut:01#box-quantum-potential) switches to the Bohmian view.
 
@@ -1448,7 +1446,7 @@ The total is lowest at *r* = 1 *a*₀, where *K* + *V* = −½ Ha (setting the s
 </details>
 
 <details>
-<summary>Level 1 · Picture: the quantum potential holds the 1s dots still {#box-quantum-potential}</summary>
+<summary>Level 1 · Optional: the quantum potential holds the 1s dots still {#box-quantum-potential}</summary>
 
 Why don't the motionless 1s dots fall straight into the proton? In Bohmian mechanics, the wave's own **shape**—specifically how tightly its amplitude curves in space—acts like an extra potential energy called the **quantum potential**. Unlike electric attraction, it does not come from any charge; it is the quantum wave pushing back against being squeezed too tightly.
 
@@ -1529,7 +1527,7 @@ where *m*²/(2ρ<sub>cyl</sub>²) = ½*v*<sub>φ</sub>² is the azimuthal flow's
 In an *m* ≠ 0 state, dots near the *z*-axis (orange) circle faster than those far out (blue). The swarm keeps matching the glow, and no two dots ever meet at the same place and time ([What to look for on screen](tut:01#box-screen-features)).
 
 <details>
-<summary>Level 1 · Picture: what to look for on screen {#box-screen-features}</summary>
+<summary>Level 1 · Optional: what to look for on screen {#box-screen-features}</summary>
 
 In an *m* ≠ 0 state every dot carries the same angular momentum about the *z*-axis, so dots close to the axis must circle much faster than dots far out.
 
@@ -1571,7 +1569,7 @@ Some measurements seem to clash with dots that stand still or circle steadily. B
 - **Produced, not read off:** a measured momentum, or a measured *L*<sub>*z*</sub>, is produced by the measurement rather than read off the dot ([What can be measured, and what cannot](tut:01#box-bohm-measurable); [A measurement creates its result](tut:01#box-bohm-measure-picture)). See also [Where the Bohmian picture gets strange](tut:01#box-bohm-strange).
 
 <details>
-<summary>Level 1 · Picture: what can be measured, and what cannot {#box-bohm-measurable}</summary>
+<summary>Level 1 · Optional: what can be measured, and what cannot {#box-bohm-measurable}</summary>
 
 Every result ends as a position record: even a colour filter placed in front of a detector turns "which frequency?" into "did the detector click?".
 
@@ -1582,7 +1580,7 @@ Every result ends as a position record: even a colour filter placed in front of 
 </details>
 
 <details>
-<summary>Level 1 · Picture: where the Bohmian picture gets strange {#box-bohm-strange}</summary>
+<summary>Level 1 · Optional: where the Bohmian picture gets strange {#box-bohm-strange}</summary>
 
 - **The charge is not a smeared cloud.** If the electron's charge really were spread out like \|ψ\|², the cloud would repel itself. In 1s that self-repulsion energy is about 8.5 eV (5/16 of a hartree), and hydrogen's spectrum rules it out. In Bohmian mechanics there is one point electron. The wave guides it but carries no charge and pushes on nothing electrically. The magnet of §1.4 is the quantum average set by the wave's current. A Zeeman spectrum or an NMR shift responds to the wave, not to where the point electron happens to be. That is why a single atom in \|2p, +1⟩ still shows its exact Zeeman shift. (In full Bohmian treatments of light, the electromagnetic field is steered by a wave too. That is why a stationary state radiates nothing, even though a Bohmian electron in \|2p, +1⟩ circles the axis forever.)
 - **More electrons.** With several electrons, each electron's velocity depends on where *all* the others are at that same instant, through the many-electron wave of §1.6. The single-electron flow of a many-electron atom then gives only the *average* velocity at each point, and the real paths are not its streamlines. The app's dots are true Bohmian paths because hydrogen has one electron.
@@ -1592,7 +1590,7 @@ Every result ends as a position record: even a colour filter placed in front of 
 </details>
 
 <details>
-<summary>Level 1 · Picture: a measurement creates its result {#box-bohm-measure-picture}</summary>
+<summary>Level 1 · Optional: a measurement creates its result {#box-bohm-measure-picture}</summary>
 
 Picture a beam of 2p<sub>*x*</sub> atoms flying into a magnet that sorts atoms by *L*<sub>*z*</sub>, pushing each atom up or down. Before the magnet, the electron's dot sits still inside a motionless dumbbell, and the atom as a whole flies straight. Inside the magnet, the atom's wave is pulled apart into an "up" piece and a "down" piece, which drift away from each other like two halves of a cell dividing. The up piece carries the electron's +*ħ* part and the down piece its −*ħ* part. The atom cannot be in both. Its actual position (and its electron's) is carried along by the wave around it and ends up in one piece, which then hits the "up" or the "down" detector. Starting positions in one part of the possibilities always lead up, the rest always lead down, and each part holds half the probability. So half the atoms register +*ħ* and half −*ħ*, exactly as standard quantum mechanics predicts, although no electron "had" either value beforehand.
 
@@ -1653,7 +1651,7 @@ and **r** × ∇*S* = *m*<sub>e</sub> **r** × **v**, the dot's mechanical angul
 </details>
 
 <details>
-<summary>Level 1 · Picture: different paths, same glow {#box-bohm-paths-picture}</summary>
+<summary>Level 1 · Optional: different paths, same glow {#box-bohm-paths-picture}</summary>
 
 Picture the probability fluid as water in a sealed tank, with the dots as specks of dust riding in it. Now stir the water in closed loops that move it around without ever piling it up anywhere or thinning it anywhere. Every speck follows a different path than before, yet the water's density, and so the density of dust, is the same at every point and every moment.
 
@@ -1733,7 +1731,7 @@ Pauli exclusion and Hund's rule put *separate* electrons into different orthogon
 In a molecule or complex the neighbors pick the axes. With a bond along *z*, 2p<sub>*z*</sub> points at the partner and forms a σ bond. Meanwhile 2p<sub>*x*</sub> and 2p<sub>*y*</sub> stand sideways and form the two π bonds of N≡N or HC≡CH. The ligands of a metal complex pick the axes of its *d* orbitals in the same way ([Which axes? Carbon, bonds and crystal fields](tut:01#box-axes-neighbors)).
 
 <details>
-<summary>Level 1 · Picture: separate electrons stack their clouds like separate dice</summary>
+<summary>Level 1 · Optional: separate electrons stack their clouds like separate dice</summary>
 
 Hydrogen has only one electron, so it occupies one orbital (or one single-electron superposition) at a time. With more electrons, orbitals fill side by side:
 - In **2p** (*l* = 1, 3 orbitals, up to 6 electrons): carbon (1s² 2s² 2p²) puts one in 2p<sub>*x*</sub> and one in 2p<sub>*y*</sub>, for example. Nitrogen (2p³) places one parallel-spin electron in each of 2p<sub>*x*</sub>, 2p<sub>*y*</sub>, and 2p<sub>*z*</sub>. Oxygen (2p⁴) pairs up one of them, and neon (2p⁶) places an opposite-spin pair in each of the three.
@@ -1783,7 +1781,7 @@ Combined with Unsöld's theorem ([Proof of Unsöld's theorem and operator struct
 </details>
 
 <details>
-<summary>Level 1 · Picture: which axes? carbon, bonds and crystal fields {#box-axes-neighbors}</summary>
+<summary>Level 1 · Optional: which axes? carbon, bonds and crystal fields {#box-axes-neighbors}</summary>
 
 - **Carbon's lowest level:** spectroscopists label it ³P. It is 9-fold degenerate: three orientations of its orbital angular momentum times three of its total spin. Only a tiny spin–orbit splitting, a few meV, separates them.
 - **Bonds:** only with a bond does the choice of axes stop being arbitrary. The orbital along the bond becomes physically different from the two perpendicular ones, with a different energy. The two π orbitals of a linear molecule stay degenerate with each other.
@@ -1795,7 +1793,7 @@ Combined with Unsöld's theorem ([Proof of Unsöld's theorem and operator struct
 With more than one electron, the electrons repel each other, and the true wavefunction depends on all their positions together. So giving each electron its own single-electron "orbital" is an **approximation**, though a very useful one for chemistry. Inner electrons **shield** outer ones: they form a screen of negative charge around the nucleus. So an outer electron that stays outside the screen feels only a weakened pull. Its **effective nuclear charge** *Z*<sub>eff</sub> is smaller than the true nuclear charge *Z* (the number of protons). Its energy then depends on *l* as well as *n*. An orbital **penetrates** the inner electrons when it has some probability close to the nucleus. Orbitals that penetrate more (*s* more than *p*, *p* more than *d*) are shielded less and drop lower. A 2p electron stays far out, held off by its centrifugal wall (§1.1). A 2s electron has a small extra lobe close to the nucleus, inside the screen, where it feels a stronger pull. That brief visit to the core drops 2s below 2p in Li, C and all heavier atoms ([Why the inner 2s lobe escapes shielding](tut:01#box-penetration-picture)).
 
 <details>
-<summary>Level 1 · Picture: why the inner 2s lobe escapes shielding {#box-penetration-picture}</summary>
+<summary>Level 1 · Optional: why the inner 2s lobe escapes shielding {#box-penetration-picture}</summary>
 
 ```figure
 {"kind": "radial-distribution", "state": "2p", "r": 1, "caption": "P(r) for hydrogen 2p: almost no probability close to the nucleus, with the peak at 4 a0. The shell radius starts at r = 1 a0. Switch the orbital to 2s: the shaded probability rises from 0.37% to 3.43%, because of the small 2s inner peak at 0.76 a0."}
@@ -1809,7 +1807,7 @@ The figure shows almost no 2p probability near the nucleus. (Farther out, at 2 *
 In K and Ca 4s fills before 3d, yet transition-metal ions lose their 4s electrons first ([Why 4s fills first but leaves first](tut:01#box-4s-3d)).
 
 <details>
-<summary>Level 1 · Picture: why 4s fills first but leaves first {#box-4s-3d}</summary>
+<summary>Level 1 · Optional: why 4s fills first but leaves first {#box-4s-3d}</summary>
 
 **4s vs. 3d in transition metals:** In K and Ca the penetrating 4s orbital lies below 3d, so 4s fills first. From Sc onward the compact 3d orbitals are actually the lower ones. Yet the lowest-energy configuration of the neutral *atom* usually keeps two electrons in 4s: Ti is [Ar]4s²3d², not [Ar]3d⁴. The reason is repulsion. 3d electrons sit close together and repel each other strongly, while 4s electrons are far out and repel little ([Schwarz 2010](https://doi.org/10.1021/ed8001286)). (Cr and Cu keep only one 4s electron: [Ar]4s¹3d⁵ and [Ar]4s¹3d¹⁰. The two subshells are so close in energy that the extra **exchange stabilization** of a half-filled or filled 3d set wins. Exchange stabilization is the lower repulsion between parallel-spin electrons, which keep away from one another; here it outweighs the extra 3d–3d repulsion cost of moving one electron from 4s into 3d.) When the metal ionizes, every remaining electron feels a stronger net pull from the nucleus. The compact, less shielded 3d orbitals drop much further than the diffuse 4s. That wider gap now outweighs the extra 3d–3d repulsion, so 3d configurations win: Fe²⁺ is [Ar]3d⁶, and the 4s electrons are the ones removed. There is no contradiction. "Fills first" compares the total energies of whole neutral-atom configurations, while "leaves first" asks which configuration of the *ion* is lowest. The **Madelung** (*n* + *l*) filling order of general chemistry is a rule of thumb, not a fixed ranking of orbital energies.
 
@@ -1822,7 +1820,7 @@ In K and Ca 4s fills before 3d, yet transition-metal ions lose their 4s electron
 ---
 
 ### Quick Self-Check (Try in the Controls)
-*(**Core** = answerable from the main text and **Picture** boxes; **Stretch** = uses a **Key idea** or **Full derivation** box, or optional §1.5.)*
+*(**Core** = answerable from the main text and **Optional** boxes; **Stretch** = uses a **Key idea** or **Full derivation** box, or optional §1.5.)*
 
 1. **[Core]** Load **2s**, then switch *Density overlay* from `Column projection` to **`2D slice |ψ|²`**. The dark spherical node at *r* = 2 *a*₀ now cleanly separates the inner core from the outer ring. Why does the center still look brighter than the outer ring in `2D slice |ψ|²`, while most dots appear in the outer shell? Then toggle back to **`Column projection`** and see why the node gets filled in.
 2. **[Core]** In the **2p<sub>*x*</sub>** demo, why do the dots stand completely still even though both \|2p, +1⟩ and \|2p, −1⟩ individually whirl? Switch the second component's phase from `180°` to `0°` to create **2p<sub>*y*</sub>**!

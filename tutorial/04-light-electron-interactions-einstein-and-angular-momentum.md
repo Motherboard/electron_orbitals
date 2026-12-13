@@ -16,7 +16,7 @@ Everything spectroscopy measures, from UV-Vis bands and fluorescence lifetimes t
 >
 > The decay-rate calculation in §4.2 and the proofs in §4.3 can wait.
 
-**How to read this chapter:** the main text gives each result and what it means. Click a **Level 1 · Picture** box for the physical picture without algebra. A **Level 2 · Key idea** box inside it gives the argument in a few key equations. A **Level 3 · Full derivation** box gives every algebraic step, starting from the tools you need (linking to the [Math Toolkit](tut:08)). <!-- lint-ignore: level-ref -->
+**How to read this chapter:** the main text is Level 1: it gives each result and what it means. Click a **Level 1 · Optional** box for an extra picture, worked numbers or a caveat, without algebra. A **Level 2 · Key idea** box, right after the sentence it explains, gives the argument in a few key equations. A **Level 3 · Full derivation** box inside it gives every algebraic step, starting from the tools you need (linking to the [Math Toolkit](tut:08)). <!-- lint-ignore: level-ref -->
 
 ---
 
@@ -64,7 +64,7 @@ Compare the two superpositions in the simulator: the first has a nonzero dipole,
 
 
 <details>
-<summary>Level 1 · Picture: what the transition dipole measures {#box-dipole-picture}</summary>
+<summary>Level 1 · Optional: what the transition dipole measures {#box-dipole-picture}</summary>
 
 - The light's field is uniform, so every bit of the cloud feels the same force. But the energy that force adds or removes grows with distance from the nucleus, like a push on a seesaw that matters more the farther it is from the pivot. So where the two orbitals both have density, the distance factor **r** weights the outer regions more heavily.
 - For 1s → 2p, look at the **radial integrand**: the two radial functions multiplied together, times *r*³ (*r*² from the volume of a thin spherical shell and one more *r* from the distance weighting). It peaks near 2.7 *a*₀. So the coupling is collected mostly a few Bohr radii out, where the 1s cloud thins out and the 2p cloud builds up.
@@ -172,7 +172,7 @@ Hydrogen's energies depend only on *n*, so its lines obey the **Rydberg formula*
 Unlike vibrational IR spectra, where the vibrational quantum number changes by one, **Δ*n* is unrestricted**: any change of shell is allowed as long as *l* changes by one. In a vibrating molecule (a harmonic potential), the position links each level only to its two neighbours. Hydrogen's −1/*r* potential has no such ladder: the radial dipole integral is nonzero for every pair of shells. (In this spinless model, a jump with no change of *n*, as in 2s ↔ 2p, has zero photon energy unless a field splits the levels; see [Chapter 2, §2.2](tut:02#normal-zeeman). In real hydrogen, tiny effects this model leaves out (fine structure and the Lamb shift, [Chapter 1](tut:01)) split 2s from 2p slightly even without a field.) The lines still grow weaker as Δ*n* grows, because the radial integral shrinks: it is 1.2903 *a*₀, 0.5167 *a*₀ and 0.3046 *a*₀ for 1s ↔ 2p, 1s ↔ 3p and 1s ↔ 4p. For the wavelengths and energies of the best-known lines, see [Hydrogen's spectral series in numbers](tut:04#box-spectral-series).
 
 <details>
-<summary>Level 1 · Picture: hydrogen's spectral series in numbers {#box-spectral-series}</summary>
+<summary>Level 1 · Optional: hydrogen's spectral series in numbers {#box-spectral-series}</summary>
 
 The Rydberg formula comes from the orbital energies *E*<sub>*n*</sub> = −13.6057/*n*² eV. These do not depend on *l* and *m* when *B* = 0 ([The Rydberg formula and the Rydberg constant](tut:04#box-rydberg)).
 
@@ -208,7 +208,7 @@ In 1917, before Schrödinger's equation even existed, Einstein analyzed a two-le
 Absorption and stimulated emission need light at the **transition frequency**, whose photon exactly bridges the gap between the two levels. Spontaneous emission needs none. Each rate is the number of atoms that can make the jump times a chance per second ([Einstein's three rates](tut:04#box-einstein-rates)). For absorption, that chance is *B*<sub>12</sub> times the amount of light at the transition frequency, and for stimulated emission *B*<sub>21</sub> times the same light. For spontaneous emission it is just *A*<sub>21</sub>. These rate laws describe **broadband, incoherent** light such as sunlight, a lamp or thermal radiation, whose spectrum is much wider than the line. A narrow, phase-coherent laser instead drives the reversible Rabi oscillations of Chapter 5.
 
 <details>
-<summary>Level 1 · Picture: Einstein's three rates {#box-einstein-rates}</summary>
+<summary>Level 1 · Optional: Einstein's three rates {#box-einstein-rates}</summary>
 
 **A chance per second is a waiting time.** When spontaneous emission is the upper level's only way down, an excited atom waits on average one over *A*<sub>21</sub> before it emits: that is the natural fluorescence lifetime. In a UV-Vis spectrum, *B*<sub>12</sub> fixes the band's integrated molar absorptivity ([From transition dipole to a UV-Vis spectrum](tut:04#box-uv-vis)).
 
@@ -246,7 +246,7 @@ The three coefficients are not independent: thermal equilibrium at every tempera
 Here ν is the transition frequency, and the **degeneracies** *g*₁ and *g*₂ count the quantum states at each energy (1 for 1s, 3 for 2p). So absorption and stimulated emission are the same process run in opposite directions, equally strong per quantum state. And how strongly a line absorbs fixes how fast its upper level emits, growing as ν³ ([Detailed balance between two levels](tut:04#box-detailed-balance)). As in most chemistry texts, *B* is defined per ordinary frequency ν; per angular frequency ω = 2πν it is 2π times larger. All three grow with the square of the transition dipole of §4.1, so a strong absorber is a fast emitter.
 
 <details>
-<summary>Level 1 · Picture: detailed balance between two levels {#box-detailed-balance}</summary>
+<summary>Level 1 · Optional: detailed balance between two levels {#box-detailed-balance}</summary>
 
 Think of the atoms as people on two floors of a building, with one room per quantum state (1 room on the 1s floor, 3 rooms on the 2p floor). They go **up** only when light pushes them (absorption). They come **down** either when light pushes them (stimulated emission) or on their own (spontaneous emission). In thermal equilibrium the number going up each second equals the number coming down each second (**detailed balance**).
 
@@ -321,7 +321,7 @@ Physically: at huge light intensity the stimulated terms dominate, and they must
 **Line strength in a spectrum.** Chemists summarize a line's strength by the dimensionless **oscillator strength** *f*. It comes straight from the radial integral of §4.1. For Lyman-α (1s → 2p), the photon energy is 3/8 hartree (10.2 eV), and the angular parts of the three 2p states add up to 1. In atomic units, *f* = ⅔ × (3/8) × 1.2903² ≈ 0.416: a strong, fully allowed line. Forbidden transitions have *f* ≈ 0; weak, "partly forbidden" bands have *f* ~ 10⁻³–10⁻⁵. In a measured spectrum, *f* is proportional to the area under the absorption band ([From transition dipole to a UV-Vis spectrum](tut:04#box-uv-vis)).
 
 <details>
-<summary>Level 1 · Picture: from transition dipole to a UV-Vis spectrum {#box-uv-vis}</summary>
+<summary>Level 1 · Optional: from transition dipole to a UV-Vis spectrum {#box-uv-vis}</summary>
 
 - For a one-electron atom the oscillator strengths of all transitions out of the ground state, including those that ionize the atom, add up to exactly 1. This is the Thomas–Reiche–Kuhn sum rule ([Thomas 1925](https://doi.org/10.1007/BF01558908); [Reiche & Thomas 1925](https://doi.org/10.1007/BF01328494); [Kuhn 1925](https://doi.org/10.1007/BF01328322)). So Lyman-α alone carries about 42% of hydrogen's total absorption.
 - In solution, **Beer–Lambert** absorbance is Abs = ε *c* ℓ, with concentration *c* and path length ℓ. Here ε is the molar absorptivity in L mol⁻¹ cm⁻¹, not to be confused with the polarization vector **ε**. Absorbance is defined by Abs = −log₁₀(*I*/*I*₀), the logarithm of incident over transmitted light intensity, so an absorbance of 0.5 lets 10<sup>−0.5</sup>, about 32%, of the light through. A large transition dipole therefore means a large ε and a strong band.
@@ -345,7 +345,7 @@ Why does an excited atom in total darkness emit at all? The answer comes from **
 The **decay rate** Γ, the probability per second of emitting, grows as the cube of the frequency times the square of the transition dipole. For a level with a single way down it equals *A*<sub>21</sub>. Hydrogen's 2p level decays at 6.27 × 10⁸ per second, a **lifetime** of 1.6 ns ([Spontaneous decay and the 2p lifetime](tut:04#box-decay-picture)). All three 2p sublevels decay at this same rate, because no direction in space is special. A level with several ways down lives shorter: 3p can drop to 1s or 2s and lives 5.3 ns. 3s lives 158 ns because s → s jumps are parity-forbidden (§4.3), leaving only the low-frequency jump to 2p. The cube of the frequency makes that jump slow ([Partial and total lifetimes](tut:04#box-partial-total)). The **Single photon** panel shows these numbers.
 
 <details>
-<summary>Level 1 · Picture: spontaneous decay and the 2p lifetime {#box-decay-picture}</summary>
+<summary>Level 1 · Optional: spontaneous decay and the 2p lifetime {#box-decay-picture}</summary>
 
 For **Lyman-α (2p → 1s)** the rate is 6.268 × 10⁸ s⁻¹ (natural linewidth 99.76 MHz), a lifetime of 1.595 ns, and about 3.94 × 10⁶ optical cycles fit into one lifetime. The real atom, with the proton's finite mass, has 6.265 × 10⁸ s⁻¹ and 1.596 ns ([Wiese & Fuhr 2009](https://doi.org/10.1063/1.3077727)).
 
@@ -379,7 +379,7 @@ The first formula is derived in [B₁₂ from the Schrödinger equation and A₂
 </details>
 
 <details>
-<summary>Level 1 · Picture: Einstein's shortcut from absorption to emission</summary>
+<summary>Level 1 · Optional: Einstein's shortcut from absorption to emission</summary>
 
 The shortcut in pictures: work out how fast an ordinary light wave drives *absorption*, which needs only Chapter 1's Schrödinger equation. Einstein's relation then hands you the spontaneous rate for free.
 
@@ -460,7 +460,7 @@ Each lower sublevel is a separate way down, so the upper sublevel's total rate i
 </details>
 
 <details>
-<summary>Level 1 · Picture: partial and total lifetimes {#box-partial-total}</summary>
+<summary>Level 1 · Optional: partial and total lifetimes {#box-partial-total}</summary>
 
 > **Partial vs. Total Excited-State Lifetime:** The **partial lifetime** of one decay channel is 1/*A* of that channel alone. The **true lifetime** of a level is 1/Γ<sub>tot</sub>. Here the total decay rate Γ<sub>tot</sub> adds up the rates *A*<sub>*i*→*f*</sub> of all lower channels *f* of the upper level *i* ([The Weisskopf–Wigner decay-rate formula](tut:04#box-ww-formula)). For **2p**, the only way down is to **1s**, because 2s has the same energy in this model and there is nothing to emit. The single channel rate therefore equals the total decay rate. Above *n* = 2, several channels compete. **3p** decays mainly to **1s** in the UV (Ly-β, ≈ 102.6 nm) and only sometimes to **2s** (red Balmer H<sub>α</sub>, 656.3 nm in air).
 >
@@ -502,7 +502,7 @@ The animation shows the branch where the photon is absorbed (or stimulates emiss
 Why are some transitions bright and others strictly forbidden? The angular integral of §4.1 vanishes unless *l* changes by exactly one, Δ*l* = ±1, and *m* changes by the photon's own *z*-component. That is, Δ*m* = 0 for π (*z*-polarized) light, +1 for σ⁺ and −1 for σ⁻ absorption. **Meaning:** an electric-dipole photon carries exactly one unit of angular momentum, so *l* can change by at most one. The dipole coupling also changes sign when space is turned inside out. This forces the orbital's parity to flip, so *l* cannot stay the same ([Where the selection rules come from](tut:04#box-rules-glance)). Light's much weaker magnetic field drives **magnetic-dipole (M1)** transitions with different rules ([Magnetic-dipole (M1) transitions in a nutshell](tut:04#box-m1)). They never change parity: turning space inside out flips both the electron's position and its momentum, so the orbital angular momentum built from them stays the same.
 
 <details>
-<summary>Level 1 · Picture: where the selection rules come from {#box-rules-glance}</summary>
+<summary>Level 1 · Optional: where the selection rules come from {#box-rules-glance}</summary>
 
 **How the two reasons combine.** One unit of angular momentum alone would allow *l* to go down by one, stay the same, or go up by one. The parity flip (every point sent through the nucleus, **r** → −**r**) removes "stay the same", which leaves a change of exactly one.
 
@@ -527,7 +527,7 @@ Every hydrogen orbital is either **even** or **odd** when you turn space inside 
 > - **Spin rule, Δ*S* = 0:** the electric field of light acts on the electron's position, not its spin, so the total spin cannot change in an E1 transition. Singlet → singlet absorption is allowed; singlet → triplet is spin-forbidden. This is why **fluorescence** (singlet → singlet) takes nanoseconds while **phosphorescence** (triplet → singlet) can last milliseconds to seconds ([Lewis & Kasha 1944](https://doi.org/10.1021/ja01240a030)). Phosphorescence happens at all only because spin–orbit coupling mixes a little singlet character into the triplet. Spin–orbit coupling is the weak interaction between an electron's spin and its orbital motion, strongest with heavy atoms. This simulator has no spin (see [Chapter 7, §7.3](tut:07#model-scope)), so it cannot show this rule.
 
 <details>
-<summary>Level 1 · Picture: odd integrands cancel {#box-odd-integrands}</summary>
+<summary>Level 1 · Optional: odd integrands cancel {#box-odd-integrands}</summary>
 
 In one dimension, the signed area under an odd curve over any symmetric interval around zero is always zero: the negative area on the left exactly cancels the positive area on the right. The same cancellation, point by point through the nucleus, is what kills the 3D integral.
 
@@ -604,7 +604,7 @@ Together, every component of the angular integral can be nonzero only if \|*l*�
 The **azimuthal angle** φ measures how far around the *z*-axis a point sits. Each orbital carries a phase that turns *m* times as you go once around the *z*-axis (Chapter 1). The light adds turns of its own: none for π light, one for σ⁺, one the other way for σ⁻. The final orbital's turns count in reverse, so the integral over φ is zero unless the final *m* equals the initial *m* plus the light's turns. **Result:** π light leaves *m* unchanged, σ⁺ absorption raises it by one and σ⁻ absorption lowers it by one ([The φ-integral as a spinning clock hand](tut:04#box-clock-hand)). Stimulated emission reverses these changes (§4.4).
 
 <details>
-<summary>Level 1 · Picture: the φ-integral as a spinning clock hand {#box-clock-hand}</summary>
+<summary>Level 1 · Optional: the φ-integral as a spinning clock hand {#box-clock-hand}</summary>
 
 - Picture each φ-factor as a phase arrow. Multiplying the arrows of the two orbitals and the light simply adds up their turns, with the final orbital's arrow turning backwards.
 - As φ runs once around the circle, an arrow that makes one or more full turns points in every direction equally often, so all its arrows add up to zero. Only when the turns cancel exactly and the combined arrow stands completely still does the sum survive.
@@ -677,7 +677,7 @@ because Euler's formula gives *e*<sup>*i*2π*k*</sup> = cos 2π*k* + *i* sin 2π
 </details>
 
 <details>
-<summary>Level 1 · Picture: magnetic-dipole (M1) transitions in a nutshell {#box-m1}</summary>
+<summary>Level 1 · Optional: magnetic-dipole (M1) transitions in a nutshell {#box-m1}</summary>
 
 - **What it is:** in this spinless model, M1 matters only when *B*<sub>*z*</sub> ≠ 0 splits the *m* sublevels of one subshell. An oscillating magnetic field can then drive transitions *within one subshell* (Δ*n* = 0, Δ*l* = 0), called "intra-orbital" transitions. (In real atoms and molecules, M1 also drives the spin flips of NMR and EPR.) The orbiting electron is a tiny magnet ([Chapter 2](tut:02)), and the light's oscillating magnetic field **B**<sub>1</sub>(*t*) tugs on it. The coupling is written out in [The M1 coupling and its rules](tut:04#box-m1-coupling).
 - **Within one subshell:** M1 transitions only reshuffle the *m*-components of one subshell with *l* ≥ 1.
@@ -709,7 +709,7 @@ Those φ-integrals express a conservation law. A photon is a **spin-1** particle
 - **x or y linear light** is an equal superposition of σ⁺ and σ⁻ and makes a standing orbital, 2p<sub>*x*</sub> or 2p<sub>*y*</sub>, which does not circulate.
 
 <details>
-<summary>Level 1 · Picture: how the photon's angular momentum is passed on {#box-photon-spin}</summary>
+<summary>Level 1 · Optional: how the photon's angular momentum is passed on {#box-photon-spin}</summary>
 
 **Along the beam.** Along its own direction of travel, only +*ħ* and −*ħ* occur; those are the two circular polarizations ([Beth 1936](https://doi.org/10.1103/PhysRev.50.115)).
 
@@ -889,7 +889,7 @@ In hydrogen, levels with the same *n* but different *l* share one energy (§4.1)
 ---
 
 ### Quick Self-Check (Try in the Controls)
-*(**Core** = answerable from the main text and **Picture** boxes; **Stretch** = uses a **Key idea** or **Full derivation** box.)*
+*(**Core** = answerable from the main text and **Optional** boxes; **Stretch** = uses a **Key idea** or **Full derivation** box.)*
 
 1. **[Core]** Using parity (**r** → −**r**) and Δ*l* = ±1, explain why both **1s → 2s** and **2s → 3d** are E1-forbidden even though energy conservation alone would allow them.
 2. **[Core]** Why can **σ⁻** light drive **\|2p, +1⟩ → \|3d, 0⟩** (and **\|3s, 0⟩**) upward in absorption, yet cannot trigger stimulated emission **\|2p, +1⟩ → \|1s, 0⟩** downward?

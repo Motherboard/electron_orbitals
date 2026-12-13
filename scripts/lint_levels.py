@@ -14,7 +14,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 SCHEMES: Dict[str, Dict[int, Set[str]]] = {
     "new": {
-        1: {"Picture"},
+        1: {"Optional"},
         2: {"Key idea"},
         3: {"Full derivation"},
     },
@@ -1312,14 +1312,17 @@ class Linter:
                     f"Level 1 box must not be nested inside Level {zp.level} box ({zp.title!r})",
                     b.ignored_rules,
                 )
-            elif b.level == 2 and (zp is None or zp.level != 1):
-                parent_desc = f"Level {zp.level}" if zp is not None else "top level"
+            elif b.level == 2 and zp is not None and zp.level != 1:
+                # A Level 2 box sits in the main text right after the sentence it
+                # supports (the main text is Level 1 and is never collapsed), or
+                # inside a Level 1 · Optional box when its math belongs to that optional material.
                 self.emit(
                     "ERR",
                     "nest-parent",
                     b.path,
                     b.summary_line or b.start_line,
-                    f"Level 2 box is at {parent_desc} rather than directly inside a Level 1 box",
+                    f"Level 2 box is nested inside a Level {zp.level} box; put it in the main text right after "
+                    "the sentence it supports, or inside a Level 1 box",
                     b.ignored_rules,
                 )
             elif b.level == 3 and (zp is None or zp.level != 2):
@@ -1355,7 +1358,7 @@ class Linter:
                     "l1-algebra",
                     b.path,
                     ln,
-                    f"Level 1 Picture box contains complex exponential {exp_hit!r}",
+                    f"Level 1 · Optional box contains complex exponential {exp_hit!r}",
                     eff_ign,
                 )
             else:
@@ -1367,7 +1370,7 @@ class Linter:
                         "l1-algebra",
                         b.path,
                         ln,
-                        f"Level 1 Picture box contains algebra/calculus token {m_forb.group(0)!r}",
+                        f"Level 1 · Optional box contains algebra/calculus token {m_forb.group(0)!r}",
                         eff_ign,
                     )
                 elif STEP_RE.search(no_tags):
@@ -1376,7 +1379,7 @@ class Linter:
                         "l1-algebra",
                         b.path,
                         ln,
-                        "Level 1 Picture box contains step-by-step derivation ('Step N')",
+                        "Level 1 · Optional box contains step-by-step derivation ('Step N')",
                         eff_ign,
                     )
 

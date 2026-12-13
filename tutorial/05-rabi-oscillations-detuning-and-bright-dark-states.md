@@ -12,7 +12,7 @@ Einstein's rate equations (coefficients *A*<sub>21</sub>, *B*<sub>12</sub>, *B*<
 > - **Why chemists care:** pulsed NMR and EPR use exactly this coherent control of two levels. So do lasers, which need more population in the upper level than in the lower one, and coherent-control spectroscopy, which steers molecules with shaped light pulses.
 > - **What the model leaves out:** this chapter treats one electron in hydrogen. It ignores spontaneous decay and **dephasing** (the gradual loss of a fixed phase between the two amplitudes) during the pulse. Real molecules lose that phase faster and have many more levels ([Chapter 7](tut:07) lists what the model leaves out).
 >
-> **First read:** read each section's main text, its **Level 1 · Picture** boxes and its demos; leave the Level 2 and 3 boxes and the "(app details)" boxes for later. <!-- lint-ignore: level-ref -->
+> **First read:** read each section's main text (Level 1), its **Level 1 · Optional** boxes and its demos; leave the Level 2 and 3 boxes and the "(app details)" boxes for later. <!-- lint-ignore: level-ref -->
 
 ---
 
@@ -34,7 +34,7 @@ As \|2⟩ fills, the cloud's oscillation dies away; once everything is in \|2⟩
 The state is described by two **amplitudes**, *c*₁ and *c*₂, numbers whose squares are the populations of \|1⟩ and \|2⟩. The outcome of a pulse depends on its **pulse area** Θ, the running total of the Rabi rate over the pulse. Starting from the lower level, a resonant pulse of any shape leaves the amplitudes *c*₁ = cos(Θ/2) and *c*₂ of size sin(Θ/2). So the fraction *P*₂ = sin²(Θ/2) ends in the upper level: a **π-pulse** moves everything up, and a **2π-pulse** brings it all back. The app's 1s → 2p π-pulse lasts 54 optical cycles at a peak field of about 5 × 10⁹ V/m ([Pulse area is the area under the Rabi-rate curve](tut:05#box-area-picture); [Two coupled pendulums and a turning arrow](tut:05#box-two-level-picture)).
 
 <details>
-<summary>Level 1 · Picture: pulse area is the area under the Rabi-rate curve {#box-area-picture}</summary>
+<summary>Level 1 · Optional: pulse area is the area under the Rabi-rate curve {#box-area-picture}</summary>
 
 While the pulse is on, the swing between the two levels advances at a rate proportional to the field envelope at each moment. The total angle turned, the **pulse area**, is simply the **area under that curve**. A smooth sin² bump is symmetric about its half-height: the crest sticking up above half-height exactly fills the dips below it, so its average height is half the peak and its area is half the peak rate times the pulse duration.
 
@@ -73,7 +73,7 @@ because sin 2π = sin 0 = 0 (the cosine runs through one full period, so its pos
 </details>
 
 <details>
-<summary>Level 1 · Picture: two coupled pendulums and a turning arrow {#box-two-level-picture}</summary>
+<summary>Level 1 · Optional: two coupled pendulums and a turning arrow {#box-two-level-picture}</summary>
 
 The two amplitudes push each other back and forth like two coupled pendulums: *c*₁ drives *c*₂, and *c*₂ drives *c*₁ back. The amplitudes swing slowly: *c*₁ repeats exactly only after Θ has grown by 4π. A population is an amplitude squared, and squaring makes it repeat twice as often. So the populations go up and back down once every time Θ grows by 2π, and the amplitude formulas contain Θ/2 rather than Θ.
 
@@ -210,7 +210,7 @@ These have constant coefficients, with Θ in the place of Ω<sub>R</sub>*t*. Rep
 Draw the two-level state as an arrow on a unit sphere, the **Bloch sphere**, pointing **North** for \|1⟩ and **South** for \|2⟩. The arrow's latitude sets the populations (50/50 on the equator). Its longitude sets the relative phase of *c*₁ and *c*₂: how far the phase of one amplitude runs ahead of the other ([Feynman et al. 1957](https://doi.org/10.1063/1.1722572)). A resonant pulse turns the arrow steadily about a horizontal axis, and Θ is the angle turned. A π/2-pulse stops on the equator: an equal superposition whose charge cloud oscillates most strongly and keeps oscillating after the pulse (Chapter 1's quantum beat). This is the NMR 90° pulse, which tips nuclear spins sideways. A π-pulse flips the arrow to the South Pole, everything in \|2⟩: **population inversion**, the NMR 180° pulse. A 2π-pulse completes a full 360° turn back North. The arrow looks unchanged, but the state has picked up an overall minus sign: the lower amplitude *c*₁ has become −1. On its own this sign is invisible; §5.2 shows how to see it. The figure in [Two coupled pendulums and a turning arrow](tut:05#box-two-level-picture) shows the arrow turning, and [The Bloch sphere in NMR and for spins](tut:05#box-bloch-sphere) has two asides.
 
 <details>
-<summary>Level 1 · Picture: the Bloch sphere in NMR and for spins {#box-bloch-sphere}</summary>
+<summary>Level 1 · Optional: the Bloch sphere in NMR and for spins {#box-bloch-sphere}</summary>
 
 After a 90° pulse the tipped nuclear spins precess about the magnet's field, and that precession is the signal an NMR spectrometer records ([Bloch 1946](https://doi.org/10.1103/PhysRev.70.460); [Hahn 1950](https://doi.org/10.1103/PhysRev.80.580)).
 
@@ -222,7 +222,7 @@ The minus sign after a full 360° turn is not special to atoms. An electron or p
 The atom's two amplitudes keep a relative phase that turns at the Bohr frequency ω₀. The light's oscillating field can be split into two equal halves that turn in opposite directions. One half turns along with the atom's phase. Seen from the atom, that half changes only slowly, at the difference between the light's frequency and ω₀: the **detuning** Δω. (Chapter 3 uses Δω for a pulse's bandwidth; in this chapter Δω means the detuning.) The other half turns against the atom at about twice the optical frequency, so its pushes average to nearly zero over every cycle. Dropping that fast **counter-rotating** half is the **rotating-wave approximation (RWA)**, and this chapter's two-level formulas use it. The error is under 2% for the app's pulses ([Two halves of the field, one in step with the atom](tut:05#box-rwa-picture)).
 
 <details>
-<summary>Level 1 · Picture: two halves of the field, one in step with the atom {#box-rwa-picture}</summary>
+<summary>Level 1 · Optional: two halves of the field, one in step with the atom {#box-rwa-picture}</summary>
 
 Picture a merry-go-round turning at the atom's own rhythm, and ride on it. The half of the field that turns the same way now seems to stand almost still, so it keeps pushing in one direction. The other half whizzes past at about twice the optical frequency, pushing first one way and then the other, and its pushes cancel.
 
@@ -260,7 +260,7 @@ In one formula, for a polarization that matches the transition, Θ = π √Power
 The three demos below fire the π/2-, π- and 2π-pulses of [The Bloch Sphere](tut:05#bloch-sphere); [Three milestone pulse areas](tut:05#box-milestones) lists the settings for each.
 
 <details>
-<summary>Level 1 · Picture: three milestone pulse areas {#box-milestones}</summary>
+<summary>Level 1 · Optional: three milestone pulse areas {#box-milestones}</summary>
 
 - **π/2-pulse:** 27 cycles at Power 1 on `1s → 2p`.
 - **π-pulse:** 54 cycles at Power 1. Starting in the upper level instead, the same pulse moves everything down by stimulated emission.
@@ -365,7 +365,7 @@ The **Detuning** slider sets a dimensionless number `det` from −2.5 to +2.5, a
 </details>
 
 <details>
-<summary>Level 1 · Picture: detuning on an energy-level sketch {#box-detuning-picture}</summary>
+<summary>Level 1 · Optional: detuning on an energy-level sketch {#box-detuning-picture}</summary>
 
 Draw the atom's two orbitals as two energy levels, the lower \|1⟩ and the upper \|2⟩, a gap *ħ*ω₀ apart. Here ω₀ is \|*E*₂ − *E*₁\|/*ħ* in SI units, or just \|*E*₂ − *E*₁\| in atomic units. Light drives the electron upward when the energy *ħ*ω<sub>L</sub> of its photons matches that gap. When it does not, its photons miss the gap by *ħ*Δω. In the sketch below the laser sits below the gap, so Δω is negative and the light is red-detuned. The decay rate Γ of the upper level is drawn too, but it is ignored for the short pulses of this chapter. (The figure writes the detuning as Δ.)
 
@@ -400,7 +400,7 @@ A 2π pulse sends the bright half down to 1s and back. It returns with the 2π m
 So linearly polarized light reverses the electron's circulation, with no magnetic field at all. The light field carries the angular momentum away ([A polarizer for orbitals](tut:05#box-bright-dark-picture); [How a 2π pulse flips m = +1 into m = −1](tut:05#box-mflip-key)).
 
 <details>
-<summary>Level 1 · Picture: a polarizer for orbitals {#box-bright-dark-picture}</summary>
+<summary>Level 1 · Optional: a polarizer for orbitals {#box-bright-dark-picture}</summary>
 
 Polarizing sunglasses pass light that vibrates one way and block light that vibrates the perpendicular way. *x*-polarized light acts like such a polarizer on the electron's cloud: it passes only the part of the 2p cloud that is a dumbbell along *x* (the bright state) and is blind to the part that is a dumbbell along *y* (the dark state).
 
@@ -483,7 +483,7 @@ A smooth pulse shows the same suppression, plus one extra effect: far off resona
 Hydrogen has **more than two levels**, so a detuned pulse can also reach another line. It leaks only when the detuning points *toward* a neighbouring line **and** the pulse is short enough that its bandwidth, larger for shorter pulses, reaches that line. For `1s → 2p` the nearest neighbour is `1s → 3p`, on the blue side at 12.09 eV. So the short blue-detuned demo leaks into 3p, while red detuning moves away from every higher line and stays two-level ([Bandwidth and nearby lines](tut:05#box-nearby-lines) works through the numbers).
 
 <details>
-<summary>Level 1 · Picture: pushing a swing slightly out of rhythm {#box-detuning-swing}</summary>
+<summary>Level 1 · Optional: pushing a swing slightly out of rhythm {#box-detuning-swing}</summary>
 
 
 If you push a swing a little faster or slower than its natural rhythm, your pushes start in step but soon arrive at the wrong moment and take energy back out. The swing never gets as high, and the build-up and give-back cycle repeats faster. On the Bloch sphere, detuning tilts the rotation axis away from the equator, so the arrow sweeps a smaller cone and never reaches the South Pole. (The figure's detuning Δ is the Δω of the text, in the same units as its Rabi Ω.)
@@ -560,7 +560,7 @@ So *b̈*₂ = −(Ω̃/2)² *b*₂ with Ω̃ = √(Ω<sub>R</sub>² + Δω²): a
 </details>
 
 <details>
-<summary>Level 1 · Picture: bandwidth and nearby lines {#box-nearby-lines}</summary>
+<summary>Level 1 · Optional: bandwidth and nearby lines {#box-nearby-lines}</summary>
 
 The time–bandwidth rule behind `bw` is in [§3.4](tut:03#bandwidth). For 10 cycles `bw` is about 10% of ω₀, and for 54 cycles about 2%. "Slowly" in the main text means slowly compared with 1/\|Δω\|, the time it takes the light to drift about one radian out of step with the atom.
 
@@ -626,7 +626,7 @@ In our spinless model 2s and 2p both sit at the second shell's energy, −1/8 Ha
 Three levels that behave exactly like an angular momentum of size 1 (with *m* of +1, 0 and −1) form a **spin-1** system. In the M1 ladder it is the orbital angular momentum of the 2p shell, not the electron's own spin. The E1 ladder follows the same mathematics because its two steps are spaced and coupled equally. So do spin-1 systems that chemists meet: a deuterium nucleus in NMR (its nuclear spin is 1), or a molecule in a **triplet** state in EPR (two unpaired electrons with parallel spins).
 
 <details>
-<summary>Level 1 · Picture: many-electron atoms, the Lamb shift and SU(2) {#box-intra-shell}</summary>
+<summary>Level 1 · Optional: many-electron atoms, the Lamb shift and SU(2) {#box-intra-shell}</summary>
 
 In many-electron atoms, shielding puts *s* below *p* by electronvolts (sodium's yellow 589 nm line is 3s ↔ 3p). So the evenly spaced E1 ladder of this section does not exist there.
 
@@ -652,7 +652,7 @@ Turning \|2p, +1⟩ fully over into \|2p, −1⟩ takes √2 times a two-level f
 The demo uses a toy field far beyond any laboratory magnet ([Why NMR coils, not light, drive M1 in practice](tut:05#box-m1-real-light)).
 
 <details>
-<summary>Level 1 · Picture: magnetic resonance on the orbit {#box-m1-picture}</summary>
+<summary>Level 1 · Optional: magnetic resonance on the orbit {#box-m1-picture}</summary>
 
 This tutorial calls the magnetic-dipole (**M1**) transitions that **B**₁ drives **intra-orbital** Zeeman transitions: they stay inside one subshell (one *n* and *l*). Picture the orbit as a tiny bar magnet: the coupling energy is that magnet's energy −**μ** · **B**₁ in the oscillating field ([Chapter 2](tut:02#magnetism-primer), and the M1 summary in [Chapter 4](tut:04)).
 
@@ -676,7 +676,7 @@ Row *k* of *M* lists the levels that level *k* is coupled to: each level talks o
 </details>
 
 <details>
-<summary>Level 1 · Picture: the ladder as an arrow being tipped over {#box-ch2-ladder-arrow}</summary>
+<summary>Level 1 · Optional: the ladder as an arrow being tipped over {#box-ch2-ladder-arrow}</summary>
 
 In a two-level pair, the drive moves amplitude back and forth along a single rung. In the ladder, the middle level \|2p, 0⟩ is coupled to **both** neighbours at once, so amplitude passes through it on the way from top to bottom. If the two rungs were flipped one after the other, the trip would take two single-rung flips, twice the pulse area. Because the middle level hands amplitude on while it is still receiving it, the two steps overlap, and the whole trip takes only √2 (about 1.41) times the pulse area of a single-rung flip.
 
@@ -761,7 +761,7 @@ The start state \|2p,+1⟩ = (1, 0, 0) equals ½*v*<sub>+</sub> + (1/√2)*v*<su
 </details>
 
 <details>
-<summary>Level 1 · Picture: why NMR coils, not light, drive M1 in practice {#box-m1-real-light}</summary>
+<summary>Level 1 · Optional: why NMR coils, not light, drive M1 in practice {#box-m1-real-light}</summary>
 
 Why is this hard with real light? In a light wave the magnetic field is weak: *B*₁ = ℰ/*c*. So an M1 coupling μ<sub>B</sub>*B*₁ is only about 1/270 of a typical E1 coupling *ea*₀ℰ. (The ratio is α/2, where α ≈ 1/137 is the fine-structure constant.) NMR and EPR coils avoid this by producing **B**₁ directly. The app sets the `Power` scale separately for each line, so the M1 demo looks as fast as the E1 one.
 
@@ -807,7 +807,7 @@ Light's oscillating electric field drives the E1 ladder. At the demo's field its
 As for M1, `Single photon` mode stops after one step, here at **100% \|2s, 0⟩**.
 
 <details>
-<summary>Level 1 · Picture: the E1 ladder's equal steps {#box-e1-ladder}</summary>
+<summary>Level 1 · Optional: the E1 ladder's equal steps {#box-e1-ladder}</summary>
 
 **E1** stands for electric dipole. Because \|2s, 0⟩ and \|2p, 0⟩ stay degenerate, only the Δ*m* = ±1 steps have a nonzero frequency. At *B*<sub>*z*</sub> = 0.1 a.u. (~23.5 kT), **\|2p, +1⟩** sits +1.36 eV (+0.05 Ha) above **\|2s, 0⟩**, while **\|2p, −1⟩** sits 1.36 eV (0.05 Ha) below it.
 
@@ -876,7 +876,7 @@ Why does high **Power**, or a pulse squeezed into too few cycles, tear the elect
 The OBI threshold is 1/(16*n*⁴) atomic units of field, about 3.2 × 10¹⁰ V/m for 1s, the peak field of a 1.4 × 10¹⁴ W/cm² laser. It falls steeply with *n*. A larger orbital has its waterline much closer to the top: only 3.4 eV below it for the second shell, against 13.6 eV for 1s. It also reaches farther out, where the tilt has pushed the landscape down more. So a far gentler tilt is enough, and highly excited **Rydberg** atoms (very large *n*) ionize in very weak fields ([Rydberg atoms ionize in very weak fields](tut:05#box-rydberg)). The threshold is only a rough classical estimate ([A tilted landscape](tut:05#box-tilted-landscape) gives the caveats).
 
 <details>
-<summary>Level 1 · Picture: a tilted landscape {#box-tilted-landscape}</summary>
+<summary>Level 1 · Optional: a tilted landscape {#box-tilted-landscape}</summary>
 
 The field is in atomic units: 1 a.u. of field = 5.142 × 10¹¹ V/m, and the laser intensity follows from *I* = ½*c*ε₀ℰ₀² ([Chapter 3, §3.4](tut:03)). Below the threshold the electron can still escape slowly by **tunnelling**, the quantum leak through a barrier it does not have the energy to climb. Above it, the electron does not need to tunnel: it can spill straight over the lowered barrier ([Augst et al. 1989](https://doi.org/10.1103/PhysRevLett.63.2212)).
 
@@ -947,7 +947,7 @@ This classical 1D estimate omits the Stark shift of the level, tunnelling, and t
 </details>
 
 <details>
-<summary>Level 1 · Picture: Rydberg atoms ionize in very weak fields {#box-rydberg}</summary>
+<summary>Level 1 · Optional: Rydberg atoms ionize in very weak fields {#box-rydberg}</summary>
 
 The 1/*n*⁴ scaling is steep. For *n* = 1, ℰ<sub>OBI</sub> = 1/16 ≈ 0.0625 a.u.; for *n* = 3, ℰ<sub>OBI</sub> = 1/1296 ≈ 7.72 × 10⁻⁴ a.u., over 80 times lower. For *n* = 30 the classical threshold 1/(16 × 30⁴) ≈ 7.7 × 10⁻⁸ a.u. is only about 4 × 10⁴ V/m, some 800,000 (30⁴) times weaker than for the ground state.
 
