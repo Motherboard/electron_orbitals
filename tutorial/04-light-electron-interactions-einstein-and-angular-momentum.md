@@ -6,7 +6,7 @@ Everything spectroscopy measures, from UV-Vis bands and fluorescence lifetimes t
 > - How strongly light connects two orbitals is set by one integral over both orbitals, the **transition dipole**. If it is zero, the transition is "forbidden".
 > - Hydrogen's lines follow the **Rydberg formula**, grouped into the Lyman (UV), Balmer (visible) and Paschen (IR) series.
 > - Light is absorbed, causes **stimulated emission**, or is emitted **spontaneously**. Einstein's coefficients *A*<sub>21</sub>, *B*<sub>12</sub> and *B*<sub>21</sub> link the three. *A*<sub>21</sub> sets the excited-state **lifetime**; *B*<sub>12</sub> sets how strongly the line shows up in an absorption spectrum.
-> - **Selection rules (§4.3):** Δ*l* = ±1 and Δ*m* = 0, ±1. They hold because each photon carries one unit *ħ* of angular momentum and the orbital's **parity** must flip ([Where the selection rules come from](tut:04#box-rules-glance)). In absorption, σ⁺ light raises *m* by one, σ⁻ lowers it and π leaves it. In molecules the total spin also stays the same (Δ*S* = 0): light does not flip the electron spin.
+> - **Selection rules (§4.3):** Δ*l* = ±1 and Δ*m* = 0, ±1. They hold because each photon carries one unit *ħ* of angular momentum and the orbital's **parity** must flip ([Where the selection rules come from](tut:04#box-rules-glance)). Parity says whether an orbital keeps or reverses its sign when every point is sent through the nucleus to the opposite side. In absorption, σ⁺ light raises *m* by one, σ⁻ lowers it and π leaves it. In molecules the total spin also stays the same (Δ*S* = 0): light does not flip the electron spin.
 
 > **First read:**
 > - the main text of §4.1 (the transition dipole and the spectral series);
@@ -47,7 +47,7 @@ The coupling strength is the **transition dipole matrix element** **d**<sub>21</
 
 </details>
 
-The integral splits into two pieces that ask separate questions. The **radial** piece asks whether the two orbitals have electron density at the same distances from the nucleus. It sets the **size** of the coupling (1.2903 *a*₀ for 1s ↔ 2p). The **angular** piece asks whether their shapes fit together once you multiply by one unit of direction. It decides **whether** the coupling is zero (the **selection rules** of §4.3). For 1s → 2p₀ with *z*-polarized light they give about 0.745 *a*₀. Times the electron's charge, that is a dipole of about 1.9 debye, close to a water molecule's 1.85 D. For a picture of where the coupling comes from and the worked numbers, see [What the transition dipole measures](tut:04#box-dipole-picture).
+The integral splits into two pieces that ask separate questions. The **radial** piece asks whether the two orbitals have electron density at the same distances from the nucleus. It sets the **size** of the coupling (1.2903 *a*₀ for 1s ↔ 2p). The **angular** piece asks whether their shapes fit together once you multiply by one unit of direction. It decides **whether** the coupling is zero (the **selection rules** of §4.3). For 1s → 2p₀ with *z*-polarized light, the angular piece is a factor 1/√3 ≈ 0.577, because *z* light uses one of three equal directions. The two pieces then give 1.2903 × 0.577 ≈ 0.745 *a*₀. Times the electron's charge, that is a dipole of about 1.9 debye, close to a water molecule's 1.85 D. For a picture of where the coupling comes from and the worked numbers, see [What the transition dipole measures](tut:04#box-dipole-picture).
 
 <details>
 <summary>Level 2 · Key idea: factoring the dipole integral into radial and angular parts {#box-dipole-factoring}</summary>
@@ -162,7 +162,7 @@ Compare the two superpositions in the simulator: the first has a nonzero dipole,
 
 **Where a factor 1/√3 comes from.** From 1s, the squared angular couplings into the 2p orbitals add up to 1. No direction in space is special, so each of the three directions *x*, *y*, *z* gets an equal share, 1/3. *z*-polarized light uses only the *z* direction, so for 1s → 2p₀ the squared angular factor is 1/3 and the factor itself is 1/√3 ≈ 0.577. The same "one direction out of three" returns in §4.2; the integral itself is done in the check of [Parity of the spherical harmonics and the **r** → −**r** relabelling](tut:04#box-parity-rule).
 
-**Example.** The 0.745 *a*₀ of 1s → 2p₀ is the radial size 1.2903 *a*₀ times this factor 1/√3; with 1 *e a*₀ = 2.54 D, it becomes the 1.9 debye.
+**Example.** With 1 *e a*₀ = 2.54 D, the 0.745 *a*₀ of 1s → 2p₀ becomes the 1.9 debye.
 
 </details>
 
@@ -213,7 +213,7 @@ Absorption and stimulated emission need light at the **transition frequency**, w
 </details>
 
 ### Einstein's Relations
-The three coefficients are not independent: thermal equilibrium at every temperature ties them together ([Detailed balance between two levels](tut:04#box-detailed-balance)). Einstein's first relation says that absorption and stimulated emission are the same process run in opposite directions, equally strong per quantum state. His second says that how strongly a line absorbs fixes how fast its upper level emits, and that, for the same absorption strength, the spontaneous rate grows as the cube of the frequency. All three grow with the square of the transition dipole of §4.1, so a strong absorber is a fast emitter.
+The three coefficients are not independent: thermal equilibrium at every temperature ties them together ([Detailed balance between two levels](tut:04#box-detailed-balance)). A level's **degeneracy** *g* is the number of quantum states that share its energy: 1 for 1s, and 3 for 2p (one for each *m*). Einstein's first relation says that absorption and stimulated emission are the same process run in opposite directions, equally strong per quantum state. His second says that how strongly a line absorbs fixes how fast its upper level emits, and that, for the same absorption strength, the spontaneous rate grows as the cube of the frequency. All three grow with the square of the transition dipole of §4.1, so a strong absorber is a fast emitter.
 
 <details>
 <summary>Level 2 · Key idea: Einstein's rate laws and relations {#box-einstein-rate-laws}</summary>
@@ -702,7 +702,7 @@ Those φ-integrals express a conservation law. A photon is a **spin-1** particle
 - **σ⁺ light** carries **+*ħ*** along the +*z*-axis, whichever way along the *z*-axis it travels (Chapter 3 §3.3). In **absorption** (1s → 2p) the atom gains it, so *m* rises by one. In **stimulated emission** (2p → 1s) the incoming photon passes on unchanged and a second, identical σ⁺ photon joins it. The atom must supply that photon's +*ħ*, so its *m* drops by one. That is how σ⁺ light stimulates **\|2p, +1⟩ → \|1s, 0⟩**. Here \|2p, +1⟩ is shorthand for the orbital with *n* = 2, *l* = 1, *m* = +1. σ⁻ light cannot, because it would leave the atom with *m* = +2, and an *s* orbital has only *m* = 0.
 - **σ⁻ light** carries **−*ħ***, the mirror image of σ⁺. In absorption *m* drops by one, and in stimulated emission it rises by one.
 - **π (*z*) light** travels perpendicular to *z* (in some direction in the *xy*-plane) and has no angular momentum along *z* to give, so *m* stays the same. The photon still brings one unit of angular momentum (it raises *l* from 0 to 1), but none of it along *z*.
-- **x or y linear light** is an equal superposition of σ⁺ and σ⁻ and makes a standing orbital, 2p<sub>*x*</sub> or 2p<sub>*y*</sub>, which does not circulate.
+- **x or y linear light** is an equal superposition of σ⁺ and σ⁻, so it makes equal amounts of *m* = +1 and *m* = −1. Their turns cancel, so the average *L*<sub>*z*</sub> is zero. The result is a standing orbital, 2p<sub>*x*</sub> or 2p<sub>*y*</sub>, which does not circulate.
 
 <details>
 <summary>Level 2 · Key idea: the photon's turn number for each polarization {#box-photon-m-gamma}</summary>
