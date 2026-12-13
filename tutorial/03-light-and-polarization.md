@@ -20,7 +20,7 @@ Laser pulses and single photons drive the electronic transitions that spectrosco
 
 - **Coulomb's law and the electric field:** two charges push or pull each other with a force that weakens as the square of their distance. The electron–proton attraction is hydrogen's potential from Chapter 1. Every charge surrounds itself with an **electric field ℰ** (units: V/m). At each point it is an arrow giving the force per unit charge that another charge placed there would feel. For scale, the proton's field one Bohr radius away is 5.14 × 10¹¹ V/m.
 - **A uniform field tilts the energy landscape:** in a **uniform** field (equal, parallel arrows everywhere) pointing along +*z*, the electron's energy rises toward +*z*. So the field pulls the electron cloud toward −*z*.
-- **Electric dipole moment:** separated + and − charge form a **dipole moment d** (in debye), whose energy is lowest when it lines up with the field, as polar molecules do.
+- **Electric dipole moment:** separated + and − charge form a **dipole moment d** (in debye). In a field ℰ its energy is *U* = −*d*ℰ cos θ, where θ is the angle between the dipole and the field. It is lowest, *U* = −*d*ℰ, when the dipole lines up with the field, as polar molecules do.
 - **Light is a traveling electromagnetic wave:** oscillating electric and magnetic fields moving at the speed of light, *c* ≈ 2.998 × 10⁸ m/s ([Maxwell 1865](https://doi.org/10.1098/rstl.1865.0008)). At a fixed point the field swings back and forth ν times per second; this is the **frequency**, in Hz. At a fixed instant, neighboring crests are a **wavelength** λ apart. The wave moves one wavelength per cycle, so frequency times wavelength is *c*. Each photon carries energy *E* = *hν* = *hc*/λ, where *h* is Planck's constant, 6.626 × 10⁻³⁴ J·s. A handy form is *E* in eV ≈ 1239.84 / (λ in nm) ([Planck 1901](https://doi.org/10.1002/andp.19013090310); [Einstein 1905](https://doi.org/10.1002/andp.19053220607)).
 - **Brightness is intensity:** the **intensity** *I* of light is the energy it delivers per second per unit area (W/cm²). It grows as the **square** of the field's peak value ℰ₀, the wave's **amplitude** (§3.4).
 - **The spectrum and the chemistry it probes:**
@@ -61,7 +61,7 @@ A dipole in a field behaves like a compass needle: it turns until it lines up wi
 ## 3.1 Electromagnetic Waves & the Electric Dipole Approximation {#dipole-approximation}
 
 ### Classical EM Wave Essentials
-Light is an electromagnetic wave whose electric and magnetic fields oscillate together. Besides the frequency ν and wavelength λ of §3.0, infrared and UV spectroscopists count how many crests fit into one centimeter. This is the **wavenumber** ν̃ in cm⁻¹, which is 10⁷ divided by the wavelength in nm. Physicists like to count in radians instead of whole cycles, so they also use an *angular* frequency ω<sub>L</sub> and an *angular* wavenumber *k*, each 2π times larger.
+Light is an electromagnetic wave whose electric and magnetic fields oscillate together. Besides the frequency ν and wavelength λ of §3.0, infrared and UV spectroscopists count how many crests fit into one centimeter. This is the **wavenumber** ν̃ in cm⁻¹, which is 10⁷ divided by the wavelength in nm. Physicists like to count in radians instead of whole cycles. So they also use an *angular* frequency ω<sub>L</sub> and an *angular* wavenumber *k*, each 2π times larger. The L stands for light or laser; it is not Chapter 2's Larmor frequency.
 
 Light often comes in pulses. Inside a pulse the field swings back and forth very fast, but the size of the swings rises and falls slowly. That slow outline is the pulse's **envelope** ℰ(*t*) (plain ℰ, not bold). It switches the pulse on and off over a duration *T* and peaks at the amplitude ℰ₀. The fast swing inside it is the **carrier**, at frequency ω<sub>L</sub>. A picture, the symbols and the chapter's units are in [The language of light waves](tut:03#box-wave-language).
 
@@ -153,7 +153,7 @@ A plus sign, cos(*kx* + ω<sub>L</sub>*t*), gives a wave moving toward −*x* in
 
 </details>
 
-**3. Companion magnetic field:** its push on a bound electron is about 137 times weaker than the electric push. That is because the electron moves at only about 1/137 of the speed of light ([How fast does the electron move?](tut:03#box-electron-speed)).
+**3. Companion magnetic field:** we call it **B**₁; the subscript 1 keeps it apart from the steady field **B** of Chapter 2. Its strength is ℰ/*c*, so its force on a charge moving at speed *v* is at most (*v*/*c*) times the electric force. The electron moves at only about 1/137 of the speed of light, *v*/*c* ≈ 1/137. So the magnetic push is about 137 times weaker than the electric push ([How fast does the electron move?](tut:03#box-electron-speed)).
 
 <details>
 <summary>Level 1 · Picture: how fast does the electron move? {#box-electron-speed}</summary>
@@ -217,7 +217,7 @@ An orbital's **parity** says whether it keeps its sign (*s*, *d*: even) or flips
 ### Why the Electric Dipole Approximation Holds
 **The result.** Hydrogen's ultraviolet and visible wavelengths are thousands of times the size of the atom: Lyman-α (1s → 2p, 121.6 nm) is about 2,300 Bohr radii long. What matters is the angle the wave's phase turns through across one Bohr radius *a*₀, *ka*₀ = 2π*a*₀/λ. It must be much smaller than 1 radian, and it is 0.0027 for Lyman-α. So the field changes by less than 1% across the 1s cloud. The atom therefore feels a **uniform** field that only oscillates in time.
 
-The light then acts on the electron only through its dipole energy (§3.0), so this long-wavelength limit is called the **electric dipole approximation**. It is §3.0's tilted potential, now rocking back and forth at the light's frequency. The same holds for molecules far smaller than the wavelength, so it covers UV-Vis spectroscopy, but it fails for X-rays ([A cork on a long ocean swell](tut:03#box-cork)).
+The light then acts on the electron only through its dipole energy (§3.0), so this long-wavelength limit is called the **electric dipole approximation**. The electron (charge −*e*) at displacement **r** from the nucleus forms a dipole **d** = −*e***r**. For a field along +*z*, only the *z* part of that dipole counts, which is −*ez* for the electron at height *z*. Its dipole energy is then *U* = −(−*ez*)ℰ = +*e*ℰ*z*. This is §3.0's tilted potential, now rocking back and forth at the light's frequency. The same holds for molecules far smaller than the wavelength, so it covers UV-Vis spectroscopy, but it fails for X-rays ([A cork on a long ocean swell](tut:03#box-cork)).
 
 <details>
 <summary>Level 1 · Picture: a cork on a long ocean swell {#box-cork}</summary>
@@ -434,7 +434,7 @@ In symbols the gizmo shows **ℰ**(*t*)/ℰ₀, or **B**₁(*t*)/*B*₁,₀ duri
 }
 ```
 
-Polarization matters to chemists because of the dipole energy *U* = −**d** · **ℰ**. A molecule absorbs most when the field is parallel to its **transition dipole** (the shift of charge that accompanies the transition, Chapter 4) and least when the field is perpendicular to it. Polarized-light spectroscopy exploits this.
+Polarization matters to chemists because of the dipole energy *U* = −*d*ℰ cos θ (§3.0). A molecule absorbs most when the field is parallel to its **transition dipole** (the shift of charge that accompanies the transition, Chapter 4) and least when the field is perpendicular to it. Polarized-light spectroscopy exploits this.
 
 ---
 
@@ -443,14 +443,14 @@ Polarization matters to chemists because of the dipole energy *U* = −**d** · 
 Now give the *x* and *y* components equal amplitudes and delay *y* by a quarter cycle. The field arrow then keeps a constant length and turns in a circle: **circular polarization**.
 
 #### 1. σ⁺ Preset (`x = 1 at 0°`, `y = 1 at 90°`)
-The field turns from +*x* to +*y*: a circle traced **counterclockwise** when you look down from +*z* onto the *xy*-plane (`Tilt = 90°`; [A circle from two delayed swings](tut:03#box-circle)).
+The *y* component swings as cos(ω<sub>L</sub>*t* − 90°) = sin(ω<sub>L</sub>*t*). The panel rescales the two equal amplitudes to 1/√2 each (§3.2), so the tip of the field sits at (cos ω<sub>L</sub>*t*, sin ω<sub>L</sub>*t*) times ℰ(*t*)/√2. Its length stays ℰ(*t*)/√2, because cos² + sin² = 1. The field turns from +*x* to +*y*: a circle traced **counterclockwise** when you look down from +*z* onto the *xy*-plane (`Tilt = 90°`; [A circle from two delayed swings](tut:03#box-circle)).
 
 <details>
 <summary>Level 1 · Picture: a circle from two delayed swings {#box-circle}</summary>
 
 Picture two helpers moving the tip of the field arrow: one swings it along *x*, the other along *y* a quarter-cycle later. When the *x* swing is at its peak, the *y* swing is passing through zero, and a quarter-cycle later the roles swap. Together they carry the tip steadily around a circle instead of along a line. Make the *y* helper three quarters of a cycle late instead (270°, the same as a quarter-cycle early) and the circle runs the other way.
 
-The arrow keeps the same length all the way round: as one swing shrinks the other grows, and they always combine to the same length. That length is ℰ(*t*)/√2, because the panel rescales the two equal slider amplitudes to 1/√2 each, so that their squares add up to 1 (§3.2). That sharing is why a circular and a linear pulse with the same envelope carry the same intensity (§3.4).
+As one swing shrinks the other grows, so the arrow never changes length. Because the two axes share the envelope, a circular and a linear pulse with the same envelope carry the same intensity (§3.4).
 
 <details>
 <summary>Level 2 · Key idea: the σ⁺ and σ⁻ polarization vectors {#box-sigma-vectors}</summary>
@@ -763,9 +763,9 @@ the Lorentzian.
 </details>
 
 ### Intensity & the Power Slider
-Brighter light means a stronger field: the intensity *I* (§3.0) grows as the square of the peak field ℰ₀, for linear, circular and elliptical light alike. The intensity is displayed next to the **Power** slider (`Power` scales *I* linearly). For scale, noon sunlight (about 0.1 W/cm²) corresponds to a field of roughly 0.9 kV/m. That is about 6 × 10⁸ times weaker than one atomic unit of field (the proton's own field at one Bohr radius, §3.0). Ordinary light only gently rocks an atom; fields near 1 a.u. need intense laser pulses near 10¹⁶ W/cm².
+Brighter light means a stronger field: the intensity *I* (§3.0) grows as the square of the peak field ℰ₀, for linear, circular and elliptical light alike. In SI units, *I* = ½*c*ε₀ℰ₀², where ε₀ = 8.854 × 10⁻¹² F/m is the vacuum permittivity. With ℰ₀ in V/m this gives *I* in W/m², and 1 W/cm² = 10⁴ W/m². The intensity is displayed next to the **Power** slider (`Power` scales *I* linearly). For scale, noon sunlight (about 0.1 W/cm²) corresponds to a field of roughly 0.9 kV/m. That is about 6 × 10⁸ times weaker than one atomic unit of field (the proton's own field at one Bohr radius, §3.0). Ordinary light only gently rocks an atom; fields near 1 a.u. need intense laser pulses near 10¹⁶ W/cm².
 
-The atom responds to the field amplitude ℰ₀, not to the intensity: the dipole energy +*e* **r** · **ℰ**(*t*) (§3.1) grows in proportion to the field. Since ℰ₀ ∝ √*I* ∝ √`Power`, doubling the field takes **4× the Power**. [Chapter 5](tut:05) shows what a resonant pulse of a given field and duration does to the atom, and how the app's pulse-area (Θ) readout and **1π** button use the Power and Duration sliders.
+The atom responds to the field amplitude ℰ₀, not to the intensity: the dipole energy +*e*ℰ*z* (§3.1) grows in proportion to the field. Since ℰ₀ ∝ √*I* ∝ √`Power`, doubling the field takes **4× the Power**. [Chapter 5](tut:05) shows what a resonant pulse of a given field and duration does to the atom, and how the app's pulse-area (Θ) readout and **1π** button use the Power and Duration sliders.
 
 Why the intensity grows as the field squared, and the formula, are in [Why doubling the field takes four times the power](tut:03#box-power-picture).
 
