@@ -1,6 +1,6 @@
 # 3. Light, Polarization & Time-Dependent Fields
 
-Laser pulses and single photons drive the electronic transitions that spectroscopy measures. To understand them, we first need a clear picture of the light wave itself. This chapter explains two things: why an atom feels light as a uniform field that oscillates in time, and how three complex numbers, the **polarization vector**, say whether the electric field **ℰ**(*t*) swings along a line, turns in a circle, or traces an ellipse.
+Laser pulses and single photons drive the electronic transitions that spectroscopy measures. To understand them, we first need a clear picture of the light wave itself. This chapter explains why an atom feels light as a uniform field that oscillates in time. It also shows how three complex numbers, the **polarization vector**, say whether the electric field **ℰ**(*t*) swings along a line, turns in a circle, or traces an ellipse. A **complex number** can be pictured as an arrow with a size and a direction; its shadow on the horizontal axis gives the real field.
 
 *(How to read the levels: the main text is Level 1; read all of it. A **Level 1 · Optional** box, closed until you open it, adds a picture, worked numbers or a caveat without algebra. A **Level 2 · Key idea** box, right after the sentence it explains, gives the argument in a few key equations. A **Level 3 · Full derivation** box inside it works through every algebraic step, starting from the tools you need and linking to the [Math Toolkit](tut:08).)* <!-- lint-ignore: level-ref -->
 
@@ -61,7 +61,7 @@ A dipole in a field behaves like a compass needle: it turns until it lines up wi
 ## 3.1 Electromagnetic Waves & the Electric Dipole Approximation {#dipole-approximation}
 
 ### Classical EM Wave Essentials
-Light is an electromagnetic wave whose electric and magnetic fields oscillate together. Besides the frequency ν and wavelength λ of §3.0, infrared and UV spectroscopists count how many crests fit into one centimeter. This is the **wavenumber** ν̃ in cm⁻¹, which is 10⁷ divided by the wavelength in nm. Physicists like to count in radians instead of whole cycles. So they also use an *angular* frequency ω<sub>L</sub> and an *angular* wavenumber *k*, each 2π times larger. The L stands for light or laser; it is not Chapter 2's Larmor frequency.
+Besides the frequency ν and wavelength λ of §3.0, infrared and UV spectroscopists count how many crests fit into one centimeter. This is the **wavenumber** ν̃ in cm⁻¹, which is 10⁷ divided by the wavelength in nm. Physicists like to count in radians instead of whole cycles. So they also use an *angular* frequency ω<sub>L</sub>, which is 2π times the frequency ν. Likewise the *angular* wavenumber *k* is 2π times the number of crests per unit length, that is, 2π divided by λ. The L stands for light or laser; it is not Chapter 2's Larmor frequency.
 
 <details>
 <summary>Level 2 · Key idea: wave quantities and complex bookkeeping {#box-wave-bookkeeping}</summary>
@@ -102,7 +102,7 @@ Three rules from classical electrodynamics govern how light acts on an atom:
 
 **1. Transverse fields:** both the electric field and its companion magnetic field oscillate perpendicular to the direction the wave travels, and perpendicular to each other.
 
-**2. Wave representation:** at each point the field swings back and forth as a cosine, and the crests travel at the speed of light ([Why cos(kx − ωt) is a wave moving at speed ω/k](tut:03#box-crest-picture)).
+**2. Wave representation:** for a wave travelling along *x*, the field at position *x* and time *t* swings as a cosine, cos(*kx* − ω<sub>L</sub>*t*), and the crests travel at the speed of light ([Why cos(kx − ωt) is a wave moving at speed ω/k](tut:03#box-crest-picture)).
 
 <details>
 <summary>Level 2 · Key idea: following a crest</summary>
