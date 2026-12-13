@@ -1727,6 +1727,17 @@ test('tutorial figure blocks, toolkit links and heading anchors render safely', 
   assert.ok(nested.includes('data-tut-ch="05" data-tut-anchor=""'));
   assert.ok(nested.endsWith('</details><p>After.</p>'));
   assert.equal(parseTutInline('`[x](tut:08#T1)` [y](http://e.x)'), '<code>[x](tut:08#T1)</code> [y](http://e.x)');
+  // External https links (bibliography DOIs) open in a new tab; percent-encoded DOI parentheses and query '&' survive; emphasis in the label still renders
+  assert.equal(parseTutInline('see ([Bohm 1952](https://doi.org/10.1103/PhysRev.85.166)).'),
+    'see (<a class="tut-ext" href="https://doi.org/10.1103/PhysRev.85.166" target="_blank" rel="noopener noreferrer">Bohm 1952</a>).');
+  assert.equal(parseTutInline('[*A* 1980](https://doi.org/10.1016/0030-4018%2880%2990069-3)'),
+    '<a class="tut-ext" href="https://doi.org/10.1016/0030-4018%2880%2990069-3" target="_blank" rel="noopener noreferrer"><em>A</em> 1980</a>');
+  assert.ok(parseTutInline('[q](https://e.x/a?b=1&c=2)').includes('href="https://e.x/a?b=1&amp;c=2"'));
+  assert.equal(parseTutInline('[x](https://e.x/a"onmouseover=1)'), '[x](https://e.x/a"onmouseover=1)');
+  assert.equal(parseTutInline('[x](javascript:alert(1))'), '[x](javascript:alert(1))');
+  assert.ok(!parseTutInline('[x](https://e.x/\x01y)').includes('tut-ext'), 'control characters are not accepted in URLs');
+  const refItem = renderTutMarkdown('- E. Madelung, *Z. Phys.* 40, 322 (1927). [doi:10.1007/BF01400372](https://doi.org/10.1007/BF01400372)', []);
+  assert.ok(refItem.includes('<em>Z. Phys.</em> 40, 322 (1927). <a class="tut-ext" href="https://doi.org/10.1007/BF01400372"'), refItem);
 
   // 3b. HTML comments are stripped cleanly (multiline/inline/block openers/fences/lone backticks, preserving code), <summary> {#box-id} emits id/tabindex, and goAnchor/backBtn work
   const withComments = renderTutMarkdown([

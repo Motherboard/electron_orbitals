@@ -92,6 +92,7 @@ The summary must match `Level N · Label: Title` exactly: the word `Level`, a sp
 6. `### Quick Self-Check (Try in the Controls)` with **[Core]/[Stretch]** tags.
 7. `### Pen-and-Paper Practice`.
 8. `<details><summary>Answers</summary>` with all answers.
+9. `## References {#references}`: the chapter's bibliography (see §5.1).
 
 Chapter 7 is a reference chapter (units, canvas guide, model scope, roadmap, glossary) and has no zoom boxes. Its glossary "Where" columns must match where symbols are actually used; update them when you add or remove a symbol elsewhere.
 
@@ -103,6 +104,14 @@ Chapter 7 is a reference chapter (units, canvas guide, model scope, roadmap, glo
 - **Do not use `[[Title]]` wiki links.** The renderer prints them literally, and `[[a, b], [c, d]]` is already used for matrices.
 - **Anchors are a public API.** Other chapters link to them, so never rename or delete an existing `{#anchor}`. New box anchors start with `box-` and must be unique within the chapter.
 - Toolkit sections are `{#T1}` … `{#T10}` in Chapter 8.
+
+### 5.1 Citations and the References list
+
+- **Cite papers, linked to the paper.** Where the text names a result, effect, experiment, method or historical attribution, cite the original paper (or an accessible review or pedagogical article, e.g. *Am. J. Phys.*, *J. Chem. Educ.*, *Rev. Mod. Phys.*) inline, author–year, linked through its DOI: `([Bohm 1952](https://doi.org/10.1103/PhysRev.85.166))`. Two authors: `[Einstein & Podolsky 1935](…)`; three or more: `[Scully et al. 1991](…)`. No textbooks or web pages; a historical paper without a DOI may link a stable scan of the paper itself.
+- **Links are `https://` only.** Percent-encode `(` `)` `<` `>` in a URL as `%28 %29 %3C %3E` (some DOIs contain parentheses). The renderer opens these in a new tab; any other scheme stays literal text.
+- **Placement.** Put a citation at the end of the sentence it supports, never in a heading, a `<summary>` line, a display-equation line, a demo/figure fence, a code span or a bold span. Keep main text light: one citation per claim.
+- **The list.** The chapter ends with `## References {#references}` after the Answers box: one line of intro, then a bullet per work, sorted by the first author's surname, ties by year (1926a before 1926b), with "and" before the last author and the same journal abbreviation wherever a journal recurs: `- D. Bohm, "Title as published," *Phys. Rev.* 85, 166 (1952). [doi:10.1103/PhysRev.85.166](https://doi.org/10.1103/PhysRev.85.166)`.
+- **Verify every DOI** against its Crossref record (title, first author, year, journal, volume, page) and check it isn't retracted before adding it; never write a DOI from memory. Every inline-cited URL must appear in the list and every list entry must be cited. The linter checks: link syntax and https-only targets, including scheme-less `doi.org/…` (`cite-url`); links in headings, `<summary>` lines, fences, display-equation lines and bold spans (`cite-place`); cited links missing from the list, and References not being the last section (`cite-list`); unused entries (`cite-unused`). It does not check list order, entry format, or that a paper supports its sentence: check those by hand.
 
 ## 6. Chapter 8 Toolkit labels
 

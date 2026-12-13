@@ -1183,3 +1183,78 @@ test('fifth-review linter edge cases: bullet-before-Check, formatted Check witho
     assert.match(l3c[1].msg, /not one/);
   });
 });
+
+test('bibliography rules: https-only well-formed links, no links in headings/summaries, References list matches inline citations', () => {
+  const lines = [
+    '# 1. Citations',
+    '',
+    'Bohm wrote it down ([Bohm 1952](https://doi.org/10.1103/PhysRev.85.166)).',
+    'Encoded parens are fine ([A 1980](https://doi.org/10.1016/0030-4018%2880%2990069-3)).',
+    'Raw parens break ([B 1980](https://doi.org/10.1016/0030-4018(80)90069-3)).',
+    'Plain http is refused ([C 1999](http://example.org/c)).',
+    'A bare scheme is refused ([D 2000](doi:10.1000/d)).',
+    'Code is ignored: `[E](http://x)`.',
+    'Not in the list ([F 2001](https://doi.org/10.1000/f)).',
+    '',
+    '## 1.1 Heading with a link [G](https://doi.org/10.1000/g)',
+    '',
+    '## References {#references}',
+    '',
+    '- D. Bohm, *Phys. Rev.* 85, 166 (1952). [doi:10.1103/PhysRev.85.166](https://doi.org/10.1103/PhysRev.85.166)',
+    '- A. A, *Opt. Commun.* (1980). [doi](https://doi.org/10.1016/0030-4018%2880%2990069-3)',
+    '- G. G. [doi](https://doi.org/10.1000/g)',
+    '- Unused. [doi](https://doi.org/10.1000/unused)',
+  ];
+  const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
+  withTempChapter('01-cite.md', lines.join('\n'), (filePath) => {
+    const res = runLinter([filePath]);
+    const diags = parseDiagnostics(res.stdout);
+    const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
+    assert.deepEqual(at('cite-url'), [ln('Raw parens'), ln('Plain http'), ln('A bare scheme')], res.stdout);
+    assert.deepEqual(at('cite-place'), [ln('Heading with a link')], res.stdout);
+    assert.deepEqual(at('cite-list'), [ln('Not in the list')], res.stdout);
+    assert.deepEqual(at('cite-unused'), [ln('Unused.')], res.stdout);
+  });
+  withTempChapter('02-nolist.md', '# 2. X\n\nCited ([Bohm 1952](https://doi.org/10.1103/PhysRev.85.166)).\n', (filePath) => {
+    const diags = parseDiagnostics(runLinter([filePath]).stdout);
+    assert.deepEqual(diags.filter((d) => d.rule === 'cite-list').map((d) => d.msg.includes('no \'## References')), [true]);
+  });
+});
+
+test('bibliography placement: no links in fences, display equations or bold spans; no scheme-less targets; References last', () => {
+  const U = 'https://doi.org/10.1000/a';
+  const lines = [
+    '# 3. Placement',
+    '',
+    `Fine in prose ([A 1990](${U})).`,
+    '',
+    `> **Note:** callouts may cite even with = signs ([A 1990](${U})).`,
+    '',
+    `> *E* = 1 ([A 1990](${U})) &nbsp;&nbsp; (a.u.)`,
+    '',
+    `A **bold phrase ([A 1990](${U}))** is refused, but **bold** then ([A 1990](${U})) is fine.`,
+    '',
+    '```demo',
+    `{"label": "x", "caption": "see [A 1990](${U})"}`,
+    '```',
+    '',
+    'Protocol-relative ([B](//doi.org/10.1000/b)), bare host ([C](doi.org/10.1000/c)) and bare DOI ([D](10.1000/d)).',
+    '',
+    '## References {#references}',
+    '',
+    `- A. A. [doi](${U})`,
+    '',
+    '<details>',
+    '<summary>Answers</summary>',
+    '</details>',
+  ];
+  const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
+  withTempChapter('03-place.md', lines.join('\n'), (filePath) => {
+    const res = runLinter([filePath]);
+    const diags = parseDiagnostics(res.stdout);
+    const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
+    assert.deepEqual(at('cite-place'), [ln('> *E* = 1'), ln('A **bold phrase'), ln('"caption"')], res.stdout);
+    assert.deepEqual(at('cite-url'), [ln('Protocol-relative'), ln('Protocol-relative'), ln('Protocol-relative')], res.stdout);
+    assert.deepEqual(at('cite-list'), [ln('<details>')], res.stdout);
+  });
+});

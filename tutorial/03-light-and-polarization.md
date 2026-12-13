@@ -21,7 +21,7 @@ Laser pulses and single photons drive the electronic transitions that spectrosco
 - **Coulomb's law and the electric field:** two charges *q*₁ and *q*₂ a distance *r* apart push or pull on each other with a force of size \|*q*₁*q*₂\|/(4πε₀*r*²). Their potential energy is *U* = *q*₁*q*₂/(4πε₀*r*), where ε₀ = 8.854 × 10⁻¹² F/m is the vacuum permittivity. For the electron and proton (*q* = −*e* and +*e*), *U* = −*e*²/(4πε₀*r*): this is hydrogen's potential from Chapter 1. Every charge surrounds itself with an **electric field ℰ**. It is an arrow at each point giving the force per unit charge that another charge placed there would feel, so a charge *q* feels **F** = *q***ℰ** (units of ℰ: V/m). For scale, the proton's field one Bohr radius away is 5.14 × 10¹¹ V/m.
 - **Uniform field = tilted potential:** in a uniform field ℰ along *z* the voltage (electric potential) falls steadily, *V* = −ℰ*z*, so a charge *q* has potential energy *U* = *qV* = −*q*ℰ*z*. For the electron (*q* = −*e*) that is *U* = +*e*ℰ*z*: the field tilts the energy landscape uphill toward +*z* and pulls the electron cloud toward −*z*.
 - **Electric dipole moment:** a charge distribution with separated + and − charge has dipole moment **d** = Σ *q*<sub>*i*</sub>**r**<sub>*i*</sub> (units C·m, or debye: 1 D = 3.336 × 10⁻³⁰ C·m). Physicists' **d** points from the negative toward the positive charge, opposite to the crossed arrow many general-chemistry books draw. In a field its energy is *U* = −**d** · **ℰ**, lowest when the dipole lines up with the field (as polar molecules do). The electron at position **r** relative to the proton has **d** = −*e***r**.
-- **Light is a traveling electromagnetic wave:** oscillating electric (**ℰ**) and magnetic (**B**) fields, perpendicular to each other and to the direction of travel, moving at *c* = 2.998 × 10⁸ m/s. At a fixed point the field swings back and forth ν times per second; this is the **frequency**, in Hz. At a fixed instant, neighboring crests are a **wavelength** λ apart. The wave moves one wavelength per cycle, so *c* = λν. Each photon carries energy *E* = *hν* = *hc*/λ, with Planck's constant *h* = 6.626 × 10⁻³⁴ J·s. A handy form is *E* in eV ≈ 1239.84 / (λ in nm).
+- **Light is a traveling electromagnetic wave:** oscillating electric (**ℰ**) and magnetic (**B**) fields, perpendicular to each other and to the direction of travel, moving at *c* = 2.998 × 10⁸ m/s ([Maxwell 1865](https://doi.org/10.1098/rstl.1865.0008)). At a fixed point the field swings back and forth ν times per second; this is the **frequency**, in Hz. At a fixed instant, neighboring crests are a **wavelength** λ apart. The wave moves one wavelength per cycle, so *c* = λν. Each photon carries energy *E* = *hν* = *hc*/λ, with Planck's constant *h* = 6.626 × 10⁻³⁴ J·s. A handy form is *E* in eV ≈ 1239.84 / (λ in nm) ([Planck 1901](https://doi.org/10.1002/andp.19013090310); [Einstein 1905](https://doi.org/10.1002/andp.19053220607)).
 - **Brightness is intensity:** the **intensity** *I* of light is the energy it delivers per second per unit area (W/cm²). It grows as the **square** of the field's peak value ℰ₀, the wave's **amplitude** (§3.4).
 - **The spectrum and the chemistry it probes:**
 
@@ -112,7 +112,7 @@ A plus sign, cos(*kx* + ω<sub>L</sub>*t*), gives a wave moving toward −*x* in
 
 </details>
 
-**3. Companion magnetic field** (**B**₁ = (**k̂** × **ℰ**) / *c*): In vacuum, *B*₁ = ℰ/*c*. Take a bound electron of charge −*e* moving at speed *v*. The magnetic Lorentz force on it (Chapter 2) is at most *evB*₁ = (*v*/*c*)(*e*ℰ), so the magnetic force is at most *v*/*c* times the electric force. For hydrogen's electron, *v*/*c* ≈ α ≈ 1/137. Here α = *e*²/(4πε₀*ħc*) ≈ 1/137.036 is the dimensionless **fine-structure constant**. The Bohr-model speed is *v*₁ = α*c*, about 0.7% of light speed, and the quantum 1s electron's typical speed has the same value. So the magnetic push of the light is about 137 times weaker than its electric push, whatever the light's frequency.
+**3. Companion magnetic field** (**B**₁ = (**k̂** × **ℰ**) / *c*): In vacuum, *B*₁ = ℰ/*c*. Take a bound electron of charge −*e* moving at speed *v*. The magnetic Lorentz force on it (Chapter 2) is at most *evB*₁ = (*v*/*c*)(*e*ℰ), so the magnetic force is at most *v*/*c* times the electric force. For hydrogen's electron, *v*/*c* ≈ α ≈ 1/137. Here α = *e*²/(4πε₀*ħc*) ≈ 1/137.036 is the dimensionless **fine-structure constant**, introduced by [Sommerfeld 1916](https://doi.org/10.1002/andp.19163561702). The Bohr-model speed is *v*₁ = α*c*, about 0.7% of light speed, and the quantum 1s electron's typical speed has the same value. So the magnetic push of the light is about 137 times weaker than its electric push, whatever the light's frequency.
 
 <details>
 <summary>Level 1 · Picture: how fast does the electron move?</summary>
@@ -122,7 +122,7 @@ The electron's speed is set by a balance: the proton's electric pull bends its p
 <details>
 <summary>Level 2 · Key idea: the Bohr speed v₁ = αc</summary>
 
-In the Bohr model the lowest orbit (radius *r*, speed *v*, electron mass *m*<sub>e</sub>) obeys two conditions. The Coulomb pull supplies the centripetal force, and the angular momentum is one quantum *ħ*:
+In the Bohr model the lowest orbit (radius *r*, speed *v*, electron mass *m*<sub>e</sub>) obeys two conditions ([Bohr 1913](https://doi.org/10.1080/14786441308634955)). The Coulomb pull supplies the centripetal force, and the angular momentum is one quantum *ħ*:
 
 > *e*²/(4πε₀*r*²) = *m*<sub>e</sub>*v*²/*r*, &nbsp;&nbsp; *m*<sub>e</sub>*vr* = *ħ* &nbsp;&nbsp; (SI)
 
@@ -186,7 +186,7 @@ For such a small angle θ (in radians) the position-dependent factor is 1 plus a
 
 > *U* = −**d** · **ℰ**(*t*) = +*e* **r** · **ℰ**(*t*) &nbsp;&nbsp; (SI)
 
-The real error is smaller still. The first correction multiplies the dipole coupling, which flips sign under reflection through the nucleus, by *i* **k**·**r**, which also flips sign, so the product is even (parity-keeping). It therefore adds nothing to an allowed, parity-changing line such as 1s → 2p; it only drives very weak "forbidden" lines such as 1s → 3d, of order (*ka*₀)² ~ 10⁻⁵ times weaker. This **r** · **ℰ** way of writing the interaction is called the **length form**; an equivalent **velocity form** built from Chapter 2's vector potential **A** gives the same transition rates. The app uses the length form.
+The real error is smaller still. The first correction multiplies the dipole coupling, which flips sign under reflection through the nucleus, by *i* **k**·**r**, which also flips sign, so the product is even (parity-keeping). It therefore adds nothing to an allowed, parity-changing line such as 1s → 2p; it only drives very weak "forbidden" lines such as 1s → 3d, of order (*ka*₀)² ~ 10⁻⁵ times weaker. This **r** · **ℰ** way of writing the interaction is called the **length form**; an equivalent **velocity form** built from Chapter 2's vector potential **A** gives the same transition rates ([Göppert-Mayer 1931](https://doi.org/10.1002/andp.19314010303)). The app uses the length form.
 
 Full algebra: [The dipole approximation in numbers](tut:03#box-dipole-numbers).
 
@@ -372,7 +372,7 @@ At ω<sub>L</sub>*t* = 0 it points along +**x̂**. A quarter-cycle later, at ω<
 
 Since cos(ω<sub>L</sub>*t* − 270°) = −sin(ω<sub>L</sub>*t*), **ℰ**(*t*) sweeps from +**x̂** toward −**ŷ**—**clockwise** as viewed from +*z* (`Tilt = 90°`).
 
-**Convention: σ⁺/σ⁻ versus "left" and "right" (can be skipped on a first read).** σ⁺ and σ⁻ are fixed by the atom's +*z* quantization axis: counterclockwise and clockwise as seen from +*z*. They do not depend on the direction the beam travels. This label decides whether *m* goes up or down on absorption. A σ⁺ photon carries +*ħ* of angular momentum along *z*, so absorbing it raises *m* by 1; σ⁻ lowers it by 1 (Chapter 4 gives the rule). Optics and circular-dichroism books instead say "left" and "right", and two opposite conventions are in use, so check which one a source uses. Both conventions start from the **helicity**: the sense of rotation of the field about the direction of travel. For a beam travelling along +*z*, σ⁺ light has **positive helicity**: a receiver facing the oncoming light sees the field turn counterclockwise, and its angular momentum (+*ħ* per photon) points along the beam. The two conventions name that same light as follows:
+**Convention: σ⁺/σ⁻ versus "left" and "right" (can be skipped on a first read).** σ⁺ and σ⁻ are fixed by the atom's +*z* quantization axis: counterclockwise and clockwise as seen from +*z*. They do not depend on the direction the beam travels. This label decides whether *m* goes up or down on absorption. A σ⁺ photon carries +*ħ* of angular momentum along *z*, so absorbing it raises *m* by 1; σ⁻ lowers it by 1 (Chapter 4 gives the rule). Optics and circular-dichroism books instead say "left" and "right", and two opposite conventions are in use, so check which one a source uses. Both conventions start from the **helicity**: the sense of rotation of the field about the direction of travel. For a beam travelling along +*z*, σ⁺ light has **positive helicity**: a receiver facing the oncoming light sees the field turn counterclockwise, and its angular momentum (+*ħ* per photon) points along the beam ([Poynting 1909](https://doi.org/10.1098/rspa.1909.0060); [Beth 1936](https://doi.org/10.1103/PhysRev.50.115)). The two conventions name that same light as follows:
 
 | Beam direction | σ⁺ helicity | Traditional optics (receiver facing the source, clockwise = "right") | IEEE and particle physics (right-hand thumb along the beam) |
 | :--- | :--- | :--- | :--- |
@@ -546,9 +546,9 @@ Why does that produce 0.5\|2p,+1⟩ − 0.5\|2p,−1⟩ + (1/√2)\|2p,0⟩? Rec
 
 ## 3.4 Envelopes, Spectral Bandwidth & Intensity {#bandwidth}
 
-A light pulse is a fast oscillation at the carrier frequency ω<sub>L</sub> inside a slow envelope (§3.1). The app uses a different envelope in each light mode of §3.2. **Coherent EM wave** mode turns the field on and off smoothly with a sin²(π*t*/*T*) bump of duration *T*. **Single photon** mode uses an envelope that rises exponentially and stops abruptly at *T*: an excited atom's exponential decay run backwards ([Chapter 6](tut:06)). The exact shapes and the detuning unit are in [Pulse Shapes and the Detuning Control](tut:05#ch5-detuning-control).
+A light pulse is a fast oscillation at the carrier frequency ω<sub>L</sub> inside a slow envelope (§3.1). The app uses a different envelope in each light mode of §3.2. **Coherent EM wave** mode turns the field on and off smoothly with a sin²(π*t*/*T*) bump of duration *T*. **Single photon** mode uses an envelope that rises exponentially and stops abruptly at *T*: an excited atom's exponential decay run backwards ([Stobińska et al. 2009](https://doi.org/10.1209/0295-5075/86/14007); [Aljunid et al. 2013](https://doi.org/10.1103/PhysRevLett.111.103001); [Chapter 6](tut:06)). The exact shapes and the detuning unit are in [Pulse Shapes and the Detuning Control](tut:05#ch5-detuning-control).
 
-**The result (time–bandwidth rule, quoted).** A pulse that lasts only a finite time *T* cannot contain just one frequency. The shorter the pulse, the wider its spread of frequencies around ω<sub>L</sub>. This spread is the pulse's **bandwidth** Δω. Roughly,
+**The result (time–bandwidth rule, quoted).** A pulse that lasts only a finite time *T* cannot contain just one frequency. The shorter the pulse, the wider its spread of frequencies around ω<sub>L</sub>. This spread is the pulse's **bandwidth** Δω ([Gabor 1946](https://doi.org/10.1049/ji-3-2.1946.0074)). Roughly,
 
 > Δω · *T* ~ 2π &nbsp;&nbsp; (equivalently Δν · *T* ~ 1), &nbsp;&nbsp; so a pulse of *N* optical cycles has Δω/ω<sub>L</sub> ~ 1/*N*
 
@@ -556,11 +556,11 @@ A 10-cycle pulse has a spectral width of about 10% of its center frequency.
 
 This is why femtosecond (10⁻¹⁵ s) laser pulses always contain a broad band of colors: a 10 fs pulse at 800 nm spans roughly 100 nm of wavelengths (see P2 below). Read backwards, the same rule says that a short-lived excited state gives a broad spectral line. This is **lifetime broadening**. Its line shape is the **Lorentzian** described below. It is the shape of the natural line of an isolated atom, and also of lines broadened by collisions in a gas (pressure broadening).
 
-Multiplying by *ħ* (Δ*E* = *ħ*Δω) gives Δ*E* · *T* ~ 2π*ħ* = *h*, the energy–time relation, often quoted as Δ*E* · Δ*t* ≳ *ħ*. *(The exact constant—1, ½, 2π—depends on how "width" is defined, e.g. full width vs. standard deviation; Heisenberg's ħ/2 uses standard deviations. Read all of these as order-of-magnitude rules.)*
+Multiplying by *ħ* (Δ*E* = *ħ*Δω) gives Δ*E* · *T* ~ 2π*ħ* = *h*, the energy–time relation, often quoted as Δ*E* · Δ*t* ≳ *ħ*. *(The exact constant—1, ½, 2π—depends on how "width" is defined, e.g. full width vs. standard deviation; Heisenberg's ħ/2 uses standard deviations ([Heisenberg 1927](https://doi.org/10.1007/BF01397280); [Kennard 1927](https://doi.org/10.1007/BF01391200)). Read all of these as order-of-magnitude rules.)*
 
 **Precise versions (can be skipped on a first read).** Laser data sheets use a precise version: with both widths measured as the **full width at half maximum (FWHM)** of the intensity, a smooth Gaussian pulse has Δν · Δ*t* = 2 ln 2/π ≈ 0.441, and the app's sin² pulse of total length *T* has a spectral FWHM of about 1.44/*T* (so a 10-cycle sin² pulse is about 14% wide). Why is 14% wider than the rough 1/*N* = 10%? Because *T* is the full foot-to-foot length of the tapered sin² pulse. Most of its intensity sits in a shorter central peak, whose FWHM is only about 0.36 *T*. Measured that way, Δν · Δ*t* ≈ 0.52, close to the Gaussian's 0.441 ([T8](tut:08#T8)).
 
-A second quoted result: a wave whose amplitude **decays exponentially**, *e*<sup>−Γ*t*/2</sup> (so its intensity decays at the rate Γ), has a **Lorentzian** spectrum ∝ 1/[(ω − ω₀)² + (Γ/2)²], with full width Γ at half maximum. Both results come from Fourier analysis ([T8 · Fourier, time–bandwidth & Lorentzian](tut:08#T8)).
+A second quoted result: a wave whose amplitude **decays exponentially**, *e*<sup>−Γ*t*/2</sup> (so its intensity decays at the rate Γ), has a **Lorentzian** spectrum ∝ 1/[(ω − ω₀)² + (Γ/2)²], with full width Γ at half maximum ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). Both results come from Fourier analysis ([T8 · Fourier, time–bandwidth & Lorentzian](tut:08#T8)).
 
 <details>
 <summary>Level 1 · Picture: short pulses need many frequencies</summary>
@@ -661,7 +661,7 @@ Intensity is energy delivered per second per unit area. Because the energy store
 <details>
 <summary>Level 2 · Key idea: intensity I = ½cε₀ℰ₀²</summary>
 
-The energy stored per unit volume in an electric field ℰ is ½ε₀ℰ². In a vacuum EM wave (*B* = ℰ/*c*) the magnetic field stores an equal amount, so *u* = ε₀ℰ² in total. Cycle-averaging cos² gives ⟨*u*⟩ = ½ε₀ℰ₀² (for any polarization, since \|**ε**\|² = 1), and multiplying by light speed *c* gives the energy crossing unit area per second, the irradiance:
+The energy stored per unit volume in an electric field ℰ is ½ε₀ℰ². In a vacuum EM wave (*B* = ℰ/*c*) the magnetic field stores an equal amount, so *u* = ε₀ℰ² in total. Cycle-averaging cos² gives ⟨*u*⟩ = ½ε₀ℰ₀² (for any polarization, since \|**ε**\|² = 1), and multiplying by light speed *c* gives the energy crossing unit area per second, the irradiance ([Poynting 1884](https://doi.org/10.1098/rstl.1884.0016)):
 
 > *I* = *c* ⟨*u*⟩ = ½ *c* ε₀ ℰ₀² &nbsp;&nbsp; (SI)
 
@@ -723,3 +723,23 @@ Full algebra: [Evaluating I = ½cε₀ℰ₀²](tut:03#box-area-intensity).
 - **P2.** One cycle at 800 nm lasts λ/*c* = 800 × 10⁻⁹ / 2.998 × 10⁸ ≈ 2.67 fs, so 10 fs is about **3.7 cycles**. Using Δν · *T* ~ 1 (a pulse of *N* cycles has relative width ~1/*N*), the spectral width is about 1/3.7 ≈ **25–30%** of the center frequency: a very broadband pulse. (Laser makers quote 10 fs as an intensity FWHM; for a Gaussian pulse the precise rule Δν · Δ*t* ≈ 0.441 gives Δν ≈ 44 THz, about 12% of the 375 THz carrier, or roughly 94 nm. Same order of magnitude, as promised; the rough rule overestimates because the FWHM is shorter than the pulse's full length.)
 
 </details>
+
+## References {#references}
+
+Original papers and accessible reviews cited in this chapter. Links open the paper through its DOI.
+
+- S. A. Aljunid et al., "Excitation of a single atom with exponentially rising light pulses," *Phys. Rev. Lett.* 111, 103001 (2013). [doi:10.1103/PhysRevLett.111.103001](https://doi.org/10.1103/PhysRevLett.111.103001)
+- R. A. Beth, "Mechanical detection and measurement of the angular momentum of light," *Phys. Rev.* 50, 115 (1936). [doi:10.1103/PhysRev.50.115](https://doi.org/10.1103/PhysRev.50.115)
+- N. Bohr, "On the constitution of atoms and molecules," *Phil. Mag.* 26, 1 (1913). [doi:10.1080/14786441308634955](https://doi.org/10.1080/14786441308634955)
+- A. Einstein, "Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt" [On a heuristic point of view concerning the production and transformation of light], *Ann. Phys.* 322, 132 (1905). [doi:10.1002/andp.19053220607](https://doi.org/10.1002/andp.19053220607)
+- D. Gabor, "Theory of communication. Part 1: The analysis of information," *J. Inst. Electr. Eng. III* 93, 429 (1946). [doi:10.1049/ji-3-2.1946.0074](https://doi.org/10.1049/ji-3-2.1946.0074)
+- M. Göppert-Mayer, "Über Elementarakte mit zwei Quantensprüngen" [On elementary processes with two quantum jumps], *Ann. Phys.* 401, 273 (1931). [doi:10.1002/andp.19314010303](https://doi.org/10.1002/andp.19314010303)
+- W. Heisenberg, "Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik" [On the physical content of quantum-theoretical kinematics and mechanics], *Z. Phys.* 43, 172 (1927). [doi:10.1007/BF01397280](https://doi.org/10.1007/BF01397280)
+- E. H. Kennard, "Zur Quantenmechanik einfacher Bewegungstypen" [On the quantum mechanics of simple types of motion], *Z. Phys.* 44, 326 (1927). [doi:10.1007/BF01391200](https://doi.org/10.1007/BF01391200)
+- J. C. Maxwell, "A dynamical theory of the electromagnetic field," *Phil. Trans. R. Soc. Lond.* 155, 459 (1865). [doi:10.1098/rstl.1865.0008](https://doi.org/10.1098/rstl.1865.0008)
+- M. Planck, "Ueber das Gesetz der Energieverteilung im Normalspectrum" [On the law of energy distribution in the normal spectrum], *Ann. Phys.* 309, 553 (1901). [doi:10.1002/andp.19013090310](https://doi.org/10.1002/andp.19013090310)
+- J. H. Poynting, "On the transfer of energy in the electromagnetic field," *Phil. Trans. R. Soc. Lond.* 175, 343 (1884). [doi:10.1098/rstl.1884.0016](https://doi.org/10.1098/rstl.1884.0016)
+- J. H. Poynting, "The wave motion of a revolving shaft, and a suggestion as to the angular momentum in a beam of circularly polarised light," *Proc. R. Soc. Lond. A* 82, 560 (1909). [doi:10.1098/rspa.1909.0060](https://doi.org/10.1098/rspa.1909.0060)
+- A. Sommerfeld, "Zur Quantentheorie der Spektrallinien" [On the quantum theory of spectral lines], *Ann. Phys.* 356, 1 (1916). [doi:10.1002/andp.19163561702](https://doi.org/10.1002/andp.19163561702)
+- M. Stobińska, G. Alber, and G. Leuchs, "Perfect excitation of a matter qubit by a single photon in free space," *EPL* 86, 14007 (2009). [doi:10.1209/0295-5075/86/14007](https://doi.org/10.1209/0295-5075/86/14007)
+- V. Weisskopf and E. Wigner, "Berechnung der natürlichen Linienbreite auf Grund der Diracschen Lichttheorie" [Calculation of the natural line width on the basis of Dirac's theory of light], *Z. Phys.* 63, 54 (1930). [doi:10.1007/BF01336768](https://doi.org/10.1007/BF01336768)
