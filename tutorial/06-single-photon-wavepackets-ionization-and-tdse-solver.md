@@ -20,7 +20,7 @@ Three key physics and numerical ideas behind `electron_orbitals.html` deserve cl
 
 When an excited hydrogen atom undergoes **spontaneous emission** in free space, the probability that it is still excited falls exponentially, as *e*<sup>−Γ*t*</sup> ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). Here Γ is the **spontaneous decay rate** of [§4.2](tut:04#einstein-coefficients) (Γ = *A*<sub>21</sub>, lifetime τ = 1/Γ). The emitted photon is a finite burst of light, a **wavepacket**, and the slowly changing outline of its wave is its **envelope** ([Chapter 3, §3.4](tut:03)). The photon spreads out in all directions, in the pattern of an oscillating dipole. Its field amplitude starts with a sharp front and then fades as *e*<sup>−Γ*t*/2</sup>. That is half the rate, because probability goes as amplitude squared.
 
-The laws behind this, Maxwell's equations and the Schrödinger equation, are **time-reversal symmetric**: a movie of the process run backwards obeys the same laws. (If a magnetic field is present, it has to be reversed too.) In a two-level atom, emission always turns the excited atom into a ground-state atom plus a photon. Run backwards, a converging photon turns a ground-state atom into an excited one. So the single-photon pulse that a free-space atom absorbs best is the **time-reversed replica** of spontaneous emission ([Stobińska et al. 2009](https://doi.org/10.1209/0295-5075/86/14007)). It is an incoming dipole wave that converges on the atom from all directions. Its envelope **grows exponentially**, as *e*<sup>+Γ(*t*−*T*)/2</sup>, until the photon ends at time *T*, and then **cuts off abruptly**. The app's **Single photon** mode uses this pulse, played much faster than in nature ([§6.2](tut:06#time-compression)).
+The laws behind this, Maxwell's equations and the Schrödinger equation, are **time-reversal symmetric**: a movie of the process run backwards obeys the same laws. (If a magnetic field is present, it has to be reversed too.) In a two-level atom, emission always turns the excited atom into a ground-state atom plus a photon. Run backwards, a converging photon turns a ground-state atom into an excited one. So the single-photon pulse that a free-space atom absorbs best is the **time-reversed replica** of spontaneous emission ([Stobińska et al. 2009](https://doi.org/10.1209/0295-5075/86/14007)). It is an incoming dipole wave that converges on the atom from all directions. Its envelope **grows exponentially**, as *e*<sup>+Γ(*t*−*T*)/2</sup>, until the photon ends at time *T*, and then **cuts off abruptly**. We write this envelope as ξ(*t*). Its square is the photon's **arrival rate**: the chance per second that the photon arrives at time *t*. The app's **Single photon** mode uses this pulse, played much faster than in nature ([§6.2](tut:06#time-compression)).
 
 Why is this the best shape? While the photon arrives, the atom also radiates a wave of its own. For the time-reversed shape, this re-radiated wave cancels the rest of the photon's wave by **destructive interference**. So almost no light passes by, and almost the whole photon is taken up. The cancellation is perfect only for an infinitely long rising tail; a photon of finite duration *T* leaves a small leftover.
 
@@ -430,7 +430,7 @@ The absorbed branch is drawn as a smooth (coherent) superposition of the startin
 ### Branch Match: Which Part of Your Set-Up Can Couple
 The **Branch match** readout (beneath the **Wavepacket** row) is the fraction of your chosen starting state and polarization that can take part in the chosen transition at all. It is the electron-state fraction times the polarization fraction. It drops below 100% when selection rules, an orbital far from resonance, or Zeeman splitting block part of the state or of the polarization.
 
-In **Single photon** mode the atom and the light exchange exactly one photon, between the starting level and the target. So no second photon can lift the electron further, or step it on from one Zeeman sublevel to the next. You are still free to choose *any* starting superposition and *any* polarization vector **ε**. So the app does not quietly strengthen the photon until everything couples. Nor does it draw a superposition that would vanish once the photon is ignored (the optional part at the end of this section explains why it would). Instead, `electron_orbitals.html` **keeps only the active part of the electron state and of ε**; that part of **ε** is called **ε**<sub>int</sub>.
+In **Single photon** mode the atom and the light exchange exactly one photon, between the starting level and the target. So no second photon can lift the electron further, or step it on from one Zeeman sublevel to the next. You are still free to choose *any* starting superposition and *any* polarization vector **ε**. When only part of that set-up can couple, `electron_orbitals.html` **keeps only the active part of the electron state and of ε**. That part of **ε** is called **ε**<sub>int</sub>.
 
 Click **Match** beside the polarization chips to set **ε** to the polarization the transition needs. [Four cases of Branch match](tut:06#box-branch-cases) gives worked examples, including the field values of the next two demos.
 
@@ -486,6 +486,8 @@ The next two demos use fields of 11.8 kT and 94 T, above the 20 T lab range. So 
   }
 }
 ```
+
+The cases show why the app does not quietly strengthen the photon until everything couples. Nor does it draw a superposition that would vanish once the photon is ignored (the optional part at the end of this section explains why it would).
 
 To sum up: the animation shows the absorbed branch, drawn as a coherent superposition, timed by the cascade model and ending 100% in the target. The note's odds are Branch match × cascade absorption, never more than the branching ratio.
 
@@ -658,7 +660,7 @@ This mode is a grid solver. During strong laser/RF pulses, `electron_orbitals.ht
 
 ### Pen-and-Paper Practice
 - **P1 [Core].** (a) In **Single photon** mode, `det` is measured in units of half the natural linewidth, Γ<sub>tot</sub>/2. Why does a detuning of `det = 1.0` still leave absorption odds near 80% (1/(1 + 1²/4))? (b) Why can `2s → 3p` never exceed ~12% absorption, even with a perfectly shaped resonant photon?
-- **P2 [Stretch].** Insert the time-reversed photon ξ(*t*) = *C e*<sup>+Γ(*t*−*T*)/2</sup> into (★) of [Integrating factor and the branching-ratio bound](tut:06#box-cascade-key) for a two-level atom and show that *P*<sub>abs</sub> = 1 − *e*<sup>−Γ*T*</sup>. Evaluate it for Γ*T* = 3 and Γ*T* = 5. Why can no other photon shape of the same duration do better?
+- **P2 [Stretch].** Insert the time-reversed photon's envelope ξ(*t*) = *C e*<sup>+Γ(*t*−*T*)/2</sup> into (★) of [Integrating factor and the branching-ratio bound](tut:06#box-cascade-key) for a two-level atom and show that *P*<sub>abs</sub> = 1 − *e*<sup>−Γ*T*</sup>. Evaluate it for Γ*T* = 3 and Γ*T* = 5. Why can no other photon shape of the same duration do better?
 
 <details>
 <summary>Answers</summary>
