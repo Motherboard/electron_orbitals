@@ -493,6 +493,10 @@ The *x* and *y* slider settings decide the shape of the field's path:
 
 The *z* amplitude slider adds a third component and tilts the line or ellipse out of the *xy*-plane. Elliptical light is an unequal superposition of σ⁺ and σ⁻. For example, `x = 1 at 0°`, `y = 0.4 at 90°` is about **84.5% σ⁺ and 15.5% σ⁻** ([An ellipse is a big circle plus a small opposite circle](tut:03#box-ellipse)).
 
+```figure
+{"kind": "polarization-decomposition", "caption": "An elliptical field with full x-amplitude and 40% quarter-cycle-delayed y-amplitude is the sum of a large counterclockwise circle (1.4) and a small clockwise circle (0.6), so 84 percent of the light is sigma plus and 16 percent is sigma minus."}
+```
+
 <details>
 <summary>Level 2 · Key idea: decomposing elliptical light into σ⁺ and σ⁻</summary>
 
@@ -540,11 +544,7 @@ so the light is about **84% σ⁺ and 16% σ⁻**. Because σ⁺ drives 1s → \
 <details>
 <summary>Level 1 · Optional: an ellipse is a big circle plus a small opposite circle {#box-ellipse}</summary>
 
-Two arrows turning in opposite directions add up to a tip that traces an ellipse. If they have equal length, the ellipse squashes flat into a line (linear light). If one is longer, the ellipse is fat and turns the way the longer arrow turns. For `x = 1`, `y = 0.4 at 90°` the counterclockwise (σ⁺) arrow is half the sum of the two amplitudes long, 0.7. The clockwise (σ⁻) arrow is half their difference, 0.3. When the *x* swing peaks, both arrows point along +*x* and add up to 1. A quarter-cycle later they point opposite ways along *y* and leave 0.7 − 0.3 = 0.4. The figure labels them by their coefficients on the σ⁺ and σ⁻ unit vectors, 1.4/√2 and 0.6/√2, the same 7 : 3 ratio. The share of each helicity is its squared length divided by the total.
-
-```figure
-{"kind": "polarization-decomposition", "caption": "An elliptical field with full x-amplitude and 40% quarter-cycle-delayed y-amplitude is the sum of a large counterclockwise circle (1.4) and a small clockwise circle (0.6), so 84 percent of the light is sigma plus and 16 percent is sigma minus."}
-```
+Two arrows turning in opposite directions add up to a tip that traces an ellipse. If they have equal length, the ellipse squashes flat into a line (linear light). If one is longer, the ellipse is fat and turns the way the longer arrow turns. For `x = 1`, `y = 0.4 at 90°` the counterclockwise (σ⁺) arrow is half the sum of the two amplitudes long, 0.7. The clockwise (σ⁻) arrow is half their difference, 0.3. When the *x* swing peaks, both arrows point along +*x* and add up to 1. A quarter-cycle later they point opposite ways along *y* and leave 0.7 − 0.3 = 0.4. The figure in the main text above labels them by their coefficients on the σ⁺ and σ⁻ unit vectors, 1.4/√2 and 0.6/√2, the same 7 : 3 ratio. The share of each helicity is its squared length divided by the total.
 
 </details>
 
@@ -670,7 +670,15 @@ The two light modes of §3.2 give their pulses different envelopes (§3.1). **Co
 
 **The result (time–bandwidth rule, quoted).** A pulse that lasts only a finite time *T* cannot contain just one frequency. The shorter the pulse, the wider its spread of frequencies around its center frequency. This spread is the pulse's **bandwidth** Δω ([Gabor 1946](https://doi.org/10.1049/ji-3-2.1946.0074)). Roughly, bandwidth times duration is a fixed number, so a pulse of *N* optical cycles has a spectral width of about 1/*N* of its center frequency. A 10-cycle pulse has a spectral width of about 10% of its center frequency.
 
+```figure
+{"kind": "fourier-pulse", "caption": "Drag the duration slider. Fewer cycles in time give a wider spectrum: the readout shows that width times duration stays roughly constant.", "cycles": 10, "envelope": "sin2"}
+```
+
 So femtosecond (10⁻¹⁵ s) laser pulses always contain a broad band of colors. The 1/*N* rule is good only to a factor of 2–3, because pulse length and width can be measured in different ways. For a 10 fs pulse at 800 nm (about 3.7 cycles) it gives about 27%, roughly 200 nm. The precise rule for a smooth laser pulse gives about 12%, roughly 100 nm (see P2 below). Read backwards, the same rule shapes spectral lines. A slowly decaying wave (like an excited atom emitting light) is almost a pure frequency, with a narrow spectrum whose width is set by its decay rate. So a short-lived excited state gives a broad spectral line: **lifetime broadening**. The line's shape is the **Lorentzian**, which has broader "wings" than a bell curve. It is the shape of the natural line of an isolated atom, and also of lines broadened by collisions in a gas (pressure broadening). Converting frequency to energy turns the same rule into the energy–time relation: energy spread times duration is about Planck's constant *h*. Why short pulses need many frequencies is pictured in [Short pulses need many frequencies](tut:03#box-short-pulses).
+
+```figure
+{"kind": "fourier-pulse", "caption": "An exponentially decaying wave, the time-reverse of the single-photon envelope, has a Lorentzian spectrum whose width equals the decay rate.", "cycles": 10, "envelope": "exp"}
+```
 
 <details>
 <summary>Level 2 · Key idea: two-frequency bandwidth estimate and exponential decay</summary>
@@ -751,14 +759,6 @@ the Lorentzian.
 <summary>Level 1 · Optional: short pulses need many frequencies {#box-short-pulses}</summary>
 
 A pure frequency is a wave that never starts and never stops. To build a finite pulse that turns on and off, you combine waves of slightly different frequencies that line up in the middle and **cancel** each other at the edges. To drift out of step and cancel within a shorter time, those waves must differ more widely in frequency—so fewer optical cycles always mean a broader spread of frequencies.
-
-```figure
-{"kind": "fourier-pulse", "caption": "Drag the duration slider. Fewer cycles in time give a wider spectrum: the readout shows that width times duration stays roughly constant.", "cycles": 10, "envelope": "sin2"}
-```
-
-```figure
-{"kind": "fourier-pulse", "caption": "An exponentially decaying wave, the time-reverse of the single-photon envelope, has a Lorentzian spectrum whose width equals the decay rate.", "cycles": 10, "envelope": "exp"}
-```
 
 </details>
 

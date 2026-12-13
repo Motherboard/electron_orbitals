@@ -12,7 +12,7 @@ For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed 
 > - Turned on, it raises every level and shifts spectral lines. It squeezes orbitals toward the field axis, and some also stretch along it. It mixes *s* with *d*, and *p* with *f*: it blends them into superpositions, as in [Chapter 1](tut:01).
 > - In the extreme (white dwarfs, neutron stars) the field, not the nucleus, holds the electron sideways, and atoms become thin cigars along the field: the **Landau regime**.
 >
-> **First read:** §9.1 (where the term comes from), §9.2 (how big it is) and the demos in §9.3–9.4. For the pictures, open the box [the energy of the field's extra swirl](tut:09#box-ch9-swirl) in §9.1 and [why big orbits feel the bowl so much more](tut:09#box-ch9-n4) in §9.2. <!-- lint-ignore: level-ref -->
+> **First read:** §9.1 (where the term comes from), §9.2 (how big it is) and the demos in §9.3–9.4. The figures in §9.1 and §9.2 show the bowl and why big orbits feel it so much more.
 >
 > **How to read the boxes:** As in the other chapters, the main text is Level 1. A **Level 1 · Optional** box gives an extra picture without algebra, and a **Level 2 · Key idea** box, right after the sentence it explains, gives the argument in a few key equations. A **Level 3 · Full derivation** box inside it works through every algebraic step, starting from the tools you need (linking to the [Math Toolkit](tut:08)). <!-- lint-ignore: level-ref -->
 
@@ -26,14 +26,14 @@ Chapter 2 ([§2.0](tut:02#magnetism-primer)) brought the field into quantum mech
 - a cross term that combines old motion and swirl: the **linear Zeeman** term of Chapter 2. It depends on the angular momentum about the field axis, whose value on an orbital is *m*, and it shifts each level by *mB*/2 and does nothing else;
 - the swirl's own kinetic energy: the **diamagnetic** term (the name is explained at the end of this section). It is half the square of the swirl speed, ½ × (*B*ρ<sub>cyl</sub>/2)² = *B*²ρ<sub>cyl</sub>²/8 in atomic units, where the electron's mass is 1 ([Schiff & Snyder 1939](https://doi.org/10.1103/PhysRev.55.59)). It needs no motion of the electron's own, so even 1s (*m* = 0, no cross term) feels it. It is a potential energy that grows with the distance ρ<sub>cyl</sub> from the field axis, like a gentle bowl around the *z*-axis.
 
+```figure
+{"kind": "gradient-contour", "fn": "bowl", "caption": "Top view of the bowl x² + y², where the centre is the field (z) axis: drag the dot outward and it climbs higher. The arrow points uphill, away from the axis, so the energy is lowered by moving inward, which is why the cloud squeezes toward the axis. The app's bowl is the same shape multiplied by B²/8."}
+```
+
 <details>
 <summary>Level 1 · Optional: the energy of the field's extra swirl {#box-ch9-swirl}</summary>
 
 Picture a walker on a turning record. Seen from the room, the walker's velocity is their own walking plus the record's motion at that spot. A walker going with the turn moves faster and has more kinetic energy; one going against it has less. That difference is the cross term. A walker standing still is still carried round, and that motion alone has energy: the bowl.
-
-```figure
-{"kind": "gradient-contour", "fn": "bowl", "caption": "Top view of the bowl x² + y², where the centre is the field (z) axis: drag the dot outward and it climbs higher. The arrow points uphill, away from the axis, so the energy is lowered by moving inward, which is why the cloud squeezes toward the axis. The app's bowl is the same shape multiplied by B²/8."}
-```
 
 </details>
 
@@ -98,14 +98,14 @@ How far does the bowl raise a level? While the field is too weak to change the c
 - It grows as ***B*²**, so it is negligible in weak fields and explodes in strong ones.
 - ⟨ρ<sub>cyl</sub>²⟩ grows as ***n*⁴**, because orbit radii grow as about *n*², so their squares grow as *n*⁴. The values are 2 *a*₀² for 1s, 24 for 2p<sub>±1</sub>, 28 for 2s, and up to about 4800 for *n* = 7. The 2p and 2s values are derived in [Evaluating ⟨ρ_cyl²⟩ for 2p, ±1 and 2s](tut:02#box-ch2-rho2).
 
-<details>
-<summary>Level 1 · Optional: why big orbits feel the bowl so much more {#box-ch9-n4}</summary>
-
-The bowl's height grows with the square of the distance from the axis, so an orbit twice as wide sits on average four times higher up the bowl. The Bohr-model orbit of shell *n* has a radius of *n*² Bohr radii, so the widest *n* = 7 cloud sees the bowl about 2400 times more strongly than 1s.
-
 ```figure
 {"kind": "radial-distribution", "state": "3d", "caption": "Switch between 1s, 2p and 3d: the main peak of P(r), the most likely distance from the nucleus, moves out to 1, 4 and 9 a0, which is n². The bowl's height goes with the square of that distance, so the shift grows as n⁴, much faster than the size."}
 ```
+
+<details>
+<summary>Level 1 · Optional: why big orbits feel the bowl so much more {#box-ch9-n4}</summary>
+
+The bowl's height grows with the square of the distance from the axis, so an orbit twice as wide sits on average four times higher up the bowl. The widest *n* = 7 cloud, about 49 times wider than 1s, therefore feels the bowl about 49² ≈ 2400 times more strongly.
 
 </details>
 
