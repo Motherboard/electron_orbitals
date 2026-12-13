@@ -151,7 +151,7 @@ It is the same equation with every constant equal to 1: −½∇² is the kineti
 </details>
 
 ### Why a Single Orbital's Cloud Stands Still (Separation of Variables)
-A single orbital's whole wave only turns its phase, like a clock hand of fixed length, at a steady rate set by its energy. All bound states turn the same way, faster for deeper, more tightly bound levels. Density depends only on the hand's length, not its direction, so it never changes: a single orbital is a **stationary state** ([A phase clock](tut:01#box-phase-clock)). Superposed orbitals of *different* energies turn at different rates, and the density moves (§1.3).
+A single orbital's whole wave only turns its phase, like a clock hand of fixed length, at a steady rate set by its energy. All bound states turn the same way, faster for deeper, more tightly bound levels. Density depends only on the hand's length, not its direction, so it never changes: a single orbital is a **stationary state** ([A phase clock](tut:01#box-phase-clock)). The shapes that can turn this way, and their energies, are fixed by the **time-independent Schrödinger equation**: the Schrödinger equation for a wave that only turns its phase. Superposed orbitals of *different* energies turn at different rates, and the density moves (§1.3).
 
 <details>
 <summary>Level 1 · Optional: a phase clock {#box-phase-clock}</summary>
@@ -892,7 +892,7 @@ Each component carries its own spinning phase clock, turning at a rate set by it
 
 When the hands line up, the two orbital waves add where they have the same sign and cancel where they have opposite signs. Half a beat later the hands point opposite ways, and the roles swap. For 1s + 2p,0 (where 2p,0 is positive above the *xy*-plane and negative below), the cloud bulges up, then down, then up again: the slosh you see in the demo. It is the same effect as the "beats" you hear from two tuning forks at slightly different pitches.
 
-For **1s + 2p, 0**, Δ*E* = (−1/8) − (−1/2) = 3/8 Ha ≈ 10.204 eV, so ν₂₁ ≈ 2.47 × 10¹⁵ Hz: one full beat every 0.41 fs. This is a true oscillating **electric dipole**: charge that shifts back and forth between two sides. An oscillating charge absorbs and emits light at its own oscillation frequency. Here that frequency is ν₂₁, the gap Δ*E* divided by *h*: the **Lyman-α** line, the first line of the Lyman series. Its wavelength is λ ≈ 121.50 nm for the simulator's fixed, infinitely heavy nucleus; real hydrogen, whose proton recoils slightly, gives 121.57 nm.
+In atomic units the 1s + 2p, 0 gap is (−1/8) − (−1/2) = 3/8 Ha, and dividing it by *h* gives a beat frequency of about 2.47 × 10¹⁵ Hz. An oscillating charge absorbs and emits light at its own oscillation frequency, so this is also the frequency of the Lyman-α line, the first line of the Lyman series. The simulator's fixed, infinitely heavy nucleus puts it at 121.50 nm; real hydrogen, whose proton recoils slightly, gives 121.57 nm.
 
 </details>
 
@@ -1411,7 +1411,7 @@ so every dot keeps the value of *f* it started with. Each dot has one well-defin
 </details>
 
 ### Why Doesn't the 1s Electron Fall Into the Proton? {#no-collapse}
-Classically, a bound electron should radiate its energy and spiral into the proton; standard quantum mechanics prevents this twice over. First, 1s is the lowest-energy state. The **Heisenberg uncertainty principle** ([Heisenberg 1927](https://doi.org/10.1007/BF01397280)) makes squeezing the electron into a small region cost kinetic energy. A rough estimate in atomic units: confining the electron to a region of size *r* costs a kinetic energy *K* ≈ 1/(2*r*²), while the proton's pull gives a potential energy *V* = −1/*r* (energies in hartrees, *r* in *a*₀):
+Classically, a bound electron should radiate its energy and spiral into the proton; standard quantum mechanics prevents this twice over. First, 1s is the lowest-energy state. The **Heisenberg uncertainty principle** ([Heisenberg 1927](https://doi.org/10.1007/BF01397280)) makes squeezing the electron into a small region cost kinetic energy. Squeezing the cloud to a size *r* forces a momentum spread of about *ħ*/*r*, and the kinetic energy grows as the square of that spread. A rough estimate in atomic units: confining the electron to a region of size *r* costs a kinetic energy *K* ≈ 1/(2*r*²), while the proton's pull gives a potential energy *V* = −1/*r* (energies in hartrees, *r* in *a*₀):
 
 | *r* (*a*₀) | *K* ≈ 1/(2*r*²) | *V* = −1/*r* | *K* + *V* |
 | :--- | :--- | :--- | :--- |
