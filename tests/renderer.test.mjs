@@ -1263,3 +1263,27 @@ test('Age-based trail alpha fade in WebGL2 (pushHistTrailGL) and Canvas 2D (draw
   assert.ok(brightest && brightest.lineTos >= 38, `Expected brightest age band (age < 2) to hold >= 38 of 40 recent points, got ${JSON.stringify(bandLineTos)}`);
   assert.ok(bandLineTos.length === 3, `Expected 3 populated age bands (ab=0,2,4), got ${JSON.stringify(bandLineTos)}`);
 });
+
+test('animation clock eases after a pulse instead of jumping, so the swirl built up during the pulse does not suddenly speed up', () => {
+  // During a pulse tscale() is capped by the carrier frequency and the pulse length (25 au/s for a 1π 1s→2p σ⁺ pulse); once the
+  // pulse ends it switches to the orbital-size clock (46 au/s for 2p). The dots already circulate at m/ρ² by the end of the pulse,
+  // so a step change in the clock shows as a sudden ×1.8 speed-up of the rotation (and of the trail length).
+  const s = SCRIPT_SRC.indexOf('const ANIM_CLOCK_TAU='), e = SCRIPT_SRC.indexOf('/* === ANIM_CLOCK_END === */');
+  assert.ok(s >= 0 && e > s, 'animClockStep must exist in electron_orbitals.html');
+  const ctx = { Math };
+  vm.runInNewContext(SCRIPT_SRC.slice(s, e) + '\nglobalThis.f=animClockStep;globalThis.tau=ANIM_CLOCK_TAU;', ctx);
+  const st = {}, dt = 1 / 60, tsPulse = 25.1, tsFree = 46.3;
+  for (let k = 0; k < 120; k++) assert.equal(ctx.f(st, tsPulse, dt, true), tsPulse, 'the pulse clock stays exact (worker chunks are timed with it)');
+  const after = [];
+  for (let k = 0; k < 4 * 60; k++) after.push(ctx.f(st, tsFree, dt, false));
+  assert.ok(after[0] <= 1.03 * tsPulse, `first frame after the pulse must not jump: ${after[0]}`);
+  for (let k = 1; k < after.length; k++) {
+    assert.ok(after[k] >= after[k - 1] - 1e-12, 'eases monotonically');
+    assert.ok(after[k] / after[k - 1] <= 1.03, 'no frame-to-frame jump above 3%');
+  }
+  assert.ok(Math.abs(after.at(-1) - tsFree) / tsFree < 0.01, `reaches the free clock within 4 s: ${after.at(-1)}`);
+  assert.ok(ctx.tau >= 0.3 && ctx.tau <= 1.5, 'time constant is long enough to see, short enough not to lag');
+  // frame() must advance time and size trails with the eased clock
+  const frameSrc = SCRIPT_SRC.slice(SCRIPT_SRC.indexOf('function frame(now)'), SCRIPT_SRC.indexOf('function frame(now)') + 600);
+  assert.match(frameSrc, /ts = animClockStep\(animClock, tscale\(\), dt, !!pulse\)/);
+});

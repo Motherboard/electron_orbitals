@@ -1769,7 +1769,7 @@ test('tutorial figure blocks, toolkit links and heading anchors render safely', 
   assert.ok(withComments.includes('<h3 id="tut-a-h1" tabindex="-1">Heading</h3>'), `Trailing comment on heading broke anchor: ${withComments}`);
   assert.equal((withComments.match(/<blockquote/g) || []).length, 1, `Blockquote comment must not split callout: ${withComments}`);
   assert.ok(
-    withComments.includes('<details class="tut-details" id="tut-a-box-foo" tabindex="-1"><summary>Level 2 · Key idea: Foo</summary>'),
+    withComments.includes('<details class="tut-details" id="tut-a-box-foo" tabindex="-1"><summary><span class="tut-sum-txt">Level 2 · Key idea: Foo</span></summary>'),
     `Expected indented/commented <summary> anchor to render cleanly: ${withComments}`
   );
   assert.ok(!withComments.includes('{#box-foo}'), `Summary anchor syntax leaked into HTML: ${withComments}`);
@@ -1780,7 +1780,7 @@ test('tutorial figure blocks, toolkit links and heading anchors render safely', 
     []
   );
   assert.ok(
-    boxAnchored.startsWith('<details class="tut-details" id="tut-a-box-foo" tabindex="-1"><summary>Level 2 · Key idea: Foo</summary>'),
+    boxAnchored.startsWith('<details class="tut-details" id="tut-a-box-foo" tabindex="-1"><summary><span class="tut-sum-txt">Level 2 · Key idea: Foo</span></summary>'),
     `Expected anchored <details> with stripped summary, got: ${boxAnchored}`
   );
 
@@ -2392,4 +2392,29 @@ test('radial-distribution figure integrates exactly to the shell radius', () => 
   assert.equal(mount({ state: '2s', r: 1 }).read(), '3.43');
   assert.equal(mount({ state: '1s', r: 99 }).read(), '100.00');
   assert.equal(mount({ state: '2s', r: 'x' }).read(), '5.27', 'non-numeric r falls back to 2 a0');
+});
+
+test('tutorial summaries keep sub/sup inline, and the real-orbital note detects real superpositions with m != 0', () => {
+  // 1. A <summary> is display:flex, so its content is wrapped in one span; otherwise each <sub> becomes its own flex column
+  const tutStart = SCRIPT_SRC.indexOf('function parseTutInline(');
+  const tutEnd = SCRIPT_SRC.indexOf('function initTutorial(');
+  const sb = { Math, Number, Array, Object, JSON, String };
+  vm.runInNewContext(SCRIPT_SRC.slice(tutStart, tutEnd) + '\nglobalThis.__tut={renderTutMarkdown};', sb);
+  const html = sb.__tut.renderTutMarkdown(['<details>', '<summary>Level 2 · Key idea: why 2p<sub>x</sub> turns at ω<sub>Larmor</sub></summary>', '', 'Body.', '', '</details>'].join('\n'), []);
+  assert.match(html, /<summary><span class="tut-sum-txt">[^<]*why 2p<sub>x<\/sub> turns at ω<sub>Larmor<\/sub><\/span><\/summary>/);
+  assert.ok(HTML_SRC.includes('#tut-body details.tut-details>summary>.tut-sum-txt{'), 'summary text span must have its own flex rule');
+
+  // 2. ψ is real up to a global phase (Condon-Shortley Y_l,-m = (-1)^m Y_lm*) exactly when |c_-m| = |c_m| and
+  //    mπ - φ_m - φ_-m is the same for every term; then the Bohmian velocity at B = 0 is zero
+  const s = SCRIPT_SRC.indexOf('function isRealUpToPhase('), e = SCRIPT_SRC.indexOf('function info(){', s);
+  const ctx = { Math };
+  vm.runInNewContext(SCRIPT_SRC.slice(s, e) + '\nglobalThis.f=isRealUpToPhase;', ctx);
+  const d = Math.PI / 180, T = (spec) => spec.map(([n, l, m, mag, deg]) => ({ n, l, m, mag, phaseRad: deg * d }));
+  assert.equal(ctx.f(T([[2, 1, -1, 0.71, 0], [2, 1, 1, 0.71, 180]])), true, '2p_x');
+  assert.equal(ctx.f(T([[2, 1, -1, 0.71, 0], [2, 1, 1, 0.71, 45]])), true, 'any equal-weight ±1 pair is a real p orbital in the xy-plane');
+  assert.equal(ctx.f(T([[2, 1, 1, 0.5, 90], [2, 1, 0, 0.71, 270], [2, 1, -1, 0.5, 270]])), true, 'Ch 3 tilted 2p');
+  assert.equal(ctx.f(T([[2, 1, 0, 0.71, 0], [2, 0, 0, 0.71, 180]])), true, 'sp hybrid');
+  assert.equal(ctx.f(T([[2, 1, 1, 1, 0]])), false, '|2p,+1⟩ circulates');
+  assert.equal(ctx.f(T([[2, 1, -1, 0.89, 0], [2, 1, 1, 0.45, 180]])), false, 'unequal ±1 weights');
+  assert.equal(ctx.f(T([[2, 1, 0, 0.71, 0], [2, 0, 0, 0.71, 90]])), false, '2s + i 2p0');
 });

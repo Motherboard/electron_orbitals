@@ -135,7 +135,7 @@ details.b-info>div{padding:0 10px 8px}details.b-info p{margin:6px 0}
 .tut-callout p:last-child{margin-bottom:0}
 .tut-table-wrap{overflow-x:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .tut-table-wrap table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4}
-.tut-table-wrap th,.tut-table-wrap td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.tut-table-wrap th,.tut-table-wrap td{overflow-wrap:break-word;padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
 .tut-table-wrap tr:last-child td{border-bottom:0}
 .tut-table-wrap th{background:var(--panel);font-weight:600;color:var(--fg)}
 .tut-demo{margin:10px 0 12px;padding:10px 11px;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:6px}
@@ -151,6 +151,7 @@ details.b-info>div{padding:0 10px 8px}details.b-info p{margin:6px 0}
 #tut-body details.tut-details{margin:10px 0 12px;padding:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 #tut-body details.tut-details>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 11px;font-size:13.5px;font-weight:600;color:var(--acc);cursor:pointer;min-block-size:max(36px,var(--target-size));user-select:none}
 #tut-body details.tut-details>summary::-webkit-details-marker{display:none}
+#tut-body details.tut-details>summary>.tut-sum-txt{flex:1 1 auto;min-width:0}
 #tut-body details.tut-details>summary::before{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor;flex-shrink:0;transform:rotate(-90deg)}
 #tut-body details.tut-details[open]>summary::before{transform:rotate(0deg)}
 @media (prefers-reduced-motion:no-preference){#tut-body details.tut-details>summary::before{transition:transform .18s ease}}
@@ -1053,6 +1054,10 @@ tSim=tEndSim;}
 
 /* ---------- Coupled TDSE pulse simulation ---------- */
 let interactionMode='photon'; // 'photon' | 'wave'
+// After a run the transition menu is rebuilt from the new state, so the run's own odds (or pulse area) would vanish from the note.
+// emRunSummary holds the summary for the configuration on screen; startPulse copies it to emRunPending, and finishPulse keeps it
+// as emLastRun, shown at the start of the note until the next run or a state edit (refresh) replaces it.
+let emRunSummary='',emRunPending='',emLastRun='';
 const pol=[
 {axis:'x',amp:1,phaseDeg:0},
 {axis:'y',amp:0,phaseDeg:0},
@@ -2684,6 +2689,7 @@ if(pulse||effStatus!=='ok')return;
 const cfg=getPulseConfig();
 if(!cfg.ok)return;
 if(interactionMode==='photon'&&(cfg.muRabi<=1e-7||cfg.match<=5e-4))return;
+emRunPending=emRunSummary;emLastRun='';
 if(cfg.isPhoton&&cfg.elecCollapsed){
 const nextC=[];
 for(let i=0;i<cfg.sys.states.length;i++){
@@ -2879,6 +2885,7 @@ if(maxA>0)for(const nc of nextComps)nc.amp=Math.round((nc.amp/maxA)*100)/100;
 components=nextComps;
 pulse=null;
 tSim=0;
+emLastRun=aborted?'':emRunPending;emRunPending='';
 $('stop').hidden=true;
 rebuildComponentList();
 computeEffective();
@@ -3233,7 +3240,7 @@ const sub=k=>String(k).replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c]),D=d
 const hasIntraMix=d=>(d.l-2>=Math.abs(d.m))||(d.l+2<d.n);
 const bad=D.filter(d=>!d.ok),fsLow=[...new Set(D.map(d=>d.n))].filter(n=>n>=2&&aB<diaFsCrossover(n)).sort((a,b)=>a-b),mixLow=[...new Set(D.filter(d=>d.n>=3&&aB<diaFsCrossover(d.n)&&hasIntraMix(d)).map(d=>d.n))].sort((a,b)=>a-b);
 txt='B² term on: states are field-dressed eigenstates (labelled by the field-free state they connect to; bound hydrogen basis n ≤ '+DIA_NMAX+').';
-if(bad.length){warnCls=true;txt+=' Not converged: '+bad.map(lab).join(', ')+' (the bound basis cannot hold them at this field; treat as qualitative).';}
+if(bad.length){warnCls=true;txt+=' Not converged: '+bad.map(lab).join(', ')+(bad.length>1?' (the bound basis cannot hold these states at this field; treat them as qualitative).':' (the bound basis cannot hold this state at this field; treat it as qualitative).');}
 else if(D.length)txt+=' Converged for '+D.map(lab).join(', ')+'.';
 if(fsLow.length){warnCls=true;txt+=' Below '+Math.round(diaFsCrossover(fsLow[0])*AUT)+' T fine structure (not modeled) outweighs the B² term for n = '+fsLow.join(', ')+': there the B² term alone gets the tiny splittings wrong'+(mixLow.length?' and over-mixes l in n = '+mixLow.join(', '):'')+(fsLow.includes(2)?' (2s and 2p have opposite parity, so n = 2 only splits)':(!mixLow.length?' (no within-shell l-mixing for these states)':''))+'.';}}}
 else if(aB>0&&T<=B_PHYS_MAX_T+1e-6)txt='Lab range (|B| ≤ '+B_PHYS_MAX_T+' T): linear Zeeman only. The omitted diamagnetic B²ρ²/8 term moves every line between shells n ≤ 7 by less than half a 400-cycle pulse bandwidth (slow Zeeman lines inside a shell are more sensitive).';
@@ -3260,6 +3267,17 @@ const matchInfo=pulse.mode==='photon'&&pulse.collapsed?(', match '+Math.round(pu
 const trLbl=pulse.trSpec.kind==='M1'?(pulse.trSpec.n1+LET[pulse.trSpec.l1]+' m='+pulse.trSpec.m1+'↔'+pulse.trSpec.m2+' M1'):(pulse.trSpec.n1+LET[pulse.trSpec.l1]+' ↔ '+pulse.trSpec.n2+LET[pulse.trSpec.l2]);
 $('info').innerHTML='<b>'+modeName+'</b> ('+trLbl+matchInfo+natInfo+(pulse.mode==='photon'?', conditioned on '+(pulse.trSpec.dir==='emit'?'emission':'absorption'):', Θ = '+(pulse.theta/Math.PI).toFixed(2)+'π')+') · <b>'+cycDone.toFixed(1)+' / '+pulse.cyc+' cyc</b> · '+pops.slice(0,5).map(x=>x.lbl).join(' · ');}
 
+// True when ψ = Σ c_k R_nl Y_lm is real up to one global phase, so the probability current (and the Bohmian velocity at B = 0) vanishes.
+// With Condon-Shortley harmonics Y_l,-m = (-1)^m Y_lm*, ψ* = e^(iβ) ψ needs |c_-m| = |c_m| and the same β = mπ - φ_m - φ_-m for every
+// term (mod 2π). Example: 2p_x = (|2p,-1⟩ - |2p,+1⟩)/√2 passes; |2p,+1⟩ alone does not.
+function isRealUpToPhase(terms){
+let beta=null;
+for(const k of terms){
+const p=terms.find(q=>q.n===k.n&&q.l===k.l&&q.m===-k.m);
+if(!p||Math.abs(p.mag-k.mag)>1e-4*Math.max(1,k.mag))return false;
+const b=k.m*Math.PI-k.phaseRad-p.phaseRad;
+if(beta===null)beta=b;else if(Math.abs(Math.sin((b-beta)/2))>1e-4)return false;}
+return true;}
 function info(){
 if(pulse){updatePulseInfo();return;}
 if(effStatus==='zero_amp'){
@@ -3274,7 +3292,7 @@ let Eavg=0;
 const parts=diaEff.D.map(d=>{
 const p=d.aRe*d.aRe+d.aIm*d.aIm,st=diaState(d.n,d.l,d.m);Eavg+=p*d.E;
 const top=[...st.comps].filter(c=>c.w*c.w>=0.005).sort((x,y)=>y.w*y.w-x.w*x.w).slice(0,3).map(c=>Math.round(100*c.w*c.w)+'% '+c.n+LET[c.l]).join(' + ');
-return'<b>|'+d.n+LET[d.l]+', '+d.m+'⟩<sub>B</sub></b>'+(diaEff.D.length>1?' ('+Math.round(100*p)+'%)':'')+': E = '+(d.E*HA).toFixed(4)+' eV, diamagnetic shift +'+fmtEv(st.Ediam*HA)+' = '+top+(d.ok?'':' (not converged)');});
+return'<b>|'+d.n+LET[d.l]+', '+d.m+'⟩<sub>B</sub></b>'+(diaEff.D.length>1?' ('+Math.round(100*p)+'%)':'')+': E = '+(d.E*HA).toFixed(4)+' eV, diamagnetic shift +'+fmtEv(st.Ediam*HA)+', made of '+top+(d.ok?'':' (not converged)');});
 let s='Field-dressed state'+(parts.length>1?'s':'')+' (B² term on): '+parts.join('; ')+'. ';
 s+=omegaMax>1e-12?'They beat at ΔE<sub>max</sub> = '+fmtEv(omegaMax*HA)+'.':'A single dressed eigenstate is stationary: |ψ|² does not change, while the Larmor term drives a steady Bohmian swirl.';
 $('info').innerHTML=s;
@@ -3300,8 +3318,7 @@ let s='<b>ψ = '+terms.join('')+'</b> · ⟨E⟩ = '+(Eavg*HA).toFixed(4)+' eV. 
 if(omegaMax>1e-12){
 s+='Coherent interference beats at ΔE<sub>max</sub> = '+fmtEv(omegaMax*HA)+', driving time-varying |ψ|² and 3D Bohmian trajectories.';
 }else{
-const ph0=eff[0].phaseRad;
-const allReal=Bau===0&&eff.every(k=>k.m===0&&Math.abs(Math.sin(k.phaseRad-ph0))<1e-6);
+const allReal=Bau===0&&isRealUpToPhase(eff);
 s+=allReal?'Degenerate real superposition: |ψ|² is stationary and the guidance velocity is zero.':'Degenerate superposition: |ψ|² is stationary, while phase gradients drive steady Bohmian flows.';}
 $('info').innerHTML=s;}
 
@@ -3497,18 +3514,39 @@ const v=onePiSetting(cfg,+$('pdur').min,+$('pdur').max,cfgAt);
 $('pdur').value=String(v.cyc);$('ppow').value=String(v.pow);
 updateEmUI();};
 
+// With the B² term on, getPulseConfig tunes the pulse to the grid-refined dressed energies (diaState), while getTransitionList's
+// omega0 comes from the bound-basis eigenvalues, which differ by tens of meV at 0.1 a.u. The menu shows the refined value: at once for the
+// selected line and for lines whose grid energies are cached, and for the rest after an idle-time pass (one line per tick, ~20-50 ms
+// each), which then relabels the menu. Lines with an unconverged end are marked, as the info line marks such states.
+let menuRefineTok=0;
+const diaLineDressed=t=>diaOn()&&!!diaEff&&t.kind!=='M1'&&t.m1!==null&&t.m1!==undefined;
+const diaLineCached=t=>[[t.n1,t.l1,t.m1],[t.n2,t.l2,t.m2]].every(([n,l,m])=>diaGridCache.has(n+'|'+l+'|'+Math.abs(m)+'|'+Bau));
+function diaLine(t){const a=diaState(t.n1,t.l1,t.m1),b=diaState(t.n2,t.l2,t.m2);return{omega0:Math.max(1e-6,Math.abs(b.E-a.E)),ok:a.ok&&b.ok};}
+function refineMenuLater(pending){
+const tok=++menuRefineTok,B0=Bau;
+const later=typeof requestIdleCallback==='function'?f=>requestIdleCallback(f,{timeout:200}):f=>setTimeout(f,30);
+const step=()=>{
+if(tok!==menuRefineTok||Bau!==B0||!diaOn())return;
+const t=pending.shift();if(t)diaLine(t);
+if(pending.length)later(step);else buildTransitions();};
+later(step);}
 function buildTransitions(){
 const sel=$('tr-sel'),old=sel.value;sel.innerHTML='';
-const list=getTransitionList();
+const list=getTransitionList(),pending=[];
+menuRefineTok++;
 for(const t of list){
 const o=document.createElement('option');
 o.value=t.key;
-const ev=t.omega0*HA;
-const evStr=ev>=0.1?ev.toFixed(2)+' eV':fmtEv(ev);
+let om=t.omega0,conv=true;
+if(diaLineDressed(t)){
+if(t.key===old||t===list[0]||diaLineCached(t)){const r=diaLine(t);om=r.omega0;conv=r.ok;}else pending.push(t);}
+const ev=om*HA;
+const evStr=(ev>=0.1?ev.toFixed(2)+' eV':fmtEv(ev))+(conv?'':' (not converged)');
 const dmTag=t.m1!==null?(t.kind==='M1'?' (m: '+t.m1+'→'+t.m2+', Zeeman M1)':' (Δm='+(t.dm>0?'+':'')+t.dm+(t.n1===t.n2?', Zeeman E1':'')+')'):'';
 o.textContent=t.n1+LET[t.l1]+' → '+t.n2+LET[t.l2]+dmTag+' · '+(t.dir==='absorb'?'absorb ':'stim. emit ')+evStr;
 sel.appendChild(o);}
-if([...sel.options].some(o=>o.value===old))sel.value=old;}
+if([...sel.options].some(o=>o.value===old))sel.value=old;
+if(pending.length)refineMenuLater(pending);}
 
 function formatPolExpr(np){
 const parts=[];
@@ -3538,6 +3576,10 @@ const expr=formatPolExpr(np);
 $('pol-sum').textContent=expr?('ε = '+expr):'';}
 
 function updateEmUI(){
+updateEmUICore();
+if(emLastRun&&!pulse){const n=$('em-note');n.textContent=emLastRun+' The menu now lists transitions from the new state. '+n.textContent;}}
+function updateEmUICore(){
+emRunSummary='';
 updatePolReadouts();
 const isWave=interactionMode==='wave';
 $('pww-row').hidden=isWave;
@@ -3587,9 +3629,10 @@ let warn='';
 if(cfg.muRef>1e-12&&cfg.muRabi<0.95*cfg.muRef)warn+=' Polarization captures only '+Math.round(100*cfg.muRabi/cfg.muRef)+'% of the transition dipole (click Match for full coupling).';
 if(!isM1Cfg&&cfg.E0>1.0001*cfg.eSafe){
 const ionPct=Math.round(1000*cfg.ionEst)/10;
-warn+=' Power > 1 exceeds the ionization-safe field (E₀ ≈ '+(cfg.E0/cfg.eSafe).toFixed(1)+'× E_safe): '+(ionPct>=0.1?'expect ≈'+ionPct+'% one-photon continuum loss':'continuum loss possible')+(cfg.mpRatio>1?' (multiphoton / over-the-barrier regime, E₀ ≈ '+(cfg.E0/cfg.Eobi).toFixed(2)+'× E_OBI)':'')+'. Power ≤ 1 or 1π keeps transfer bound.';}
+warn+=' Power > 1 exceeds the ionization-safe field (E₀ ≈ '+(cfg.E0/cfg.eSafe).toFixed(1)+'× E_safe): '+(ionPct>=0.1?'perturbative estimate ≈'+ionPct+'% one-photon continuum loss (an upper-side estimate; the run itself usually loses less)':'continuum loss possible')+(cfg.mpRatio>1?' (multiphoton / over-the-barrier regime, E₀ ≈ '+(cfg.E0/cfg.Eobi).toFixed(2)+'× E_OBI)':'')+'. Power ≤ 1 or 1π keeps transfer bound.';}
 else if(!isM1Cfg&&cfg.TrefCyc>+$('pdur').max)warn+=' This weak line needs > '+$('pdur').max+' cycles for Θ = π at the ionization-safe field; 1π sets the longest safe pulse.';
 if(!bDia&&Math.abs(Bau)>0.12)warn+=' At |B_z| > 0.12 a.u. without the B² term, the linear Zeeman shift strongly lowers negative-m thresholds (tick B² term for strong-field physics).';
+emRunSummary='Last pulse ('+cfg.trSpec.n1+LET[cfg.trSpec.l1]+' → '+cfg.trSpec.n2+LET[cfg.trSpec.l2]+'): Θ = '+(cfg.theta/Math.PI).toFixed(2)+'π at '+fmtInt(cfg.intensityWcm2)+'.';
 $('em-note').textContent='Incoming coherent '+(isM1Cfg?'RF magnetic (B₁) ':'sin²-envelope ')+'EM pulse at ω = '+omEvStr+(isEmit?' (drives stimulated emission & Rabi cycling)':'')+' · Rabi pulse area Θ = '+(cfg.theta/Math.PI).toFixed(2)+'π (π transfers population; 2π flips phase/m across dark & bright states).'+warn;
 }else{
 const matchPct=Math.round(cfg.match*100),missPct=100-matchPct;
@@ -3605,11 +3648,13 @@ const out=phOut;
 let odds='';
 if(out&&out.isEmit){
 odds=' Its probability is not computed: stimulated emission involves two photons, outside the single-excitation cascade model.';
+emRunSummary='Last photon ('+iniLbl+' → '+tgtLbl+'): stimulated emission; its probability is not computed.';
 }else if(out){
 const parts=[];
 for(const r of out.raman)if(r.p>=5e-5)parts.push(shellLbl(r.n,r.l)+' '+fmtOdds(cfg.match*r.p));
 if(out.sameOther>=5e-5)parts.push('another '+iniLbl+' sublevel '+fmtOdds(cfg.match*out.sameOther));
-odds=' Odds for this photon (mode-matched): absorbed into '+tgtLbl+' '+fmtOdds(cfg.match*out.pAbs)+(cfg.collapsed?' overall ('+fmtOdds(out.pAbs)+' within the matched branch)':'')+'; a resonant time-reversed photon reaches at most Γ_b/Γ_tot = '+fmtOdds(out.beta)+'.'+(parts.length?' Inelastic (Raman) scattering leaves the atom in '+parts.join(', ')+';':'')+' otherwise the atom ends back in '+iniLbl+' (photon passes or scatters elastically).';}
+emRunSummary='Last photon ('+iniLbl+' → '+tgtLbl+'): the odds it was absorbed were '+fmtOdds(cfg.match*out.pAbs)+(parts.length?'; Raman scattering into '+parts.join(', '):'')+'.';
+odds=' Odds for this photon (mode-matched): absorbed into '+tgtLbl+' '+fmtOdds(cfg.match*out.pAbs)+(cfg.collapsed?' overall ('+fmtOdds(out.pAbs)+' within the matched branch)':'')+'; a resonant time-reversed photon reaches at most Γ_b/Γ_tot = '+fmtOdds(out.beta)+'.'+(parts.length?' Inelastic (Raman) scattering leaves the atom in '+parts.join(', ')+'; otherwise':' Otherwise')+' the atom ends back in '+iniLbl+' (photon passes or scatters elastically).';}
 $('em-note').textContent=branchLead+'The animation is conditioned on '+branchEvt+': it shows that branch (100% by construction) as a coherent superposition timed by the single-photon cascade model: the time-reversed photon e^(+Γ_tot·t/2) at ω = '+omEvStr+' arrives while '+upLbl+' decays at Γ_tot. The beat phase is arbitrary (one photon has no definite carrier phase).'+odds+' Physical τ = 1/Γ_tot = '+fmtTau(cfg.tauTotS)+' spans N = ω₀/2πΓ_tot ≈ '+fmtCycNat(cfg.cycNatTot)+'; rendered compressed over '+cfg.cyc+' cyc ('+PHOTON_KTAU+'/Γ_sim).';}}
 
 $('fire').onclick=()=>startPulse();
@@ -3617,6 +3662,7 @@ $('stop').onclick=()=>finishPulse(true);
 
 function refresh(keep,resetT){
 if(resetT)tSim=0;
+emLastRun='';
 computeEffective();
 if(!keep)reseed();else _onStateSync();
 key='';
@@ -5258,11 +5304,23 @@ function drawSceneGL(s, st) {
 let glState = null, _glForceTried = false;
 let _hudDirty = true, _hudStageVer = -1, _hudThemeVer = -1;
 let _hudP = NaN, _hudAz = NaN, _hudE = -1, _hudPulse = null, _hudPulseT = -1;
+// Animation clock (atomic time units per wall second at Speed 1). tscale() changes in a step when a pulse ends: during the pulse it is
+// capped by the carrier frequency and the pulse length, afterwards it follows the orbital size (25 -> 46 au/s for a 1π 1s -> 2p σ⁺
+// pulse). The dots already circulate at m/ρ² by the end of the pulse, so the step showed as a sudden speed-up of the swirl and its
+// trails. During a pulse the clock stays exact (the worker's chunks are timed with it); otherwise it eases to tscale() with time
+// constant ANIM_CLOCK_TAU seconds, so the first frame after a pulse continues at the pulse's rate.
+const ANIM_CLOCK_TAU=0.8;
+function animClockStep(st,tsRaw,dt,inPulse){
+if(inPulse||!(st.ts>0)||!(dt>0)){st.ts=tsRaw;return tsRaw;}
+st.ts=tsRaw+(st.ts-tsRaw)*Math.exp(-dt/ANIM_CLOCK_TAU);
+return st.ts;}
+/* === ANIM_CLOCK_END === */
+const animClock={ts:0};
 function frame(now) {
   const curDpr = window.devicePixelRatio;
   if (Number.isFinite(curDpr) && curDpr > 0 && curDpr !== _stageDpr) resize();
   const dt = Math.min((now - last) / 1000, 0.05); last = now;
-  const spd = +$('spd').value, ts = tscale(), Om = Bau / 2, span = spd * ts * 0.7, dts = dt * spd * ts;
+  const spd = +$('spd').value, ts = animClockStep(animClock, tscale(), dt, !!pulse), Om = Bau / 2, span = spd * ts * 0.7, dts = dt * spd * ts;
   if (run) {
     if (pulse) {
       if (!workerActive || pulse._localSim) { resetSimPipeline(pulse.t); stepPulse(dt, spd, span); }
@@ -5570,7 +5628,7 @@ function renderTutMarkdown(md,demosOut){
           if(/^<details(\s+open)?\s*>$/i.test(dt))depth++;
           else if(/^<\/details>$/i.test(dt)){depth--;if(depth<=0){i++;break;}}}
         dBuf.push(lines[i]);i++;}
-      html+='<details class="tut-details"'+(detId?' id="tut-a-'+detId+'" tabindex="-1"':'')+(isOpen?' open':'')+'><summary>'+sumHtml+'</summary><div class="tut-det-inner">'+renderTutMarkdown(dBuf.join('\n'),demosOut)+'</div></details>';
+      html+='<details class="tut-details"'+(detId?' id="tut-a-'+detId+'" tabindex="-1"':'')+(isOpen?' open':'')+'><summary><span class="tut-sum-txt">'+sumHtml+'</span></summary><div class="tut-det-inner">'+renderTutMarkdown(dBuf.join('\n'),demosOut)+'</div></details>';
       continue;}
     if(trim.startsWith('```')){
       const kind=trim.slice(3).trim();
@@ -5916,9 +5974,10 @@ TF_MOUNT['radial-distribution']=(st,sp,f)=>{
   let key=Object.prototype.hasOwnProperty.call(TF_RAD,sp.state)?sp.state:'2s';
   let rc=typeof sp.r==='number'&&Number.isFinite(sp.r)?Math.max(0,Math.min(TF_RAD[key].rmax,sp.r)):2;
   const svg=TF.svg(st,320,176,'Radial distribution function P(r) for a hydrogen orbital');
-  const x0=34,x1=312,y0=150,y1=14;
+  // The axis title sits in its own strip above the plot (y1 = 26), so a peak label near the top of the curve cannot overlap it.
+  const x0=34,x1=312,y0=150,y1=26;
   const gAx=TF.el(svg,'g'),fill=TF.el(svg,'path',{class:'tf-fill'}),curve=TF.el(svg,'path',{class:'tf-s1'}),gMk=TF.el(svg,'g'),cur=TF.el(svg,'path',{class:'tf-s2'});
-  TF.el(svg,'text',{x:x0+4,y:y1+2,class:'tf-m'},'P(r) = r²R(r)²');
+  TF.el(svg,'text',{x:x0+4,y:11,class:'tf-m'},'P(r) = r²R(r)²');
   const row=TF.ctl(st);
   TF.select(row,'Orbital',Object.keys(TF_RAD).map(k=>[k,k]),key,v=>{key=v;rc=Math.min(rc,TF_RAD[key].rmax);sl.inp.max=String(TF_RAD[key].rmax);sl.set(rc);draw();});
   const sl=TF.slider(row,{label:'Shell radius r',min:0,max:TF_RAD[key].rmax,step:0.02,value:rc,fmt:v=>TF.n(v,2)+' a₀',on:v=>{rc=v;draw();}});
@@ -6230,7 +6289,8 @@ TF_MOUNT['fourier-pulse']=(st,sp,f)=>{
       else{let re=0,im=0;const dt=Tw/ns;for(let i=0;i<=ns;i++){if(!ev[i])continue;const ph=2*Math.PI*d*ts[i];re+=ev[i]*Math.cos(ph)*dt;im+=ev[i]*Math.sin(ph)*dt;}val=re*re+im*im;}
       S.push(val);pk=Math.max(pk,val);}
     const pts=S.map((v,k)=>[SX(-dmax+2*dmax*k/(M-1)),sy0-(sy0-sy1)*v/pk]);spec.setAttribute('d',TF.pts(pts));
-    const c=(M-1)/2;let k=c;while(k<M-1&&S[k]/pk>0.5)k++;const fr=k>c?(k-1)+(S[k-1]/pk-0.5)/((S[k-1]-S[k])/pk):c;const half=(-dmax+2*dmax*fr/(M-1));
+    const c=(M-1)/2;let k=c;while(k<M-1&&S[k]/pk>0.5)k++;const fr=k>c?(k-1)+(S[k-1]/pk-0.5)/((S[k-1]-S[k])/pk):c;// Decay mode: the Lorentzian FWHM is exactly Γ/2π = 1/(2πN) in units of ω₀; the 181-point sampled curve would overestimate it at large N.
+    const half=ex?1/(4*Math.PI*N):(-dmax+2*dmax*fr/(M-1));
     const yh=sy0-(sy0-sy1)/2;fw.setAttribute('d',`M${SX(-half).toFixed(1)} ${yh}H${SX(half).toFixed(1)}`);TF.set(fwT,{x:Math.min(SX(half)+4,x1-30),y:yh+4});fwT.textContent='FWHM';
     const fwhm=2*half;
     rd.innerHTML=ex?`Decay time 1/Γ = ${N} cycles → Lorentzian line with FWHM = Γ = ω₀/(2π·${N}) = <b>${TF.n(fwhm,4)} ω₀</b>. Long decay ⇒ narrow line; the tails fall off only as 1/δ².`:
