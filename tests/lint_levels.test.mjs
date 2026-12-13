@@ -61,7 +61,7 @@ test('clean new-scheme synthetic chapter passes --strict with exit code 0', () =
     'An inline suppression lets **x** stay bold here. <!-- lint-ignore: bold-math -->',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: a spinning phase clock</summary>',
+    '<summary>Level 1 · Optional: a spinning phase clock</summary>',
     '',
     'Think of a unit arrow spinning smoothly at constant length 1. With *E* < 0 the clock turns steadily.',
     '',
@@ -120,7 +120,7 @@ test('clean new-scheme synthetic chapter passes --strict with exit code 0', () =
   ].join('\n');
 
   withTempChapter('01-clean.md', md, (filePath) => {
-    const res = runLinter([filePath, '--strict']);
+    const res = runLinter(['--no-main-text', filePath, '--strict']);
     assert.equal(res.status, 0, `Expected clean chapter to pass --strict:\n${res.stdout}\n${res.stderr}`);
     assert.equal(parseDiagnostics(res.stdout).length, 0, `Expected zero diagnostics:\n${res.stdout}`);
   });
@@ -141,13 +141,13 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: unclosed box</summary>',
+    '<summary>Level 1 · Optional: unclosed box</summary>',
     'Still open at EOF.',
     '',
   ].join('\n');
 
   withTempChapter('01-struct.md', structuralMd, (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     assert.equal(res.status, 1);
     const diags = parseDiagnostics(res.stdout);
     const errRules = new Set(diags.filter((d) => d.severity === 'ERR').map((d) => d.rule));
@@ -161,10 +161,10 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
   // 2. nest-parent (nested L1 + orphan L3)
   const nestMd = [
     '<details>',
-    '<summary>Level 1 · Picture: outer picture</summary>',
+    '<summary>Level 1 · Optional: outer picture</summary>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: nested picture</summary>',
+    '<summary>Level 1 · Optional: nested picture</summary>',
     'Not allowed.',
     '</details>',
     '',
@@ -185,7 +185,7 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
   ].join('\n');
 
   withTempChapter('01-nest.md', nestMd, (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     assert.equal(res.status, 1);
     const nestErrs = parseDiagnostics(res.stdout).filter((d) => d.severity === 'ERR' && d.rule === 'nest-parent');
     assert.equal(nestErrs.length, 3, `Expected 3 nest-parent ERR diagnostics (nested L1 + 2 orphan L3s):\n${res.stdout}`);
@@ -194,7 +194,7 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
   // 3. l1-algebra for ∇, Ĥ, L̂, dP/dr, d²u/dr², d(mv)/dt, e^{iωt}, Step 1
   const l1AlgMd = [
     '<details>',
-    '<summary>Level 1 · Picture: bad algebra inside picture</summary>',
+    '<summary>Level 1 · Optional: bad algebra inside picture</summary>',
     'Here is ∇²ψ in a picture.',
     'And operator Ĥ acting on a state.',
     'Angular momentum operator L\u0302 along z.',
@@ -209,7 +209,7 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
   ].join('\n');
 
   withTempChapter('01-l1alg.md', l1AlgMd, (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     assert.equal(res.status, 1);
     const diags = parseDiagnostics(res.stdout);
     const errs = diags.filter((d) => d.severity === 'ERR' && d.rule === 'l1-algebra');
@@ -228,7 +228,7 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
     'Inline code `<!-- lint-ignore: level-ref -->` must NOT suppress Level 3 here.',
     '',
     '<details id="bad-attr">',
-    '<summary>Level 1 · Picture: holder</summary>',
+    '<summary>Level 1 · Optional: holder</summary>',
     '',
     '<details>',
     '<summary>Level 2 · Key idea: holder two</summary>',
@@ -246,7 +246,7 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
   ].join('\n');
 
   withTempChapter('01-misc-err.md', miscErrMd, (filePath) => {
-    const resNew = runLinter([filePath]);
+    const resNew = runLinter(['--no-main-text', filePath]);
     assert.equal(resNew.status, 1);
     const diagsNew = parseDiagnostics(resNew.stdout);
     const errRules = new Set(diagsNew.filter((d) => d.severity === 'ERR').map((d) => d.rule));
@@ -259,7 +259,7 @@ test('all error rules trigger ERR diagnostics and exit code 1', () => {
     assert.equal(diagsNew.filter((d) => d.rule === 'box-ref').length, 3);
 
     // In legacy scheme, l3-youneed downgrades to WARN
-    const resLeg = runLinter([filePath, '--scheme', 'legacy']);
+    const resLeg = runLinter(['--no-main-text', filePath, '--scheme', 'legacy']);
     const diagsLeg = parseDiagnostics(resLeg.stdout);
     const yn = diagsLeg.find((d) => d.rule === 'l3-youneed');
     assert.ok(yn && yn.severity === 'WARN', `Expected l3-youneed to be WARN in legacy scheme, got:\n${resLeg.stdout}`);
@@ -280,7 +280,7 @@ test('all warning rules trigger WARN diagnostics, respect thresholds and --stric
     '> *iħ* ∂Ψ/∂*t* = *Ĥ* Ψ (SI)',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: too many equals</summary>',
+    '<summary>Level 1 · Optional: too many equals</summary>',
     'Here *a* = 1, *b* = 2, and *c* = 3.',
     '',
     '<details>',
@@ -304,7 +304,7 @@ test('all warning rules trigger WARN diagnostics, respect thresholds and --stric
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: second wrapper</summary>',
+    '<summary>Level 1 · Optional: second wrapper</summary>',
     '',
     '<details>',
     '<summary>Level 2 · Key idea: too many equals</summary>',
@@ -329,7 +329,7 @@ test('all warning rules trigger WARN diagnostics, respect thresholds and --stric
 
   withTempChapter('01-warns.md', warnMd, (filePath) => {
     // Without --strict, warnings-only file exits 0
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     assert.equal(res.status, 0, `Expected warnings-only file to exit 0 without --strict:\n${res.stdout}`);
     const diags = parseDiagnostics(res.stdout);
     assert.equal(diags.filter((d) => d.severity === 'ERR').length, 0, `Expected 0 ERR:\n${res.stdout}`);
@@ -365,30 +365,30 @@ test('all warning rules trigger WARN diagnostics, respect thresholds and --stric
     assert.equal(l2p.length, 2, `Expected exactly 2 l2-pointer warnings (not on short ≤4-eq L2):\n${res.stdout}`);
 
     // With --strict, warnings return exit code 1
-    const resStrict = runLinter([filePath, '--strict']);
+    const resStrict = runLinter(['--no-main-text', filePath, '--strict']);
     assert.equal(resStrict.status, 1, 'Expected --strict to return exit 1 when warnings exist');
 
     // --ignore suppresses specified rules
-    const resIgn = runLinter([filePath, '--ignore', 'bold-math,bold-nested,units-tag']);
+    const resIgn = runLinter(['--no-main-text', filePath, '--ignore', 'bold-math,bold-nested,units-tag']);
     const ignRules = new Set(parseDiagnostics(resIgn.stdout).map((d) => d.rule));
     assert.equal(ignRules.has('bold-math'), false);
     assert.equal(ignRules.has('bold-nested'), false);
     assert.equal(ignRules.has('units-tag'), false);
 
     // --vectors adds custom single-letter vector allowance
-    const resVec = runLinter([filePath, '--vectors', 'r,x']);
+    const resVec = runLinter(['--no-main-text', filePath, '--vectors', 'r,x']);
     const bmVec = parseDiagnostics(resVec.stdout).filter((d) => d.rule === 'bold-math');
     assert.equal(bmVec.some((d) => d.msg.includes('**x**')), false, 'Expected --vectors x to allow **x**');
 
     // --max-l1-equals and --max-l2-eq raise thresholds cleanly
-    const resThr = runLinter([filePath, '--max-l1-equals', '4', '--max-l2-eq', '8']);
+    const resThr = runLinter(['--no-main-text', filePath, '--max-l1-equals', '4', '--max-l2-eq', '8']);
     const thrRules = new Set(parseDiagnostics(resThr.stdout).map((d) => d.rule));
     assert.equal(thrRules.has('l1-equations'), false);
     assert.equal(thrRules.has('l2-size'), false);
   });
 
-  // Standalone top-level L2 is now ERR [nest-parent] (every Key idea needs a Picture parent);
-  // Step 1 still triggers l2-pointer only on the stepped one; App details: is aux
+  // A top-level L2 is allowed: it sits in the (never-collapsed) main text right after the
+  // sentence it supports. Step 1 still triggers l2-pointer only on the stepped one; App details: is aux
   const standMd = [
     '<details>',
     '<summary>Level 2 · Key idea: concise standalone</summary>',
@@ -409,13 +409,12 @@ test('all warning rules trigger WARN diagnostics, respect thresholds and --stric
   ].join('\n');
 
   withTempChapter('01-standalone.md', standMd, (filePath) => {
-    const res = runLinter([filePath]);
-    assert.equal(res.status, 1);
+    const res = runLinter(['--no-main-text', filePath]);
     const diags = parseDiagnostics(res.stdout);
     const nestErrs = diags.filter((d) => d.severity === 'ERR' && d.rule === 'nest-parent');
     const ptrWarns = diags.filter((d) => d.severity === 'WARN' && d.rule === 'l2-pointer');
-    assert.equal(nestErrs.length, 2, `Expected 2 standalone L2 nest-parent errors:\n${res.stdout}`);
-    assert.equal(diags.filter((d) => d.severity === 'ERR').length, 2, `Expected no other errors:\n${res.stdout}`);
+    assert.equal(nestErrs.length, 0, `Top-level L2 boxes are allowed:\n${res.stdout}`);
+    assert.equal(diags.filter((d) => d.severity === 'ERR').length, 0, `Expected no errors:\n${res.stdout}`);
     assert.equal(ptrWarns.length, 1, `Expected only stepped standalone L2 to warn l2-pointer:\n${res.stdout}`);
   });
 });
@@ -458,7 +457,7 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
         '> *L*² / (2*m*<sub>e</sub>*r*²) → *l*(*l*+1) / (2*r*²) (SI → a.u.)',
         '',
         '<details>',
-        '<summary>Level 1 · Picture: shared natural title</summary>',
+        '<summary>Level 1 · Optional: shared natural title</summary>',
         'A picture.',
         '',
         '<details>',
@@ -477,7 +476,7 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
         '</details>',
         '',
         '<details>',
-        '<summary>Level 1 · Picture: displayed equation in L1</summary>',
+        '<summary>Level 1 · Optional: displayed equation in L1</summary>',
         'Even a single displayed equation triggers l1-equations:',
         '',
         '> *V*<sub>eff</sub> = −1/*r*',
@@ -485,13 +484,13 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
         '</details>',
         '',
         '<details>',
-        '<summary>Level 1 · Picture: prose callout in L1</summary>',
+        '<summary>Level 1 · Optional: prose callout in L1</summary>',
         '> **Note:**',
         '> A prose callout with *a* = 1, *b* = 2, *c* = 3 does NOT trigger l1-equations.',
         '</details>',
         '',
         '<details>',
-        '<summary>Level 1 · Picture: you-need inner ignore test</summary>',
+        '<summary>Level 1 · Optional: you-need inner ignore test</summary>',
         '<details>',
         '<summary>Level 2 · Key idea: step-by-step pointer test</summary>',
         'See step-by-step derivation below.',
@@ -512,7 +511,7 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
       [
         '## 2.1 Second {#s21}',
         '<details>',
-        '<summary>Level 1 · Picture: shared natural title</summary>',
+        '<summary>Level 1 · Optional: shared natural title</summary>',
         'Same title in a different chapter must NOT trigger dup-title.',
         '</details>',
         '',
@@ -525,7 +524,7 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
       [
         '## T1 Toolkit {#T1}',
         '<details>',
-        '<summary>Level 1 · Picture: toolkit pic</summary>',
+        '<summary>Level 1 · Optional: toolkit pic</summary>',
         '<details>',
         '<summary>Level 2 · Key idea: toolkit key</summary>',
         'See full derivation.',
@@ -541,7 +540,7 @@ test('review regression checks: bold-math exemptions, EQ_LINE_RE bullets, commen
       'utf8'
     );
 
-    const res = runLinter([ch1, ch2, ch8]);
+    const res = runLinter(['--no-main-text', ch1, ch2, ch8]);
     assert.equal(res.status, 0, `Expected 0 errors:\n${res.stdout}`);
     const diags = parseDiagnostics(res.stdout);
     assert.equal(diags.filter((d) => d.severity === 'ERR').length, 0, `Expected 0 ERR:\n${res.stdout}`);
@@ -595,7 +594,7 @@ test('second-review regression checks: comment-balance, nested sup/sub, callout 
     '',
   ].join('\n');
   withTempChapter('01-unclosed-comment.md', unclosedMd, (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     assert.equal(res.status, 1);
     const errs = parseDiagnostics(res.stdout).filter((d) => d.severity === 'ERR' && d.rule === 'comment-balance');
     assert.equal(errs.length, 1, `Expected 1 comment-balance ERR:\n${res.stdout}`);
@@ -605,7 +604,7 @@ test('second-review regression checks: comment-balance, nested sup/sub, callout 
   // 2. Comprehensive L1 algebra catches: *e*^*i*π, *e*^(-*i*ω_L*t*), literal e^{iωt}, *dL*_z/*dt*, dψ/dτ
   const l1ExtMd = [
     '<details>',
-    '<summary>Level 1 · Picture: extended calculus and complex exp</summary>',
+    '<summary>Level 1 · Optional: extended calculus and complex exp</summary>',
     'Euler: *e*<sup>*i*π</sup> here.',
     'Nested sub in sup: *e*<sup>−*i*ω<sub>L</sub>*t*</sup> here.',
     'Literal caret: e^{iωt} here.',
@@ -616,7 +615,7 @@ test('second-review regression checks: comment-balance, nested sup/sub, callout 
     '',
   ].join('\n');
   withTempChapter('01-l1-ext.md', l1ExtMd, (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     assert.equal(res.status, 1);
     const errs = parseDiagnostics(res.stdout).filter((d) => d.severity === 'ERR' && d.rule === 'l1-algebra');
     assert.equal(errs.length, 5, `Expected 5 l1-algebra ERR diagnostics:\n${res.stdout}`);
@@ -625,7 +624,7 @@ test('second-review regression checks: comment-balance, nested sup/sub, callout 
   // 3. pending_ignore before </details> must NOT leak to line after </details>
   const leakMd = [
     '<details>',
-    '<summary>Level 1 · Picture: ignore leak test</summary>',
+    '<summary>Level 1 · Optional: ignore leak test</summary>',
     'Clean picture.',
     '<!-- lint-ignore: level-ref -->',
     '</details>',
@@ -633,7 +632,7 @@ test('second-review regression checks: comment-balance, nested sup/sub, callout 
     '',
   ].join('\n');
   withTempChapter('01-no-leak.md', leakMd, (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     assert.equal(res.status, 1);
     const lr = parseDiagnostics(res.stdout).filter((d) => d.rule === 'level-ref');
     assert.equal(lr.length, 1, `Expected pending_ignore not to leak past </details>:\n${res.stdout}`);
@@ -667,7 +666,7 @@ test('second-review regression checks: comment-balance, nested sup/sub, callout 
     '> *ħ* = *m*<sub>e</sub> = *e* = 1',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: wrapper</summary>',
+    '<summary>Level 1 · Optional: wrapper</summary>',
     'A clean picture.',
     '',
     '<details>',
@@ -688,7 +687,7 @@ test('second-review regression checks: comment-balance, nested sup/sub, callout 
   ].join('\n');
 
   withTempChapter('01-reg2.md', reg2Md, (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     assert.equal(res.status, 0, `Expected 0 ERR:\n${res.stdout}`);
     const diags = parseDiagnostics(res.stdout);
     assert.equal(diags.filter((d) => d.severity === 'ERR').length, 0, `Expected 0 ERR:\n${res.stdout}`);
@@ -783,7 +782,7 @@ test('third-review rules: multi-line bold, units on later quote line, ***x***, �
     'Labels: [Wrong label](tut:01#box-later), [§1.4](tut:01#box-later), [Later picture](tut:01#box-later).',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: sums in words</summary>',
+    '<summary>Level 1 · Optional: sums in words</summary>',
     '',
     'Adding Σ<sub>k</sub> terms is not allowed here.',
     '',
@@ -808,7 +807,7 @@ test('third-review rules: multi-line bold, units on later quote line, ***x***, �
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: see the Level 3 box</summary>',
+    '<summary>Level 1 · Optional: see the Level 3 box</summary>',
     '',
     'Words.',
     '',
@@ -833,7 +832,7 @@ test('third-review rules: multi-line bold, units on later quote line, ***x***, �
     '## 1.4 Later',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: later picture {#box-later}</summary>',
+    '<summary>Level 1 · Optional: later picture {#box-later}</summary>',
     '',
     'Words.',
     '',
@@ -842,7 +841,7 @@ test('third-review rules: multi-line bold, units on later quote line, ***x***, �
   ].join('\n');
 
   withTempChapter('01-third.md', md, (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     const diags = parseDiagnostics(res.stdout);
     const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
 
@@ -862,23 +861,22 @@ test('third-review rules: multi-line bold, units on later quote line, ***x***, �
     assert.deepEqual(at('l3-forward'), [43], `l3-forward:\n${res.stdout}`);
     // level-ref in a box title
     assert.ok(at('level-ref').includes(52), `level-ref in title:\n${res.stdout}`);
-    // nest-parent: unreasoned suppression is not applied (ERR) and is reported; reasoned one is honoured
+    // nest-parent: a bare suppression is still reported; top-level L2 boxes are allowed now
+    // (they sit in the main text after the sentence they support), so neither fixture box fails
     assert.deepEqual(at('lint-ignore-reason'), [58], `lint-ignore-reason:\n${res.stdout}`);
     const nest = diags.filter((d) => d.rule === 'nest-parent');
-    assert.equal(nest.length, 1, `Expected only the unreasoned standalone L2 to fail nest-parent:\n${res.stdout}`);
-    assert.equal(nest[0].severity, 'ERR');
-    assert.equal(nest[0].line, 60);
+    assert.equal(nest.length, 0, `Top-level L2 boxes no longer fail nest-parent:\n${res.stdout}`);
 
     // Opt-in: --require-units flags the untagged equation in the reasoned box; --min-l2-eq 2 flags 1-eq Key ideas
-    const resUnits = runLinter([filePath, '--require-units']);
+    const resUnits = runLinter(['--no-main-text', filePath, '--require-units']);
     const uLines = parseDiagnostics(resUnits.stdout).filter((d) => d.rule === 'units-tag').map((d) => d.line);
     assert.deepEqual(uLines, [70], `--require-units:\n${resUnits.stdout}`);
-    const resMin = runLinter([filePath, '--min-l2-eq', '2']);
+    const resMin = runLinter(['--no-main-text', filePath, '--min-l2-eq', '2']);
     const minHits = parseDiagnostics(resMin.stdout).filter((d) => d.rule === 'l2-size' && /min 2/.test(d.msg));
     assert.equal(minHits.length, 3, `--min-l2-eq 2:\n${resMin.stdout}`);
 
     // Legacy scheme skips l3-check entirely
-    const resLegacy = runLinter([filePath, '--scheme', 'legacy']);
+    const resLegacy = runLinter(['--no-main-text', filePath, '--scheme', 'legacy']);
     assert.equal(parseDiagnostics(resLegacy.stdout).filter((d) => d.rule === 'l3-check').length, 0);
   });
 });
@@ -901,7 +899,7 @@ test('fourth-review rules: scaling relations as equations, l2-pointer per L3 chi
     'Labels: [Later](tut:01#box-later), [the later picture](tut:01#box-later), [*Later* picture](tut:01#box-later), [Magnetic length](tut:01#box-mag).',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: scaling picture</summary>',
+    '<summary>Level 1 · Optional: scaling picture</summary>',
     '',
     'Words.',
     '',
@@ -998,14 +996,14 @@ test('fourth-review rules: scaling relations as equations, l2-pointer per L3 chi
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: later picture {#box-later}</summary>',
+    '<summary>Level 1 · Optional: later picture {#box-later}</summary>',
     '',
     'Words.',
     '',
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: the magnetic length {#box-mag}</summary>',
+    '<summary>Level 1 · Optional: the magnetic length {#box-mag}</summary>',
     '',
     'Words.',
     '',
@@ -1019,21 +1017,21 @@ test('fourth-review rules: scaling relations as equations, l2-pointer per L3 chi
   };
 
   withTempChapter('01-fourth.md', lines.join('\n'), (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     const diags = parseDiagnostics(res.stdout);
     const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
 
     // 1. ≳ counts as a display relation, so the SI-constant line needs a units tag; callouts with ~/≳/≤ stay prose
     assert.deepEqual(at('units-tag'), [ln('> *ħ*ω ≳ *E*<sub>1</sub>')], `units-tag:\n${res.stdout}`);
     // ...and ≳, ~, ≤ lines count toward the Key idea's equation total
-    const resMin = runLinter([filePath, '--min-l2-eq', '3']);
+    const resMin = runLinter(['--no-main-text', filePath, '--min-l2-eq', '3']);
     const minHits = parseDiagnostics(resMin.stdout).filter((d) => d.rule === 'l2-size' && /min 3/.test(d.msg));
     assert.equal(
       minHits.some((d) => d.line === ln('<summary>Level 2 · Key idea: scaling relations only</summary>')),
       false,
       `scaling-only Key idea must count 3 equations:\n${resMin.stdout}`
     );
-    const outline = runLinter([filePath, '--outline']).stdout;
+    const outline = runLinter(['--no-main-text', filePath, '--outline']).stdout;
     assert.match(outline, /Key idea: scaling relations only\s+\[eq:3 /, `outline eq count:\n${outline}`);
 
     // 2. l2-pointer: one warning per unlinked or anchorless Level 3 child
@@ -1069,7 +1067,7 @@ test('fourth-review rules: scaling relations as equations, l2-pointer per L3 chi
     assert.match(noTick.msg, /no ✓/);
 
     // Legacy scheme still skips l3-check
-    const resLegacy = runLinter([filePath, '--scheme', 'legacy']);
+    const resLegacy = runLinter(['--no-main-text', filePath, '--scheme', 'legacy']);
     assert.equal(parseDiagnostics(resLegacy.stdout).filter((d) => d.rule === 'l3-check').length, 0);
   });
 });
@@ -1084,7 +1082,7 @@ test('fifth-review linter edge cases: bullet-before-Check, formatted Check witho
     'Links: [A<sub>21</sub> from Einstein](tut:01#box-a21) and [x<sup>2</sup> check](tut:01#box-x2).',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: A₂₁ from Einstein {#box-a21}</summary>',
+    '<summary>Level 1 · Optional: A₂₁ from Einstein {#box-a21}</summary>',
     '',
     'Words.',
     '',
@@ -1120,7 +1118,7 @@ test('fifth-review linter edge cases: bullet-before-Check, formatted Check witho
     '</details>',
     '',
     '<details>',
-    '<summary>Level 1 · Picture: x² check {#box-x2}</summary>',
+    '<summary>Level 1 · Optional: x² check {#box-x2}</summary>',
     '',
     'Words.',
     '',
@@ -1154,7 +1152,7 @@ test('fifth-review linter edge cases: bullet-before-Check, formatted Check witho
   };
 
   withTempChapter('01-fifth.md', lines.join('\n'), (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     const diags = parseDiagnostics(res.stdout);
     const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
 
@@ -1207,7 +1205,7 @@ test('bibliography rules: https-only well-formed links, no links in headings/sum
   ];
   const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
   withTempChapter('01-cite.md', lines.join('\n'), (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     const diags = parseDiagnostics(res.stdout);
     const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
     assert.deepEqual(at('cite-url'), [ln('Raw parens'), ln('Plain http'), ln('A bare scheme')], res.stdout);
@@ -1216,7 +1214,7 @@ test('bibliography rules: https-only well-formed links, no links in headings/sum
     assert.deepEqual(at('cite-unused'), [ln('Unused.')], res.stdout);
   });
   withTempChapter('02-nolist.md', '# 2. X\n\nCited ([Bohm 1952](https://doi.org/10.1103/PhysRev.85.166)).\n', (filePath) => {
-    const diags = parseDiagnostics(runLinter([filePath]).stdout);
+    const diags = parseDiagnostics(runLinter(['--no-main-text', filePath]).stdout);
     assert.deepEqual(diags.filter((d) => d.rule === 'cite-list').map((d) => d.msg.includes('no \'## References')), [true]);
   });
 });
@@ -1250,11 +1248,182 @@ test('bibliography placement: no links in fences, display equations or bold span
   ];
   const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
   withTempChapter('03-place.md', lines.join('\n'), (filePath) => {
-    const res = runLinter([filePath]);
+    const res = runLinter(['--no-main-text', filePath]);
     const diags = parseDiagnostics(res.stdout);
     const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
     assert.deepEqual(at('cite-place'), [ln('> *E* = 1'), ln('A **bold phrase'), ln('"caption"')], res.stdout);
     assert.deepEqual(at('cite-url'), [ln('Protocol-relative'), ln('Protocol-relative'), ln('Protocol-relative')], res.stdout);
     assert.deepEqual(at('cite-list'), [ln('<details>')], res.stdout);
+  });
+});
+
+test('main-text rules (default on): math, formal displayed equations, = budget and word budget outside boxes; [Core] items checked; exempt chapters and box contents skipped', () => {
+  const longPara = Array.from({ length: 30 }, (_, i) => `word${i}`).join(' ');
+  const lines = [
+    '# 1. Main text',
+    '',
+    '> **In a Nutshell:** the energy is *E*<sub>*n*</sub> = −13.6 eV/*n*² and nothing more.',
+    '',
+    '## 1.1 Calm section',
+    '',
+    'For *n* = 2 the orbital has one node; see [J from the TDSE ∇S](tut:01#box-j) for the flow.',
+    'Citations keep their label only ([Bohm 1952](https://doi.org/10.1103/PhysRev.85.166)).',
+    '',
+    '## 1.2 Busy section',
+    '',
+    'The momentum operator is −*i*∇ in atomic units.',
+    'Each orbital turns as *e*<sup>−*iEt*</sup> in time.',
+    '**Step 1 — split the variables.** Then integrate.',
+    'Here *a* = 1, *b* = 2, *c* = 3, *d* = 4, *e* = 5, *f* = 6 and *g* = 7.',
+    '',
+    '> *E* = *p*²/2 − 1/*r* &nbsp;&nbsp; (a.u.)',
+    '',
+    '> *U* = −**d** · **ℰ**',
+    '',
+    '> *P*₂ = sin²(Θ/2) &nbsp;&nbsp; (first-year algebra is allowed)',
+    '',
+    '> **Note:** a callout with *x* ~ 3 is prose.',
+    '',
+    longPara,
+    '',
+    '<details>',
+    '<summary>Level 1 · Optional: inside a box</summary>',
+    '',
+    'Box text is not main text.',
+    '',
+    '<details>',
+    '<summary>Level 2 · Key idea: math lives here</summary>',
+    '',
+    '> *i* ∂Ψ/∂*t* = *Ĥ* Ψ &nbsp;&nbsp; (a.u.)',
+    '',
+    '</details>',
+    '',
+    '</details>',
+    '',
+    '### Quick Self-Check (Try in the Controls)',
+    '',
+    '1. **[Core]** Why does ∇ · **J** vanish here?',
+    '2. **[Stretch]** Use *e*<sup>*i*φ</sup> to show it.',
+    '',
+    '## References {#references}',
+    '',
+    '- D. Bohm (1952). [doi](https://doi.org/10.1103/PhysRev.85.166) ∫ in a reference is ignored',
+  ];
+  const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
+  withTempChapter('01-main.md', lines.join('\n'), (filePath) => {
+    const off = parseDiagnostics(runLinter([filePath, '--no-main-text']).stdout);
+    assert.equal(off.filter((d) => d.rule.startsWith('main-')).length, 0, '--no-main-text turns the rules off');
+    const byDefault = parseDiagnostics(runLinter([filePath]).stdout);
+    assert.ok(byDefault.some((d) => d.rule === 'main-eq'), 'main-text rules run by default');
+
+    const res = runLinter([filePath, '--main-text', '--max-main-words', '40']);
+    const diags = parseDiagnostics(res.stdout);
+    const at = (rule) => diags.filter((d) => d.rule === rule).map((d) => d.line);
+    assert.deepEqual(
+      at('main-math'),
+      [ln('momentum operator'), ln('turns as'), ln('Step 1'), ln('[Core]')],
+      res.stdout,
+    );
+    // First-year algebra may be displayed; formal notation (here a vector dot product) may not
+    assert.deepEqual(at('main-eq'), [ln('−**d** · **ℰ**')], res.stdout);
+    assert.deepEqual(at('main-equals'), [ln('## 1.2 Busy')], res.stdout);
+    assert.deepEqual(at('main-length'), [ln('## 1.2 Busy')], res.stdout);
+    assert.equal(res.status, 1);
+
+    const relaxed = parseDiagnostics(
+      runLinter([filePath, '--main-text', '--max-main-words', '1000', '--max-main-equals', '12']).stdout,
+    );
+    assert.deepEqual(relaxed.filter((d) => d.rule === 'main-length' || d.rule === 'main-equals'), []);
+  });
+  withTempChapter('08-toolkit.md', '# 8. Toolkit\n\nThe Laplacian ∇² is a sum of second derivatives.\n', (filePath) => {
+    const diags = parseDiagnostics(runLinter([filePath, '--main-text']).stdout);
+    assert.deepEqual(diags.filter((d) => d.rule.startsWith('main-')), [], 'Chapter 8 is exempt by default');
+    const forced = parseDiagnostics(runLinter([filePath, '--main-text', '--main-text-exempt', '07']).stdout);
+    assert.deepEqual(forced.map((d) => d.rule), ['main-math']);
+  });
+});
+
+test('main-length is a soft guide of 650 words by default; a reasoned lint-ignore on the heading lifts it, a bare one is reported', () => {
+  const para = (n) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ');
+  const lines = [
+    '# 1. Lengths',
+    '',
+    '## 1.1 Under the guide',
+    '',
+    para(400),
+    '',
+    '## 1.2 Over the guide',
+    '',
+    para(700),
+    '',
+    '## 1.3 Over, with a reason <!-- lint-ignore: main-length — one worked table the chapter needs -->',
+    '',
+    para(700),
+    '',
+    '<!-- lint-ignore: main-length — reason on the line above the heading -->',
+    '## 1.4 Over, reason on the line above',
+    '',
+    para(700),
+    '',
+    '## 1.5 Over, bare ignore <!-- lint-ignore: main-length -->',
+    '',
+    para(700),
+  ];
+  const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
+  withTempChapter('01-lengths.md', lines.join('\n'), (filePath) => {
+    const res = runLinter([filePath, '--strict']);
+    const diags = parseDiagnostics(res.stdout);
+    const length = diags.filter((d) => d.rule === 'main-length');
+    assert.deepEqual(length.map((d) => d.line), [ln('## 1.2 Over'), ln('## 1.5 Over')], res.stdout);
+    assert.match(length[0].msg, /has 700 words \(guide: about 650\)/);
+    assert.match(length[0].msg, /lint-ignore: main-length — reason/);
+    assert.deepEqual(
+      diags.filter((d) => d.rule === 'lint-ignore-reason').map((d) => d.line),
+      [ln('## 1.5 Over')],
+      res.stdout,
+    );
+    assert.equal(res.status, 1, '--strict fails on the warnings');
+
+    const custom = parseDiagnostics(runLinter([filePath, '--max-main-words', '350']).stdout);
+    assert.deepEqual(
+      custom.filter((d) => d.rule === 'main-length').map((d) => d.line),
+      [ln('## 1.1 Under'), ln('## 1.2 Over'), ln('## 1.5 Over')],
+      '--max-main-words still sets the guide',
+    );
+  });
+});
+
+test('main-math: continuation lines of a [Core] item inherit its status until the next item, blank line or heading', () => {
+  const lines = [
+    '# 1. Exercises',
+    '',
+    '## 1.1 Calm section',
+    '',
+    'Plain words only.',
+    '',
+    '### Quick Self-Check (Try in the Controls)',
+    '',
+    '1. **[Core]** Load the demo and watch the dots.',
+    '   Core continuation: what does ∂ψ/∂t do here?',
+    '2. **[Stretch]** Show the flow vanishes.',
+    '   Stretch continuation may use ∫ freely.',
+    '3. **[Core]** A clean core question,',
+    '   wrapped onto a clean second line.',
+    '',
+    'A note after a blank line ends the item, so it may mention ∇ freely.',
+    '',
+    '### Pen-and-Paper Practice',
+    '- **P1 [Core].** Count the nodes of 4d,',
+    '  then check the sum Σ of radial and angular nodes.',
+    '- **P2 [Stretch].** Use *e*<sup>*i*φ</sup>',
+    '  and ∂/∂φ to show it.',
+  ];
+  const ln = (needle) => lines.findIndex((l) => l.includes(needle)) + 1;
+  withTempChapter('01-exercises.md', lines.join('\n'), (filePath) => {
+    const res = runLinter([filePath, '--strict']);
+    const mainMath = parseDiagnostics(res.stdout)
+      .filter((d) => d.rule === 'main-math')
+      .map((d) => d.line);
+    assert.deepEqual(mainMath, [ln('Core continuation'), ln('check the sum Σ')], res.stdout);
   });
 });

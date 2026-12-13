@@ -14,7 +14,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 SCHEMES: Dict[str, Dict[int, Set[str]]] = {
     "new": {
-        1: {"Picture"},
+        1: {"Optional"},
         2: {"Key idea"},
         3: {"Full derivation"},
     },
@@ -40,7 +40,8 @@ IGNORE_RE = re.compile(
 )
 # Rules that may only be suppressed inline together with a written reason:
 #   <!-- lint-ignore: nest-parent — why this box has no parent -->
-NEEDS_REASON_RULES = {"nest-parent"}
+#   <!-- lint-ignore: main-length — why this section needs more words -->
+NEEDS_REASON_RULES = {"nest-parent", "main-length"}
 DETAILS_OPEN_RE = re.compile(r"^<details(?:\s+([^>]*))?>$", re.IGNORECASE)
 DETAILS_CLOSE_RE = re.compile(r"^</details>$", re.IGNORECASE)
 SUMMARY_LINE_RE = re.compile(r"^<summary>(.*)</summary>$", re.IGNORECASE)
@@ -106,6 +107,9 @@ SCHEMELESS_LINK_RE = re.compile(r"\[[^\]\n]+\]\((?://|(?:dx\.)?doi\.org/|www\.|1
 BOLD_SPAN_RE = re.compile(r"\*\*(?!\*)(.+?)\*\*")
 OTHER_SCHEME_LINK_RE = re.compile(r"\[[^\]\n]+\]\(((?!tut:|https?:)[A-Za-z][A-Za-z0-9+.-]*:[^)\s]*)\)")
 REFS_HEADING_RE = re.compile(r"^##\s+References\s*\{#references\}\s*$")
+# Exercise subsections at the end of a chapter; only their [Core] items are main text.
+EXERCISE_HEADING_RE = re.compile(r"^###\s+(?:Quick Self-Check|Pen-and-Paper)", re.IGNORECASE)
+TABLE_RULE_RE = re.compile(r"^\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)*\|?$")
 WIKI_LINK_RE = re.compile(r"(?<!\[)\[\[([^\[\]\n]+)\]\](?!\()")
 LIST_ITEM_RE = re.compile(r"^(?:[-*+]|\d+\.)\s")
 FORWARD_DEFER_RE = re.compile(
@@ -121,6 +125,12 @@ CALLOUT_START_RE = re.compile(r"^>\s*\*\*(?:(?!\*\*).)+[:?.]\*\*(?:\s|$)")
 # Display equation: a non-list blockquote line with a relation (=, ≈, ∝, ~, ≳, ≲, ≤, ≥).
 # Prose callouts (`> **Note:** ~10% ...`) are excluded by the callers via in_callout.
 EQ_LINE_RE = re.compile(r"^\s*>(?!\s*(?:[-*]|\d+\.)\s).*[=≈∝~≳≲≤≥]")
+# Notation beyond first-year algebra that a displayed main-text equation may not use
+# (calculus, operators and complex exponentials are caught by main-math already):
+# matrix elements ⟨a|…|b⟩, Re/Im, complex conjugates, and dot/cross products of bold vectors.
+MAIN_EQ_FORMAL_RE = re.compile(
+    r"⟨[^⟩\n]*\||\b(?:Re|Im)\s*[\[(]|\bc\.c\.|\*\*[^*\n]+\*\*\s*[·×]\s*\**[^\s*]"
+)
 SI_SYM_RE = re.compile(r"ħ|m<[sS][uU][bB]>e</[sS][uU][bB]>|\bm_e\b|mₑ|ε₀")
 UNITS_TAG_EXEMPT_RE = re.compile(
     r"\bSI\b|\(\s*a\.u\.|\(\s*atomic units|\ba\.u\.\s*[→↔]|ħ\s*=\s*(?:[^=\n]*=\s*)*1\b",
@@ -162,6 +172,15 @@ class Config:
     min_l2_eq: int = 0
     max_l1_equals: int = 2
     require_units: bool = False
+    # Main-text checks (text outside every <details> box): no calculus,
+    # operators, complex exponentials or displayed formal notation (bra-kets,
+    # Re/Im, c.c., bold-vector products), at most max_main_equals '=' signs and
+    # a word budget per `##` section. On by default; --no-main-text turns them off.
+    # Defaults match build_arg_parser(), so a Config built directly lints like the CLI.
+    main_text: bool = True
+    main_text_exempt: Set[str] = field(default_factory=lambda: {"07", "08"})
+    max_main_words: int = 650
+    max_main_equals: int = 8
     vectors: Set[str] = field(
         default_factory=lambda: set(DEFAULT_VECTORS.split(","))
     )
@@ -174,6 +193,16 @@ class Diagnostic:
     path: str
     line: int
     message: str
+
+
+@dataclass
+class MainLine:
+    line: int
+    text: str
+    ignored: Set[str]
+    in_callout: bool
+    section: Tuple[int, str, Set[str]]  # (heading line, heading text, heading ignores)
+    mode: str  # "body", "exercise" or "refs"
 
 
 @dataclass
@@ -682,6 +711,10 @@ class Linter:
         # paragraph or blockquote (the renderer joins those lines); list items
         # and other blocks do not continue.
         bold_open: Optional[Tuple[int, Set[str], str]] = None
+        # Main text (outside every box): current `##` section and its kind
+        main_lines: List[MainLine] = []
+        main_section: Tuple[int, str, Set[str]] = (1, "chapter introduction", set())
+        main_mode = "body"
 
         def _flush_bold() -> None:
             nonlocal bold_open
@@ -779,6 +812,12 @@ class Linter:
             sec_m = SECTION_HEADING_RE.match(trim)
             if sec_m:
                 current_section = (int(sec_m.group(1)), int(sec_m.group(2)))
+            if not all_stack and trim.startswith("#"):
+                if re.match(r"^##\s", trim):
+                    main_section = (line_no, trim, set(active_ignore))
+                    main_mode = "refs" if REFS_HEADING_RE.match(trim) else "body"
+                elif EXERCISE_HEADING_RE.match(trim):
+                    main_mode = "exercise"
 
             # Collect tut: links outside backticks on all non-fenced lines
             nocode_for_links = strip_code_placeholder(clean_line)
@@ -974,6 +1013,10 @@ class Linter:
                 cur_box.own_lines.append((line_no, clean_line, set(active_ignore), in_callout))
                 cur_box.total_own_lines += 1
                 in_l2 = (not cur_box.is_aux) and (cur_box.level == 2)
+            elif not trim.startswith("#"):
+                main_lines.append(
+                    MainLine(line_no, clean_line, set(active_ignore), in_callout, main_section, main_mode)
+                )
 
             # Per-line inline checks
             odd_bold = self.check_line_inline(
@@ -1034,6 +1077,117 @@ class Linter:
             )
 
         self.check_citations(path, lines)
+        if self.cfg.main_text and ch_key not in self.cfg.main_text_exempt:
+            self.check_main_text(path, main_lines)
+
+    def check_main_text(self, path: str, mlines: List[MainLine]) -> None:
+        """Main text is the tier-1 spine: results in words plus first-year algebra
+        (real numbers, powers, roots, trig, real exponentials), no calculus/operators/
+        complex exponentials, no displayed equation with formal notation (matrix
+        elements, Re/Im, vector products), a capped number of '=' signs and a word
+        budget per `##` section. [Core] exercise items get the math checks."""
+        words: Dict[int, int] = {}
+        equals: Dict[int, int] = {}
+        sections: Dict[int, Tuple[int, str, Set[str]]] = {}
+        # In the exercise sections a list item may wrap onto continuation lines; they
+        # inherit the item's [Core]/[Stretch] status until the next list item, a blank
+        # line, or anything that is not main text (a heading, box or fence).
+        item_is_core = False
+        prev_line = None
+        for ml in mlines:
+            contiguous = prev_line is not None and ml.line == prev_line + 1
+            prev_line = ml.line
+            if ml.mode == "refs":
+                continue
+            trim = ml.text.strip()
+            if ml.mode == "exercise":
+                if not trim or not contiguous:
+                    item_is_core = False
+                if LIST_ITEM_RE.match(trim):
+                    item_is_core = "[Core]" in trim
+                    is_core = item_is_core
+                else:
+                    is_core = item_is_core or "[Core]" in trim
+                if not is_core:
+                    continue
+            nocode = strip_code_placeholder(ml.text)
+            # Links into deeper boxes are named by the box title; don't judge the title here
+            no_box_links = TUT_LINK_RE.sub("LINK", nocode)
+            no_urls = MD_LINK_URL_RE.sub(r"\1", no_box_links)
+            no_stars = no_urls.replace("*", "")
+            no_tags = re.sub(r"<[^>]+>", "", no_stars)
+            exp_hit = find_l1_complex_exp(no_stars)
+            m_forb = L1_FORBIDDEN_RE.search(no_tags)
+            hit = exp_hit or (m_forb.group(0) if m_forb else None)
+            where = "[Core] question" if ml.mode == "exercise" else "Main text"
+            if hit:
+                self.emit(
+                    "ERR",
+                    "main-math",
+                    path,
+                    ml.line,
+                    f"{where} contains {hit!r}; state the result in words and move the math into a Level 2 or 3 box",
+                    ml.ignored,
+                )
+            elif STEP_RE.search(no_tags):
+                self.emit(
+                    "ERR",
+                    "main-math",
+                    path,
+                    ml.line,
+                    f"{where} contains a step-by-step derivation ('Step N'); move it into a Level 3 box",
+                    ml.ignored,
+                )
+            if ml.mode == "exercise":
+                continue
+            sec_line = ml.section[0]
+            sections[sec_line] = ml.section
+            if not ml.in_callout and not hit and EQ_LINE_RE.match(re.sub(r"<[^>]+>", "", nocode)):
+                m_formal = MAIN_EQ_FORMAL_RE.search(re.sub(r"<[^>]+>", "", no_box_links))
+                if m_formal:
+                    self.emit(
+                        "ERR",
+                        "main-eq",
+                        path,
+                        ml.line,
+                        f"Displayed equation in the main text uses {m_formal.group(0).strip()!r}, beyond first-year "
+                        "algebra; write it with real numbers, powers, roots, trig or real exponentials, or move it "
+                        "into a Level 2 or 3 box",
+                        ml.ignored,
+                    )
+            eq_text = re.sub(r"<sub\b[^>]*>([^<]*)</sub>", r"_\1", no_stars, flags=re.IGNORECASE)
+            eq_text = re.sub(r"<[^>]+>", "", eq_text)
+            eq_text = L1_LABEL_EQ_RE.sub("", eq_text)
+            equals[sec_line] = equals.get(sec_line, 0) + eq_text.count("=")
+            if not TABLE_RULE_RE.match(trim):
+                prose = re.sub(r"<[^>]+>", " ", MD_LINK_URL_RE.sub(r"\1", nocode))
+                words[sec_line] = words.get(sec_line, 0) + len(re.findall(r"[^\s|>*-]\S*", prose))
+        for sec_line, (hl, htext, hign) in sorted(sections.items()):
+            name = htext.lstrip("#").strip()
+            name = ANCHOR_SUFFIX_RE.sub("", name)
+            n_words = words.get(sec_line, 0)
+            if n_words > self.cfg.max_main_words:
+                self.emit(
+                    "WARN",
+                    "main-length",
+                    path,
+                    hl,
+                    f"Main text of {name!r} has {n_words} words (guide: about {self.cfg.max_main_words}); "
+                    "check whether part of it is optional material for a Level 1 box. A longer section needs "
+                    "'<!-- lint-ignore: main-length — reason -->' on its heading",
+                    hign,
+                )
+            n_eq = equals.get(sec_line, 0)
+            if n_eq > self.cfg.max_main_equals:
+                self.emit(
+                    "WARN",
+                    "main-equals",
+                    path,
+                    hl,
+                    f"Main text of {name!r} has {n_eq} '=' signs (max {self.cfg.max_main_equals}); "
+                    "keep the main text to the few formulas a first-year reader needs and move the rest into Level 2 or 3 boxes",
+                    hign,
+                )
 
     def check_citations(self, path: str, lines: List[str]) -> None:
         """Bibliography links: every external link is a well-formed https URL the
@@ -1160,14 +1314,17 @@ class Linter:
                     f"Level 1 box must not be nested inside Level {zp.level} box ({zp.title!r})",
                     b.ignored_rules,
                 )
-            elif b.level == 2 and (zp is None or zp.level != 1):
-                parent_desc = f"Level {zp.level}" if zp is not None else "top level"
+            elif b.level == 2 and zp is not None and zp.level != 1:
+                # A Level 2 box sits in the main text right after the sentence it
+                # supports (the main text is Level 1 and is never collapsed), or
+                # inside a Level 1 · Optional box when its math belongs to that optional material.
                 self.emit(
                     "ERR",
                     "nest-parent",
                     b.path,
                     b.summary_line or b.start_line,
-                    f"Level 2 box is at {parent_desc} rather than directly inside a Level 1 box",
+                    f"Level 2 box is nested inside a Level {zp.level} box; put it in the main text right after "
+                    "the sentence it supports, or inside a Level 1 box",
                     b.ignored_rules,
                 )
             elif b.level == 3 and (zp is None or zp.level != 2):
@@ -1203,7 +1360,7 @@ class Linter:
                     "l1-algebra",
                     b.path,
                     ln,
-                    f"Level 1 Picture box contains complex exponential {exp_hit!r}",
+                    f"Level 1 · Optional box contains complex exponential {exp_hit!r}",
                     eff_ign,
                 )
             else:
@@ -1215,7 +1372,7 @@ class Linter:
                         "l1-algebra",
                         b.path,
                         ln,
-                        f"Level 1 Picture box contains algebra/calculus token {m_forb.group(0)!r}",
+                        f"Level 1 · Optional box contains algebra/calculus token {m_forb.group(0)!r}",
                         eff_ign,
                     )
                 elif STEP_RE.search(no_tags):
@@ -1224,7 +1381,7 @@ class Linter:
                         "l1-algebra",
                         b.path,
                         ln,
-                        "Level 1 Picture box contains step-by-step derivation ('Step N')",
+                        "Level 1 · Optional box contains step-by-step derivation ('Step N')",
                         eff_ign,
                     )
 
@@ -1683,6 +1840,32 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Max '=' signs in a Level 1 box (default: 2)",
     )
     ap.add_argument(
+        "--main-text",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Check text outside every box (default: on): no calculus, operators or complex exponentials, "
+        "and displayed equations only in first-year algebra; at most --max-main-equals '=' per ## section, and about --max-main-words words "
+        "unless the heading gives a reason",
+    )
+    ap.add_argument(
+        "--max-main-words",
+        type=int,
+        default=650,
+        help="Main-text check: soft guide for the words of main text per ## section; a longer section "
+        "needs '<!-- lint-ignore: main-length — reason -->' on its heading (default: 650)",
+    )
+    ap.add_argument(
+        "--max-main-equals",
+        type=int,
+        default=8,
+        help="Main-text check: max '=' signs in the main text of a ## section (default: 8)",
+    )
+    ap.add_argument(
+        "--main-text-exempt",
+        default="07,08",
+        help="Main-text check: comma-separated chapter numbers to skip (default: 07,08, the reference and toolkit chapters)",
+    )
+    ap.add_argument(
         "--vectors",
         default=DEFAULT_VECTORS,
         help=f"Comma-separated single-letter vector symbols allowed in bold (default: {DEFAULT_VECTORS})",
@@ -1714,6 +1897,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         min_l2_eq=args.min_l2_eq,
         max_l1_equals=args.max_l1_equals,
         require_units=args.require_units,
+        main_text=args.main_text,
+        main_text_exempt={t.strip().zfill(2) for t in args.main_text_exempt.split(",") if t.strip()},
+        max_main_words=args.max_main_words,
+        max_main_equals=args.max_main_equals,
         vectors=vectors_set,
     )
 

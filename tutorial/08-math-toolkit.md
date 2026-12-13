@@ -21,7 +21,7 @@ You do **not** need to read this chapter from start to finish. The other chapter
 > 1. **The idea** in plain words, with the key formulas. This is often all you need.
 > 2. **A worked example** with numbers you can check by hand.
 > 3. **An interactive figure.** Drag, scrub or press play to see the idea move.
-> 4. **Deeper boxes**, closed until you open them. *Level 1 · Picture* gives intuition and analogies without algebra. Inside it, *Level 2 · Key idea* gives the core argument in a few key equations. Inside that, *Level 3 · Full derivation* lists what you need and then works through every step. <!-- lint-ignore: level-ref -->
+> 4. **Deeper boxes**, closed until you open them. *Level 1 · Optional* gives intuition and analogies without algebra. *Level 2 · Key idea* gives the core argument in a few key equations. Inside it, *Level 3 · Full derivation* lists what you need and then works through every step. <!-- lint-ignore: level-ref -->
 > 5. **Try it:** a few short exercises with hidden answers.
 
 | Section | Tool | Where the tutorial uses it |
@@ -79,14 +79,14 @@ and, for dividing, 1/*z* = *z*\* / \|*z*\|² (multiply top and bottom by *z*\*).
 
 **Worked example 2 (interference).** Add two equal arrows with relative phase χ: \|1 + *e*<sup>*i*χ</sup>\|² = (1 + *e*<sup>−*i*χ</sup>)(1 + *e*<sup>*i*χ</sup>) = 1 + *e*<sup>*i*χ</sup> + *e*<sup>−*i*χ</sup> + 1 = **2 + 2 cos χ**. At χ = 0° the result is 4 (constructive: double the amplitude, four times the probability). At χ = 180° it is 0 (destructive: the arrows cancel).
 
-The same arithmetic decides where two superposed orbitals reinforce and where they cancel ([Chapter 1](tut:01) §1.2). Take \|2p, +1⟩ and \|2p, −1⟩; a **ket** \|…⟩ is just a label for a state ([T7](tut:08#T7)). At a relative phase of `180°` they give the 2p<sub>*x*</sub> lobes, and at `0°` the 2p<sub>*y*</sub> lobes. Here is why. With the Condon–Shortley signs of [Chapter 1](tut:01) §1.2, the two orbitals carry the azimuthal factors −*e*<sup>+*i*φ</sup> and +*e*<sup>−*i*φ</sup>. The phase difference between their arrows changes as you go round the *z* axis, and the lobes point where the arrows line up. The Phase slider adds a fixed extra angle, which turns the pattern round the axis. At `0°` the arrows cancel along *x* (φ = 0) and line up along *y* (φ = 90°), giving 2p<sub>*y*</sub>. At `180°` the slider flips the sign of one term, so the arrows line up along *x*, giving 2p<sub>*x*</sub>.
+The same arithmetic decides where two superposed orbitals reinforce and where they cancel ([Chapter 1](tut:01) §1.2). Take \|2p, +1⟩ and \|2p, −1⟩; a **ket** \|…⟩ is just a label for a state ([T7](tut:08#T7)). At a relative phase of `180°` they give the 2p<sub>*x*</sub> lobes, and at `0°` the 2p<sub>*y*</sub> lobes. Here is why. With the Condon–Shortley signs of [combining *m* = ±1 and *m* = ±2 into real orbitals](tut:01#box-real-orbitals-key), the two orbitals carry the azimuthal factors −*e*<sup>+*i*φ</sup> and +*e*<sup>−*i*φ</sup>. The phase difference between their arrows changes as you go round the *z* axis, and the lobes point where the arrows line up. The Phase slider adds a fixed extra angle, which turns the pattern round the axis. At `0°` the arrows cancel along *x* (φ = 0) and line up along *y* (φ = 90°), giving 2p<sub>*y*</sub>. At `180°` the slider flips the sign of one term, so the arrows line up along *x*, giving 2p<sub>*x*</sub>.
 
 ```figure
 {"kind": "euler-phasor", "caption": "Watch the arrow e^(iθ) go round the unit circle: its horizontal shadow is cos θ and its vertical shadow is sin θ. Pause at θ = 90° and read off e^(iπ/2) = i.", "omega": 1}
 ```
 
 <details>
-<summary>Level 1 · Picture: phases as clock hands, and why two clocks beat</summary>
+<summary>Level 1 · Optional: phases as clock hands, and why two clocks beat</summary>
 
 Think of each amplitude as a clock hand. In a **stationary state** (a state of one definite energy, see [T7](tut:08#T7)) the hand turns steadily at a rate set by the energy: its length never changes, so probability density never changes. Nothing you can measure in a single stationary state sees the turning.
 
@@ -257,7 +257,7 @@ Net outflow = 2 = (∇ · **J**) × area = 2 × 1. ✓ By contrast the swirl **J
 ```
 
 <details>
-<summary>Level 1 · Picture: hills, faucets, whirlpools and averages</summary>
+<summary>Level 1 · Optional: hills, faucets, whirlpools and averages</summary>
 
 - **Gradient (the uphill arrow on a map):** On a hiking map with contour lines, the gradient at each point is an arrow pointing the steepest way up. It is always perpendicular to the contour through that point, because walking along a contour does not change your height. A saddle (a mountain pass) is a point where the gradient vanishes even though it is neither a hilltop nor a valley bottom.
 - **Divergence (faucets and drains):** Picture **J** as the flow of water. Put a tiny imaginary box anywhere. If more water leaves than enters, there is a faucet inside (positive divergence). If less leaves, there is a drain (negative divergence). In quantum mechanics probability is never created or destroyed, so any net outflow of probability current must be paid for by the local density dropping at that exact same rate.
@@ -336,7 +336,7 @@ So ∇²*f* is proportional to how far the neighbours' average sits above *f*. T
 </details>
 
 <details>
-<summary>Level 1 · Picture: curl as circulation around a small loop {#box-t2-stokes}</summary>
+<summary>Level 1 · Optional: curl as circulation around a small loop {#box-t2-stokes}</summary>
 
 Walk once around a small closed loop in a flowing river, and at every step note how much the current pushes you along your path: a push in your direction of travel counts as positive, a push against you as negative. Add up these pushes, each weighted by the length of that step, over the whole loop. The total is the **circulation** of the flow around the loop. A steady, straight stream gives zero, because what it helps you on one side it costs you on the other. A whirlpool gives a large total.
 
@@ -389,7 +389,7 @@ Full algebra: [Circulation around a tiny rectangle, Stokes' theorem, and the sym
 </details>
 
 <details>
-<summary>Level 1 · Picture: riding along with a changing field {#box-t2-ride}</summary>
+<summary>Level 1 · Optional: riding along with a changing field {#box-t2-ride}</summary>
 
 Read a thermometer while cycling across town on a morning that is warming up. The reading changes for two reasons. The whole town is getting warmer as time passes, and you are riding into warmer or cooler streets. The rate you see is the sum of the two: the warming rate at the spot where you are, plus how quickly the temperature changes along your route multiplied by your speed. Stand still and only the first part is left; ride through a town whose temperature never changes and only the second part is left. A Bohmian dot riding through a changing electron cloud sees the cloud's density change in exactly this two-part way.
 
@@ -490,7 +490,7 @@ In chemistry, Shape 2 describes a species made at a constant rate and removed by
 If **v** does not change in time, paths never cross or merge at all; if it does, two paths can pass through the same point at different times. The guarantee can fail only where **v** is not smooth. For Bohmian dots that means the nodes of Ψ, where the velocity is undefined and, around a whirlpool, grows without limit. See [One start, one path](tut:08#box-t3-unique-picture).
 
 <details>
-<summary>Level 1 · Picture: buckets, interest rates and spinning clocks</summary>
+<summary>Level 1 · Optional: buckets, interest rates and spinning clocks</summary>
 
 - **Real rate:** "the more you have, the faster it changes". Positive rate is compound interest (growth); negative rate is radioactive decay or an excited atom emitting light. Each equal time step multiplies the amount by the same fixed factor, which is what an exponential does.
 - **Imaginary rate:** multiplying an arrow by −*i* turns it by −90° in the complex plane, so each tiny step is always perpendicular to the arrow itself. A perpendicular push cannot lengthen or shorten the arrow—it only rotates it steadily. That is all a stationary state does.
@@ -567,7 +567,7 @@ The middle step combines the two exponentials, *e*<sup>Γ*t*/2</sup> *e*<sup>Γ*
 </details>
 
 <details>
-<summary>Level 1 · Picture: one start, one path {#box-t3-unique-picture}</summary>
+<summary>Level 1 · Optional: one start, one path {#box-t3-unique-picture}</summary>
 
 Drop a leaf on a smoothly flowing river. The current at each spot tells the leaf exactly where to go next, so where the leaf is now, and when, decides its whole journey downstream and, run backwards, where it came from. Two leaves that ever share a spot at the same moment get the same push from then on and had the same history before: they are really one path. A crossing would need the current to push two ways at one place and time, which a single current cannot do. Two leaves can drift ever closer, but while the current changes gradually from place to place they never actually meet. The guarantee needs a smooth current. At the centre of a whirlpool, where the speed shoots up without limit, it can break, and that is exactly where Bohmian dots need care: the whirlpools of Chapter 1 sit on the nodal lines of the wavefunction.
 
@@ -695,7 +695,7 @@ In the first figure below, Γ is the spontaneous-decay rate of [T3](tut:08#T3). 
 ```
 
 <details>
-<summary>Level 1 · Picture: two pendula joined by a spring</summary>
+<summary>Level 1 · Optional: two pendula joined by a spring</summary>
 
 Hang two identical pendula side by side and join them with a weak spring. Start one swinging and hold the other still. Slowly the swing passes through the spring to the second pendulum until the first one stands still; then it flows back. The energy sloshes back and forth at a rate set by the spring's strength. In the atom, the light field plays the role of the spring, and what sloshes back and forth is the electron's probability between the two states.
 
@@ -832,7 +832,7 @@ The angular part sin θ *d*θ *d*φ is often abbreviated *d*Ω, the **solid-angl
 ```
 
 <details>
-<summary>Level 1 · Picture: latitude, longitude and a curved little box</summary>
+<summary>Level 1 · Optional: latitude, longitude and a curved little box</summary>
 
 Spherical coordinates are the Earth's map coordinates with altitude added: *r* is the distance from the Earth's centre, θ is like latitude but counted from the North Pole (0° at the pole, 90° at the equator, 180° at the South Pole), and φ is longitude.
 
@@ -893,7 +893,7 @@ The extra *l*(*l* + 1)/(2*r*²) acts like an additional repulsive potential, the
 </details>
 
 <details>
-<summary>Level 1 · Picture: orbital shapes as balanced polynomials {#box-t5-shapes}</summary>
+<summary>Level 1 · Optional: orbital shapes as balanced polynomials {#box-t5-shapes}</summary>
 
 Read the chemist's orbital labels as recipes. An s orbital has no factor (it is the same in every direction), a p orbital has one factor (*x*, *y* or *z*), a d orbital two (*xy*, *x*² − *y*², …). A factor such as *x* changes sign across a plane through the nucleus, which is why a shape built from *l* factors has *l* angular nodes (planes or cones). The polynomials behind real orbitals are balanced: at every point their value equals the average over a tiny sphere around it, the "zero curvature" picture of the Laplacian in [T2](tut:08#T2). Three things follow.
 - **Sideways bending costs energy.** Walk around the nucleus at a fixed distance: more factors mean more sign changes, so the wave bends more sharply sideways, and that bending is kinetic energy. The cost grows as *l*(*l* + 1), in the ratio 0 : 2 : 6 : 12 for s, p, d, f, and it shows up as the centrifugal wall that keeps p, d and f electrons away from the nucleus.
@@ -1019,7 +1019,7 @@ The same relation holds in SI units, since it relates energies to energies. So t
 ```
 
 <details>
-<summary>Level 1 · Picture: why exponentials beat polynomials, and why mirror images cancel</summary>
+<summary>Level 1 · Optional: why exponentials beat polynomials, and why mirror images cancel</summary>
 
 - **The radial integral.** Near the nucleus a rising power of distance pushes the curve upward, while further out the exponential fall-off pulls it down. The exponential always wins in the end, so the curve rises to a single hump and dies smoothly to zero—making the total area out to infinity finite. A more tightly bound orbital decays faster, squeezing the hump inward and shrinking the total area steeply.
 - **Odd integrands.** An odd function is a mirror image with a sign flip: every patch of positive area on one side of the origin has a matching patch of negative area on the opposite side. Add them up and they cancel to zero, no calculation needed.
@@ -1082,7 +1082,7 @@ For the sp hybrid (\|2s⟩ + \|2p₀⟩)/√2, expanding the average gives ⟨*z
 </details>
 
 <details>
-<summary>Level 1 · Picture: why the kinetic energy is half the potential energy {#box-t6-virial-picture}</summary>
+<summary>Level 1 · Optional: why the kinetic energy is half the potential energy {#box-t6-virial-picture}</summary>
 
 Squeeze an orbital closer to the nucleus without changing its shape, and two things happen. The electron sits deeper in the Coulomb well, so its potential energy falls. But its wave has to bend more sharply, so its kinetic energy rises. The kinetic cost grows faster than the potential gain: squeezing to half the size quadruples the kinetic energy but only doubles the potential energy. A real orbital sits exactly at the size where a small squeeze or stretch no longer changes the total energy, and at that balance point the kinetic energy is half the size of the potential energy, with the opposite sign. So the 1s electron's binding energy of 13.6 eV equals its average kinetic energy, and its average potential energy is twice as deep, −27.2 eV.
 
@@ -1214,7 +1214,7 @@ When several orbitals share one energy (a degenerate level), first find the comb
 The field mixes 2s and 2p₀, which have opposite parity. So the superpositions (\|2s⟩ ± \|2p₀⟩)/√2 have no definite parity. They do have a dipole (⟨*z*⟩ = ∓3 *a*₀), so their energies shift in proportion to the field, by ∓3ℰ (atomic units). This is the **linear Stark effect**. Chapter 9 applies the same first-order perturbation rule to the diamagnetic *B*² shift. See [Nudging an energy level](tut:08#box-t7-perturb-picture).
 
 <details>
-<summary>Level 1 · Picture: functions as arrows {#box-t7-arrows}</summary>
+<summary>Level 1 · Optional: functions as arrows {#box-t7-arrows}</summary>
 
 Think of a wavefunction as an arrow in a space with very many directions, one for each point **r**. Then:
 - the bra-ket ⟨*a*\|*b*⟩ is the **dot product** of two arrows (including a complex conjugate on the first arrow so every arrow's squared length is real and non-negative);
@@ -1280,7 +1280,7 @@ because *e*<sup>*i*2π*k*</sup> = cos 2π*k* + *i* sin 2π*k* = 1 for any intege
 </details>
 
 <details>
-<summary>Level 1 · Picture: shadows, shuffled turns and rigid rotations</summary>
+<summary>Level 1 · Optional: shadows, shuffled turns and rigid rotations</summary>
 
 - **An overlap never beats the lengths.** The shadow one arrow casts along another can never be longer than the arrow itself, and it is as long as the arrow only when the two point the same way. With functions as arrows, the overlap of two functions is likewise capped by the product of their sizes, and reaches the cap only when one function is a scaled copy of the other. That is the **Cauchy–Schwarz inequality**. It is why a photon is absorbed best when its shape copies the atom's own "listening" shape.
 - **Order matters.** Hold a book flat, give it a quarter-turn about a left–right axis and then a quarter-turn about a vertical axis. Start again and do the two turns in the opposite order: the book ends up facing a different way. Turns about different axes do not commute, and the **commutator** is the bookkeeping of that difference. Angular-momentum operators are what generate turns, so they inherit it.
@@ -1364,7 +1364,7 @@ Taking square roots gives ‖*f* + *g*‖ ≤ ‖*f*‖ + ‖*g*‖, with equali
 </details>
 
 <details>
-<summary>Level 1 · Picture: why different orbital shapes do not overlap {#box-t7-ylm-picture}</summary>
+<summary>Level 1 · Optional: why different orbital shapes do not overlap {#box-t7-ylm-picture}</summary>
 
 The overlap of two angular shapes adds up, over every direction around the nucleus, the product of the two shapes. For s and p<sub>*z*</sub> the cancellation is easy to see: p<sub>*z*</sub> has a positive lobe above and an equal negative lobe below, s is the same everywhere, and the two halves cancel. But symmetry alone does not always explain it. A p<sub>*z*</sub> and an f orbital pointing along *z* are both positive on top and negative below, yet their overlap is also exactly zero. The general reason is the one that makes the pure tones of a guitar string independent: shapes with different amounts of angular momentum are perpendicular "directions" in the space of functions, in the functions-as-arrows picture of this section.
 
@@ -1431,7 +1431,7 @@ So cos θ *Y*<sub>*l*</sub><sup>*m*</sup> = *a Y*<sub>*l*+1</sub><sup>*m*</sup> 
 </details>
 
 <details>
-<summary>Level 1 · Picture: nudging an energy level {#box-t7-perturb-picture}</summary>
+<summary>Level 1 · Optional: nudging an energy level {#box-t7-perturb-picture}</summary>
 
 Lay a slightly bumpy sheet under an electron cloud. To a first approximation the cloud's energy changes by the height of the bumps averaged over where the cloud is: much cloud over a bump raises the energy, much cloud over a dip lowers it. The cloud also reshapes itself a little, but an orbital already sits at a flat point of its energy (the balance point of [Why the kinetic energy is half the potential energy](tut:08#box-t6-virial-picture)), so that small reshaping changes the energy far less still. When several orbitals share one energy, as 2s and the three 2p orbitals do in hydrogen, even a tiny nudge can rearrange them completely, because nothing holds them in their original shapes. The nudge then picks its own combinations, the ones it does not mix. An electric field along *z* picks the two sp hybrids: the one whose cloud sits on the low-energy side drops, its mirror image rises by the same amount, and the ring-shaped 2p orbitals with *m* = ±1 are left alone. This is the linear **Stark effect**. The same averaging gives the Zeeman shift of Chapter 2 and the diamagnetic shift of Chapter 9.
 
@@ -1558,7 +1558,7 @@ The same Lorentzian describes liquid-state NMR and EPR lines. There the signal a
 ```
 
 <details>
-<summary>Level 1 · Picture: two tuning forks, and why a short note sounds blurry</summary>
+<summary>Level 1 · Optional: two tuning forks, and why a short note sounds blurry</summary>
 
 Strike two tuning forks with slightly different pitches. You hear a single tone that swells and fades (**beats**): a fast carrier inside a slow swell whose duration is inversely proportional to the frequency gap Δω. Adding many frequencies spread over Δω cancels all the repeated swells except one, leaving a single pulse of duration roughly 2π/Δω. Turn it around: to make a pulse lasting time *T*, you **need** a frequency spread of about 2π/*T* (Rule 1).
 
@@ -1627,7 +1627,7 @@ In frequency language this is the combination (convolution) of the photon's and 
 </details>
 
 <details>
-<summary>Level 1 · Picture: the area under the sinc² window {#box-t8-sinc-picture}</summary>
+<summary>Level 1 · Optional: the area under the sinc² window {#box-t8-sinc-picture}</summary>
 
 Push a child on a swing with a steady rhythm. If your rhythm matches the swing's, every push adds in step: the swing's amplitude grows steadily, and its energy grows as the square of the time you have been pushing. If your rhythm is slightly off, your pushes drift out of step, start taking energy back after a while, and the swing sloshes instead of growing. The longer you push, the smaller the mismatch that already spoils things, so the range of good-enough rhythms shrinks in inverse proportion to the time. Now push with a whole spread of rhythms at once, as broadband light does. The total effect is the peak's height, growing as time squared, times its width, shrinking as one over time: it grows in proportion to time. Growth in proportion to time is a constant rate, which is why an atom bathed in lamp light absorbs at a steady rate, the Einstein coefficient of Chapter 4. The exact number in front, π, is the area under one standard curve.
 
@@ -1740,7 +1740,7 @@ Both vectors lie in the *xy*-plane, so the result points along *z*, as it must. 
 ```
 
 <details>
-<summary>Level 1 · Picture: wrenches, loops and compass needles</summary>
+<summary>Level 1 · Optional: wrenches, loops and compass needles</summary>
 
 - **Torque and the wrench.** Pushing on a wrench turns a bolt best when you push at right angles to the handle and far from the bolt. The cross product **r** × **F** captures exactly that: long arm, perpendicular push, big turning effect; pushing straight along the handle does nothing. Orbital angular momentum **r** × **p** is the exact same geometric construction with momentum instead of force.
 - **A charge going round is a magnet.** A current loop makes a magnetic field like a bar magnet's, with its north pole along the right-hand-rule axis of the current. An electron orbiting counterclockwise (seen from +*z*) has **L** along +*z*, but because its charge is negative the conventional current runs clockwise, so its tiny magnet points along −*z*—opposite to **L**.
@@ -1842,7 +1842,7 @@ When the barrier top drops to the level's energy *E*<sub>*n*</sub> = −1/(2*n*�
 ```
 
 <details>
-<summary>Level 1 · Picture: a bowl on a tilted table</summary>
+<summary>Level 1 · Optional: a bowl on a tilted table</summary>
 
 Picture a marble resting in a deep bowl. Tilt the table: one rim of the bowl dips lower. Tilt more and that rim eventually drops below the marble's level, and the marble rolls out. The Coulomb well is the bowl, the field is the tilt, and the electron's energy level is how high the marble sits. Deeply bound states (small *n*) sit low in the bowl and need a big tilt; loosely bound ones (large *n*) need only a nudge, which is where the steep 1/*n*⁴ comes from.
 
