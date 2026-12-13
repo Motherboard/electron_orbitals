@@ -61,7 +61,7 @@ A dipole in a field behaves like a compass needle: it turns until it lines up wi
 ## 3.1 Electromagnetic Waves & the Electric Dipole Approximation {#dipole-approximation}
 
 ### Classical EM Wave Essentials
-Light is an electromagnetic wave whose electric and magnetic fields oscillate together. Besides the frequency ν and wavelength λ of §3.0, infrared and UV spectroscopists count how many crests fit into one centimeter. This is the **wavenumber**, ν̃ = 10⁷/λ<sub>nm</sub> cm⁻¹, with λ<sub>nm</sub> the wavelength in nm. Physicists like to count in radians instead of whole cycles. So they also use an *angular* frequency ω<sub>L</sub> = 2πν and an *angular* wavenumber *k* = 2π/λ. The L stands for light or laser; it is not Chapter 2's Larmor frequency.
+Light is an electromagnetic wave whose electric and magnetic fields oscillate together. Besides the frequency ν and wavelength λ of §3.0, infrared and UV spectroscopists count how many crests fit into one centimeter. This is the **wavenumber** ν̃ in cm⁻¹, which is 10⁷ divided by the wavelength in nm. Physicists like to count in radians instead of whole cycles. So they also use an *angular* frequency ω<sub>L</sub> and an *angular* wavenumber *k*, each 2π times larger. The L stands for light or laser; it is not Chapter 2's Larmor frequency.
 
 Light often comes in pulses. Inside a pulse the field swings back and forth very fast, but the size of the swings rises and falls slowly. That slow outline is the pulse's **envelope** ℰ(*t*) (plain ℰ, not bold). It switches the pulse on and off over a duration *T* and peaks at the amplitude ℰ₀. The fast swing inside it is the **carrier**, at frequency ω<sub>L</sub>. A picture, the symbols and the chapter's units are in [The language of light waves](tut:03#box-wave-language).
 
@@ -349,7 +349,7 @@ The second half is often abbreviated "+ c.c." (complex conjugate). Each half car
 </details>
 
 ### Linear Polarization (*x*, *y*, *z*)
-Suppose every axis has phase 0°, or some have 180°, which just flips that axis: cos(ω<sub>L</sub>*t* − 180°) = −cos(ω<sub>L</sub>*t*). Then all axes swing in lockstep, and the field swings back and forth along one fixed line. This is **linear polarization**. The labels come from spectroscopy and are unrelated to π and σ molecular orbitals:
+Suppose every axis has phase 0°, or some have 180°, which just flips that axis. Then all axes swing in lockstep, and the field swings back and forth along one fixed line. This is **linear polarization**. The labels come from spectroscopy and are unrelated to π and σ molecular orbitals:
 - **z (π-polarization, π for *parallel* to *z*):** the field swings along the quantization axis *z*. This is the atom's chosen *z*-direction, which defines *m* ([§1.2](tut:01#axis-eigenstates)) and is the direction a magnetic field points (Chapter 2).
 - **x or y (σ-type linear polarization, σ from the German *senkrecht*, *perpendicular* to *z*):** the field swings in the *xy*-plane.
 
@@ -482,7 +482,7 @@ Many quantum textbooks also write the σ⁺ unit vector as −(**x̂** + *i***ŷ
 </details>
 
 #### 2. σ⁻ Preset (`x = 1 at 0°`, `y = 1 at 270°`)
-A 270° delay (the same angle as −90°) gives cos(ω<sub>L</sub>*t* − 270°) = −sin(ω<sub>L</sub>*t*). So the field sweeps from +*x* toward −*y*: **clockwise** as viewed from +*z* (`Tilt = 90°`).
+A 270° delay (the same angle as −90°) makes the field sweep from +*x* toward −*y*: **clockwise** as viewed from +*z* (`Tilt = 90°`).
 
 **Convention: σ⁺/σ⁻ versus "left" and "right".** σ⁺ and σ⁻ are defined by the atom's +*z* axis, not by the beam direction. A σ⁺ photon carries +*ħ* of angular momentum along *z*, so absorbing it raises *m* by 1; σ⁻ lowers it by 1 (Chapter 4 gives the rule). Optics and circular-dichroism books instead say "left" and "right"; [σ⁺ and σ⁻ versus left and right](tut:03#box-handedness) translates between the conventions.
 
