@@ -4,7 +4,7 @@ Chapter 2 treated a magnetic field with one term: the energy of the orbital magn
 
 For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed ones about 100 T. Magnetic white dwarf stars have about 0.1 T up to 10⁵ T, and most neutron stars 10⁸–10⁹ T (table in [§9.6](tut:09#ch9-where-fields-exist)). This chapter explains where the quadratic term comes from, when it matters, and what the app shows when you switch it on with the **B² term** checkbox.
 
-*B* is short for *B*<sub>*z*</sub>, the **Field B<sub>z</sub>** slider, in atomic units: 1 a.u. of field is 2.3505 × 10⁵ T. Lengths are in Bohr radii *a*₀ (the radius of the 1s orbit) and energies in hartree (Ha), see [Chapter 7](tut:07). ρ<sub>cyl</sub> is the distance from the *z*-axis, and ⟨ρ<sub>cyl</sub>²⟩ is its square averaged over the electron cloud.
+*B* is short for *B*<sub>*z*</sub>, the **Field B<sub>z</sub>** slider, in atomic units: 1 a.u. of field is 2.3505 × 10⁵ T. Lengths are in Bohr radii *a*₀ (the radius of the 1s orbit) and energies in hartree (Ha), see [Chapter 7](tut:07). ρ<sub>cyl</sub> is the distance from the *z*-axis, which is *r* sin θ in spherical coordinates ([T5 · Spherical & cylindrical coordinates](tut:08#T5)). ⟨ρ<sub>cyl</sub>²⟩ is its square averaged over the electron cloud.
 
 > **In a Nutshell:**
 > - In a field *B* along *z*, the electron's energy gains *mB*/2 (linear Zeeman) **and** *B*²ρ<sub>cyl</sub>²/8 (diamagnetic), where ρ<sub>cyl</sub> is the distance from the field axis.
@@ -22,14 +22,16 @@ For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed 
 
 Chapter 2 ([§2.0](tut:02#magnetism-primer)) brought the field into quantum mechanics through the **vector potential A**, a helper field from which **B** is obtained. For a uniform field along *z*, **A** is a rigid swirl around the *z*-axis whose speed at distance ρ<sub>cyl</sub> from the axis is *B*ρ<sub>cyl</sub>/2. The speed grows with distance, like points on a turning record (Chapter 2, §2.1). The magnet adds this swirl to the electron's motion. Squaring the electron's total velocity, old motion plus swirl, splits its kinetic energy into three pieces ([the energy of the field's extra swirl](tut:09#box-ch9-swirl)):
 
-- the ordinary kinetic energy;
-- the **linear Zeeman** term of Chapter 2. It depends on the angular momentum about the field axis, whose value on an orbital is *m*, and it shifts each level by *mB*/2 and does nothing else;
-- the **diamagnetic** term (the name is explained at the end of this section), *B*²ρ<sub>cyl</sub>²/8 in atomic units ([Schiff & Snyder 1939](https://doi.org/10.1103/PhysRev.55.59)). It is a potential energy that grows with the distance ρ<sub>cyl</sub> from the field axis, like a gentle bowl around the *z*-axis.
+- the ordinary kinetic energy of the old motion;
+- a cross term that combines old motion and swirl: the **linear Zeeman** term of Chapter 2. It depends on the angular momentum about the field axis, whose value on an orbital is *m*, and it shifts each level by *mB*/2 and does nothing else;
+- the swirl's own kinetic energy: the **diamagnetic** term (the name is explained at the end of this section). It is half the square of the swirl speed, ½ × (*B*ρ<sub>cyl</sub>/2)² = *B*²ρ<sub>cyl</sub>²/8 in atomic units, where the electron's mass is 1 ([Schiff & Snyder 1939](https://doi.org/10.1103/PhysRev.55.59)). It needs no motion of the electron's own, so even 1s (*m* = 0, no cross term) feels it. It is a potential energy that grows with the distance ρ<sub>cyl</sub> from the field axis, like a gentle bowl around the *z*-axis.
 
 <details>
 <summary>Level 1 · Picture: the energy of the field's extra swirl {#box-ch9-swirl}</summary>
 
-In a field, mass times velocity is no longer the momentum operator **p** of Chapter 1 on its own. In atomic units (where the electron's mass is 1) the electron's velocity is **p** + **A**: the momentum operator plus the field's swirl. The plus sign comes from the electron's negative charge. Chapter 2 explains why **A** sits inside the momentum in [Larmor's theorem, the v × B force, and why A sits inside the momentum](tut:02#box-ch2-larmor-picture). The kinetic energy is half the velocity squared, (**p** + **A**)²/2. In coordinates, the distance from the axis is ρ<sub>cyl</sub> = √(*x*² + *y*²) = *r* sin θ ([T5 · Spherical & cylindrical coordinates](tut:08#T5)).
+Picture a walker on a turning record. Seen from the room, the walker's velocity is their own walking plus the record's motion at that spot. A walker going with the turn moves faster and has more kinetic energy; one going against it has less. That difference is the cross term. A walker standing still is still carried round, and that motion alone has energy: the bowl.
+
+In a field, mass times velocity is no longer the momentum operator **p** of Chapter 1 on its own. In atomic units (where the electron's mass is 1) the electron's velocity is **p** + **A**: the momentum operator plus the field's swirl. The plus sign comes from the electron's negative charge. Chapter 2 explains why **A** sits inside the momentum in [Larmor's theorem, the v × B force, and why A sits inside the momentum](tut:02#box-ch2-larmor-picture). Written this way, the kinetic energy of the main text is (**p** + **A**)²/2.
 
 ```figure
 {"kind": "gradient-contour", "fn": "bowl", "caption": "Top view of the bowl x² + y², where the centre is the field (z) axis: drag the dot outward and it climbs higher. The arrow points uphill, away from the axis, so the energy is lowered by moving inward, which is why the cloud squeezes toward the axis. The app's bowl is the same shape multiplied by B²/8."}
@@ -164,7 +166,7 @@ For an atom or ion with many electrons, add ⟨ρ<sub>cyl</sub>²⟩ up over all
 
 </details>
 
-For 1s, with ⟨ρ<sub>cyl</sub>²⟩ of 2 *a*₀², the shift is *B*²/4 in atomic units, exact in weak fields (stronger fields add smaller corrections in *B*⁴, *B*⁶, …). At 20 T (8.5 × 10⁻⁵ a.u.) it is only 5 × 10⁻⁸ eV.
+For 1s, ⟨ρ<sub>cyl</sub>²⟩ = 2 *a*₀², so the shift is (*B*²/8) × 2 = *B*²/4 in atomic units, exact in weak fields (stronger fields add smaller corrections in *B*⁴, *B*⁶, …). At 20 T (8.5 × 10⁻⁵ a.u.) it is only 5 × 10⁻⁸ eV.
 
 Is that small enough to ignore? The app answers with the light pulses of Chapters 3–5. A pulse does not carry one sharp photon energy but a narrow spread of them, its **bandwidth** ([Chapter 3](tut:03), §3.4). A pulse of *N* cycles has a spread of about 1/*N* of its frequency, so longer pulses and lower-frequency lines have narrower spreads. A pulse drives every line inside its spread almost equally well, the shifted and the unshifted line alike. So the app treats a level shift as invisible when it is less than about half the bandwidth. The strictest test is the app's longest pulse, 400 cycles, on the lowest-frequency line into a shell, which comes from the shell just below. At 20 T the widest *n* = 7 cloud is right at the edge of this test ([the tightest case, *n* = 7 at 20 T](tut:09#box-ch9-pulse-test)). Every lower shell passes more easily. That is why the **Field B<sub>z</sub>** slider covers **±20 T** by default, about the field of a high-end research NMR magnet. Up to that field the linear Zeeman model is accurate for lines between shells.
 
@@ -270,14 +272,14 @@ The compact 1s barely notices the field, while the larger *n* = 2 states rise by
 
 ### Mixing *s* with *d*
 
-The bowl is not round: it is low along the *z*-axis and high around it. Besides lifting levels, it **couples** (blends) orbitals whose *l* differs by 2. Two symmetries limit what it can couple. The bowl looks the same all the way around the *z*-axis, so it never changes *m*. It also looks the same at **r** and at −**r**, so it never changes the **parity**. Parity says whether an orbital keeps its sign (even: *s*, *d*) or flips it (odd: *p*, *f*) at the opposite point through the nucleus ([Parity of the spherical harmonics and the r → −r relabelling](tut:04#box-parity-rule)). So the bowl can couple 3s with 3d but never 3s with 3p ([A sphere plus a d-shaped squeeze](tut:09#box-ch9-squeeze)).
+The bowl is not round: it is low along the *z*-axis and high around it. Its shape, ρ<sub>cyl</sub>² = *r*² sin²θ, is a round part plus a part shaped like a 3d<sub>0</sub> orbital, an *l* = 2 shape. The round part only lifts levels. The *d*-shaped part **couples** (blends) orbitals whose *l* differs by 2. Two symmetries limit what it can couple. The bowl looks the same all the way around the *z*-axis, so it never changes *m*. It also looks the same at **r** and at −**r**, so it never changes the **parity**. Parity says whether an orbital keeps its sign (even: *s*, *d*) or flips it (odd: *p*, *f*) at the opposite point through the nucleus ([Parity of the spherical harmonics and the r → −r relabelling](tut:04#box-parity-rule)). So the bowl can couple 3s with 3d but never 3s with 3p ([A sphere plus a d-shaped squeeze](tut:09#box-ch9-squeeze)).
 
 Inside a shell, 3s and 3d have exactly the same energy (they are degenerate), so nothing resists the blending, and even a weak field mixes them strongly. At 0.02 a.u. (4.7 kT) the dressed 3d<sub>0</sub> is 83% 3d and 16% 3s, and its lobes lose their field-free proportions: compare the two demos below.
 
 <details>
 <summary>Level 1 · Picture: a sphere plus a d-shaped squeeze {#box-ch9-squeeze}</summary>
 
-Picture the diamagnetic bowl as a blend of two shapes: a **perfectly round** part that lifts every orbital without changing its shape (bigger orbitals more), plus a **d-shaped squeeze** that pinches the cloud inward toward the *z*-axis and lets it stretch along the poles (the exact same angular pattern as a 3d<sub>0</sub> orbital). Squeezing a round *s* cloud this way makes it look partly like a *d* cloud—in quantum language, the squeeze **mixes** *s* with *d*.
+Picture the two parts at work. The **perfectly round** part leaves every cloud's shape alone, and bigger clouds sit higher on it. The **d-shaped squeeze** pinches the cloud inward toward the *z*-axis and lets it stretch along the poles (the exact same angular pattern as a 3d<sub>0</sub> orbital). Squeezing a round *s* cloud this way makes it look partly like a *d* cloud—in quantum language, the squeeze **mixes** *s* with *d*.
 
 This is the same logic as the sp hybrids of hydrogen in a static electric field ([Chapter 1, §1.2](tut:01#condon-shortley)): orbitals of the same energy blend strongly when a non-spherical influence acts on them and nothing resists. The difference is the symmetry of the influence. An electric field is lopsided, lower in energy on one side of the nucleus and higher on the other, so it blends *s* with *p* into lopsided sp hybrids. The diamagnetic bowl looks the same on both sides of the nucleus, so it blends *s* with *d* and never *s* with *p*.
 
@@ -363,7 +365,7 @@ and, with the angular factor of Step 3, *V* = (*B*²/8) × 45√10 × (−2√5/
 
 ### Fine structure sets a lower limit {#ch9-fine-structure}
 
-In real hydrogen, something resists this mixing. The model leaves out electron spin and, with it, **fine structure**: a tiny splitting of each shell caused by the electron's spin and by relativity. Without it, all the states of a shell are degenerate. So in the model the B² term blends 3s with 3d about as strongly at 1 T as at 1000 T. In real hydrogen, fine structure keeps such states apart until the B² term's effects inside the shell outgrow it, at roughly ([two small effects competing](tut:09#box-ch9-fs)):
+In real hydrogen, something resists this mixing. The model leaves out electron spin and, with it, **fine structure**: a tiny splitting of each shell caused by the electron's spin and by relativity. It is 4.5 × 10⁻⁵ eV in *n* = 2 and shrinks as 1/*n*³. Without it, all the states of a shell are degenerate. So in the model the B² term blends 3s with 3d about as strongly at 1 T as at 1000 T. In real hydrogen, fine structure keeps such states apart until the B² term's effects inside the shell outgrow it, at roughly ([two small effects competing](tut:09#box-ch9-fs)):
 
 | Shell | Field where the B² term outgrows fine structure |
 |---|---|
@@ -376,7 +378,7 @@ Below those fields the model gets the tiny splittings wrong once **B² term** is
 <details>
 <summary>Level 1 · Picture: two small effects competing {#box-ch9-fs}</summary>
 
-Fine structure is small: 4.5 × 10⁻⁵ eV in *n* = 2, shrinking as 1/*n*³. Inside one shell the bowl does two things. It lifts the states by different amounts (their ⟨ρ<sub>cyl</sub>²⟩ values differ), and its non-round part blends states whose *l* differs by 2, such as 3s and 3d. Fine structure, meanwhile, splits each shell into closely spaced sub-levels—in particular holding those pairs slightly apart in energy. Whichever effect is bigger wins: below the crossover field fine structure wins and *l* stays a good label; above it the field sets the pattern of levels and, from *n* = 3 up, the states mix. Bigger shells cross over at lower fields, because the bowl's effect grows with orbit size while fine structure shrinks.
+Inside one shell the bowl does two things. It lifts the states by different amounts (their ⟨ρ<sub>cyl</sub>²⟩ values differ), and its non-round part blends states whose *l* differs by 2, such as 3s and 3d. Fine structure, meanwhile, splits each shell into closely spaced sub-levels—in particular holding those pairs slightly apart in energy. Whichever effect is bigger wins: below the crossover field fine structure wins and *l* stays a good label; above it the field sets the pattern of levels and, from *n* = 3 up, the states mix. Bigger shells cross over at lower fields, because the bowl's effect grows with orbit size while fine structure shrinks.
 
 <details>
 <summary>Level 2 · Key idea: the crossover fields in the table</summary>
@@ -429,7 +431,7 @@ which is 9.1 × 10⁻⁴ a.u. ≈ 214 T for *n* = 2, about 51 T for *n* = 3 and 
 
 Once the bowl's energy across an orbit exceeds the energy that binds the electron to the nucleus, the bowl, not the nucleus, sets the electron's sideways width. The electron is then held sideways mostly by the field, and along *z* only by the nucleus, so states turn into thin **cigars** along the field: the **Landau regime**. Sideways, the field alone would hold a free electron within a width called the **magnetic length** ℓ<sub>*B*</sub>. It is 1/√*B* in atomic units, or 25.7 nm at 1 T ([where the magnetic length comes from](tut:09#box-ch9-landau)).
 
-Big orbits sit highest on the bowl and are bound most weakly, so excited states reach the takeover at far lower fields than 1s. Laboratory spectra of highly excited atoms show this ([Garton & Tomkins 1969](https://doi.org/10.1086/150243); [Holle et al. 1988](https://doi.org/10.1103/PhysRevLett.61.161)). For *n* = 3 the takeover already happens at 0.1 a.u.: the dressed 3s is a cigar, while at the same field 2s is merely squeezed. The app flags such states as **not converged** ([§9.5](tut:09#ch9-dressed-states)): use the picture qualitatively.
+Big orbits sit highest on the bowl and are bound most weakly, so excited states reach the takeover at far lower fields than 1s. Laboratory spectra of highly excited atoms show this ([Garton & Tomkins 1969](https://doi.org/10.1086/150243); [Holle et al. 1988](https://doi.org/10.1103/PhysRevLett.61.161)). For *n* = 3 the takeover already happens at 0.1 a.u.: the dressed 3s is a cigar, while at the same field 2s is merely squeezed. The app flags such states as **not converged** ([§9.5](tut:09#ch9-dressed-states)). Its set of hydrogen states is too small to build a thin cigar, so use the picture qualitatively.
 
 <details>
 <summary>Level 1 · Picture: where the magnetic length comes from {#box-ch9-landau}</summary>
