@@ -291,8 +291,6 @@ Think of each complex field component as an arrow turning steadily in the comple
 {"kind": "euler-phasor", "caption": "The horizontal shadow of the turning arrow is the cosine. Taking Re[...] keeps only this shadow, and a phase just changes the starting angle.", "omega": 1}
 ```
 
-**Convention: the factor ½.** In this tutorial ℰ₀ is the peak of the envelope. For linearly polarized light it is also the **peak** field. (Circular light with the same ℰ₀ and the same intensity turns at a constant length ℰ₀/√2, §3.3.) Some textbooks use a field amplitude half as large as ours. Check which one a source means before comparing field strengths, intensities, or Rabi frequencies (how fast light swings the electron between orbitals, [Chapter 5](tut:05)). The origin of the ½ is in [Two counter-rotating halves and the factor ½](tut:03#box-two-halves).
-
 <details>
 <summary>Level 2 · Key idea: taking the real part</summary>
 
@@ -452,7 +450,7 @@ The field turns from +*x* to +*y*: a circle traced **counterclockwise** when you
 
 Picture two helpers moving the tip of the field arrow: one swings it along *x*, the other along *y* a quarter-cycle later. When the *x* swing is at its peak, the *y* swing is passing through zero, and a quarter-cycle later the roles swap. Together they carry the tip steadily around a circle instead of along a line. Make the *y* helper three quarters of a cycle late instead (270°, the same as a quarter-cycle early) and the circle runs the other way.
 
-The arrow keeps the same length all the way round: as one swing shrinks the other grows, and they always combine to the same length. That length is ℰ(*t*)/√2, because the two axes share the envelope equally. That sharing is why a circular and a linear pulse with the same envelope carry the same intensity (§3.4).
+The arrow keeps the same length all the way round: as one swing shrinks the other grows, and they always combine to the same length. That length is ℰ(*t*)/√2, because the panel rescales the two equal slider amplitudes to 1/√2 each, so that their squares add up to 1 (§3.2). That sharing is why a circular and a linear pulse with the same envelope carry the same intensity (§3.4).
 
 <details>
 <summary>Level 2 · Key idea: the σ⁺ and σ⁻ polarization vectors {#box-sigma-vectors}</summary>
@@ -513,7 +511,7 @@ The *z* amplitude slider adds a third component and tilts the line or ellipse ou
 <details>
 <summary>Level 1 · Picture: an ellipse is a big circle plus a small opposite circle {#box-ellipse}</summary>
 
-Two arrows turning in opposite directions add up to a tip that traces an ellipse. If they have equal length, the ellipse squashes flat into a line (linear light). If one is longer, the ellipse is fat and turns the way the longer arrow turns. For `x = 1`, `y = 0.4 at 90°` the counterclockwise (σ⁺) arrow has length 1.4 and the clockwise (σ⁻) arrow length 0.6 (both divided by √2). The share of each helicity is its squared length divided by the total.
+Two arrows turning in opposite directions add up to a tip that traces an ellipse. If they have equal length, the ellipse squashes flat into a line (linear light). If one is longer, the ellipse is fat and turns the way the longer arrow turns. For `x = 1`, `y = 0.4 at 90°` the counterclockwise (σ⁺) arrow is half the sum of the two amplitudes long, 0.7, and the clockwise (σ⁻) arrow half their difference, 0.3. When the *x* swing peaks, both arrows point along +*x* and add up to 1; a quarter-cycle later they point opposite ways along *y* and leave 0.7 − 0.3 = 0.4. The figure labels them by their coefficients on the σ⁺ and σ⁻ unit vectors, 1.4/√2 and 0.6/√2, the same 7 : 3 ratio. The share of each helicity is its squared length divided by the total.
 
 ```figure
 {"kind": "polarization-decomposition", "caption": "An elliptical field with full x-amplitude and 40% quarter-cycle-delayed y-amplitude is the sum of a large counterclockwise circle (1.4) and a small clockwise circle (0.6), so 84 percent of the light is sigma plus and 16 percent is sigma minus."}
@@ -662,6 +660,8 @@ The tilted demo produces 0.5\|2p,+1⟩ − 0.5\|2p,−1⟩ + (1/√2)\|2p,0⟩. 
 }
 ```
 
+**Convention: the factor ½.** In this tutorial ℰ₀ is the peak of the envelope. For linearly polarized light it is also the **peak** field, while circular light with the same ℰ₀ and the same intensity turns at the constant length ℰ₀/√2. Some textbooks use a field amplitude half as large as ours. Check which one a source means before comparing field strengths, intensities, or Rabi frequencies (how fast light swings the electron between orbitals, [Chapter 5](tut:05)). The origin of the ½ is in [Two counter-rotating halves and the factor ½](tut:03#box-two-halves).
+
 ---
 
 ## 3.4 Envelopes, Spectral Bandwidth & Intensity {#bandwidth}
@@ -670,7 +670,7 @@ The two light modes of §3.2 give their pulses different envelopes (§3.1). **Co
 
 **The result (time–bandwidth rule, quoted).** A pulse that lasts only a finite time *T* cannot contain just one frequency. The shorter the pulse, the wider its spread of frequencies around its center frequency. This spread is the pulse's **bandwidth** Δω ([Gabor 1946](https://doi.org/10.1049/ji-3-2.1946.0074)). Roughly, bandwidth times duration is a fixed number, so a pulse of *N* optical cycles has a spectral width of about 1/*N* of its center frequency. A 10-cycle pulse has a spectral width of about 10% of its center frequency.
 
-So femtosecond (10⁻¹⁵ s) laser pulses always contain a broad band of colors: a 10 fs pulse at 800 nm spans roughly 100 nm (see P2 below). Read backwards, the same rule shapes spectral lines. A slowly decaying wave (like an excited atom emitting light) is almost a pure frequency, with a narrow spectrum whose width is set by its decay rate. So a short-lived excited state gives a broad spectral line: **lifetime broadening**. The line's shape is the **Lorentzian**, which has broader "wings" than a bell curve. It is the shape of the natural line of an isolated atom, and also of lines broadened by collisions in a gas (pressure broadening). Converting frequency to energy turns the same rule into the energy–time relation: energy spread times duration is about Planck's constant *h*. Why short pulses need many frequencies is pictured in [Short pulses need many frequencies](tut:03#box-short-pulses).
+So femtosecond (10⁻¹⁵ s) laser pulses always contain a broad band of colors. The 1/*N* rule is good only to a factor of 2–3, because pulse length and width can be measured in different ways: for a 10 fs pulse at 800 nm (about 3.7 cycles) it gives about 27%, roughly 200 nm, while the precise rule for a smooth laser pulse gives about 12%, roughly 100 nm (see P2 below). Read backwards, the same rule shapes spectral lines. A slowly decaying wave (like an excited atom emitting light) is almost a pure frequency, with a narrow spectrum whose width is set by its decay rate. So a short-lived excited state gives a broad spectral line: **lifetime broadening**. The line's shape is the **Lorentzian**, which has broader "wings" than a bell curve. It is the shape of the natural line of an isolated atom, and also of lines broadened by collisions in a gas (pressure broadening). Converting frequency to energy turns the same rule into the energy–time relation: energy spread times duration is about Planck's constant *h*. Why short pulses need many frequencies is pictured in [Short pulses need many frequencies](tut:03#box-short-pulses).
 
 <details>
 <summary>Level 1 · Picture: short pulses need many frequencies {#box-short-pulses}</summary>
@@ -842,7 +842,7 @@ Full algebra: [Evaluating I = ½cε₀ℰ₀²](tut:03#box-area-intensity).
 - **7.** Δω/ω<sub>L</sub> ~ 1/*N* = 1/20 = **5%**. For a 2 eV photon that is about 0.1 eV, so the pulse cannot resolve two lines closer than roughly 0.1 eV (about 800 cm⁻¹); a short pulse is a poor tool for selecting one resonance among close ones.
 - **8.** The coefficients are 1 + 0.2 = 1.2 for σ⁺ and 1 − 0.2 = 0.8 for σ⁻, so (with the common factor 1/√2 squared, a divide-by-2) the weights are 1.2²/2 : 0.8²/2 = 0.72 : 0.32, which add to 1.04 = 1² + 0.2². Dividing by that total gives 0.72/1.04 : 0.32/1.04 ≈ **69% : 31%**.
 - **P1.** *E* = 1239.84/254 ≈ **4.88 eV**; ν̃ = 10⁷/254 ≈ **39,400 cm⁻¹**.
-- **P2.** One cycle at 800 nm lasts λ/*c* = 800 × 10⁻⁹ / 2.998 × 10⁸ ≈ 2.67 fs, so 10 fs is about **3.7 cycles**. Using Δν · *T* ~ 1 (a pulse of *N* cycles has relative width ~1/*N*), the spectral width is about 1/3.7 ≈ **25–30%** of the center frequency: a very broadband pulse. (Laser makers quote 10 fs as an intensity FWHM; for a Gaussian pulse the precise rule Δν · Δ*t* ≈ 0.441 gives Δν ≈ 44 THz, about 12% of the 375 THz carrier, or roughly 94 nm. Same order of magnitude, as promised; the rough rule overestimates because the FWHM is shorter than the pulse's full length.)
+- **P2.** One cycle at 800 nm lasts λ/*c* = 800 × 10⁻⁹ / 2.998 × 10⁸ ≈ 2.67 fs, so 10 fs is about **3.7 cycles**. Using Δν · *T* ~ 1 (a pulse of *N* cycles has relative width ~1/*N*), the rough rule gives a spectral width of about 1/3.7 ≈ 27% of the center frequency (about 200 nm). Laser makers quote 10 fs as an intensity FWHM; for a smooth (Gaussian) pulse the precise rule Δν · Δ*t* ≈ 0.441 gives Δν ≈ 44 THz, about **12%** of the 375 THz carrier, or roughly 94 nm: a very broadband pulse. The rough rule overestimates by about a factor of 2, within its factor of 2–3, because the FWHM is shorter than the pulse's full length.
 
 </details>
 
