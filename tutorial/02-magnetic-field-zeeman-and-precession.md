@@ -34,16 +34,6 @@ Turning up the **Field B<sub>z</sub>** slider switches on a uniform magnetic fie
 - **A current loop is a magnet:** a loop of current has a **magnetic dipole moment** that grows with the current and with the area the loop encloses. It points perpendicular to the loop, again by the right-hand rule: curl your fingers along the conventional current, and your thumb gives the moment. In a field its energy is lowest when the moment lines up with **B**, like a compass needle.
 - **An orbiting electron is a current loop:** an electron circling at speed *v* on a radius *r* passes each point of its circle once every 2π*r*/*v*. So it carries a small current around the area of its orbit. Current times area, the size of the magnet, grows as charge × speed × radius. The angular momentum grows as mass × speed × radius. So the magnet is proportional to the orbital angular momentum **L**, whose direction the right-hand rule gives from the electron's motion. Because the electron is negative, the magnet points *opposite* to **L**. Quantum mechanics keeps the same ratio, charge over twice the mass, with angular momentum in steps of *ħ*. So the step of the orbital magnet from one *m* to the next is that ratio times *ħ*, the **Bohr magneton**, μ<sub>B</sub> ≈ 9.274 × 10⁻²⁴ J/T (5.788 × 10⁻⁵ eV/T). [Field sizes and one orbit's magnet in numbers](tut:02#box-ch2-current-loop) works out one orbit in numbers.
 - **Preview of the Zeeman effect:** in a field *B*<sub>*z*</sub> that magnet's energy is +*m* μ<sub>B</sub> *B*<sub>*z*</sub>, one Bohr magneton times the field for each step in *m*. So orbitals with different *m* now have different energies (derived in §2.2).
-- **Torque and precession:** a field also *twists* a magnet toward alignment; this twist is the **torque** **μ** × **B**. A compass needle, which is not spinning, simply swings into line. The orbiting electron carries angular momentum, so **L** instead wheels around the field direction, as a tilted spinning top circles around the vertical instead of falling over. This motion is **Larmor precession**. Its rate, the **Larmor frequency**, is the same for every orbit and every tilt: about 2π × 14.0 GHz per tesla (*eB*/(2*m*<sub>e</sub>) in SI). That is an **angular frequency** ω (radians per second); the ordinary frequency ν (turns per second) follows from ω = 2πν: about 14.0 GHz per tesla ([Larmor 1897](https://doi.org/10.1080/14786449708621095)). Watch it in [§2.3](tut:02#larmor-superpositions); [Component proofs, Larmor precession, and parity of L](tut:08#box-t9-larmor) derives it.
-- **Lenz's law and diamagnetism:** when a field is switched on, charges circulate so that the field they create *opposes* the change. In atoms this induced circulation is **diamagnetism**; it makes nuclei "see" slightly less than the applied field, which is the origin of NMR **chemical shielding**. Aromatic molecules show it most strikingly ([Aromatic ring currents in ¹H NMR](tut:02#box-ch2-ring-currents)).
-- **The vector potential A (used from §2.1 on):** the Schrödinger equation brings in the field through a helper field **A**, the **vector potential**, not through **B** directly. For a uniform field along *z*, **A** is a whirlpool around the *z*-axis. It points around the axis (counterclockwise seen from +*z*). Its size grows in proportion to the distance from the axis, as ½*B*<sub>*z*</sub> times that distance ([The vector potential as a whirlpool](tut:02#box-ch2-vector-potential) shows why). Many different **A** fields describe the same **B**, and picking one is called choosing a **gauge**. Everything measurable (energies, \|ψ\|², the probability current) comes out the same in every gauge. We use the **symmetric gauge**, the whirlpool centred on the nucleus, because it keeps the atom's symmetry around the *z*-axis, so the orbitals keep their *m* labels.
-
-<details>
-<summary>Level 1 · Optional: field sizes and one orbit's magnet in numbers {#box-ch2-current-loop}</summary>
-
-**Field sizes.** Earth's field ≈ 50 μT, a fridge magnet ≈ 5 mT, an NMR magnet about 2–28 T.
-
-**One orbit in numbers.** Picture the electron as a classical charge circling the Bohr radius *a*₀ at the speed that gives it one unit of angular momentum, *ħ*: about 2.2 × 10⁶ m/s. It goes round about 6.6 × 10¹⁵ times a second, a current of about 1 mA around an area of 8.8 × 10⁻²¹ m². Current times area comes to 9.27 × 10⁻²⁴ J/T: exactly one Bohr magneton.
 
 <details>
 <summary>Level 2 · Key idea: the Lorentz force and the orbital magnetic moment {#box-ch2-orbital-moment-key}</summary>
@@ -73,6 +63,17 @@ The minus sign is there because the electron's charge is negative, so the magnet
 Orbitals with different *m* now have different energies. §2.2 derives the same result from the Schrödinger equation, in [L̂_z = −i ∂/∂φ and the energy shift](tut:02#box-lz-zeeman).
 
 </details>
+
+- **Torque and precession:** a field also *twists* a magnet toward alignment; this twist is the **torque** **μ** × **B**. A compass needle, which is not spinning, simply swings into line. The orbiting electron carries angular momentum, so **L** instead wheels around the field direction, as a tilted spinning top circles around the vertical instead of falling over. This motion is **Larmor precession**. Its rate, the **Larmor frequency**, is the same for every orbit and every tilt: about 2π × 14.0 GHz per tesla. That is an **angular frequency** ω (radians per second); the ordinary frequency ν (turns per second) follows from ω = 2πν: about 14.0 GHz per tesla ([Larmor 1897](https://doi.org/10.1080/14786449708621095)). Watch it in [§2.3](tut:02#larmor-superpositions); [Component proofs, Larmor precession, and parity of L](tut:08#box-t9-larmor) derives it.
+- **Lenz's law and diamagnetism:** when a field is switched on, charges circulate so that the field they create *opposes* the change. In atoms this induced circulation is **diamagnetism**; it makes nuclei "see" slightly less than the applied field, which is the origin of NMR **chemical shielding**. Aromatic molecules show it most strikingly ([Aromatic ring currents in ¹H NMR](tut:02#box-ch2-ring-currents)).
+- **The vector potential A (used from §2.1 on):** the Schrödinger equation brings in the field through a helper field **A**, the **vector potential**, not through **B** directly. For a uniform field along *z*, **A** is a whirlpool around the *z*-axis. It points around the axis (counterclockwise seen from +*z*). Its size grows in proportion to the distance from the axis, as ½*B*<sub>*z*</sub> times that distance ([The vector potential as a whirlpool](tut:02#box-ch2-vector-potential) shows why). Many different **A** fields describe the same **B**, and picking one is called choosing a **gauge**. Everything measurable (energies, \|ψ\|², the probability current) comes out the same in every gauge. We use the **symmetric gauge**, the whirlpool centred on the nucleus, because it keeps the atom's symmetry around the *z*-axis, so the orbitals keep their *m* labels.
+
+<details>
+<summary>Level 1 · Optional: field sizes and one orbit's magnet in numbers {#box-ch2-current-loop}</summary>
+
+**Field sizes.** Earth's field ≈ 50 μT, a fridge magnet ≈ 5 mT, an NMR magnet about 2–28 T.
+
+**One orbit in numbers.** Picture the electron as a classical charge circling the Bohr radius *a*₀ at the speed that gives it one unit of angular momentum, *ħ*: about 2.2 × 10⁶ m/s. It goes round about 6.6 × 10¹⁵ times a second, a current of about 1 mA around an area of 8.8 × 10⁻²¹ m². Current times area comes to 9.27 × 10⁻²⁴ J/T: exactly one Bohr magneton.
 
 </details>
 
@@ -105,14 +106,7 @@ The energy then has three terms:
 
 The app keeps the first two by default; the **B² term** checkbox adds the third. [Three energy terms and an added whirl](tut:02#box-ch2-three-terms) shows where the three terms come from; §2.2 sizes the B² term, and Chapter 9 covers strong fields.
 
-**Added Larmor flow.** Besides shifting the energies, the extra **A** is added to the velocity of the probability flow that carries the dots. It turns everything around the *z*-axis at the **Larmor angular frequency**, ω<sub>Larmor</sub> = *B*<sub>*z*</sub>/2 in atomic units (*eB*<sub>*z*</sub>/(2*m*<sub>e</sub>) in SI). That rate equals the Zeeman step. This is **Larmor's theorem** ([Larmor 1897](https://doi.org/10.1080/14786449708621095)): a weak field leaves the electron's zero-field motion unchanged apart from a steady rigid rotation around **B** at the Larmor frequency.
-
-The word "diamagnetic" names two related things in this chapter. One is the third energy term, which grows as *B*<sub>*z*</sub>² and is off by default. The other is the circulation the field induces in the 1s electron (below), which grows as *B*<sub>*z*</sub> and is always on. Both come from the same **A**.
-
-<details>
-<summary>Level 1 · Optional: three energy terms and an added whirl {#box-ch2-three-terms}</summary>
-
-**Where three terms come from.** The kinetic energy is built from the square of the velocity. Adding **A** to the velocity and squaring the sum gives three kinds of term, just as (*a* + *b*)² = *a*² + 2*ab* + *b*². They are the old kinetic energy (*a*²), a cross term (2*ab*) that grows in step with the field, and a term in **A** alone (*b*²). The cross term is the paramagnetic term, the compass-needle energy −**μ** · **B** of §2.0. The **A**-alone term is the diamagnetic term. Because **A** grows with distance from the axis, it costs more the farther the cloud spreads from the axis. Because it is a square, it is never negative.
+**Added Larmor flow.** Besides shifting the energies, the extra **A** is added to the velocity of the probability flow that carries the dots. It turns everything around the *z*-axis at the **Larmor angular frequency**, ω<sub>Larmor</sub> = *B*<sub>*z*</sub>/2 in atomic units. That rate equals the Zeeman step. This is **Larmor's theorem** ([Larmor 1897](https://doi.org/10.1080/14786449708621095)): a weak field leaves the electron's zero-field motion unchanged apart from a steady rigid rotation around **B** at the Larmor frequency.
 
 <details>
 <summary>Level 2 · Key idea: the Hamiltonian and the flow velocity in a field {#box-ch2-hamiltonian-key}</summary>
@@ -140,6 +134,13 @@ The two results of §2.1 in symbols:
 Full algebra: [Stored momentum, minimal coupling, Zeeman term, and Larmor flow](tut:02#box-minimal-coupling).
 
 </details>
+
+The word "diamagnetic" names two related things in this chapter. One is the third energy term, which grows as *B*<sub>*z*</sub>² and is off by default. The other is the circulation the field induces in the 1s electron (below), which grows as *B*<sub>*z*</sub> and is always on. Both come from the same **A**.
+
+<details>
+<summary>Level 1 · Optional: three energy terms and an added whirl {#box-ch2-three-terms}</summary>
+
+**Where three terms come from.** The kinetic energy is built from the square of the velocity. Adding **A** to the velocity and squaring the sum gives three kinds of term, just as (*a* + *b*)² = *a*² + 2*ab* + *b*². They are the old kinetic energy (*a*²), a cross term (2*ab*) that grows in step with the field, and a term in **A** alone (*b*²). The cross term is the paramagnetic term, the compass-needle energy −**μ** · **B** of §2.0. The **A**-alone term is the diamagnetic term. Because **A** grows with distance from the axis, it costs more the farther the cloud spreads from the axis. Because it is a square, it is never negative.
 
 </details>
 
@@ -274,17 +275,6 @@ which vanishes for every velocity when **Ω** = −*q***B**/(2*m*<sub>e</sub>). 
 2. **Counter-rotating zones in *m* = −1:** for *B*<sub>*z*</sub> > 0 the vortex wins near the *z*-axis, so the flow there is clockwise. Far from the axis the Larmor whirl wins, so the flow is counterclockwise. The two cancel on a **stationary cylinder**, where the vortex speed \|*m*\|/ρ equals the Larmor speed (*B*<sub>*z*</sub>/2)ρ at distance ρ from the axis. For *m* = −1 that means 1/ρ² = *B*<sub>*z*</sub>/2, so the radius is √(2/*B*<sub>*z*</sub>) in atomic units. Seen from +*z*, it is a ring of motionless dots, √8 ≈ 2.83 *a*₀ from the axis in the "Competing flows" demo, at *B*<sub>*z*</sub> = 0.25 a.u.
 
 <details>
-<summary>Level 1 · Optional: two whirlpools on top of each other {#box-ch2-two-whirlpools}</summary>
-
-Think of two whirlpools laid on top of each other. The vortex whirlpool is strongest at its core and fades with distance. The Larmor whirlpool is a turntable: it turns at one rate everywhere, so points farther out move faster. Close to the axis the vortex dominates; far away the turntable does. If the two turn in opposite senses (*m* < 0 with *B*<sub>*z*</sub> > 0), there is a distance where they exactly cancel: the stationary cylinder.
-
-**A gauge caveat.** Our symmetric gauge puts all of the 1s flow into **A**. Another gauge would split it differently between the phase and **A**, but the total flow, and what the dots do, would be the same.
-
-**NMR beyond the lone atom.** In molecules, the NMR shielding σ<sub>NMR</sub> has this diamagnetic part plus a **paramagnetic (Ramsey)** part ([Ramsey 1950](https://doi.org/10.1103/PhysRev.78.699)). It comes from the field mixing excited orbitals into the ground state (orbital mixing). The paramagnetic part often controls differences in chemical shift. An atom in a spherical *s* state, like hydrogen 1s, has only the diamagnetic part.
-
-**Other values of *m*.** For *B*<sub>*z*</sub> > 0, *m* = −1 is the simplest case where the two flows oppose each other. For *m* > 0 both terms turn counterclockwise, so there is no ring. For *m* = 0 only the Larmor whirl remains. For other negative *m* the ring sits at √(2\|*m*\|/*B*<sub>*z*</sub>). (`Tilt = 90°` looks straight down the field axis; [Chapter 7](tut:07) explains the Tilt control.)
-
-<details>
 <summary>Level 2 · Key idea: the angular speed of a single eigenstate</summary>
 
 A hydrogen eigenstate ψ<sub>*nlm*</sub> ∝ *e*<sup>*im*φ</sup> depends on the angle φ only through its phase *e*<sup>*im*φ</sup>; everything else about it is real. The phase climbs by *m* per radian, and one radian around the axis is a distance ρ<sub>cyl</sub>, so the phase gradient points along **φ̂** (the around-the-axis unit vector) with size *m*/ρ<sub>cyl</sub>. That is Chapter 1's vortex part of the flow:
@@ -338,6 +328,17 @@ The first term is real because *F* is real, so Im(∇ψ/ψ) = (*m*/ρ<sub>cyl</s
 
 </details>
 
+<details>
+<summary>Level 1 · Optional: two whirlpools on top of each other {#box-ch2-two-whirlpools}</summary>
+
+Think of two whirlpools laid on top of each other. The vortex whirlpool is strongest at its core and fades with distance. The Larmor whirlpool is a turntable: it turns at one rate everywhere, so points farther out move faster. Close to the axis the vortex dominates; far away the turntable does. If the two turn in opposite senses (*m* < 0 with *B*<sub>*z*</sub> > 0), there is a distance where they exactly cancel: the stationary cylinder.
+
+**A gauge caveat.** Our symmetric gauge puts all of the 1s flow into **A**. Another gauge would split it differently between the phase and **A**, but the total flow, and what the dots do, would be the same.
+
+**NMR beyond the lone atom.** In molecules, the NMR shielding σ<sub>NMR</sub> has this diamagnetic part plus a **paramagnetic (Ramsey)** part ([Ramsey 1950](https://doi.org/10.1103/PhysRev.78.699)). It comes from the field mixing excited orbitals into the ground state (orbital mixing). The paramagnetic part often controls differences in chemical shift. An atom in a spherical *s* state, like hydrogen 1s, has only the diamagnetic part.
+
+**Other values of *m*.** For *B*<sub>*z*</sub> > 0, *m* = −1 is the simplest case where the two flows oppose each other. For *m* > 0 both terms turn counterclockwise, so there is no ring. For *m* = 0 only the Larmor whirl remains. For other negative *m* the ring sits at √(2\|*m*\|/*B*<sub>*z*</sub>). (`Tilt = 90°` looks straight down the field axis; [Chapter 7](tut:07) explains the Tilt control.)
+
 </details>
 
 ```demo
@@ -374,42 +375,6 @@ The first term is real because *F* is real, so Im(∇ψ/ψ) = (*m*/ρ<sub>cyl</s
 - *m* > 0 shifts **up** in energy (+*mB*<sub>*z*</sub>/2)
 - *m* = 0 is **unchanged**
 - *m* < 0 shifts **down** in energy (−\|*m*\|*B*<sub>*z*</sub>/2)
-
-Every subshell shows the same pattern, only the number of levels differs, and the spacing is the same for every *n* and *l*. [The Zeeman ladder in numbers](tut:02#box-ch2-zeeman-ladder) lists the shifts.
-
-**Why *m* > 0 goes up.** Because the electron is negative, its orbital magnet points opposite to its angular momentum **L** (§2.0). When *m* > 0, **L** points along the field, so the magnet points *against* it. A magnet pointing against the field has a raised energy, since its energy is lowest when it lines up. So *m* > 0 levels move up and *m* < 0 levels move down ([A compass needle that points the wrong way](tut:02#box-ch2-compass) gives the picture).
-
-In a spectrum, light changes *m* by 0 or ±1 (Chapter 4). Because every subshell has the same spacing, a line's shift depends only on how much *m* changes. So the line splits into three equally spaced lines: the **normal Zeeman triplet** ([Zeeman 1897b](https://doi.org/10.1080/14786449708621028)). Real atoms with spin show more components (the **anomalous Zeeman effect**), so we call ours the **orbital (normal) Zeeman effect**. [Laboratory scales and the limits of this model](tut:02#box-ch2-lab-scales) says when the clean triplet appears and how big the demo fields are.
-
-The field also settles the choice of quantization axis from [§1.2 · Choosing a quantization axis](tut:01#axis-eigenstates). At *B*<sub>*z*</sub> = 0 the axes *x*, *y* and *z* were equivalent; the field picks out *z*. The stationary states, the ones that keep their shape over time, must now have a definite *m* about *z*. States built around *x* or *y* are superpositions of *m* values with different energies, so they change in time. Their patterns rotate around the *z*-axis (2p<sub>*x*</sub>, 2p<sub>*y*</sub>), or their angular momentum precesses around it (\|2p, *m*<sub>*x*</sub> = +1⟩). That ket is the 2p orbital with *m* = +1 about the *x*-axis instead of *z*. §2.3 shows both kinds of motion. A ket such as \|2p, −1⟩ is shorthand for the orbital with *n* = 2, *l* = 1, *m* = −1.
-
-**How big is the dropped B² term?** Not small at the demo fields. The term is one eighth of *B*<sub>*z*</sub>² times the cloud's average squared distance from the axis. For \|2p, ±1⟩ that distance squared is 24 *a*₀², so the term averages 3*B*<sub>*z*</sub>² in atomic units ([Why the dropped term grows with the cloud's spread from the axis](tut:02#box-ch2-dropped-term) explains the 24). At *B*<sub>*z*</sub> = 0.1 a.u. that is 0.03 Ha, about 60% of the 0.05 Ha linear shift. At 0.25 a.u. (the \|2p, −1⟩ demo) it is 0.1875 Ha (5.10 eV). That is more than both the linear shift and the *n* = 2 binding energy, 0.125 Ha each. The term also moves 2s relative to 2p: 2s rises by 0.5*B*<sub>*z*</sub>² more, which is 0.005 Ha at 0.1 a.u., about 10% of the Zeeman spacing. So the app leaves it out by default, to show Larmor rotation and linear Zeeman splitting cleanly.
-
-<details>
-<summary>Level 1 · Optional: the Zeeman ladder in numbers {#box-ch2-zeeman-ladder}</summary>
-
-The table lists the shift for each *m*: the 2p subshell uses *m* = −1 … +1 and the 3d subshell uses *m* = −2 … +2. (In the third column, 1 Ha ≈ 27.211 eV.)
-
-| *m* | Shift (units of μ<sub>B</sub>*B*<sub>*z*</sub>) | At *B*<sub>*z*</sub> = 0.1 a.u. (linear term only) | At *B*<sub>*z*</sub> = 1 T |
-| :--- | :--- | :--- | :--- |
-| +2 (3d only) | +2 | +0.10 Ha (+2.72 eV) | +0.116 meV (+28.0 GHz) |
-| +1 | +1 | +0.05 Ha (+1.36 eV) | +0.0579 meV (+14.0 GHz) |
-| 0 | 0 | 0 | 0 |
-| −1 | −1 | −0.05 Ha (−1.36 eV) | −0.0579 meV (−14.0 GHz) |
-| −2 (3d only) | −2 | −0.10 Ha (−2.72 eV) | −0.116 meV (−28.0 GHz) |
-
-At 0.1 a.u. the omitted B² term is not small (§2.2 sizes it for 2p). For every 3d sublevel it is even larger than the linear shift.
-
-**A worked triplet.** A p → s line has Δ*m* = −1, 0, +1, because the p level has *m* = −1, 0, +1 and the s level only *m* = 0. So it gives three lines spaced μ<sub>B</sub>*B*<sub>*z*</sub> apart.
-
-</details>
-
-<details>
-<summary>Level 1 · Optional: a compass needle that points the wrong way {#box-ch2-compass}</summary>
-
-Picture a compass needle held pointing backwards, against the field: let it go and it swings round, so the backwards position stores energy. The *m* > 0 orbital magnet is such a backwards needle. It cannot swing round, because the field's twist only makes its angular momentum precess (§2.0), so it keeps the higher energy.
-
-The quantum calculation inside gives the same sign and spacing, because the Zeeman term in the Hamiltonian *is* this magnet energy written as an operator.
 
 <details>
 <summary>Level 2 · Key idea: why L̂z = −i ∂/∂φ shifts each orbital by m B_z / 2</summary>
@@ -463,23 +428,15 @@ using −*i* · *i* = 1. In SI units the eigenvalue is *mħ*.
 
 </details>
 
-</details>
+Every subshell shows the same pattern, only the number of levels differs, and the spacing is the same for every *n* and *l*. [The Zeeman ladder in numbers](tut:02#box-ch2-zeeman-ladder) lists the shifts.
 
-<details>
-<summary>Level 1 · Optional: laboratory scales and the limits of this model {#box-ch2-lab-scales}</summary>
+**Why *m* > 0 goes up.** Because the electron is negative, its orbital magnet points opposite to its angular momentum **L** (§2.0). When *m* > 0, **L** points along the field, so the magnet points *against* it. A magnet pointing against the field has a raised energy, since its energy is lowest when it lines up. So *m* > 0 levels move up and *m* < 0 levels move down ([A compass needle that points the wrong way](tut:02#box-ch2-compass) gives the picture).
 
-**Laboratory magnetic spectroscopy scales.**
-- **¹H NMR (nuclear spin):** The proton resonance frequency is γ<sub>p</sub>/(2π) ≈ 42.58 MHz per tesla, in the radio range. (γ<sub>p</sub>, the proton's **gyromagnetic ratio**, is its magnetic moment divided by its spin angular momentum.) **1.88 T** corresponds to **80 MHz**, **9.39 T** to **400 MHz**, and **14.1 T** to **600 MHz**.
-- **EPR (electron spin, *g*<sub>s</sub> ≈ 2.0023):** Resonance at **~28 GHz/T** (microwaves, e.g., ~9.5 GHz X-band at ~0.34 T, or ~52.7 GHz at 1.88 T)—twice the orbital step! In atomic units a spin flip costs about *B*<sub>*z*</sub>, while an orbital step (Δ*m* of ±1) costs *B*<sub>*z*</sub>/2.
-- **Orbital Zeeman (Δ*m* of ±1 in this spinless model):** Resonance at μ<sub>B</sub>/*h* ≈ **14 GHz/T**, or **0.0579 meV/T** (Δ*E* is *B*<sub>*z*</sub>/2 in a.u.).
+In a spectrum, light changes *m* by 0 or ±1 (Chapter 4). Because every subshell has the same spacing, a line's shift depends only on how much *m* changes. So the line splits into three equally spaced lines: the **normal Zeeman triplet** ([Zeeman 1897b](https://doi.org/10.1080/14786449708621028)). Real atoms with spin show more components (the **anomalous Zeeman effect**), so we call ours the **orbital (normal) Zeeman effect**. [Laboratory scales and the limits of this model](tut:02#box-ch2-lab-scales) says when the clean triplet appears and how big the demo fields are.
 
-**Extreme demo field scale (28.2–141 kT).** Because **1 a.u. = 2.3505 × 10⁵ T**, the demo fields in this chapter (\|*B*<sub>*z*</sub>\| from 0.12 to 0.6 a.u.) equal **28.2–141 kT**. That is hundreds to thousands of times stronger than the **~45 T** of the strongest steady laboratory magnets ([Hahn et al. 2019](https://doi.org/10.1038/s41586-019-1293-1)). These fields are chosen only so that Larmor rotation and Zeeman splitting happen on the same visual timescale as the orbital motion. With the **Toy range** on, a note under the slider names the shells that the omitted B² term would disturb. Even ±0.10 a.u. is **not** a weak field for *n* = 2 orbitals, as the size of the dropped B² term in §2.2 shows. So treat every demo here as a **qualitative linear-Zeeman model**, not a quantitative prediction.
+The field also settles the choice of quantization axis from [§1.2 · Choosing a quantization axis](tut:01#axis-eigenstates). At *B*<sub>*z*</sub> = 0 the axes *x*, *y* and *z* were equivalent; the field picks out *z*. The stationary states, the ones that keep their shape over time, must now have a definite *m* about *z*. States built around *x* or *y* are superpositions of *m* values with different energies, so they change in time. Their patterns rotate around the *z*-axis (2p<sub>*x*</sub>, 2p<sub>*y*</sub>), or their angular momentum precesses around it (\|2p, *m*<sub>*x*</sub> = +1⟩). That ket is the 2p orbital with *m* = +1 about the *x*-axis instead of *z*. §2.3 shows both kinds of motion. A ket such as \|2p, −1⟩ is shorthand for the orbital with *n* = 2, *l* = 1, *m* = −1.
 
-**When the clean triplet appears.** Real hydrogen shows nearly the clean triplet only well above about 1 T (see the spin note below). Atoms whose electron spins add up to zero net spin, such as cadmium in its red 643.8 nm line, show the normal triplet at any field.
-
-**Spin & spin–orbit note.** The electron's own spin adds a further energy *g*<sub>s</sub>*m*<sub>s</sub>μ<sub>B</sub>*B*<sub>*z*</sub> ≈ ±*B*<sub>*z*</sub>/2 (with *m*<sub>s</sub> = ±½) at *all* fields ([Uhlenbeck & Goudsmit 1926](https://doi.org/10.1038/117264a0); [Kusch & Foley 1948](https://doi.org/10.1103/PhysRev.74.250)). Real hydrogen also has **spin–orbit coupling**, an interaction between the spin's magnet and the orbital motion (~4.5 × 10⁻⁵ eV in *n* = 2). It dominates at weak laboratory fields, *B*<sub>*z*</sub> ≪ 1 T: this is the *anomalous* Zeeman regime ([Landé 1921](https://doi.org/10.1007/BF01335014)). At strong fields, *B*<sub>*z*</sub> ≫ 1 T, the field wins and spin and orbit respond to it separately: this is the *Paschen–Back* regime ([Paschen & Back 1912](https://doi.org/10.1002/andp.19123441502)). The crossover is where μ<sub>B</sub>*B* ≈ 4.5 × 10⁻⁵ eV, i.e. *B* ≈ 0.8 T. This model leaves out both spin and spin–orbit coupling.
-
-</details>
+**How big is the dropped B² term?** Not small at the demo fields. The term is one eighth of *B*<sub>*z*</sub>² times the cloud's average squared distance from the axis. For \|2p, ±1⟩ that distance squared is 24 *a*₀², so the term averages 3*B*<sub>*z*</sub>² in atomic units ([Why the dropped term grows with the cloud's spread from the axis](tut:02#box-ch2-dropped-term) explains the 24). At *B*<sub>*z*</sub> = 0.1 a.u. that is 0.03 Ha, about 60% of the 0.05 Ha linear shift. At 0.25 a.u. (the \|2p, −1⟩ demo) it is 0.1875 Ha (5.10 eV). That is more than both the linear shift and the *n* = 2 binding energy, 0.125 Ha each. The term also moves 2s relative to 2p: 2s rises by 0.5*B*<sub>*z*</sub>² more, which is 0.005 Ha at 0.1 a.u., about 10% of the Zeeman spacing. So the app leaves it out by default, to show Larmor rotation and linear Zeeman splitting cleanly.
 
 <details>
 <summary>Level 1 · Optional: why the dropped term grows with the cloud's spread from the axis {#box-ch2-dropped-term}</summary>
@@ -535,6 +492,50 @@ Full algebra: [Evaluating ⟨ρ_cyl²⟩ for 2p, ±1 and 2s](tut:02#box-ch2-rho2
 
 </details>
 
+<details>
+<summary>Level 1 · Optional: the Zeeman ladder in numbers {#box-ch2-zeeman-ladder}</summary>
+
+The table lists the shift for each *m*: the 2p subshell uses *m* = −1 … +1 and the 3d subshell uses *m* = −2 … +2. (In the third column, 1 Ha ≈ 27.211 eV.)
+
+| *m* | Shift (units of μ<sub>B</sub>*B*<sub>*z*</sub>) | At *B*<sub>*z*</sub> = 0.1 a.u. (linear term only) | At *B*<sub>*z*</sub> = 1 T |
+| :--- | :--- | :--- | :--- |
+| +2 (3d only) | +2 | +0.10 Ha (+2.72 eV) | +0.116 meV (+28.0 GHz) |
+| +1 | +1 | +0.05 Ha (+1.36 eV) | +0.0579 meV (+14.0 GHz) |
+| 0 | 0 | 0 | 0 |
+| −1 | −1 | −0.05 Ha (−1.36 eV) | −0.0579 meV (−14.0 GHz) |
+| −2 (3d only) | −2 | −0.10 Ha (−2.72 eV) | −0.116 meV (−28.0 GHz) |
+
+At 0.1 a.u. the omitted B² term is not small (§2.2 sizes it for 2p). For every 3d sublevel it is even larger than the linear shift.
+
+**A worked triplet.** A p → s line has Δ*m* = −1, 0, +1, because the p level has *m* = −1, 0, +1 and the s level only *m* = 0. So it gives three lines spaced μ<sub>B</sub>*B*<sub>*z*</sub> apart.
+
+</details>
+
+<details>
+<summary>Level 1 · Optional: a compass needle that points the wrong way {#box-ch2-compass}</summary>
+
+Picture a compass needle held pointing backwards, against the field: let it go and it swings round, so the backwards position stores energy. The *m* > 0 orbital magnet is such a backwards needle. It cannot swing round, because the field's twist only makes its angular momentum precess (§2.0), so it keeps the higher energy.
+
+The quantum calculation gives the same sign and spacing, because the Zeeman term in the Hamiltonian *is* this magnet energy written as an operator.
+
+</details>
+
+<details>
+<summary>Level 1 · Optional: laboratory scales and the limits of this model {#box-ch2-lab-scales}</summary>
+
+**Laboratory magnetic spectroscopy scales.**
+- **¹H NMR (nuclear spin):** The proton resonance frequency is γ<sub>p</sub>/(2π) ≈ 42.58 MHz per tesla, in the radio range. (γ<sub>p</sub>, the proton's **gyromagnetic ratio**, is its magnetic moment divided by its spin angular momentum.) **1.88 T** corresponds to **80 MHz**, **9.39 T** to **400 MHz**, and **14.1 T** to **600 MHz**.
+- **EPR (electron spin, *g*<sub>s</sub> ≈ 2.0023):** Resonance at **~28 GHz/T** (microwaves, e.g., ~9.5 GHz X-band at ~0.34 T, or ~52.7 GHz at 1.88 T)—twice the orbital step! In atomic units a spin flip costs about *B*<sub>*z*</sub>, while an orbital step (Δ*m* of ±1) costs *B*<sub>*z*</sub>/2.
+- **Orbital Zeeman (Δ*m* of ±1 in this spinless model):** Resonance at μ<sub>B</sub>/*h* ≈ **14 GHz/T**, or **0.0579 meV/T** (Δ*E* is *B*<sub>*z*</sub>/2 in a.u.).
+
+**Extreme demo field scale (28.2–141 kT).** Because **1 a.u. = 2.3505 × 10⁵ T**, the demo fields in this chapter (\|*B*<sub>*z*</sub>\| from 0.12 to 0.6 a.u.) equal **28.2–141 kT**. That is hundreds to thousands of times stronger than the **~45 T** of the strongest steady laboratory magnets ([Hahn et al. 2019](https://doi.org/10.1038/s41586-019-1293-1)). These fields are chosen only so that Larmor rotation and Zeeman splitting happen on the same visual timescale as the orbital motion. With the **Toy range** on, a note under the slider names the shells that the omitted B² term would disturb. Even ±0.10 a.u. is **not** a weak field for *n* = 2 orbitals, as the size of the dropped B² term in §2.2 shows. So treat every demo here as a **qualitative linear-Zeeman model**, not a quantitative prediction.
+
+**When the clean triplet appears.** Real hydrogen shows nearly the clean triplet only well above about 1 T (see the spin note below). Atoms whose electron spins add up to zero net spin, such as cadmium in its red 643.8 nm line, show the normal triplet at any field.
+
+**Spin & spin–orbit note.** The electron's own spin adds a further energy *g*<sub>s</sub>*m*<sub>s</sub>μ<sub>B</sub>*B*<sub>*z*</sub> ≈ ±*B*<sub>*z*</sub>/2 (with *m*<sub>s</sub> = ±½) at *all* fields ([Uhlenbeck & Goudsmit 1926](https://doi.org/10.1038/117264a0); [Kusch & Foley 1948](https://doi.org/10.1103/PhysRev.74.250)). Real hydrogen also has **spin–orbit coupling**, an interaction between the spin's magnet and the orbital motion (~4.5 × 10⁻⁵ eV in *n* = 2). It dominates at weak laboratory fields, *B*<sub>*z*</sub> ≪ 1 T: this is the *anomalous* Zeeman regime ([Landé 1921](https://doi.org/10.1007/BF01335014)). At strong fields, *B*<sub>*z*</sub> ≫ 1 T, the field wins and spin and orbit respond to it separately: this is the *Paschen–Back* regime ([Paschen & Back 1912](https://doi.org/10.1002/andp.19123441502)). The crossover is where μ<sub>B</sub>*B* ≈ 4.5 × 10⁻⁵ eV, i.e. *B* ≈ 0.8 T. This model leaves out both spin and spin–orbit coupling.
+
+</details>
+
 **Where chemists meet this.** The Bohr magneton μ<sub>B</sub> is the natural unit of magnetic moments; it is the "BM" in the magnetic moments quoted for transition-metal complexes. Zeeman splitting is tiny (about 0.058 meV per tesla) and depends on *m*, whereas the crystal-field splitting of *d* orbitals is electrostatic and of order an electronvolt. The real Larmor period at 1 T is about 71 ps (1/14.0 GHz). The rotation demos of §2.3 use fields about 28,000 times stronger (*B*<sub>*z*</sub> = 0.12 a.u.), so one turn takes only about 2.5 fs.
 
 ---
@@ -546,21 +547,6 @@ Here the Zeeman energy shifts of §2.2 and the Larmor rotation of §2.1 turn out
 **The result.** An equal superposition of *m* = +1 and *m* = −1 is the dumbbell-shaped real orbital **2p<sub>*x*</sub>** (§1.2). In a field the two parts pick up opposite phase shifts. So the dumbbell **rotates** around the *z*-axis at the Larmor frequency, with its shape unchanged ([Two phase clocks turning in opposite directions](tut:02#box-ch2-phase-clocks)). The 2p<sub>*x*</sub> shape depends on the angle φ around the *z*-axis through cos φ. In the field that factor becomes cos(φ − ω<sub>Larmor</sub>*t*): the same dumbbell, turned by the angle ω<sub>Larmor</sub>*t*, which grows steadily with time.
 - For *B*<sub>*z*</sub> > 0, the pattern rotates **counterclockwise** (viewed from the +*z* side at `Tilt = 90°`).
 - For *B*<sub>*z*</sub> < 0, the *m* = ±1 energy ordering swaps, reversing rotation to **clockwise**.
-
-<details>
-<summary>Level 1 · Optional: two phase clocks turning in opposite directions {#box-ch2-phase-clocks}</summary>
-
-To build this state in the app, give `m = +1` and `m = −1` equal amplitudes with phases `0°` and `180°`. That gives −2p<sub>*x*</sub>, which has the same density as +2p<sub>*x*</sub>.
-
-Each part of the superposition carries its own phase clock, turning at a rate set by its energy (Chapter 1). The field raises the energy of the *m* = +1 part and lowers the *m* = −1 part by the same amount, so, measured against the common *n* = 2 clock, the two turn in opposite directions and drift apart at a steady rate. As their relative phase grows, the standing interference pattern of the two counter-rotating waves turns smoothly around the *z*-axis.
-
-```figure
-{"kind": "phase-beats", "caption": "The two clocks stand for m = +1 and m = -1, whose energies differ by B_z. Their interference term repeats at the beat rate, which equals B_z, twice the Larmor frequency. This is the density at one fixed point, where the two parts are equal. The whole dumbbell turns at half this rate, because a half-turn maps it onto itself (see the demo 'Rotate 2p_x orbital pattern in B_z > 0').", "dE": 0.12, "c2": 0.5}
-```
-
-- **What true precession needs:** a tilted angular-momentum arrow needs a superposition of neighbouring *m* values (differing by 1) in one subshell, such as \|2p, 0⟩ and \|2p, +1⟩. The third demo uses all three *m*. An equal superposition of *m* = +1 and *m* = −1 alone, like 2p<sub>*x*</sub>, has no such arrow, so only its pattern turns.
-- **Why the dumbbell turns at half the beat rate:** The *m* = +1 and *m* = −1 parts beat at a rate set by the full Zeeman gap between them. A dumbbell, though, looks the same after a half-turn: turning it by 180° just swaps its two lobes. So the density repeats **twice** per full turn, and the dumbbell turns at half the beat rate.
-- **Why the electron dots ride cleanly inside the rotating lobes:** the 2p<sub>*x*</sub> wave has no swirl of its own, because it is one real shape times a common clock. So the only flow is the rigid Larmor whirl, which carries every dot around with the turning lobes.
 
 <details>
 <summary>Level 2 · Key idea: why Zeeman phases rotate 2p<sub>*x*</sub> at ω<sub>Larmor</sub></summary>
@@ -611,6 +597,21 @@ again using *e*<sup>*ia*</sup> + *e*<sup>−*ia*</sup> = 2 cos *a*. Notice that 
 </details>
 
 </details>
+
+<details>
+<summary>Level 1 · Optional: two phase clocks turning in opposite directions {#box-ch2-phase-clocks}</summary>
+
+To build this state in the app, give `m = +1` and `m = −1` equal amplitudes with phases `0°` and `180°`. That gives −2p<sub>*x*</sub>, which has the same density as +2p<sub>*x*</sub>.
+
+Each part of the superposition carries its own phase clock, turning at a rate set by its energy (Chapter 1). The field raises the energy of the *m* = +1 part and lowers the *m* = −1 part by the same amount, so, measured against the common *n* = 2 clock, the two turn in opposite directions and drift apart at a steady rate. As their relative phase grows, the standing interference pattern of the two counter-rotating waves turns smoothly around the *z*-axis.
+
+```figure
+{"kind": "phase-beats", "caption": "The two clocks stand for m = +1 and m = -1, whose energies differ by B_z. Their interference term repeats at the beat rate, which equals B_z, twice the Larmor frequency. This is the density at one fixed point, where the two parts are equal. The whole dumbbell turns at half this rate, because a half-turn maps it onto itself (see the demo 'Rotate 2p_x orbital pattern in B_z > 0').", "dE": 0.12, "c2": 0.5}
+```
+
+- **What true precession needs:** a tilted angular-momentum arrow needs a superposition of neighbouring *m* values (differing by 1) in one subshell, such as \|2p, 0⟩ and \|2p, +1⟩. The third demo uses all three *m*. An equal superposition of *m* = +1 and *m* = −1 alone, like 2p<sub>*x*</sub>, has no such arrow, so only its pattern turns.
+- **Why the dumbbell turns at half the beat rate:** The *m* = +1 and *m* = −1 parts beat at a rate set by the full Zeeman gap between them. A dumbbell, though, looks the same after a half-turn: turning it by 180° just swaps its two lobes. So the density repeats **twice** per full turn, and the dumbbell turns at half the beat rate.
+- **Why the electron dots ride cleanly inside the rotating lobes:** the 2p<sub>*x*</sub> wave has no swirl of its own, because it is one real shape times a common clock. So the only flow is the rigid Larmor whirl, which carries every dot around with the turning lobes.
 
 </details>
 
