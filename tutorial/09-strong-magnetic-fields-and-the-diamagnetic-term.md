@@ -4,7 +4,7 @@ Chapter 2 treated a magnetic field with one term: the energy of the orbital magn
 
 For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed ones about 100 T. Magnetic white dwarf stars have about 0.1 T up to 10⁵ T, and most neutron stars 10⁸–10⁹ T (table in [§9.6](tut:09#ch9-where-fields-exist)). This chapter explains where the quadratic term comes from, when it matters, and what the app shows when you switch it on with the **B² term** checkbox.
 
-*B* is short for *B*<sub>*z*</sub>, the **Field B<sub>z</sub>** slider, in atomic units: 1 a.u. of field is 2.3505 × 10⁵ T. Lengths are in Bohr radii *a*₀ (the radius of the 1s orbit) and energies in hartree (Ha), see [Chapter 7](tut:07). ρ<sub>cyl</sub> is the distance from the *z*-axis, √(*x*² + *y*²) = *r* sin θ ([T5 · Spherical & cylindrical coordinates](tut:08#T5)). ⟨ρ<sub>cyl</sub>²⟩ is its square averaged over the electron cloud.
+*B* is short for *B*<sub>*z*</sub>, the **Field B<sub>z</sub>** slider, in atomic units: 1 a.u. of field is 2.3505 × 10⁵ T. Lengths are in Bohr radii *a*₀ (the radius of the 1s orbit) and energies in hartree (Ha), see [Chapter 7](tut:07). ρ<sub>cyl</sub> is the distance from the *z*-axis, which is *r* sin θ in spherical coordinates ([T5 · Spherical & cylindrical coordinates](tut:08#T5)). ⟨ρ<sub>cyl</sub>²⟩ is its square averaged over the electron cloud.
 
 > **In a Nutshell:**
 > - In a field *B* along *z*, the electron's energy gains *mB*/2 (linear Zeeman) **and** *B*²ρ<sub>cyl</sub>²/8 (diamagnetic), where ρ<sub>cyl</sub> is the distance from the field axis.
@@ -20,11 +20,11 @@ For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed 
 
 ## 9.1 Where the B² Term Comes From
 
-Chapter 2 ([§2.0](tut:02#magnetism-primer)) brought the field into quantum mechanics through the **vector potential A**, a helper field from which **B** is obtained. For a uniform field along *z*, **A** is a rigid swirl around the *z*-axis whose speed at distance ρ<sub>cyl</sub> from the axis is *B*ρ<sub>cyl</sub>/2. The speed grows with distance, like points on a turning record (Chapter 2, §2.1). The magnet adds this swirl to the electron's motion. The kinetic energy is half the square of the total velocity, old motion plus swirl. In atomic units the electron's mass is 1, and squaring a sum gives old² + 2 × old × swirl + swirl². So the kinetic energy splits into three pieces ([the energy of the field's extra swirl](tut:09#box-ch9-swirl)):
+Chapter 2 ([§2.0](tut:02#magnetism-primer)) brought the field into quantum mechanics through the **vector potential A**, a helper field from which **B** is obtained. For a uniform field along *z*, **A** is a rigid swirl around the *z*-axis whose speed at distance ρ<sub>cyl</sub> from the axis is *B*ρ<sub>cyl</sub>/2. The speed grows with distance, like points on a turning record (Chapter 2, §2.1). The magnet adds this swirl to the electron's motion. Squaring the electron's total velocity, old motion plus swirl, splits its kinetic energy into three pieces ([the energy of the field's extra swirl](tut:09#box-ch9-swirl)):
 
-- ½ old², the ordinary kinetic energy;
-- old × swirl, the cross term: the **linear Zeeman** term of Chapter 2. It depends on the angular momentum about the field axis, whose value on an orbital is *m*, and it shifts each level by *mB*/2 and does nothing else;
-- ½ swirl², the swirl's own kinetic energy: the **diamagnetic** term (the name is explained at the end of this section). With the swirl speed *B*ρ<sub>cyl</sub>/2, it is ½ × (*B*ρ<sub>cyl</sub>/2)² = *B*²ρ<sub>cyl</sub>²/8 in atomic units, or *e*²*B*²ρ<sub>cyl</sub>²/(8*m*<sub>e</sub>) in SI units ([Schiff & Snyder 1939](https://doi.org/10.1103/PhysRev.55.59)). It needs no motion of the electron's own, so even 1s (*m* = 0, no cross term) feels it. It is a potential energy that grows with the distance ρ<sub>cyl</sub> from the field axis, like a gentle bowl around the *z*-axis.
+- the ordinary kinetic energy of the old motion;
+- a cross term that combines old motion and swirl: the **linear Zeeman** term of Chapter 2. It depends on the angular momentum about the field axis, whose value on an orbital is *m*, and it shifts each level by *mB*/2 and does nothing else;
+- the swirl's own kinetic energy: the **diamagnetic** term (the name is explained at the end of this section). It is half the square of the swirl speed, ½ × (*B*ρ<sub>cyl</sub>/2)² = *B*²ρ<sub>cyl</sub>²/8 in atomic units, where the electron's mass is 1 ([Schiff & Snyder 1939](https://doi.org/10.1103/PhysRev.55.59)). It needs no motion of the electron's own, so even 1s (*m* = 0, no cross term) feels it. It is a potential energy that grows with the distance ρ<sub>cyl</sub> from the field axis, like a gentle bowl around the *z*-axis.
 
 <details>
 <summary>Level 1 · Picture: the energy of the field's extra swirl {#box-ch9-swirl}</summary>
