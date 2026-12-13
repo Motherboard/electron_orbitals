@@ -243,7 +243,7 @@ The atom's upper amplitude carries the phase clock *e*<sup>+*i*ω₀*t*</sup> re
 
 ### How the App Sets Θ {#ch5-app-theta}
 
-The Θ readout grows as the square root of Power. At each line's **reference duration** *T*<sub>ref</sub> (54 cycles for `1s → 2p`), Power 1 gives the shortest **ionization-safe** π-pulse, keeping the estimated chance of ionization below about 0.6%. Higher Power can ionize; the **1π** button picks a safe setting. Power sets the peak field as √Power times a unit field. Up to *T*<sub>ref</sub> that unit field is the π-pulse field for *T*<sub>ref</sub>, so the pulse area grows in step with Duration. Beyond *T*<sub>ref</sub>, the unit field is the ionization-safe field, which weakens because a longer pulse has more time to ionize. So the area grows only about as √Duration ([How the unit field and the reference duration are chosen (app details)](tut:05#box-app-theta-details)).
+Power sets the light's intensity, and the field grows as the square root of the intensity (Chapter 3). So Power sets the peak field as √Power times a unit field, and the Θ readout grows as √Power: 4× Power doubles Θ. At each line's **reference duration** *T*<sub>ref</sub> (54 cycles for `1s → 2p`), Power 1 gives the shortest **ionization-safe** π-pulse, keeping the estimated chance of ionization below about 0.6%. Higher Power can ionize the atom, freeing the electron into the **continuum** of unbound states above the ionization energy (§5.5). The **1π** button picks a safe setting. Up to *T*<sub>ref</sub> the unit field is the π-pulse field for *T*<sub>ref</sub>, so the pulse area grows in step with Duration, and 2× Duration also doubles Θ. Beyond *T*<sub>ref</sub>, the unit field is the ionization-safe field, which weakens because a longer pulse has more time to ionize. So the area grows only about as √Duration ([How the unit field and the reference duration are chosen (app details)](tut:05#box-app-theta-details)).
 
 <details>
 <summary>How the unit field and the reference duration are chosen (app details) {#box-app-theta-details}</summary>
@@ -389,7 +389,15 @@ We call that *x*-aligned orbital, 2p<sub>*x*</sub>, the **bright state**: the li
 
 The app's Θ readout always refers to the bright state's own two-level Rabi cycle.
 
-The starting state \|2p, +1⟩ is an equal superposition of the bright and dark states. A 2π pulse sends the bright half down to 1s and back, and it returns with its sign flipped, while the dark half simply waits. Recombined, the two halves make \|2p, −1⟩. So linearly polarized light reverses the electron's circulation, with no magnetic field at all. The light field carries the angular momentum away ([A polarizer for orbitals](tut:05#box-bright-dark-picture); [How a 2π pulse flips m = +1 into m = −1](tut:05#box-mflip-key)).
+Written with the *m* = ±1 orbitals, the bright state is (\|2p, +1⟩ − \|2p, −1⟩)/√2 and the dark state is (\|2p, +1⟩ + \|2p, −1⟩)/√2. These are 2p<sub>*x*</sub> and 2p<sub>*y*</sub> up to an overall factor, which changes no probability ([§1.2](tut:01#condon-shortley)). Adding the two and dividing by √2 shows that the starting state is an equal superposition of them:
+
+> \|2p, +1⟩ = (\|bright⟩ + \|dark⟩)/√2
+
+A 2π pulse sends the bright half down to 1s and back. It returns with the 2π minus sign of §5.1, while the dark half simply waits. Recombined, the two halves make \|2p, −1⟩:
+
+> (−\|bright⟩ + \|dark⟩)/√2 = ½(−\|2p, +1⟩ + \|2p, −1⟩ + \|2p, +1⟩ + \|2p, −1⟩) = \|2p, −1⟩
+
+So linearly polarized light reverses the electron's circulation, with no magnetic field at all. The light field carries the angular momentum away ([A polarizer for orbitals](tut:05#box-bright-dark-picture); [How a 2π pulse flips m = +1 into m = −1](tut:05#box-mflip-key)).
 
 <details>
 <summary>Level 1 · Picture: a polarizer for orbitals {#box-bright-dark-picture}</summary>
@@ -462,7 +470,11 @@ For the 2p → 1s line, the app's reference duration *T*<sub>ref</sub> is 100 cy
 
 ## 5.3 Detuning & Off-Resonant Rabi Suppression
 
-When the laser is detuned (§5.1), its pushes slip out of step with the atom's own oscillation. For a drive of constant strength, the **generalized Rabi formula** ([Rabi 1937](https://doi.org/10.1103/PhysRev.51.652)) shows two effects. The population cycles faster, and less of it ever reaches the upper level. The peak transfer is only half when the detuning equals the Rabi frequency, and a tenth at three times it. The peak follows the Lorentzian line shape of Chapter 3 ([Pushing a swing slightly out of rhythm](tut:05#box-detuning-swing)).
+When the laser is detuned (§5.1), its pushes slip out of step with the atom's own oscillation. For a drive of constant strength, the **generalized Rabi formula** ([Rabi 1937](https://doi.org/10.1103/PhysRev.51.652)) shows two effects. The population cycles faster, and less of it ever reaches the upper level. The peak upper-level population is
+
+> peak *P*₂ = Ω<sub>R</sub>² / (Ω<sub>R</sub>² + Δω²) &nbsp;&nbsp; (a.u.)
+
+At resonance (Δω = 0) this is 1, the full transfer of §5.1. The peak transfer is only half when the detuning equals the Rabi frequency, and a tenth at three times it (1/(1 + 3²)). The peak follows the Lorentzian line shape of Chapter 3 ([Pushing a swing slightly out of rhythm](tut:05#box-detuning-swing)).
 
 A stronger drive cannot push the resonant peak above 100%: the line **saturates**. It still raises the off-resonant wings, so the range of laser frequencies that excite the atom widens. This is **power broadening**, and it is why strongly driven spectral lines look wider.
 
@@ -605,11 +617,11 @@ The time–bandwidth rule behind `bw` is in [§3.4](tut:03#bandwidth). For 10 cy
 
 ---
 
-## 5.4 Three-Level Ladders in a Magnetic Field: Zeeman E1 & M1 Resonance
+## 5.4 Three-Level Ladders in a Magnetic Field: Zeeman E1 & M1 Resonance <!-- lint-ignore: main-length — this section covers two ladders, and the A/B pass restored their first-year algebra to the main text (the shell energy, the M1 controls and the E1 population table); its optional parts are already in boxes -->
 
 A static magnetic field *B*<sub>*z*</sub> ([Chapter 2](tut:02)) shifts each sublevel's energy by *mB*<sub>*z*</sub>/2. Sublevels whose *m* differ by 1 then form an equally spaced **ladder**: neighbouring rungs are one Larmor frequency, *B*<sub>*z*</sub>/2, apart, the rate at which the orbit's angular momentum precesses about the field. A wave at exactly that frequency is resonant with *both* steps at once.
 
-In our spinless model 2s and 2p both sit at −1/8 Ha, so without a field a transition between them would need a photon of zero energy. No line exists inside the second shell. This tie is special to one-electron hydrogen ([Many-electron atoms, the Lamb shift and SU(2)](tut:05#box-intra-shell)). A field shifts only the *m* = ±1 sublevels and leaves \|2s, 0⟩ and \|2p, 0⟩ together, which opens two ladders. The **M1 ladder** \|2p, +1⟩ ↔ \|2p, 0⟩ ↔ \|2p, −1⟩ of the three 2p sublevels is driven by an oscillating *magnetic* field. The **E1 ladder** \|2p, +1⟩ ↔ \|2s, 0⟩ ↔ \|2p, −1⟩ is driven by light's electric field. Chapter 4's rule Δ*l* = ±1 holds only for E1 (electric-dipole) steps; an oscillating magnetic field (M1) connects sublevels of the same *l*.
+In our spinless model 2s and 2p both sit at the second shell's energy, −1/8 Ha or −3.40 eV (Chapter 1's −13.6 eV divided by 2²). So without a field a transition between them would need a photon of zero energy. No line exists inside the second shell. This tie is special to one-electron hydrogen ([Many-electron atoms, the Lamb shift and SU(2)](tut:05#box-intra-shell)). A field shifts only the *m* = ±1 sublevels and leaves \|2s, 0⟩ and \|2p, 0⟩ together, which opens two ladders. The **M1 ladder** \|2p, +1⟩ ↔ \|2p, 0⟩ ↔ \|2p, −1⟩ of the three 2p sublevels is driven by an oscillating *magnetic* field. The **E1 ladder** \|2p, +1⟩ ↔ \|2s, 0⟩ ↔ \|2p, −1⟩ is driven by light's electric field. Chapter 4's rule Δ*l* = ±1 holds only for E1 (electric-dipole) steps; an oscillating magnetic field (M1) connects sublevels of the same *l*.
 
 Three levels that behave exactly like an angular momentum of size 1 (with *m* of +1, 0 and −1) form a **spin-1** system. In the M1 ladder it is the orbital angular momentum of the 2p shell, not the electron's own spin. The E1 ladder follows the same mathematics because its two steps are spaced and coupled equally. So do spin-1 systems that chemists meet: a deuterium nucleus in NMR (its nuclear spin is 1), or a molecule in a **triplet** state in EPR (two unpaired electrons with parallel spins).
 
@@ -628,6 +640,8 @@ In many-electron atoms, shielding puts *s* below *p* by electronvolts (sodium's 
 ### The M1 Ladder: Magnetic Resonance Inside the 2p Subshell
 
 NMR and EPR spectrometers flip spins in a static field *B*<sub>*z*</sub> by adding a small oscillating field **B**₁(*t*), from a coil, perpendicular to *z* ([Bloch et al. 1946](https://doi.org/10.1103/PhysRev.69.127); [Purcell et al. 1946](https://doi.org/10.1103/PhysRev.69.37)). An RF or microwave field does the same to the orbit's angular momentum **L** ([Magnetic resonance on the orbit](tut:05#box-m1-picture)).
+
+Only an orbital with angular momentum can be tipped, so s orbitals (*l* = 0) have no M1 transitions. When a `Zeeman M1` transition is selected, the **Polarization** sliders set the direction of **B**₁ instead of the electric field. In the transition menu the two intra-shell lines are `2p → 2s (Δm=-1, Zeeman E1)` and `2p → 2p (m: 1→0, Zeeman M1)`.
 
 Which way must the field turn? For *B*<sub>*z*</sub> > 0, **L** precesses counterclockwise at the Larmor frequency ([Chapter 2](tut:02#magnetism-primer)), the same sense as a field rotating counterclockwise (**σ⁺**). A field turning *with* the precession stays in step with **L** and keeps tipping it: that is resonance ([Rabi 1937](https://doi.org/10.1103/PhysRev.51.652)). A σ⁻ field turns the opposite way, so relative to the precessing **L** it spins at twice the Larmor frequency. Its pushes nearly cancel, leaving only a tiny off-resonant wobble. The app's coupling readout counts only the part of the field that turns in step with the precession, so for σ⁻ it reports no coupling.
 
@@ -782,7 +796,13 @@ The demo below uses *B*<sub>*z*</sub> = 0.1 a.u. (≈ 23.5 kT), so it switches o
 
 ### The E1 Ladder: Light Drives 2p, +1 → 2s, 0 → 2p, −1
 
-Light's oscillating electric field drives the E1 ladder. At the demo's field its three levels are equally spaced, 1.36 eV apart, and equally coupled. **σ⁺** light pushes population *down* it by stimulated emission. Each σ⁺ photon carries +1 unit of angular momentum, and when the atom hands such a photon to the light, its own *m* drops by 1. The transition menu marks this line `stim. emit`. At 13 cycles, `Power = 0.5` puts half in \|2s, 0⟩ and a quarter at each end. `Power = 1` falls short (about 64.5% at the bottom), and `Power = 2` moves 100% into \|2p, −1⟩ ([The E1 ladder's equal steps](tut:05#box-e1-ladder)).
+Light's oscillating electric field drives the E1 ladder. At the demo's field its three levels are equally spaced, 1.36 eV apart, and equally coupled. **σ⁺** light pushes population *down* it by stimulated emission. Each σ⁺ photon carries +1 unit of angular momentum, and when the atom hands such a photon to the light, its own *m* drops by 1. The transition menu marks this line `stim. emit`. Its reference duration is 13 cycles, so at 13 cycles `Power = 1` gives Θ = π, and Θ grows as √Power. Like the M1 ladder, it turns through the angle β = Θ/√2. A full flip, β = 180°, therefore needs √2 more field than a π-pulse: `Power = 2`. The populations are cos⁴(β/2) at the top, ½ sin²β in the middle and sin⁴(β/2) at the bottom ([The E1 ladder's equal steps](tut:05#box-e1-ladder)):
+
+| Power at 13 cycles | Θ | β | \|2p, +1⟩ | \|2s, 0⟩ | \|2p, −1⟩ |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 0.5 | π/√2 | 90° | 25% | 50% | 25% |
+| 1 | π | 127° | 3.9% | 31.7% | 64.5% |
+| 2 | √2 π | 180° | 0 | 0 | 100% |
 
 As for M1, `Single photon` mode stops after one step, here at **100% \|2s, 0⟩**.
 
@@ -847,7 +867,7 @@ Demo presets store each transition as `n₁|l₁|n₂|l₂|Δm`; for example, `2
 
 ## 5.5 Too Strong a Pulse: Field Ionization (ℰ<sub>OBI</sub> = 1/(16*n*⁴)) {#obi}
 
-[How the App Sets Θ](tut:05#ch5-app-theta) warned that Power > 1 can knock the electron out of the atom. **Ionization** removes the electron from the atom (13.6 eV for 1s). The freed electron is in the **continuum**: unbound states with energy above zero, whose energies form a continuous range instead of discrete levels. Once the probability that is no longer in any of the bound orbitals the app tracks reaches 2.5%, the population readout adds a `continuum / higher n` line that reports it. Most of it is ionized electron, plus a little in shells too high to list.
+[How the App Sets Θ](tut:05#ch5-app-theta) warned that Power > 1 can knock the electron out of the atom. **Ionization** removes the electron from the atom (13.6 eV for 1s). The freed electron is in the continuum: unbound states with energy above zero, whose energies form a continuous range instead of discrete levels. Once the probability that is no longer in any of the bound orbitals the app tracks reaches 2.5%, the population readout adds a `continuum / higher n` line that reports it. Most of it is ionized electron, plus a little in shells too high to list.
 
 Light can ionize in two ways. The electron can absorb photons whose total energy exceeds the ionization energy (**photoionization**; with several photons, **multiphoton ionization**). Or, in a strong enough field, the field itself can pull the electron out (**field ionization**). The app's demos show both.
 
