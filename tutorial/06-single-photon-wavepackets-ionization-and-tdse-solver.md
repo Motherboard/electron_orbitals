@@ -26,11 +26,11 @@ Why is this the best shape? While the photon arrives, the atom also radiates a w
 
 A single photon carries exactly one quantum, so there is no pulse area to tune (unlike the classical pulses of [Chapter 5](tut:05)). How much of it can the atom absorb? The answer comes from the **cascaded model** of quantum optics, also called **input–output theory**. It treats the photon as an *input* that pours into the atom's upper level, and the atom's own emission as *outputs* that drain it. The photon feeds the upper level through one input channel, while the upper level leaks back out through all of its decay channels ([Gardiner 1993](https://doi.org/10.1103/PhysRevLett.70.2269)). A **channel** is one way the level can decay: one lower level plus one photon pattern (direction and polarization). The level's **total decay rate** Γ<sub>tot</sub> adds up the rates of all its channels; on a two-level line it is just Γ.
 
+The model assumes perfect **mode matching**: the photon arrives in exactly the pattern the atom would emit into, the full converging dipole wave. The app makes the same assumption. A real beam aimed at the atom from one side overlaps only part of that pattern, so it is absorbed less.
+
 Call Γ<sub>*b*</sub> the decay rate back through the photon's own channel, down to the starting level. Because the photon feeds only that channel, absorption can never exceed Γ<sub>*b*</sub>/Γ<sub>tot</sub>, the fraction of decays that go back that way. This fraction is the **branching ratio**, the Γ<sub>*b*</sub>/Γ<sub>tot</sub> that the **Wavepacket** row prints. For example, 3p can decay to 1s or to 2s, so a photon coming from 1s is absorbed at best about 88% of the time.
 
 On a two-level line such as `1s → 2p` (2p decays only to 1s), a time-reversed photon of duration *T* is absorbed with probability 1 − *e*<sup>−Γ*T*</sup>. The app's photon lasts five lifetimes, Γ*T* = 5, so it is absorbed 1 − *e*<sup>−5</sup> ≈ 99.3% of the time. A longer rising tail gets ever closer to 100%. With several channels the best case is the branching ratio times the same factor: for `1s → 3p`, 88.2% × 99.3% ≈ 87.6%. A symmetric bell-shaped pulse (a Gaussian or sin² envelope) does worse. Part of it is scattered back out, and a two-level atom absorbs at most about 80% of it ([Wang et al. 2011](https://doi.org/10.1103/PhysRevA.83.063842)). This is a numerical result. For a picture of why the rising shape wins, see [A leaky bucket filled by a hose](tut:06#box-leaky-bucket). The full calculation is in [Integrating factor and the branching-ratio bound](tut:06#box-cascade-key).
-
-The model assumes perfect **mode matching**: the photon arrives in exactly the pattern the atom would emit into, the full converging dipole wave. The app makes the same assumption. A real beam aimed at the atom from one side overlaps only part of that pattern, so it is absorbed less.
 
 <details>
 <summary>Level 1 · Optional: a leaky bucket filled by a hose {#box-leaky-bucket}</summary>
@@ -56,6 +56,8 @@ The time-reversed photon is a clever hose schedule. It starts as a gentle trickl
 The figures show the draining bucket and the steady hose; the time-reversed hose schedule is only described in words here.
 
 *(This picture is an analogy: in the quantum equation the "water level" is the excited-state amplitude, whose squared size gives the excited-state probability.)*
+
+</details>
 
 <details>
 <summary>Level 2 · Key idea: integrating factor and the branching-ratio bound {#box-cascade-key}</summary>
@@ -159,13 +161,22 @@ Equality holds only when ξ has the same shape as *f* (and one constant phase), 
 
 </details>
 
-</details>
-
 ---
 
 ## 6.2 Time Compression (10⁶–10⁹ Cycles vs. 24 Simulated Cycles) & Lorentzian Lineshape <!-- lint-ignore: main-length — restored first-year algebra after the blind A/B read: the five-lifetime compression and the detuned Lorentzian 1/(1 + det²/4) behind the table and P1 --> {#time-compression}
 
 Electromagnetic coupling is weak: its strength is set by the fine-structure constant α ≈ 1/137. So an excited atom rings for a long time before it emits its photon, and real atomic photons last millions of optical cycles. The photon's duration is set by the **lifetime** of the upper level of the transition, not by the photon's energy. The number of cycles is the lifetime times the light's frequency, so a red photon can hold fewer cycles than an ultraviolet one even when its upper level lives longer. For Lyman-α, the `1s → 2p` line, it is about 3.94 × 10⁶ cycles ([How long a real photon lasts](tut:06#box-photon-length)).
+
+<details>
+<summary>Level 2 · Key idea: counting the optical cycles in a photon {#box-photon-cycles}</summary>
+
+The number of optical cycles in one lifetime is
+
+> *N* = ω₀/(2πΓ<sub>tot</sub>) &nbsp;&nbsp; (SI)
+
+It is the number of cycles per second (the transition frequency ω₀/2π) times the lifetime 1/Γ<sub>tot</sub>, where Γ<sub>tot</sub> is the upper level's total decay rate. For Lyman-α, ω₀/2π ≈ 2.47 × 10¹⁵ Hz (10.2 eV) and 1/Γ<sub>tot</sub> = 1.595 ns, so *N* ≈ 2.47 × 10¹⁵ × 1.595 × 10⁻⁹ ≈ 3.94 × 10⁶, the first row of the table in [How long a real photon lasts](tut:06#box-photon-length).
+
+</details>
 
 Animating millions of cycles would take hours. So the app plays the photon **time-compressed**: the same shape, squeezed into 24 animation cycles. It raises the decay rate from Γ<sub>tot</sub> to a much larger **Γ<sub>sim</sub>**, chosen so that the animated photon still lasts five lifetimes. The compression keeps single light oscillations and Bohmian trajectories visible. Its envelope starts at only about 8% of its peak field, surges in the final quarter and snaps off at time *T*. The **Wavepacket** row still shows the true decay rate, linewidth, lifetime, number of cycles and branching ratio. The note repeats the last three ([Time compression and the reported numbers (app details)](tut:06#box-app-time-compression)).
 
@@ -183,17 +194,6 @@ A tuning fork rings for a long time because it couples only weakly to the air: i
 | `2s → 3p` (H<sub>α</sub> energy) | 3p | 5.27 ns | ~2.41 × 10⁶ |
 
 3p empties mostly into 1s, which is why its lifetime is short. Across all the optical lines the app offers (shells *n* = 1 to 7), *N* runs from about 1.6 × 10⁶ (e.g. `6s → 7p`) to about 6 × 10⁸ (`2p → 7s`, whose 7s upper level lives about 0.8 μs). [Counting the optical cycles in a photon](tut:06#box-photon-cycles) shows how *N* follows from τ.
-
-<details>
-<summary>Level 2 · Key idea: counting the optical cycles in a photon {#box-photon-cycles}</summary>
-
-The number of optical cycles in one lifetime is
-
-> *N* = ω₀/(2πΓ<sub>tot</sub>) &nbsp;&nbsp; (SI)
-
-It is the number of cycles per second (the transition frequency ω₀/2π) times the lifetime 1/Γ<sub>tot</sub>, where Γ<sub>tot</sub> is the upper level's total decay rate. For Lyman-α, ω₀/2π ≈ 2.47 × 10¹⁵ Hz (10.2 eV) and 1/Γ<sub>tot</sub> = 1.595 ns, so *N* ≈ 2.47 × 10¹⁵ × 1.595 × 10⁻⁹ ≈ 3.94 × 10⁶, the first row of the table in [How long a real photon lasts](tut:06#box-photon-length).
-
-</details>
 
 </details>
 
@@ -248,17 +248,6 @@ Across the whole range of the slider, the detuned line gives these fractions of 
 | ±2.5 | 39% |
 
 The numbers are symmetric because the formula depends only on `det`². The app's photon is truncated (Γ*T* = 5), which changes them slightly: 81.4% at `det = 1` and 65.1% at `det = −1.5`, instead of 80% and 64%.
-
-<details>
-<summary>Level 1 · Optional: why a fading wave has a Lorentzian spectrum {#box-lorentzian-picture}</summary>
-
-A wave that rings forever has one exact frequency. A wave that fades away within a time of about 1/Γ is a blend of nearby frequencies spread over a range of about Γ: the shorter the ringing, the broader the blend (the **time–bandwidth** trade-off). For a wave that fades *exponentially*, the blend has the bell-like **Lorentzian** shape, with long wings on both sides.
-
-Absorbing the photon needs two blends of frequencies to line up: the photon's own, and the range the atom responds to. Both come from the same exponential fade, so both have the natural width. Detune the photon and the two blends slide apart. Because both have the natural width, the absorption falls to half only when the photon is detuned by the full decay rate Γ.
-
-```figure
-{"kind": "fourier-pulse", "envelope": "exp", "caption": "Top: a wave fading as e^(−Γt/2). Bottom: its spectrum, a Lorentzian. Lengthen the decay time and the line gets narrower; the readout gives the line's full width at half maximum, Γ."}
-```
 
 <details>
 <summary>Level 2 · Key idea: the Γ²/(Γ² + Δω²) line for a long photon</summary>
@@ -318,6 +307,17 @@ Because \|*e*<sup>−*i*ω<sub>L</sub>*t*</sup>\| = 1, \|*c*<sub>*e*</sub>\|² =
 </details>
 
 </details>
+
+<details>
+<summary>Level 1 · Optional: why a fading wave has a Lorentzian spectrum {#box-lorentzian-picture}</summary>
+
+A wave that rings forever has one exact frequency. A wave that fades away within a time of about 1/Γ is a blend of nearby frequencies spread over a range of about Γ: the shorter the ringing, the broader the blend (the **time–bandwidth** trade-off). For a wave that fades *exponentially*, the blend has the bell-like **Lorentzian** shape, with long wings on both sides.
+
+Absorbing the photon needs two blends of frequencies to line up: the photon's own, and the range the atom responds to. Both come from the same exponential fade, so both have the natural width. Detune the photon and the two blends slide apart. Because both have the natural width, the absorption falls to half only when the photon is detuned by the full decay rate Γ.
+
+```figure
+{"kind": "fourier-pulse", "envelope": "exp", "caption": "Top: a wave fading as e^(−Γt/2). Bottom: its spectrum, a Lorentzian. Lengthen the decay time and the line gets narrower; the readout gives the line's full width at half maximum, Γ."}
+```
 
 </details>
 
