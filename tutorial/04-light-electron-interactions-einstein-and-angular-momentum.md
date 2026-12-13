@@ -198,19 +198,14 @@ The photon carries away the energy difference of the two levels, *E*<sub>upper</
 
 ---
 
-## 4.2 Einstein Coefficients (*A*<sub>21</sub>, *B*<sub>12</sub>, *B*<sub>21</sub>) <!-- lint-ignore: main-length — the rate laws, Einstein's relations, the oscillator strength and the decay rates each need their first-year algebra in the main text (A/B read) --> {#einstein-coefficients}
+## 4.2 Einstein Coefficients (*A*<sub>21</sub>, *B*<sub>12</sub>, *B*<sub>21</sub>) <!-- lint-ignore: main-length — the rate laws, Einstein's relations, the oscillator strength and the decay rates are all core, and the A/B read asked for the relations and f in checkable form --> {#einstein-coefficients}
 
 In 1917, before Schrödinger's equation even existed, Einstein analyzed a two-level atom bathed in **blackbody radiation** ([Einstein 1917](https://archive.org/details/per_physikalische-zeitschrift_physikalische-zeitschrift_1917-03-15_6)). This is the thermal light that fills a closed, hot cavity at temperature *T*<sub>th</sub>, like the glow inside an oven. He showed that **three** radiative processes must operate simultaneously:
 1. **Absorption** (1 → 2), with coefficient *B*<sub>12</sub>. In chemistry, *B*<sub>12</sub> sets how strong its UV-Vis band is.
 2. **Stimulated emission** (2 → 1), with coefficient *B*<sub>21</sub>: an incoming photon triggers the atom to emit a clone photon with the same frequency, phase, direction, and polarization.
 3. **Spontaneous emission** (2 → 1), with coefficient *A*<sub>21</sub>, occurring even in dark vacuum. It sets the natural **fluorescence lifetime**.
 
-Absorption and stimulated emission need light at the **transition frequency**, whose photon exactly bridges the gap between the two levels. Spontaneous emission needs none. Each rate is the number of atoms that can make the jump times a chance per second ([Einstein's three rates](tut:04#box-einstein-rates)):
-- rate up (absorption) = *N*₁ × *B*<sub>12</sub> × (amount of light at the transition frequency);
-- rate down (stimulated) = *N*₂ × *B*<sub>21</sub> × (the same light);
-- rate down (spontaneous) = *N*₂ × *A*<sub>21</sub>.
-
-Here *N*₁ and *N*₂ are the numbers of atoms in the lower and upper level. These rate laws describe **broadband, incoherent** light such as sunlight, a lamp or thermal radiation, whose spectrum is much wider than the line. A narrow, phase-coherent laser instead drives the reversible Rabi oscillations of Chapter 5.
+Absorption and stimulated emission need light at the **transition frequency**, whose photon exactly bridges the gap between the two levels. Spontaneous emission needs none. Each rate is the number of atoms that can make the jump times a chance per second ([Einstein's three rates](tut:04#box-einstein-rates)). For absorption, that chance is *B*<sub>12</sub> times the amount of light at the transition frequency, and for stimulated emission *B*<sub>21</sub> times the same light. For spontaneous emission it is just *A*<sub>21</sub>. These rate laws describe **broadband, incoherent** light such as sunlight, a lamp or thermal radiation, whose spectrum is much wider than the line. A narrow, phase-coherent laser instead drives the reversible Rabi oscillations of Chapter 5.
 
 <details>
 <summary>Level 1 · Picture: Einstein's three rates {#box-einstein-rates}</summary>
@@ -323,7 +318,7 @@ Physically: at huge light intensity the stimulated terms dominate, and they must
 
 **What this means in practice.** At the same transition dipole, the spontaneous rate *A*<sub>21</sub> grows as the cube of the light's frequency, so decay speeds up steeply with frequency. In the UV, excited states therefore live only nanoseconds. At radio frequencies (NMR), spontaneous emission is practically absent: the frequency is low and the nuclear magnetic dipole is tiny. Nuclear spins relax instead through their surroundings, the spin–lattice (*T*₁) and spin–spin (*T*₂) relaxation of NMR. Stimulated emission has its own payoff: the emitted photon is an identical clone of the incoming one, which is the principle of laser action. A laser needs more atoms *per quantum state* in the upper level than in the lower one (a **population inversion**), which ordinary thermal populations never give.
 
-**Line strength in a spectrum.** Chemists summarize a line's strength by the dimensionless **oscillator strength** *f*. It comes straight from the radial integral of §4.1. For Lyman-α (1s → 2p), the photon energy is 3/8 hartree (10.2 eV), and the angular parts of the three 2p states add up to 1. In atomic units, *f* = ⅔ × (3/8) × 1.2903² ≈ 0.416: a strong, fully allowed line. Forbidden transitions have *f* ≈ 0; weak, "partly forbidden" bands have *f* ~ 10⁻³–10⁻⁵. In a measured spectrum, *f* ≈ 4.32 × 10⁻⁹ × (area under the band of ε plotted against wavenumber ν̃, in L mol⁻¹ cm⁻²) ([From transition dipole to a UV-Vis spectrum](tut:04#box-uv-vis)).
+**Line strength in a spectrum.** Chemists summarize a line's strength by the dimensionless **oscillator strength** *f*. It comes straight from the radial integral of §4.1. For Lyman-α (1s → 2p), the photon energy is 3/8 hartree (10.2 eV), and the angular parts of the three 2p states add up to 1. In atomic units, *f* = ⅔ × (3/8) × 1.2903² ≈ 0.416: a strong, fully allowed line. Forbidden transitions have *f* ≈ 0; weak, "partly forbidden" bands have *f* ~ 10⁻³–10⁻⁵. In a measured spectrum, *f* is proportional to the area under the absorption band ([From transition dipole to a UV-Vis spectrum](tut:04#box-uv-vis)).
 
 <details>
 <summary>Level 1 · Picture: from transition dipole to a UV-Vis spectrum {#box-uv-vis}</summary>
