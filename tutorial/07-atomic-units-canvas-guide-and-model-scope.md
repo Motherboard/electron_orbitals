@@ -43,15 +43,15 @@ Whenever the app shows energies, durations, fields or intensities, it multiplies
 | :--- | :--- | :--- |
 | **Length** (*a*₀, the bohr) | 5.29177 × 10⁻¹¹ m (**0.529177 Å**) | Bohr radius: the most probable electron–proton distance in 1s (§1.1). The size of the region drawn on the canvas is described in §7.2. |
 | **Energy** (*E*<sub>h</sub>, the hartree, written Ha) | **27.2114 eV** (2625.50 kJ/mol, 627.509 kcal/mol, 219 474.6 cm⁻¹) | Ground state *E*₁ = −0.5 Ha = −13.6057 eV, with the proton held fixed (the clamped nucleus, §7.3). The real atom's ionization energy is 13.598 eV. |
-| **Time** (*ħ*/*E*<sub>h</sub>) | **2.41888 × 10⁻¹⁷ s** (24.1888 as) | Attosecond electron timescale: one orbit of the old circular-orbit picture of 1s (the Bohr model, [§3.1](tut:03#dipole-approximation)) takes 2π a.u. ≈ 152 as. One optical cycle (one oscillation of the light wave) of Lyman-α light, the 1s ↔ 2p line of hydrogen, lasts 0.41 fs; laser pulses last fs to ps. |
-| **Speed** (*a*₀*E*<sub>h</sub>/*ħ*) | 2.18769 × 10⁶ m/s | Bohr-model 1s speed ([§3.1](tut:03#dipole-approximation)), about 0.7% of light speed. |
+| **Time** (*ħ*/*E*<sub>h</sub>) | **2.41888 × 10⁻¹⁷ s** (24.1888 as) | Attosecond electron timescale: one orbit of the old circular-orbit picture of 1s (the Bohr model; see [How fast does the electron move?](tut:03#box-electron-speed)) takes 2π a.u. ≈ 152 as. One optical cycle (one oscillation of the light wave) of Lyman-α light, the 1s ↔ 2p line of hydrogen, lasts 0.41 fs; laser pulses last fs to ps. |
+| **Speed** (*a*₀*E*<sub>h</sub>/*ħ*) | 2.18769 × 10⁶ m/s | Bohr-model 1s speed ([How fast does the electron move?](tut:03#box-electron-speed)), about 0.7% of light speed. |
 | **Electric dipole** (*ea*₀) | **2.54175 D** (8.47835 × 10⁻³⁰ C·m) | Polar-molecule scale (H₂O: 1.85 D ≈ 0.73 *ea*₀). The 1s → 2p transition dipole (along *z*, to 2p,0) has size 0.745 *ea*₀ = 1.89 D ([§4.1](tut:04#transition-dipole)). |
 | **Electric field** (*E*<sub>h</sub>/*ea*₀) | **5.14221 × 10¹¹ V/m** (51.42 V/Å) | The proton's own field at 1 *a*₀. A field of 1/16 a.u. ≈ 3.21 V/Å is enough to pull a 1s electron over the Coulomb barrier (ℰ<sub>OBI</sub>, [§5.5](tut:05#obi)). |
 | **Magnetic field** (*ħ*/*ea*₀²) | **2.35052 × 10⁵ T** | Displayed in T / kT and a.u.; lab magnets (1–20 T) are below 10⁻⁴ a.u. |
 | **Laser intensity** *I* | **3.50945 × 10¹⁶ W/cm²** | Intensity averaged over one optical cycle: *I* = ½ *c* ε₀ ℰ₀² (SI), where ℰ₀ is the peak field. With ℰ₀ in a.u., *I* = ℰ₀² × 3.509 × 10¹⁶ W/cm². |
 | **Fine-structure constant** α | 1 / 137.035999 (no units) | Dimensionless strength of the electromagnetic coupling; the speed of light in a.u. is *c* = 1/α ≈ 137.036. |
 
-The **Bohr magneton** μ<sub>B</sub> is the natural unit of an orbital magnetic moment, the strength of the tiny magnet made by the circulating electron. In atomic units it is ½ (energy per field), which is 5.788 × 10⁻⁵ eV/T. So the orbital Zeeman shift is *m* *B*<sub>*z*</sub>/2 Ha, with *B*<sub>*z*</sub> in a.u. ([§2.2](tut:02)).
+The **Bohr magneton** μ<sub>B</sub> is the natural unit of an orbital magnetic moment, the strength of the tiny magnet made by the circulating electron. In atomic units it is ½ (energy per field), which is 5.788 × 10⁻⁵ eV/T. So the orbital Zeeman shift is *m* *B*<sub>*z*</sub>/2 Ha, with *B*<sub>*z*</sub> in a.u. ([§2.2](tut:02#normal-zeeman)).
 
 ### Worked conversions
 
@@ -292,11 +292,11 @@ The app has two ways of shining light on the atom, and this section refers to th
 
 ## 7.4 Chapter Roadmap & Study Index
 
-Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapter 9](tut:09) extends Chapter 2 to strong magnetic fields. Throughout the tutorial, derivations sit in collapsible zoom boxes nested three deep, each inside the one before. You can stop at whatever depth suits you:
+Chapters 1–6 tell the physics story, this chapter is the reference, and [Chapter 9](tut:09) extends Chapter 2 to strong magnetic fields. Throughout the tutorial, the text comes in three levels, each inside the one before. You can stop at whatever depth suits you:
 
-- **Level 1 · Picture**: words and pictures, with hardly any equations. <!-- lint-ignore: level-ref -->
-- **Level 2 · Key idea**: the physical argument in a few key equations. <!-- lint-ignore: level-ref -->
-- **Level 3 · Full derivation**: every step. It starts with a **You need:** line and ends with a ✓ check. <!-- lint-ignore: level-ref -->
+- **Level 1**: the main text, in words and pictures with only simple algebra. Read all of it. **Level 1 · Optional** boxes, closed until you open them, add an extra picture, worked numbers or a caveat. <!-- lint-ignore: level-ref -->
+- **Level 2 · Key idea**: a box right after the sentence it explains, giving the physical argument in a few key equations. <!-- lint-ignore: level-ref -->
+- **Level 3 · Full derivation**: a box inside a Level 2 box, giving every step. It starts with a **You need:** line and ends with a ✓ check. <!-- lint-ignore: level-ref -->
 
 A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](tut:08), the **Math Toolkit**, is the companion appendix. Each **You need:** line links to the toolkit section (complex numbers, ∇, differential equations, Fourier transforms, …) that the proof relies on. <!-- lint-ignore: level-ref -->
 
@@ -329,7 +329,7 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | **Bloch sphere** | Picture of any two-level state as an arrow on a sphere; pulses rotate the arrow. | Ch 5, 7, 8 |
 | **Bohmian (pilot-wave) mechanics** | An interpretation of quantum mechanics in which the electron also has a definite position at every moment, steered by ψ. It gives the same measurable predictions as standard quantum mechanics; used here only for the moving dots. | Ch 1, 2, 4, 6–8 |
 | **Bohr frequency** | ω₀ = (*E*₂ − *E*₁)/*ħ*: the angular frequency of a photon that exactly bridges two levels, and the rate at which a superposition of them beats. | Ch 1, 4, 5, 6 |
-| **Bohr magneton μ<sub>B</sub>** | The natural unit of an orbital magnetic moment, *eħ*/(2*m*<sub>e</sub>) (SI) = ½ a.u. = 5.788 × 10⁻⁵ eV/T; the "BM" quoted for transition-metal complexes. | Ch 1, 2, 7 |
+| **Bohr magneton μ<sub>B</sub>** | The natural unit of an orbital magnetic moment, *eħ*/(2*m*<sub>e</sub>) (SI) = ½ a.u. = 5.788 × 10⁻⁵ eV/T; the "BM" quoted for transition-metal complexes. | Ch 1, 2, 5, 7, 9 |
 | **Bohr model** | The old (1913) picture of the electron on circular orbits. It gets hydrogen's energies right but not the shapes of orbitals; the tutorial uses it only for rough sizes and speeds. | Ch 1, 3, 7, 9 |
 | **Born rule** | \|ψ\|² is the probability density for finding the electron at a point ([Born 1926](https://doi.org/10.1007/BF01397477)). | Ch 1 |
 | **Branch match** | App readout in Single photon mode: the fraction of the initial state and polarization that can couple to the chosen transition; only that part is animated. | Ch 3, 4, 6, 7 |
