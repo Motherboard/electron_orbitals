@@ -173,12 +173,14 @@ class Config:
     max_l1_equals: int = 2
     require_units: bool = False
     # Main-text checks (text outside every <details> box): no calculus,
-    # operators, complex exponentials or displayed equations, few '=' signs and
+    # operators, complex exponentials or displayed formal notation (bra-kets,
+    # Re/Im, c.c., bold-vector products), at most max_main_equals '=' signs and
     # a word budget per `##` section. On by default; --no-main-text turns them off.
+    # Defaults match build_arg_parser(), so a Config built directly lints like the CLI.
     main_text: bool = True
     main_text_exempt: Set[str] = field(default_factory=lambda: {"07", "08"})
     max_main_words: int = 650
-    max_main_equals: int = 3
+    max_main_equals: int = 8
     vectors: Set[str] = field(
         default_factory=lambda: set(DEFAULT_VECTORS.split(","))
     )
