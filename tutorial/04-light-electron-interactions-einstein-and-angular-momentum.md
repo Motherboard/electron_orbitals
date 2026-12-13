@@ -514,7 +514,11 @@ The angular integral of §4.1 vanishes unless both of these hold:
 </details>
 
 ### 1. Parity (Laporte) Rule: Why Δ*l* = ±1
-Every hydrogen orbital is either **even** or **odd** when you turn space inside out, sending every point through the nucleus to the opposite side. The s and d orbitals are even, the p and f orbitals odd. This symmetry is called **parity**. The position itself is odd, so if the two orbitals have the same parity, the whole integrand is odd. Its value at each point is then cancelled by its value at the mirror point on the other side of the nucleus, and the transition dipole adds up to zero. So the two orbitals must have **opposite parity** ([Laporte 1924](https://doi.org/10.1007/BF01327582)), which rules out an unchanged *l*. Adding the photon's unit of angular momentum, an arrow of length 1, to an arrow of length *l* gives a length between \|*l* − 1\| and *l* + 1 (the **triangle rule**). Only a change of exactly one is therefore E1-allowed, and **1s → 2s** and **1s → 3d** are E1-forbidden ([Odd integrands cancel](tut:04#box-odd-integrands)).
+Every hydrogen orbital is either **even** or **odd** when you turn space inside out, sending every point through the nucleus to the opposite side. The s and d orbitals are even, the p and f orbitals odd. This symmetry is called **parity**. The position itself is odd, so if the two orbitals have the same parity, the whole integrand is odd. Its value at each point is then cancelled by its value at the mirror point on the other side of the nucleus, and the transition dipole adds up to zero. So the two orbitals must have **opposite parity** ([Laporte 1924](https://doi.org/10.1007/BF01327582)), which rules out an unchanged *l*.
+
+```figure
+{"kind": "odd-even", "fn": "x3gauss", "caption": "The same cancellation along one line: for an odd curve the shaded positive and negative areas are mirror images and add up to exactly zero. Switch to an even curve and the areas add up instead."}
+```
 
 <details>
 <summary>Level 2 · Key idea: why same-parity orbitals have zero transition dipole</summary>
@@ -575,6 +579,8 @@ Together, every component of the angular integral can be nonzero only if \|*l*�
 
 </details>
 
+Adding the photon's unit of angular momentum, an arrow of length 1, to an arrow of length *l* gives a length between \|*l* − 1\| and *l* + 1 (the **triangle rule**). Only a change of exactly one is therefore E1-allowed, and **1s → 2s** and **1s → 3d** are E1-forbidden ([Odd integrands cancel](tut:04#box-odd-integrands)).
+
 Chemists call this parity rule the **Laporte rule** and apply it to molecules, together with a spin rule:
 
 > **Chemistry connection — Laporte and spin rules in molecules:**
@@ -587,10 +593,6 @@ Chemists call this parity rule the **Laporte rule** and apply it to molecules, t
 In one dimension, the signed area under an odd curve over any symmetric interval around zero is always zero: the negative area on the left exactly cancels the positive area on the right. The same cancellation, point by point through the nucleus, is what kills the 3D integral.
 
 A uniform field raises the electron's energy on one side of the nucleus and lowers it by the same amount on the opposite side. For 1s → 2s, both orbitals have the **same sign** on opposite sides of the nucleus (both are spherical), so the raised side and the lowered side contribute equal and opposite amounts and cancel: a uniform push cannot make a spherical cloud breathe in and out. For 1s → 2p, the 2p lobe on one side has the **opposite sign** to the lobe on the other side. That sign flip matches the flip in the field's energy, so the two sides add up instead of cancelling. The push shifts the cloud toward one side, which is exactly what a superposition of 1s with a little 2p does.
-
-```figure
-{"kind": "odd-even", "fn": "x3gauss", "caption": "For an odd function the shaded positive and negative areas are mirror images and the integral is exactly zero; switch to an even function and the areas add up instead."}
-```
 
 More examples: [T6 · Radial integrals & odd/even symmetry](tut:08#T6).
 

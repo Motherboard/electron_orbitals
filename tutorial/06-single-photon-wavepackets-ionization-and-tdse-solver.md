@@ -24,7 +24,15 @@ The laws behind this, Maxwell's equations and the Schrödinger equation, are **t
 
 Why is this the best shape? While the photon arrives, the atom also radiates a wave of its own. For the time-reversed shape, this re-radiated wave cancels the rest of the photon's wave by **destructive interference**. So almost no light passes by, and almost the whole photon is taken up. The cancellation is perfect only for an infinitely long rising tail; a photon of finite duration *T* leaves a small leftover.
 
-A single photon carries exactly one quantum, so there is no pulse area to tune (unlike the classical pulses of [Chapter 5](tut:05)). How much of it can the atom absorb? The answer comes from the **cascaded model** of quantum optics, also called **input–output theory**. It treats the photon as an *input* that pours into the atom's upper level, and the atom's own emission as *outputs* that drain it. The photon feeds the upper level through one input channel, while the upper level leaks back out through all of its decay channels ([Gardiner 1993](https://doi.org/10.1103/PhysRevLett.70.2269)). A **channel** is one way the level can decay: one lower level plus one photon pattern (direction and polarization). The level's **total decay rate** Γ<sub>tot</sub> adds up the rates of all its channels; on a two-level line it is just Γ.
+A single photon carries exactly one quantum, so there is no pulse area to tune (unlike the classical pulses of [Chapter 5](tut:05)). How much of it can the atom absorb? The answer comes from the **cascaded model** of quantum optics, also called **input–output theory**. It treats the photon as an *input* that pours into the atom's upper level, and the atom's own emission as *outputs* that drain it, like a hose filling a bucket that leaks through a hole in its bottom. The photon feeds the upper level through one input channel, while the upper level leaks back out through all of its decay channels ([Gardiner 1993](https://doi.org/10.1103/PhysRevLett.70.2269)). A **channel** is one way the level can decay: one lower level plus one photon pattern (direction and polarization). The level's **total decay rate** Γ<sub>tot</sub> adds up the rates of all its channels; on a two-level line it is just Γ.
+
+```figure
+{"kind": "leaky-bucket", "mode": "decay", "caption": "A bucket with a hole and no hose drains: the amount N(t) falls as e^(−Γt), steeply at first and then more slowly, and after a time 1/Γ only 36.8% is left. Spontaneous emission empties an excited level in the same way. The slider sets the leak rate Γ."}
+```
+
+```figure
+{"kind": "leaky-bucket", "mode": "fill", "caption": "A steady hose fills a leaky bucket: the level climbs quickly at first, then levels off at fill rate divided by leak rate, reaching 99.33% of that after a time 5/Γ."}
+```
 
 The model assumes perfect **mode matching**: the photon arrives in exactly the pattern the atom would emit into, the full converging dipole wave. The app makes the same assumption. A real beam aimed at the atom from one side overlaps only part of that pattern, so it is absorbed less.
 
@@ -35,25 +43,11 @@ On a two-level line such as `1s → 2p` (2p decays only to 1s), a time-reversed 
 <details>
 <summary>Level 1 · Optional: a leaky bucket filled by a hose {#box-leaky-bucket}</summary>
 
-Think of the upper level as a **bucket with a hole in the bottom**:
-- The **hose** is the incoming photon. It pours in at a rate set by the photon's shape and by how strongly the photon's channel couples to the atom.
-- The **hole** is spontaneous emission. The fuller the bucket, the faster it leaks out.
-
-Turn the hose off and only the hole acts: the bucket drains, quickly at first and then ever more slowly. That is spontaneous emission, the excited level emptying exponentially (first figure).
-
-```figure
-{"kind": "leaky-bucket", "mode": "decay", "caption": "A bucket with a hole and no hose drains: the amount N(t) falls as e^(−Γt), steeply at first and then more slowly, and after a time 1/Γ only 36.8% is left. Spontaneous emission empties an excited level in the same way. The slider sets the leak rate Γ."}
-```
-
-With a **steady** hose the level instead rises and then flattens where outflow balances inflow (second figure).
-
-```figure
-{"kind": "leaky-bucket", "mode": "fill", "caption": "A steady hose fills a leaky bucket: the level climbs quickly at first, then levels off at fill rate divided by leak rate, reaching 99.33% of that after a time 5/Γ."}
-```
+In the bucket picture of the main text, the hose's flow is set by the photon's shape and by how strongly the photon's channel couples to the atom, and the hole leaks faster the fuller the bucket is. That is why the draining curve is steep at first and then ever slower, and why a steady hose levels off where outflow balances inflow.
 
 The time-reversed photon is a clever hose schedule. It starts as a gentle trickle and ramps up faster and faster toward the end. So most of the water arrives when there is almost no time left to leak out. Then the hose shuts off at the exact moment the bucket is fullest. Pour earlier and more water leaks out. Why not pour it all in at the last instant? A photon cannot be squeezed that short: a very brief flash spreads over many frequencies, and the atom catches only those near its own line ([§6.2](tut:06#time-compression)). The rising ramp is the best balance between leaking and spreading.
 
-The figures show the draining bucket and the steady hose; the time-reversed hose schedule is only described in words here.
+The two figures in the main text show only the draining bucket and the steady hose; the time-reversed hose schedule is described here in words.
 
 *(This picture is an analogy: in the quantum equation the "water level" is the excited-state amplitude, whose squared size gives the excited-state probability.)*
 
@@ -233,6 +227,10 @@ A strong enough field can pull the electron out of the atom. Above the over-the-
 ### Natural Lorentzian Lineshape & Spectroscopy Broadening
 A wave that fades as *e*<sup>−Γ*t*/2</sup> has a **Lorentzian** spectrum ([Chapter 3, §3.4](tut:03)): a sharp peak with long wings, whose full width at half maximum is Γ. The atom's own absorption line has exactly this shape and width, its **natural linewidth**. The matched single photon has the same spectrum, because it is the atom's emission run backwards.
 
+```figure
+{"kind": "fourier-pulse", "envelope": "exp", "caption": "Top: a wave fading as e^(−Γt/2). Bottom: its spectrum, a Lorentzian. Lengthen the decay time and the line gets narrower; the readout gives the line's full width at half maximum, Γ."}
+```
+
 Now detune the photon: its carrier frequency ω<sub>L</sub> differs from the atom's transition frequency ω₀ by the **detuning** Δω = ω<sub>L</sub> − ω₀. The photon is **red-detuned** when its frequency lies below the atom's (Δω < 0) and blue-detuned when it lies above (Δω > 0). For a long photon the absorption then falls along a Lorentzian that drops to half when the detuning equals the full decay rate Γ<sub>tot</sub>. So its full width is 2Γ<sub>tot</sub>, twice the natural line. That is because the photon's width and the atom's width add ([Why a fading wave has a Lorentzian spectrum](tut:06#box-lorentzian-picture) gives a picture).
 
 The app's **Detuning** setting `det` (slider range −2.5 to +2.5) measures Δω in units of Γ<sub>tot</sub>/2, half the natural linewidth: `det = 1` means the photon is detuned by Γ<sub>tot</sub>/2. So half absorption comes at `det` = ±2, and the curve is 1/(1 + `det`²/4): at `det = 1` that is 1/1.25, or 80%. (In the compressed animation the unit is Γ<sub>sim</sub>/2, because the animated photon has the decay rate Γ<sub>sim</sub> instead of Γ<sub>tot</sub>.)
@@ -311,13 +309,9 @@ Because \|*e*<sup>−*i*ω<sub>L</sub>*t*</sup>\| = 1, \|*c*<sub>*e*</sub>\|² =
 <details>
 <summary>Level 1 · Optional: why a fading wave has a Lorentzian spectrum {#box-lorentzian-picture}</summary>
 
-A wave that rings forever has one exact frequency. A wave that fades away within a time of about 1/Γ is a blend of nearby frequencies spread over a range of about Γ: the shorter the ringing, the broader the blend (the **time–bandwidth** trade-off). For a wave that fades *exponentially*, the blend has the bell-like **Lorentzian** shape, with long wings on both sides.
+A wave that rings forever has one exact frequency. A wave that fades away within a time of about 1/Γ is a blend of nearby frequencies spread over a range of about Γ: the shorter the ringing, the broader the blend (the **time–bandwidth** trade-off).
 
 Absorbing the photon needs two blends of frequencies to line up: the photon's own, and the range the atom responds to. Both come from the same exponential fade, so both have the natural width. Detune the photon and the two blends slide apart. Because both have the natural width, the absorption falls to half only when the photon is detuned by the full decay rate Γ.
-
-```figure
-{"kind": "fourier-pulse", "envelope": "exp", "caption": "Top: a wave fading as e^(−Γt/2). Bottom: its spectrum, a Lorentzian. Lengthen the decay time and the line gets narrower; the readout gives the line's full width at half maximum, Γ."}
-```
 
 </details>
 

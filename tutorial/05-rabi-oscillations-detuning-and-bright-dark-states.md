@@ -31,7 +31,7 @@ A laser tuned to one spectral line drives only the two levels whose energy gap m
 
 As \|2⟩ fills, the cloud's oscillation dies away; once everything is in \|2⟩ there is no superposition left to oscillate. The drive keeps going, so the oscillation re-forms with the opposite timing, and now the same field pushes *against* it. That is **stimulated emission** (Chapter 4): the field takes the energy back out and the population flows back down. Up, down, up, down: that is the **Rabi oscillation**. It runs at the **Rabi frequency** Ω<sub>R</sub>, proportional to the transition dipole *d* of Chapter 4 times the field strength ℰ. So a stronger field or a larger dipole flops faster.
 
-The state is described by two **amplitudes**, *c*₁ and *c*₂, numbers whose squares are the populations of \|1⟩ and \|2⟩. The outcome of a pulse depends on its **pulse area** Θ, the running total of the Rabi rate over the pulse. Starting from the lower level, a resonant pulse of any shape leaves the amplitudes *c*₁ = cos(Θ/2) and *c*₂ of size sin(Θ/2). So the fraction *P*₂ = sin²(Θ/2) ends in the upper level: a **π-pulse** moves everything up, and a **2π-pulse** brings it all back. One **optical cycle** is one oscillation of the light's field, about 0.4 fs for the 1s → 2p line. The app's 1s → 2p π-pulse lasts 54 optical cycles at a peak field of about 5 × 10⁹ V/m ([Pulse area is the area under the Rabi-rate curve](tut:05#box-area-picture); [Two coupled pendulums and a turning arrow](tut:05#box-two-level-picture)).
+The state is described by two **amplitudes**, *c*₁ and *c*₂, numbers whose squares are the populations of \|1⟩ and \|2⟩. The outcome of a pulse depends on its **pulse area** Θ, the running total of the Rabi rate over the pulse. Starting from the lower level, a resonant pulse of any shape leaves the amplitudes *c*₁ = cos(Θ/2) and *c*₂ of size sin(Θ/2). So the fraction *P*₂ = sin²(Θ/2) ends in the upper level: a **π-pulse** moves everything up, and a **2π-pulse** brings it all back. One **optical cycle** is one oscillation of the light's field, about 0.4 fs for the 1s → 2p line. The app's 1s → 2p π-pulse lasts 54 optical cycles at a peak field of about 5 × 10⁹ V/m ([Pulse area is the area under the Rabi-rate curve](tut:05#box-area-picture); [Two coupled pendulums](tut:05#box-two-level-picture)).
 
 <details>
 <summary>Level 2 · Key idea: the two-level model, the Rabi frequency and the pulse area {#box-two-level-model}</summary>
@@ -195,19 +195,19 @@ because sin 2π = sin 0 = 0 (the cosine runs through one full period, so its pos
 </details>
 
 <details>
-<summary>Level 1 · Optional: two coupled pendulums and a turning arrow {#box-two-level-picture}</summary>
+<summary>Level 1 · Optional: two coupled pendulums {#box-two-level-picture}</summary>
 
 The two amplitudes push each other back and forth like two coupled pendulums: *c*₁ drives *c*₂, and *c*₂ drives *c*₁ back. The amplitudes swing slowly: *c*₁ repeats exactly only after Θ has grown by 4π. A population is an amplitude squared, and squaring makes it repeat twice as often. So the populations go up and back down once every time Θ grows by 2π, and the amplitude formulas contain Θ/2 rather than Θ.
-
-```figure
-{"kind": "rabi-bloch", "caption": "Drag the Rabi frequency slider and watch P₂ follow sin²(Θ/2) while the Bloch arrow turns from the north pole to the south pole and back: Θ = π/2 puts the arrow on the equator, Θ = π at the south pole and Θ = 2π back at the north pole.", "detuning": 0}
-```
 
 </details>
 
 ### The Bloch Sphere {#bloch-sphere}
 
-Draw the two-level state as an arrow on a unit sphere, the **Bloch sphere**, pointing **North** for \|1⟩ and **South** for \|2⟩. The arrow's latitude sets the populations (50/50 on the equator). Its longitude sets the relative phase of *c*₁ and *c*₂: how far the phase of one amplitude runs ahead of the other ([Feynman et al. 1957](https://doi.org/10.1063/1.1722572)). A resonant pulse turns the arrow steadily about a horizontal axis, and Θ is the angle turned. A π/2-pulse stops on the equator: an equal superposition whose charge cloud oscillates most strongly and keeps oscillating after the pulse (Chapter 1's quantum beat). This is the NMR 90° pulse, which tips nuclear spins sideways. A π-pulse flips the arrow to the South Pole, everything in \|2⟩: **population inversion**, the NMR 180° pulse. A 2π-pulse completes a full 360° turn back North. The arrow looks unchanged, but the state has picked up an overall minus sign: the lower amplitude *c*₁ has become −1. On its own this sign is invisible; §5.2 shows how to see it. The figure in [Two coupled pendulums and a turning arrow](tut:05#box-two-level-picture) shows the arrow turning, and [The Bloch sphere in NMR and for spins](tut:05#box-bloch-sphere) has two asides.
+Draw the two-level state as an arrow on a unit sphere, the **Bloch sphere**, pointing **North** for \|1⟩ and **South** for \|2⟩. The arrow's latitude sets the populations (50/50 on the equator). Its longitude sets the relative phase of *c*₁ and *c*₂: how far the phase of one amplitude runs ahead of the other ([Feynman et al. 1957](https://doi.org/10.1063/1.1722572)). A resonant pulse turns the arrow steadily about a horizontal axis, and Θ is the angle turned. A π/2-pulse stops on the equator: an equal superposition whose charge cloud oscillates most strongly and keeps oscillating after the pulse (Chapter 1's quantum beat). This is the NMR 90° pulse, which tips nuclear spins sideways. A π-pulse flips the arrow to the South Pole, everything in \|2⟩: **population inversion**, the NMR 180° pulse. A 2π-pulse completes a full 360° turn back North. The arrow looks unchanged, but the state has picked up an overall minus sign: the lower amplitude *c*₁ has become −1. On its own this sign is invisible; §5.2 shows how to see it. The figure after this paragraph shows the arrow turning, and [The Bloch sphere in NMR and for spins](tut:05#box-bloch-sphere) has two asides.
+
+```figure
+{"kind": "rabi-bloch", "caption": "Drag the Rabi frequency slider and watch P₂ follow sin²(Θ/2) while the Bloch arrow turns from the north pole to the south pole and back: Θ = π/2 puts the arrow on the equator, Θ = π at the south pole and Θ = 2π back at the north pole.", "detuning": 0}
+```
 
 <details>
 <summary>Level 1 · Optional: the Bloch sphere in NMR and for spins {#box-bloch-sphere}</summary>
@@ -338,6 +338,10 @@ The three demos below fire the π/2-, π- and 2π-pulses of [The Bloch Sphere](t
 
 The **Detuning** slider moves the light's frequency above (**blue-detuned**, positive detuning) or below (**red-detuned**, negative detuning) the atom's resonance. It counts in units of the pulse's spectral width `bw`. That width is about 2π/*T* for a pulse of duration *T*, or roughly ω₀ divided by the number of optical cycles ([Detuning on an energy-level sketch](tut:05#box-detuning-picture)). §5.3 shows what detuning does to the Rabi oscillation.
 
+```figure
+{"kind": "two-level-diagram", "caption": "Two levels |1⟩ and |2⟩ a gap ħω₀ apart. The laser photon ħω_L misses the gap by ħΔ, where Δ = ω_L − ω₀ is the detuning (written Δω in the text). In the drawn case Δ < 0, so the laser is red-detuned (below resonance)."}
+```
+
 <details>
 <summary>Pulse shapes and the detuning unit (app details) {#box-pulse-shapes}</summary>
 
@@ -367,11 +371,7 @@ The **Detuning** slider sets a dimensionless number `det` from −2.5 to +2.5, a
 <details>
 <summary>Level 1 · Optional: detuning on an energy-level sketch {#box-detuning-picture}</summary>
 
-Draw the atom's two orbitals as two energy levels, the lower \|1⟩ and the upper \|2⟩, a gap *ħ*ω₀ apart. Here ω₀ is \|*E*₂ − *E*₁\|/*ħ* in SI units, or just \|*E*₂ − *E*₁\| in atomic units. Light drives the electron upward when the energy *ħ*ω<sub>L</sub> of its photons matches that gap. When it does not, its photons miss the gap by *ħ*Δω. In the sketch below the laser sits below the gap, so Δω is negative and the light is red-detuned. The decay rate Γ of the upper level is drawn too, but it is ignored for the short pulses of this chapter. (The figure writes the detuning as Δ.)
-
-```figure
-{"kind": "two-level-diagram", "caption": "Two levels |1⟩ and |2⟩ separated by ħω₀. The laser photon ħω_L misses the gap by ħΔ, where Δ = ω_L − ω₀ is the detuning (written Δω in the text); in the drawn case Δ < 0, so the laser is red-detuned (below resonance). The decay Γ of the upper level is ignored for short pulses."}
-```
+Reading the sketch: ω₀ is \|*E*₂ − *E*₁\|/*ħ* in SI units, or just \|*E*₂ − *E*₁\| in atomic units, so *ħ*ω₀ is the energy gap between the two orbitals. A blue-detuned laser would draw its photon arrow reaching above the upper level instead. The sketch also marks the decay rate Γ of the upper level, which this chapter ignores because its pulses are far shorter than the lifetime.
 
 </details>
 
@@ -390,6 +390,10 @@ We call that *x*-aligned orbital, 2p<sub>*x*</sub>, the **bright state**: the li
 The app's Θ readout always refers to the bright state's own two-level Rabi cycle.
 
 Written with the *m* = ±1 orbitals, the bright state is their difference and the dark state their sum, each divided by √2. These are 2p<sub>*x*</sub> and 2p<sub>*y*</sub> up to an overall factor, which changes no probability ([§1.2](tut:01#condon-shortley)). Adding the two shows that the starting state \|2p, +1⟩ is an equal superposition of them: half bright, half dark.
+
+```figure
+{"kind": "orbital-axis-eigenstates", "caption": "The bright state is the m = 0 cell of the L_x row (the 2p_x dumbbell along x) and the dark state is the m = 0 cell of the L_y row (the 2p_y dumbbell along y); lobes are colored indigo (+) and red (−). Click either cell to see how it is built from the m_l = ±1 orbitals."}
+```
 
 A 2π pulse sends the bright half down to 1s and back. It returns with the 2π minus sign of §5.1, while the dark half simply waits. Recombined, the two halves make \|2p, −1⟩. Each half holds \|2p, +1⟩ and \|2p, −1⟩ equally. The bright half's flipped sign makes the two \|2p, +1⟩ parts cancel and the two \|2p, −1⟩ parts add. The angular momentum along *z*, *m*ħ, changes from +ħ to −ħ: by −2ħ. So linearly polarized light reverses the electron's circulation, with no magnetic field at all. The light field carries the 2ħ away ([A polarizer for orbitals](tut:05#box-bright-dark-picture); [How a 2π pulse flips m = +1 into m = −1](tut:05#box-mflip-key)).
 
@@ -428,10 +432,6 @@ Polarizing sunglasses pass light that vibrates one way and block light that vibr
 
 A 2π pulse then acts like an interferometer in which only one of the two arms, the bright half's round trip through 1s, flips the sign of its wave. The two halves recombine differently, and the result is the cloud circulating the opposite way. Nothing about either half's probability changed, yet the combination did.
 
-```figure
-{"kind": "orbital-axis-eigenstates", "caption": "The bright state is the m = 0 cell of the L_x row (the 2p_x dumbbell along x) and the dark state is the m = 0 cell of the L_y row (the 2p_y dumbbell along y); lobes are colored indigo (+) and red (−). Click either cell to see how it is built from the m_l = ±1 orbitals."}
-```
-
 **Where does the −2*ħ* go?** Recall from [Chapter 3](tut:03) and §4.4 that *x*-polarized light is an equal superposition of σ⁺ and σ⁻. Going down, \|2p, +1⟩ → \|1s, 0⟩ is stimulated emission of a σ⁺ photon (Δ*m* = −1). Coming back up, \|1s, 0⟩ → \|2p, −1⟩ is absorption of a σ⁻ photon (Δ*m* = −1 again). The light field gains one σ⁺ photon and loses one σ⁻ photon, carrying away +2*ħ* in total, so angular momentum is conserved.
 
 </details>
@@ -465,6 +465,10 @@ For the 2p → 1s line, the app's reference duration *T*<sub>ref</sub> is 100 cy
 ## 5.3 Detuning & Off-Resonant Rabi Suppression
 
 When the laser is detuned (§5.1), its pushes slip out of step with the atom's own oscillation. For a drive of constant strength, the **generalized Rabi formula** ([Rabi 1937](https://doi.org/10.1103/PhysRev.51.652)) shows two effects. The population cycles faster, and less of it ever reaches the upper level. At resonance the transfer is complete, as in §5.1. The peak transfer is only half when the detuning equals the Rabi frequency, and a tenth at three times it. The peak follows the Lorentzian line shape of Chapter 3 ([Pushing a swing slightly out of rhythm](tut:05#box-detuning-swing)).
+
+```figure
+{"kind": "rabi-bloch", "caption": "The figure starts at Δ = Ω (Δ is the detuning Δω, in the same units as the Rabi frequency Ω), so the red dashed ceiling is 50%: the P₂ curve oscillates faster but never passes ½, and the readout shows the generalized Rabi frequency. Slide the detuning to 0 to restore full transfer, or move it further out and watch the ceiling fall.", "detuning": 1}
+```
 
 <details>
 <summary>Level 2 · Key idea: the generalized Rabi formula and power broadening {#box-gen-rabi-formula}</summary>
@@ -541,11 +545,7 @@ Hydrogen has **more than two levels**, so a detuned pulse can also reach another
 <summary>Level 1 · Optional: pushing a swing slightly out of rhythm {#box-detuning-swing}</summary>
 
 
-If you push a swing a little faster or slower than its natural rhythm, your pushes start in step but soon arrive at the wrong moment and take energy back out. The swing never gets as high, and the build-up and give-back cycle repeats faster. On the Bloch sphere, detuning tilts the rotation axis away from the equator, so the arrow sweeps a smaller cone and never reaches the South Pole. (The figure's detuning Δ is the Δω of the text, in the same units as its Rabi Ω.)
-
-```figure
-{"kind": "rabi-bloch", "caption": "The figure starts at Δ = Ω, so the red dashed ceiling is 50%: the P₂ curve oscillates faster but never passes ½, and the readout shows the generalized Rabi frequency. Slide the detuning to 0 to restore full transfer, or move it further out and watch the ceiling fall.", "detuning": 1}
-```
+If you push a swing a little faster or slower than its natural rhythm, your pushes start in step but soon arrive at the wrong moment and take energy back out. The swing never gets as high, and the build-up and give-back cycle repeats faster. On the Bloch sphere, detuning tilts the rotation axis away from the equator, so the arrow sweeps a smaller cone and never reaches the South Pole.
 
 </details>
 
@@ -857,6 +857,10 @@ Light can ionize in two ways. The electron can absorb photons whose total energy
 
 Why does high **Power**, or a pulse squeezed into too few cycles, tear the electron out? Squeezing a π-pulse into a short time demands a strong peak field ([How the App Sets Θ](tut:05#ch5-app-theta)), and a strong field tilts the electron's energy landscape. Without a field, the electron sits in a funnel-shaped well dug by the nucleus's pull, deepest at the nucleus. Its energy is like a waterline partway down the funnel; to escape, it would have to climb up to energy 0. A steady field adds a straight ramp that **tilts the whole landscape**. On the downhill side, the funnel wall now rises only to a finite **hilltop** (the barrier) and then falls away forever. A stronger field tilts harder and lowers the hilltop. When the hilltop sinks to the waterline, the electron spills over: that is **over-the-barrier ionization (OBI)**.
 
+```figure
+{"kind": "tilted-coulomb", "n": 2, "caption": "The Coulomb well along the field axis, tilted by the field. Raise the field until the barrier top drops to the n = 2 level line: above 1/256, about 0.0039 a.u., the level line and the electron dot turn red."}
+```
+
 The OBI threshold is 1/(16*n*⁴) atomic units of field, about 3.2 × 10¹⁰ V/m for 1s, the peak field of a 1.4 × 10¹⁴ W/cm² laser. It falls steeply with *n*. A larger orbital has its waterline much closer to the top: only 3.4 eV below it for the second shell, against 13.6 eV for 1s. It also reaches farther out, where the tilt has pushed the landscape down more. So a far gentler tilt is enough, and highly excited **Rydberg** atoms (very large *n*) ionize in very weak fields ([Rydberg atoms ionize in very weak fields](tut:05#box-rydberg)). The threshold is only a rough classical estimate ([A tilted landscape](tut:05#box-tilted-landscape) gives the caveats).
 
 <details>
@@ -923,10 +927,6 @@ This classical 1D estimate omits the Stark shift of the level, tunnelling, and t
 The field is in atomic units: 1 a.u. of field = 5.142 × 10¹¹ V/m, and the laser intensity follows from *I* = ½*c*ε₀ℰ₀² ([Chapter 3, §3.4](tut:03)). Below the threshold the electron can still escape slowly by **tunnelling**, the quantum leak through a barrier it does not have the energy to climb. Above it, the electron does not need to tunnel: it can spill straight over the lowered barrier ([Augst et al. 1989](https://doi.org/10.1103/PhysRevLett.63.2212)).
 
 This is a classical estimate. It treats the field as steady, but a laser field reverses direction twice every optical cycle. If the field flips back before the electron can get away, the electron does not roll out. The estimate also uses the field-free energy *E*<sub>*n*</sub> and so ignores the **Stark shift**. That is the shift of the level's own energy caused by the field (the Stark effect of [Chapter 1, §1.2](tut:01#condon-shortley)). It marks roughly where ionization becomes easy in a slow field, not a sharp cutoff.
-
-```figure
-{"kind": "tilted-coulomb", "n": 2, "caption": "The Coulomb well along the field axis, tilted by the field. Raise the field until the barrier top drops to the n = 2 level line: above 1/256, about 0.0039 a.u., the level line and the electron dot turn red."}
-```
 
 </details>
 

@@ -30,6 +30,10 @@ Skim this page now and come back to it when a term first appears; each item is r
 - **Complex numbers and phase:** the wave's value at each point is a complex number, drawn as an arrow with a size and a direction; the direction is the wave's **phase**. In the control panel, each orbital in a superposition (each **component**) has its own such arrow. Its amplitude slider sets the length, and its Phase slider sets the angle in degrees ([Complex numbers as arrows](tut:01#box-complex-picture)).
 - **Probability density:** \|ψ(**r**)\|² is the probability **per unit volume** of finding the electron at **r**. The probability inside a tiny volume *dV* (also written *d*³*r*) is \|ψ\|² *dV*, and the total over all space is 1.
 - **Spherical coordinates (*r*, θ, φ):** the proton pulls equally in all directions, so we describe a point by its distance *r* from the nucleus and two angles. The **polar angle** θ is measured down from the +*z* axis (0 on the +*z* axis, 90° in the equatorial *xy*-plane, 180° on the −*z* axis). The **azimuthal angle** φ runs once around the *z*-axis from 0 to 360° ([Spherical coordinates in 3D](tut:01#box-spherical-picture)). *(Notation alert: physics and quantum chemistry define θ as polar and φ as azimuthal, whereas many calculus textbooks swap θ and φ.)*
+
+```figure
+{"kind": "spherical-coords", "caption": "Move the sliders: r sets the distance from the nucleus, θ tilts the point down from the +z axis, and φ swings it around the z-axis.", "r": 1, "theta": 60, "phi": 45}
+```
 - **Quantum vocabulary:** an **operator** is a rule that turns one function into another; the **Hamiltonian** is the rule for total energy, kinetic plus potential. An **eigenstate** is a shape that a rule returns unchanged apart from a multiplying number, its **eigenvalue**. An energy eigenstate has a definite energy, and **degenerate** eigenstates share the same one. A **stationary state** has a density that never changes. Two orbitals are **orthogonal** when their total overlap is zero. Examples are two perpendicular arrows, or an s and a p orbital on the same atom, whose positive and negative overlap regions cancel exactly. A **ket** such as \|2p, +1⟩ is a compact label for the orbital ψ<sub>2,1,+1</sub> ([Quantum vocabulary in words](tut:01#box-vocab-picture)).
 
 **Where the key derivations are:** four results that explain what the dots do on the canvas are argued briefly in these Level 2 boxes, each with a step-by-step Level 3 derivation inside: <!-- lint-ignore: level-ref -->
@@ -60,10 +64,6 @@ This chapter leans on a few tools from calculus and general chemistry. Here is a
 <summary>Level 1 · Optional: spherical coordinates in 3D {#box-spherical-picture}</summary>
 
 In terms of the Cartesian coordinates, the distance from the nucleus is *r* = √(*x*² + *y*² + *z*²). → [T5 · Spherical & cylindrical coordinates](tut:08#T5)
-
-```figure
-{"kind": "spherical-coords", "caption": "Move the sliders: r sets the distance from the nucleus, θ tilts the point down from the +z axis, and φ swings it around the z-axis.", "r": 1, "theta": 60, "phi": 45}
-```
 
 </details>
 
@@ -324,12 +324,12 @@ So 1s is an exact eigenstate with energy *E*₁ = −½ Ha ≈ −13.61 eV.
 
 Orbitals with *l* ≥ 1 feel a **centrifugal wall**: angular momentum costs extra kinetic energy close to the nucleus, more for larger *l*. So *p*, *d* and *f* densities start from zero at the nucleus and grow only like *r*² (2p) or *r*⁴ (3d), while *s* waves reach right into it ([The centrifugal wall](tut:01#box-centrifugal-picture)).
 
-<details>
-<summary>Level 1 · Optional: the centrifugal wall {#box-centrifugal-picture}</summary>
-
 ```figure
 {"kind": "effective-potential", "caption": "Slide l: for l = 0 the well is pure −1/r, but for l ≥ 1 the l(l+1)/2r² term builds a repulsive wall near r = 0 that keeps p, d and f electrons away from the nucleus. The horizontal lines are the energies E_n.", "l": 1}
 ```
+
+<details>
+<summary>Level 1 · Optional: the centrifugal wall {#box-centrifugal-picture}</summary>
 
 Think of a spinning figure skater pulling in her arms: to keep her angular momentum unchanged at a smaller radius, she has to spin much faster—which takes extra kinetic energy. An orbiting electron with nonzero angular momentum (*p*, *d*, *f* orbitals) faces the exact same energy cost whenever it tries to squeeze close to the nucleus.
 
@@ -396,12 +396,12 @@ The quadratic *s*² − *s* − *l*(*l*+1) = 0 factors as (*s* − *l* − 1)(*s
 
 **Density vs. radial distribution:** an *s* orbital's density \|ψ\|² is largest at the nucleus. But its **radial distribution** *P*(*r*), the probability in a thin spherical shell at radius *r*, is zero there, because a tiny shell has almost no volume. For 1s, *P*(*r*) peaks at 1 *a*₀, the **most probable radius**. For 2s it has a small inner peak at about 0.76 *a*₀ and a big outer peak at about 5.24 *a*₀, separated by the radial node at 2 *a*₀. Only about 5.3% of the 2s probability lies inside the node ([Counting the electron shell by shell](tut:01#box-shells-picture)). The average distance, written ⟨*r*⟩ (angle brackets mean the average over many measurements), is 1.5 *a*₀ for 1s: the long tail of *P*(*r*) pulls the average beyond the 1 *a*₀ peak. (The general formula is in the quantum-number table of [Separating the orbital, boundary conditions and node anatomy](tut:01#box-qn-key).)
 
-<details>
-<summary>Level 1 · Optional: counting the electron shell by shell {#box-shells-picture}</summary>
-
 ```figure
 {"kind": "radial-distribution", "caption": "P(r) for 2s: a small inner peak at 0.76 a0, the radial node at 2 a0 and the big outer peak at 5.24 a0. Switch to 1s to see its single peak at 1 a0.", "state": "2s"}
 ```
+
+<details>
+<summary>Level 1 · Optional: counting the electron shell by shell {#box-shells-picture}</summary>
 
 Picture the atom as an onion made of thin spherical shells. The chance of finding the electron in the shell at radius *r* is the local probability density multiplied by that shell's volume. For an *s* orbital, that is \|ψ\|² times the shell's area, 4π*r*². Near the nucleus the density is high, but the shells are tiny; far away the shells are huge, but the density has died off steeply. *P*(*r*) peaks where those two opposing trends strike their best compromise ([The most probable radii of 1s and 2s](tut:01#box-most-probable-radii)).
 
@@ -1784,14 +1784,14 @@ In a molecule or complex the neighbors pick the axes. With a bond along *z*, 2p<
 ### Shielding and penetration {#shielding-penetration}
 With more than one electron, the electrons repel each other, and the true wavefunction depends on all their positions together. So giving each electron its own single-electron "orbital" is an **approximation**, though a very useful one for chemistry. Inner electrons **shield** outer ones: they form a screen of negative charge around the nucleus. So an outer electron that stays outside the screen feels only a weakened pull. Its **effective nuclear charge** *Z*<sub>eff</sub> is smaller than the true nuclear charge *Z* (the number of protons). Its energy then depends on *l* as well as *n*. An orbital **penetrates** the inner electrons when it has some probability close to the nucleus. Orbitals that penetrate more (*s* more than *p*, *p* more than *d*) are shielded less and drop lower. A 2p electron stays far out, held off by its centrifugal wall (§1.1). A 2s electron has a small extra lobe close to the nucleus, inside the screen, where it feels a stronger pull. That brief visit to the core drops 2s below 2p in Li, C and all heavier atoms ([Why the inner 2s lobe escapes shielding](tut:01#box-penetration-picture)).
 
-<details>
-<summary>Level 1 · Optional: why the inner 2s lobe escapes shielding {#box-penetration-picture}</summary>
-
 ```figure
 {"kind": "radial-distribution", "state": "2p", "r": 1, "caption": "P(r) for hydrogen 2p: almost no probability close to the nucleus, with the peak at 4 a0. The shell radius starts at r = 1 a0. Switch the orbital to 2s: the shaded probability rises from 0.37% to 3.43%, because of the small 2s inner peak at 0.76 a0."}
 ```
 
-The figure shows almost no 2p probability near the nucleus. (Farther out, at 2 *a*₀, the two orbitals happen to hold exactly the same 5.3%, which is why the figure starts closer in.)
+<details>
+<summary>Level 1 · Optional: why the inner 2s lobe escapes shielding {#box-penetration-picture}</summary>
+
+Inside 1 *a*₀ the 2s orbital holds about nine times as much probability as 2p (3.43% against 0.37%), and all of it lies in the small inner lobe. The comparison only works close to the nucleus: inside 2 *a*₀ the two orbitals happen to hold exactly the same 5.3%, which is why the figure starts at 1 *a*₀.
 
 </details>
 
