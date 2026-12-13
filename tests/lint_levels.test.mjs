@@ -1259,7 +1259,7 @@ test('bibliography placement: no links in fences, display equations or bold span
   });
 });
 
-test('main-text rules (default on): math, displayed equations, = budget and word budget outside boxes; [Core] items checked; exempt chapters and box contents skipped', () => {
+test('main-text rules (default on): math, formal displayed equations, = budget and word budget outside boxes; [Core] items checked; exempt chapters and box contents skipped', () => {
   const longPara = Array.from({ length: 30 }, (_, i) => `word${i}`).join(' ');
   const lines = [
     '# 1. Main text',
@@ -1276,9 +1276,13 @@ test('main-text rules (default on): math, displayed equations, = budget and word
     'The momentum operator is −*i*∇ in atomic units.',
     'Each orbital turns as *e*<sup>−*iEt*</sup> in time.',
     '**Step 1 — split the variables.** Then integrate.',
-    'Here *a* = 1, *b* = 2, *c* = 3 and *d* = 4.',
+    'Here *a* = 1, *b* = 2, *c* = 3, *d* = 4, *e* = 5, *f* = 6 and *g* = 7.',
     '',
     '> *E* = *p*²/2 − 1/*r* &nbsp;&nbsp; (a.u.)',
+    '',
+    '> *U* = −**d** · **ℰ**',
+    '',
+    '> *P*₂ = sin²(Θ/2) &nbsp;&nbsp; (first-year algebra is allowed)',
     '',
     '> **Note:** a callout with *x* ~ 3 is prose.',
     '',
@@ -1322,13 +1326,14 @@ test('main-text rules (default on): math, displayed equations, = budget and word
       [ln('momentum operator'), ln('turns as'), ln('Step 1'), ln('[Core]')],
       res.stdout,
     );
-    assert.deepEqual(at('main-eq'), [ln('*E* = *p*²/2')], res.stdout);
+    // First-year algebra may be displayed; formal notation (here a vector dot product) may not
+    assert.deepEqual(at('main-eq'), [ln('−**d** · **ℰ**')], res.stdout);
     assert.deepEqual(at('main-equals'), [ln('## 1.2 Busy')], res.stdout);
     assert.deepEqual(at('main-length'), [ln('## 1.2 Busy')], res.stdout);
     assert.equal(res.status, 1);
 
     const relaxed = parseDiagnostics(
-      runLinter([filePath, '--main-text', '--max-main-words', '1000', '--max-main-equals', '10']).stdout,
+      runLinter([filePath, '--main-text', '--max-main-words', '1000', '--max-main-equals', '12']).stdout,
     );
     assert.deepEqual(relaxed.filter((d) => d.rule === 'main-length' || d.rule === 'main-equals'), []);
   });

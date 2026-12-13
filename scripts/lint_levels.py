@@ -125,6 +125,12 @@ CALLOUT_START_RE = re.compile(r"^>\s*\*\*(?:(?!\*\*).)+[:?.]\*\*(?:\s|$)")
 # Display equation: a non-list blockquote line with a relation (=, ≈, ∝, ~, ≳, ≲, ≤, ≥).
 # Prose callouts (`> **Note:** ~10% ...`) are excluded by the callers via in_callout.
 EQ_LINE_RE = re.compile(r"^\s*>(?!\s*(?:[-*]|\d+\.)\s).*[=≈∝~≳≲≤≥]")
+# Notation beyond first-year algebra that a displayed main-text equation may not use
+# (calculus, operators and complex exponentials are caught by main-math already):
+# matrix elements ⟨a|…|b⟩, Re/Im, complex conjugates, and dot/cross products of bold vectors.
+MAIN_EQ_FORMAL_RE = re.compile(
+    r"⟨[^⟩\n]*\||\b(?:Re|Im)\s*[\[(]|\bc\.c\.|\*\*[^*\n]+\*\*\s*[·×]\s*\**[^\s*]"
+)
 SI_SYM_RE = re.compile(r"ħ|m<[sS][uU][bB]>e</[sS][uU][bB]>|\bm_e\b|mₑ|ε₀")
 UNITS_TAG_EXEMPT_RE = re.compile(
     r"\bSI\b|\(\s*a\.u\.|\(\s*atomic units|\ba\.u\.\s*[→↔]|ħ\s*=\s*(?:[^=\n]*=\s*)*1\b",
@@ -1073,9 +1079,11 @@ class Linter:
             self.check_main_text(path, main_lines)
 
     def check_main_text(self, path: str, mlines: List[MainLine]) -> None:
-        """Main text is the tier-1 spine: results in words, no calculus/operators/
-        complex exponentials or displayed equations, at most a few '=' signs and
-        a word budget per `##` section. [Core] exercise items get the math checks."""
+        """Main text is the tier-1 spine: results in words plus first-year algebra
+        (real numbers, powers, roots, trig, real exponentials), no calculus/operators/
+        complex exponentials, no displayed equation with formal notation (matrix
+        elements, Re/Im, vector products), a capped number of '=' signs and a word
+        budget per `##` section. [Core] exercise items get the math checks."""
         words: Dict[int, int] = {}
         equals: Dict[int, int] = {}
         sections: Dict[int, Tuple[int, str, Set[str]]] = {}
@@ -1132,15 +1140,19 @@ class Linter:
                 continue
             sec_line = ml.section[0]
             sections[sec_line] = ml.section
-            if not ml.in_callout and EQ_LINE_RE.match(re.sub(r"<[^>]+>", "", nocode)):
-                self.emit(
-                    "ERR",
-                    "main-eq",
-                    path,
-                    ml.line,
-                    "Displayed equation in the main text; move it into a Level 2 or 3 box and give the result in words",
-                    ml.ignored,
-                )
+            if not ml.in_callout and not hit and EQ_LINE_RE.match(re.sub(r"<[^>]+>", "", nocode)):
+                m_formal = MAIN_EQ_FORMAL_RE.search(re.sub(r"<[^>]+>", "", no_box_links))
+                if m_formal:
+                    self.emit(
+                        "ERR",
+                        "main-eq",
+                        path,
+                        ml.line,
+                        f"Displayed equation in the main text uses {m_formal.group(0).strip()!r}, beyond first-year "
+                        "algebra; write it with real numbers, powers, roots, trig or real exponentials, or move it "
+                        "into a Level 2 or 3 box",
+                        ml.ignored,
+                    )
             eq_text = re.sub(r"<sub\b[^>]*>([^<]*)</sub>", r"_\1", no_stars, flags=re.IGNORECASE)
             eq_text = re.sub(r"<[^>]+>", "", eq_text)
             eq_text = L1_LABEL_EQ_RE.sub("", eq_text)
@@ -1171,7 +1183,7 @@ class Linter:
                     path,
                     hl,
                     f"Main text of {name!r} has {n_eq} '=' signs (max {self.cfg.max_main_equals}); "
-                    "move formulas into Level 2 or 3 boxes",
+                    "keep the main text to the few formulas a first-year reader needs and move the rest into Level 2 or 3 boxes",
                     hign,
                 )
 
@@ -1826,8 +1838,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--main-text",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help="Check text outside every box (default: on): no calculus, operators, complex exponentials or "
-        "displayed equations; at most --max-main-equals '=' per ## section, and about --max-main-words words "
+        help="Check text outside every box (default: on): no calculus, operators or complex exponentials, "
+        "and displayed equations only in first-year algebra; at most --max-main-equals '=' per ## section, and about --max-main-words words "
         "unless the heading gives a reason",
     )
     ap.add_argument(
@@ -1840,8 +1852,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument(
         "--max-main-equals",
         type=int,
-        default=3,
-        help="Main-text check: max '=' signs in the main text of a ## section (default: 3)",
+        default=8,
+        help="Main-text check: max '=' signs in the main text of a ## section (default: 8)",
     )
     ap.add_argument(
         "--main-text-exempt",
