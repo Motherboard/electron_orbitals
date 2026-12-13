@@ -1,6 +1,6 @@
 # 1. Bound Electrons, Superposition, Probability Flow & Bohmian Trajectories
 
-This simulation shows a single hydrogen atom: first its stationary orbitals, then **superpositions** (one electron's wave built from several orbitals at once), and later magnetic fields and light. Hydrogen has *one* electron. The hundreds of dots on screen are many *possible* 3D positions of that one electron, drawn from the probability density \|Ψ\|²; they are not many electrons, and they are not a classical orbit. In orbitals such as 1s, 2s and 2p<sub>*x*</sub> the dots sit still. In states where probability flows from place to place, they move along with the flow ([§1.4](tut:01#probability-current)).
+This simulation shows a single hydrogen atom: first its stationary orbitals, then **superpositions** (one electron's wave built from several orbitals at once), and later magnetic fields and light. Hydrogen has *one* electron. The hundreds of dots on screen are many *possible* 3D positions of that one electron, drawn from the probability density \|Ψ\|² (Ψ is the electron's full wave as it changes in time, ψ its shape in space); they are not many electrons, and they are not a classical orbit. In orbitals such as 1s, 2s and 2p<sub>*x*</sub> the dots sit still. In states where probability flows from place to place, they move along with the flow ([§1.4](tut:01#probability-current)).
 
 Two layers appear on screen, and it helps to keep them apart. The wavefunctions, probability densities and probability currents in this chapter are standard quantum mechanics. The moving dots and trails are the add-on: **Bohmian (pilot-wave) mechanics**, an *interpretation* of quantum mechanics that reproduces the exact same position statistics \|Ψ\|² as the standard theory ([Bohm 1952](https://doi.org/10.1103/PhysRev.85.166)). The probability flow the dots follow is real, measurable physics ([Is the Flow Real?](tut:01#flow-is-real)); what cannot be observed is the claim that the electron actually travels along one particular dot's path ([What the Dots Can and Cannot Tell You](tut:01#bohm-measurement)). A few standard results (the full radial solution, hydrogen's energy levels, and the general node counts) are stated without full proof.
 
@@ -25,11 +25,11 @@ Skim this page now and come back to it when a term first appears; each item is r
 - **Spherical coordinates (*r*, θ, φ):** the proton pulls equally in all directions, so we describe a point by its distance *r* from the nucleus and two angles: the **polar angle** θ, measured down from the +*z* axis (0 on the +*z* axis, 90° in the equatorial *xy*-plane, 180° on the −*z* axis), and the **azimuthal angle** φ, which runs once around the *z*-axis from 0 to 360° ([Spherical coordinates in 3D](tut:01#box-spherical-picture)). *(Notation alert: physics and quantum chemistry define θ as polar and φ as azimuthal, whereas many calculus textbooks swap θ and φ.)*
 - **Quantum vocabulary:** an **operator** is a rule that turns one function into another; the **Hamiltonian** is the rule for total energy, kinetic plus potential. An **eigenstate** is a shape that a rule returns unchanged apart from a multiplying number, its **eigenvalue**: an energy eigenstate has a definite energy, and **degenerate** eigenstates share the same one. A **stationary state** has a density that never changes. Two orbitals are **orthogonal** when their total overlap is zero: like two perpendicular arrows, or an s and a p orbital on the same atom, whose positive and negative overlap regions cancel exactly. A **ket** such as \|2p, +1⟩ is a compact label for the orbital ψ<sub>2,1,+1</sub> ([Quantum vocabulary in words](tut:01#box-vocab-picture)).
 
-**Where the key derivations are:** four results that explain what the dots do on the canvas are worked out step by step in this chapter's Level 3 boxes: <!-- lint-ignore: level-ref -->
-- separating space from time: [separating variables and solving df/dt = −iEf](tut:01#box-sep-vars);
-- interference in a superposition: [expanding \|a + b\|² term by term](tut:01#box-expand-square-full);
-- the continuity equation for probability flow: [J and the flow velocity ∇S/m<sub>e</sub> from the TDSE](tut:01#box-j-from-tdse);
-- why the dots stay spread like \|Ψ\|² (**equivariance**): [the guidance law and equivariance, step by step](tut:01#box-guidance).
+**Where the key derivations are:** four results that explain what the dots do on the canvas are argued briefly in these Level 2 boxes, each with a step-by-step Level 3 derivation inside: <!-- lint-ignore: level-ref -->
+- why a single orbital's cloud stands still: [separating space and time](tut:01#box-sep-vars-key);
+- how two waves in a superposition interfere: [expanding the square of a sum](tut:01#box-expand-square);
+- how probability flows without being created or lost: [box balance and the continuity equation](tut:01#box-continuity-key);
+- why the dots stay spread like \|Ψ\|² (**equivariance**): [the guidance law and why the dots stay \|Ψ\|²-distributed](tut:01#box-guidance-key).
 
 <details>
 <summary>Level 1 · Picture: complex numbers as arrows {#box-complex-picture}</summary>
@@ -144,7 +144,7 @@ It is the same equation with every constant equal to 1: −½∇² is the kineti
 </details>
 
 ### Why a Single Orbital's Cloud Stands Still (Separation of Variables)
-A single orbital's whole wave only turns its phase, like a clock hand of fixed length, at a steady rate set by its energy (all bound states turn the same way, faster for larger energies). Density depends only on the hand's length, not its direction, so it never changes: a single orbital is a **stationary state** ([A phase clock](tut:01#box-phase-clock)). Superposed orbitals of *different* energies turn at different rates, and the density moves (§1.3).
+A single orbital's whole wave only turns its phase, like a clock hand of fixed length, at a steady rate set by its energy (all bound states turn the same way, faster for deeper, more tightly bound levels). Density depends only on the hand's length, not its direction, so it never changes: a single orbital is a **stationary state** ([A phase clock](tut:01#box-phase-clock)). Superposed orbitals of *different* energies turn at different rates, and the density moves (§1.3).
 
 <details>
 <summary>Level 1 · Picture: a phase clock {#box-phase-clock}</summary>
@@ -221,6 +221,8 @@ Each orbital is a radial part (its change with distance) times an angular part (
 | **Principal** *n* | 1, 2, 3, … | the shell: its size and its energy, −13.6 eV/*n*² | *n* − 1 in all |
 | **Angular momentum** *l* | 0, 1, …, *n* − 1, named *s*, *p*, *d*, *f* | the shape | *l* **angular nodes** (planes or cones through the nucleus); the other *n* − *l* − 1 are **radial nodes** (spheres) |
 | **Magnetic** *m* (the *m*<sub>*l*</sub> of general chemistry) | −*l*, …, +*l* (2*l* + 1 values) | the orientation about the *z*-axis | \|*m*\| of the angular nodes are planes through the *z*-axis; the others are cones or the *xy*-plane |
+
+The *m* = +1 and *m* = −1 orbitals are complex: ring-shaped clouds whose phase swirls around the *z*-axis, counterclockwise for +1 and clockwise for −1. The textbook 2p<sub>*x*</sub> and 2p<sub>*y*</sub> are equal-weight superpositions of the two, in which the swirls cancel to a still dumbbell; a **real orbital** is one with no swirling phase ([§1.2](tut:01#condon-shortley)).
 
 A **node** is a surface on which the wave is exactly zero, so the electron is never found there; the wave changes sign as you cross it. The numbers are whole because the wave must "fit": it must stay finite, and it must return to its own value after a full turn around the *z*-axis ([Why the quantum numbers are whole numbers](tut:01#box-qn-picture)).
 
@@ -385,7 +387,7 @@ The quadratic *s*² − *s* − *l*(*l*+1) = 0 factors as (*s* − *l* − 1)(*s
 
 </details>
 
-**Density vs. radial distribution:** an *s* orbital's density \|ψ\|² is largest at the nucleus, but its **radial distribution** *P*(*r*), the probability in a thin spherical shell at radius *r*, is zero there, because a tiny shell has almost no volume. For *p*, *d* and *f* orbitals even the density is zero at the nucleus. For 1s, *P*(*r*) peaks at 1 *a*₀, the **most probable radius**. For 2s it has a small inner peak at about 0.76 *a*₀ and a big outer peak at about 5.24 *a*₀, separated by the radial node at 2 *a*₀; only about 5.3% of the 2s probability lies inside the node ([Counting the electron shell by shell](tut:01#box-shells-picture)).
+**Density vs. radial distribution:** an *s* orbital's density \|ψ\|² is largest at the nucleus, but its **radial distribution** *P*(*r*), the probability in a thin spherical shell at radius *r*, is zero there, because a tiny shell has almost no volume. For 1s, *P*(*r*) peaks at 1 *a*₀, the **most probable radius**. For 2s it has a small inner peak at about 0.76 *a*₀ and a big outer peak at about 5.24 *a*₀, separated by the radial node at 2 *a*₀; only about 5.3% of the 2s probability lies inside the node ([Counting the electron shell by shell](tut:01#box-shells-picture)).
 
 <details>
 <summary>Level 1 · Picture: counting the electron shell by shell {#box-shells-picture}</summary>
@@ -531,7 +533,7 @@ using \|*e*<sup>−*iE*<sub>*k*</sub>*t*</sup>\| = 1. With more states, every cr
 </details>
 
 ### Connecting to General Chemistry: *p*<sub>*x*</sub>, *p*<sub>*y*</sub>, *d*<sub>*x*²−*y*²</sub> & *sp* Hybrids {#condon-shortley}
-Textbook orbitals (2p<sub>*x*</sub>, 2p<sub>*y*</sub>, 3d<sub>*x*²−*y*²</sub>, sp hybrids) are, in hydrogen, superpositions of orbitals with the same energy, so their shapes stand still. Superposing the swirling *m* = +1 and *m* = −1 orbitals equally cancels the swirl and leaves a still dumbbell; the relative phase between them turns it around the *z*-axis, giving 2p<sub>*x*</sub> or 2p<sub>*y*</sub>. The faster *m* = ±2 swirls give four lobes instead of two: the 3d<sub>*x*²−*y*²</sub> and 3d<sub>*xy*</sub> cloverleaves ([Cancelling swirl into standing lobes](tut:01#box-swirl-picture)). All five real 3d orbitals are built this way:
+Textbook orbitals (2p<sub>*x*</sub>, 2p<sub>*y*</sub>, 3d<sub>*x*²−*y*²</sub>, sp hybrids) are, in hydrogen, superpositions of orbitals with the same energy, so their shapes stand still. The relative phase between the *m* = +1 and *m* = −1 parts of the still dumbbell from §1.1 turns it around the *z*-axis, giving 2p<sub>*x*</sub> or 2p<sub>*y*</sub>. The faster *m* = ±2 swirls give four lobes instead of two: the 3d<sub>*x*²−*y*²</sub> and 3d<sub>*xy*</sub> cloverleaves ([Cancelling swirl into standing lobes](tut:01#box-swirl-picture)). All five real 3d orbitals are built this way:
 
 | Real 3d orbital | Built from *m* | Lobes | Angular nodes |
 | :--- | :--- | :--- | :--- |
@@ -1172,7 +1174,7 @@ Full algebra: [∇φ = φ̂/ρ_cyl with Cartesian derivatives](tut:01#box-grad-p
 
 ### Tilted Vortices Along *x* and *y* {#rotated-vortices}
 
-Now you know why \|2p, +1⟩ swirls around +*z*. Recall from [§1.2](tut:01#axis-eigenstates) that space with no field has no preferred axis. So superposing `m_l = +1, 0, −1` with the recipes of [Building the x and y eigenstates from m_l = −1, 0, +1](tut:01#box-xy-eigenstates) builds the **exact same steady vortex** around +*x* (in the *yz*-plane) or around +*y* (in the *xz*-plane):
+Now you know why \|2p, +1⟩ swirls around +*z*. Recall from [§1.2](tut:01#axis-eigenstates) that space with no field has no preferred axis. So superposing `m_l = +1, 0, −1` with amplitudes 0.50, 0.71 and 0.50 builds the **exact same steady vortex** around +*x* (in the *yz*-plane) when all three phases are 0°, or around +*y* (in the *xz*-plane) when the phases are 0°, 90° and 180°. The two buttons below load these states; [building the x and y eigenstates from m_l = −1, 0, +1](tut:01#box-xy-eigenstates) shows why the recipes work:
 
 ```demo
 {
