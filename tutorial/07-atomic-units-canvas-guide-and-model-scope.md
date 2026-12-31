@@ -162,7 +162,7 @@ Applied to *f* = *c*₁ψ₁, *g* = *c*₂ψ₂ (and repeated for more component
 ```demo
 {
   "label": "2s node in 2D slice (Tilt = 0°)",
-  "caption": "The same 2s state in 2D slice mode: the radial node cuts the slice as a fully transparent, dark ring between the bright centre and the outer ring.",
+  "caption": "The same 2s state in 2D slice mode: the radial node cuts the slice as a fully transparent ring between the strongly glowing centre and the outer ring.",
   "states": [{"n": 2, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0,
   "tilt": 0,
@@ -312,11 +312,13 @@ A short result may stop at a Level 2 box with no Level 3 inside it. [Chapter 8](
 | [**8. Math Toolkit: Complex Numbers, Vector Calculus, ODEs & Fourier Ideas**](tut:08) | Which mathematical tools do the derivations use, and where can I learn them? | Complex numbers & Euler, ∇ and divergence, ODEs & integrating factor, coupled oscillators, spherical coordinates, radial integrals & parity, operators & Dirac notation, Fourier & Lorentzian, cross product, field-tilted potentials (bonus) | Interactive figures (phasor, flux box, Bloch sphere, …) |
 | [**9. Strong Magnetic Fields: The Diamagnetic B² Term**](tut:09) | What changes when the magnetic field is so strong that the quadratic term can no longer be ignored? | Expanding (**p** + **A**)²: the quadratic term *B*²ρ<sub>cyl</sub>²/8, its *B*²*n*⁴ growth, why the slider caps at ±20 T, fine-structure crossover, *s*–*d* mixing, field-dressed states, the Landau regime and magnetic length, blue-shifted lines in magnetic white dwarfs | Linear-only vs. dressed `2s` at 23.5 kT, dressed `3d,0` at 4.7 kT, `3s` cigar, dressed `1s → 2p,+1` π-pulse |
 
-**Suggested reading paths** (use this chapter as a reference alongside any of them, and add [Chapter 8](tut:08) and [Chapter 9](tut:09) as optional extras):
+### Suggested Reading Paths {#reading-paths}
 
-- Orbital shapes and flow: [Chapter 1](tut:01) → [Chapter 2](tut:02) (then Chapter 9 for very strong fields).
-- Spectroscopy and selection rules: [Chapter 3](tut:03) → [Chapter 4](tut:04).
-- Light pulses: after [Chapter 3](tut:03) and [Chapter 4](tut:04), go on to [Chapter 5](tut:05) → [Chapter 6](tut:06) (Chapter 8 for the math behind them).
+Every path starts with [Chapter 1](tut:01): the later chapters use its *m* labels, superpositions and beats. Keep this chapter beside you as a reference, and look things up in [Chapter 8](tut:08) when you want the math.
+
+- **Spectroscopy and selection rules:** [Chapter 1](tut:01) → [Chapter 3](tut:03) → [Chapter 4](tut:04).
+- **Light pulses and single photons:** the spectroscopy path, then [Chapter 5](tut:05) → [Chapter 6](tut:06). Read [Chapter 2](tut:02) before §5.4 and before the two demos with a magnetic field in §6.3: they use the Zeeman splitting.
+- **Orbitals in a magnetic field:** [Chapter 1](tut:01) → [Chapter 2](tut:02), then [Chapter 9](tut:09) for very strong fields. §9.2 and §9.4 also use the light pulses of Chapters 3–5.
 
 ---
 

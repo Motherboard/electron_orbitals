@@ -4,7 +4,7 @@ Chapter 2 treated a magnetic field with one term: the energy of the orbital magn
 
 For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed ones about 100 T. Magnetic white dwarf stars have about 0.1 T up to 10⁵ T, and most neutron stars 10⁸–10⁹ T (table in [§9.6](tut:09#ch9-where-fields-exist)). This chapter explains where the quadratic term comes from, when it matters, and what the app shows when you switch it on with the **B² term** checkbox.
 
-*B* is short for *B*<sub>*z*</sub>, the **Field B<sub>z</sub>** slider, in atomic units: 1 a.u. of field is 2.3505 × 10⁵ T. Lengths are in Bohr radii *a*₀ (the radius of the 1s orbit) and energies in hartree (Ha), see [Chapter 7](tut:07). ρ<sub>cyl</sub> is the distance from the *z*-axis, which is *r* sin θ in spherical coordinates ([T5 · Spherical & cylindrical coordinates](tut:08#T5)). ⟨ρ<sub>cyl</sub>²⟩ is its square averaged over the electron cloud.
+*B* is short for *B*<sub>*z*</sub>, the **Field B<sub>z</sub>** slider, in atomic units: 1 a.u. of field is 2.3505 × 10⁵ T. Lengths are in Bohr radii *a*₀ (the most probable distance of a 1s electron from the nucleus) and energies in hartree (Ha), see [Chapter 7](tut:07). ρ<sub>cyl</sub> is the distance from the *z*-axis, which is *r* sin θ in spherical coordinates ([T5 · Spherical & cylindrical coordinates](tut:08#T5)). ⟨ρ<sub>cyl</sub>²⟩ is its square averaged over the electron cloud.
 
 > **In a Nutshell:**
 > - In a field *B* along *z*, the electron's energy gains *mB*/2 (linear Zeeman) **and** *B*²ρ<sub>cyl</sub>²/8 (diamagnetic), where ρ<sub>cyl</sub> is the distance from the field axis.
@@ -12,7 +12,7 @@ For scale: the strongest steady laboratory magnets reach about 45 T, and pulsed 
 > - Turned on, it raises every level and shifts spectral lines. It squeezes orbitals toward the field axis, and some also stretch along it. It mixes *s* with *d*, and *p* with *f*: it blends them into superpositions, as in [Chapter 1](tut:01).
 > - In the extreme (white dwarfs, neutron stars) the field, not the nucleus, holds the electron sideways, and atoms become thin cigars along the field: the **Landau regime**.
 >
-> **First read:** §9.1 (where the term comes from), §9.2 (how big it is) and the demos in §9.3–9.4. The figures in §9.1 and §9.2 show the bowl and why big orbits feel it so much more.
+> **First read:** the main text and demos of §9.1 (where the term comes from), §9.2 (how big it is), §9.3 (what it does to the orbitals) and §9.4 (what it does to spectral lines). These can wait: §9.5, §9.6 and, inside §9.3, "Fine structure sets a lower limit". The figures in §9.1 and §9.2 show the bowl and why big orbits feel it so much more.
 >
 > **How to read the boxes:** As in the other chapters, the main text is Level 1. A **Level 1 · Optional** box gives an extra picture without algebra, and a **Level 2 · Key idea** box, right after the sentence it explains, gives the argument in a few key equations. A **Level 3 · Full derivation** box inside it works through every algebraic step, starting from the tools you need (linking to the [Math Toolkit](tut:08)). <!-- lint-ignore: level-ref -->
 
@@ -542,7 +542,7 @@ The app builds each dressed state as a superposition of the bound hydrogen state
 | Neutron stars, most radio pulsars ([Lai 2001](https://doi.org/10.1103/RevModPhys.73.629)) | 10⁸–10⁹ T | 400–4000 |
 | Magnetars ([Kaspi & Beloborodov 2017](https://doi.org/10.1146/annurev-astro-081915-023329)) | 10¹⁰–10¹¹ T | 4 × 10⁴–4 × 10⁵ |
 
-At the atomic unit of field, 2.35 × 10⁵ T, the field holds the electron as tightly as the nucleus does. The width it squeezes a free electron into, the **magnetic length** ([where the magnetic length comes from](tut:09#box-ch9-landau)), equals the Bohr radius. A free electron also circles the field lines as fast as the 1s electron circles the nucleus. Around and above it even the ground state is squeezed into a cigar, as on neutron stars ([Lai 2001](https://doi.org/10.1103/RevModPhys.73.629)). The spectra of magnetic white dwarfs, full of shifted and split hydrogen lines, were decoded with dressed-state calculations like the one sketched in §9.5, run in much larger bases ([Rösner et al. 1984](https://doi.org/10.1088/0022-3700/17/1/010); [Greenstein et al. 1985](https://doi.org/10.1086/184427)).
+At the atomic unit of field, 2.35 × 10⁵ T, the field holds the electron as tightly as the nucleus does. The width it squeezes a free electron into, the **magnetic length** ([where the magnetic length comes from](tut:09#box-ch9-landau)), equals the Bohr radius. A free electron also circles the field lines as fast as the electron of the old Bohr model circles the nucleus. Around and above it even the ground state is squeezed into a cigar, as on neutron stars ([Lai 2001](https://doi.org/10.1103/RevModPhys.73.629)). The spectra of magnetic white dwarfs, full of shifted and split hydrogen lines, were decoded with dressed-state calculations like the one sketched in §9.5, run in much larger bases ([Rösner et al. 1984](https://doi.org/10.1088/0022-3700/17/1/010); [Greenstein et al. 1985](https://doi.org/10.1086/184427)).
 
 ---
 

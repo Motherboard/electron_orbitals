@@ -428,7 +428,7 @@ using −*i* · *i* = 1. In SI units the eigenvalue is *mħ*.
 
 </details>
 
-Every subshell shows the same pattern, only the number of levels differs, and the spacing is the same for every *n* and *l*. [The Zeeman ladder in numbers](tut:02#box-ch2-zeeman-ladder) lists the shifts.
+Every subshell shows the same pattern, only the number of levels differs, and the spacing is the same for every *n* and *l*. [The Zeeman ladder in numbers](tut:02#box-ch2-zeeman-ladder) lists the shifts. To test this in the app, load any single orbital, set **Field B<sub>z</sub>** to 20 T (with **Toy range** off) and read the shift in the line of text under the picture. It is always *m* × 1.16 meV, whatever *n* and *l* are.
 
 <details>
 <summary>Level 1 · Optional: the Zeeman ladder in numbers {#box-ch2-zeeman-ladder}</summary>
@@ -461,6 +461,10 @@ The quantum calculation gives the same sign and spacing, because the Zeeman term
 </details>
 
 In a spectrum, light changes *m* by 0 or ±1 (Chapter 4). Because every subshell has the same spacing, a line's shift depends only on how much *m* changes. So the line splits into three equally spaced lines: the **normal Zeeman triplet** ([Zeeman 1897b](https://doi.org/10.1080/14786449708621028)). Real atoms with spin show more components (the **anomalous Zeeman effect**), so we call ours the **orbital (normal) Zeeman effect**. [Laboratory scales and the limits of this model](tut:02#box-ch2-lab-scales) says when the clean triplet appears and how big the demo fields are.
+
+```figure
+{"kind": "zeeman-ladder", "line": "d-p", "B": 15, "caption": "A field splits a d level into five equally spaced sublevels, a p level into three, and leaves an s level single. Arrows are the allowed jumps down, which emit light, colored by how much m changes. Arrows of one color have the same length, so they give one spectral line. Slide the field to 0 and the three lines merge into one. No spin, as in the text."}
+```
 
 <details>
 <summary>Level 1 · Optional: laboratory scales and the limits of this model {#box-ch2-lab-scales}</summary>

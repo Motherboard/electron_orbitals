@@ -397,7 +397,7 @@ The quadratic *s*² − *s* − *l*(*l*+1) = 0 factors as (*s* − *l* − 1)(*s
 **Density vs. radial distribution:** an *s* orbital's density \|ψ\|² is largest at the nucleus. But its **radial distribution** *P*(*r*), the probability in a thin spherical shell at radius *r*, is zero there, because a tiny shell has almost no volume. For 1s, *P*(*r*) peaks at 1 *a*₀, the **most probable radius**. For 2s it has a small inner peak at about 0.76 *a*₀ and a big outer peak at about 5.24 *a*₀, separated by the radial node at 2 *a*₀. Only about 5.3% of the 2s probability lies inside the node ([Counting the electron shell by shell](tut:01#box-shells-picture)). The average distance, written ⟨*r*⟩ (angle brackets mean the average over many measurements), is 1.5 *a*₀ for 1s: the long tail of *P*(*r*) pulls the average beyond the 1 *a*₀ peak. (The general formula is in the quantum-number table of [Separating the orbital, boundary conditions and node anatomy](tut:01#box-qn-key).)
 
 ```figure
-{"kind": "radial-distribution", "caption": "P(r) for 2s: a small inner peak at 0.76 a0, the radial node at 2 a0 and the big outer peak at 5.24 a0. Switch to 1s to see its single peak at 1 a0.", "state": "2s"}
+{"kind": "radial-distribution", "caption": "Solid: P(r) for 2s, with a small inner peak at 0.76 a0, the radial node at 2 a0 and the big outer peak at 5.24 a0. Dashed: the density itself (own scale), which is largest at the nucleus, where P(r) is zero. Switch to 1s to see its single peak at 1 a0.", "state": "2s", "density": true}
 ```
 
 <details>
@@ -480,7 +480,7 @@ This vanishes at *r* = 0 (where *P* = 0, a minimum) and at *r* = 1 *a*₀, the m
 ```demo
 {
   "label": "Inspect the 2s spherical radial node",
-  "caption": "2D slice |ψ|² exposes the dark spherical radial node at r = 2 a0 (n−l−1 = 1), separating the small inner lobe from the outer shell. The inner lobe matters for shielding in many-electron atoms (§1.6).",
+  "caption": "2D slice |ψ|² exposes the spherical radial node at r = 2 a0 (n−l−1 = 1) as an empty ring with no glow, separating the small inner lobe from the outer shell. The inner lobe matters for shielding in many-electron atoms (§1.6).",
   "states": [{"n": 2, "l": 0, "m": 0, "amp": 1, "phaseDeg": 0}],
   "B": 0,
   "tilt": 0,
@@ -621,7 +621,11 @@ using cos(2φ) = cos²φ − sin²φ and sin(2φ) = 2 sin φ cos φ.
 
 </details>
 
-**Lobe signs:** only an orbital's *overall* sign is free: ψ and −ψ give the same \|ψ\|² and describe the same state (a global phase). The *relative* signs of its lobes are fixed, because a wave changes sign every time it crosses a node, so the two lobes of 2p<sub>*z*</sub> must have opposite signs. These signs are invisible in an isolated atom but decide what happens when two atoms approach. Overlapping lobes of the *same sign* build density between the nuclei (a **bonding** combination). Lobes of *opposite sign* cancel and carve a node between them (an **antibonding** combination). Which color means `+` is only a convention (in the 3×3 figure below, indigo marks `+` and red marks `−`).
+**Lobe signs:** only an orbital's *overall* sign is free: ψ and −ψ give the same \|ψ\|² and describe the same state (a global phase). The *relative* signs of its lobes are fixed, because a wave changes sign every time it crosses a node, so the two lobes of 2p<sub>*z*</sub> must have opposite signs. These signs are invisible in an isolated atom but decide what happens when two atoms approach. Overlapping lobes of the *same sign* build density between the nuclei (a **bonding** combination). Lobes of *opposite sign* cancel and carve a node between them (an **antibonding** combination). Which color means `+` is only a convention (in the figures of this section, indigo marks `+` and red marks `−`).
+
+```figure
+{"kind": "orbital-sum", "set": "bond", "caption": "One electron shared by two protons, built from a 1s orbital on each. Add them and the wave builds up between the nuclei; subtract them and a node cuts it in half. A stronger color means a larger wave."}
+```
 
 ```demo
 {
@@ -672,6 +676,10 @@ using cos(2φ) = cos²φ − sin²φ and sin(2φ) = 2 sin φ cos φ.
 ```
 
 **sp hybrids:** superposing 2s and 2p₀ (that is, 2p<sub>*z*</sub>) with equal amplitudes gives a lopsided orbital. With both phases at 0° (the sum), seven eighths (87.5%) of its probability lies on the −*z* side, and its centre shifts 3 *a*₀ down the *z*-axis. With 180° on 2p₀ (the difference), the big lobe points along +*z* instead. The sum and the difference are the back-to-back pair of sp hybrids on a linear molecule ([Why the hybrid's cloud slides down the axis](tut:01#box-hybrid-picture)).
+
+```figure
+{"kind": "orbital-sum", "set": "sp", "caption": "A slice through the nucleus. Outside the small 2s core, the two waves have the same sign on one side and grow into the big lobe; on the other side their signs differ and they partly cancel. Subtract flips the signs of the 2p wave, as a 180° phase does, so the big lobe changes side."}
+```
 
 <details>
 <summary>Level 1 · Optional: why the hybrid's cloud slides down the axis {#box-hybrid-picture}</summary>
@@ -952,6 +960,8 @@ For **1s + 2p, 0** the gap is 10.204 eV, so the cloud sloshes up and down along 
 Not every different-energy pair produces a dipole: 1s + 2s beats in time too, but because both orbitals are spherical it only breathes radially in and out with zero electric dipole (the 1s + 2s demo below shows this). In general, two orbitals can absorb or emit a single photon this way only if their *l* values differ by one, Δ*l* = ±1. This is the electric-dipole **selection rule**, derived in [Chapter 4](tut:04).
 
 More generally, transitions between any two shells *n*₁ < *n*₂ obey the **Rydberg formula** 1/λ = *R*<sub>H</sub> (1/*n*₁² − 1/*n*₂²). The **Rydberg constant** *R*<sub>H</sub> ≈ 1.097 × 10⁷ m⁻¹ is just 13.6 eV divided by *hc*. All lines that share the same lower shell *n*₁ form one **Rydberg series**. As *n*₂ → ∞ the lines crowd together toward a **series limit**, the energy that would ionize the atom from *n*₁. The best-known series are **Lyman** (ending on *n* = 1, UV), **Balmer** (*n* = 2, visible) and **Paschen** (*n* = 3, IR); [Chapter 4](tut:04) covers them in full.
+
+**Do not compare beat rates by eye in the demos.** The simulator adjusts its clock for each superposition so that beats stay watchable. So 1s + 2p and 2s + 3p slosh at about the same pace on screen, although the real 1s + 2p beat is more than five times faster. The text under the picture gives the true gap, Δ*E*<sub>max</sub>. To watch the rate follow the gap, use the slider in [Two clocks beating](tut:01#box-beats-picture).
 
 ```demo
 {
@@ -1411,7 +1421,7 @@ so every dot keeps the value of *f* it started with. Each dot has one well-defin
 </details>
 
 ### Why Doesn't the 1s Electron Fall Into the Proton? {#no-collapse}
-Classically, a bound electron should radiate its energy and spiral into the proton; standard quantum mechanics prevents this twice over. First, 1s is the lowest-energy state. The **Heisenberg uncertainty principle** ([Heisenberg 1927](https://doi.org/10.1007/BF01397280)) makes squeezing the electron into a small region cost kinetic energy. Squeezing the cloud to a size *r* forces a momentum spread of about *ħ*/*r*, and the kinetic energy grows as the square of that spread. A rough estimate in atomic units: confining the electron to a region of size *r* costs a kinetic energy *K* ≈ 1/(2*r*²), while the proton's pull gives a potential energy *V* = −1/*r* (energies in hartrees, *r* in *a*₀):
+Classically, a bound electron should radiate its energy and spiral into the proton; standard quantum mechanics prevents this twice over. First, 1s is the lowest-energy state, so the electron has no lower state to fall to. The **Heisenberg uncertainty principle** ([Heisenberg 1927](https://doi.org/10.1007/BF01397280)) makes squeezing the electron into a small region cost kinetic energy. Squeezing the cloud to a size *r* forces a momentum spread of about *ħ*/*r*, and the kinetic energy grows as the square of that spread. A rough estimate in atomic units: confining the electron to a region of size *r* costs a kinetic energy *K* ≈ 1/(2*r*²), while the proton's pull gives a potential energy *V* = −1/*r* (energies in hartrees, *r* in *a*₀):
 
 | *r* (*a*₀) | *K* ≈ 1/(2*r*²) | *V* = −1/*r* | *K* + *V* |
 | :--- | :--- | :--- | :--- |
@@ -1419,7 +1429,7 @@ Classically, a bound electron should radiate its energy and spiral into the prot
 | 1 | 0.5 | −1 | −0.5 |
 | 2 | 0.125 | −0.5 | −0.375 |
 
-The total is lowest near *r* = 1 *a*₀, so the squeezing cost balances the proton's pull at about one Bohr radius ([Squeezing costs energy](tut:01#box-squeeze-picture)). There the total, −0.5 Ha or −13.6 eV, happens to match the exact 1s energy. Second, the density of a stationary state does not oscillate, and only an oscillating charge radiates, so it emits no light. In the Bohmian picture the 1s dots stand still. Yet the electron has +13.61 eV of kinetic energy on average, stored in the curvature of the wave ([The quantum potential holds the 1s dots still](tut:01#box-quantum-potential)).
+The total is lowest near *r* = 1 *a*₀, so the squeezing cost balances the proton's pull at about one Bohr radius ([Squeezing costs energy](tut:01#box-squeeze-picture)). There the total, −0.5 Ha or −13.6 eV, happens to match the exact 1s energy. Second, the density of a stationary state does not oscillate, and only an oscillating charge radiates steadily. So there is no steady energy loss like the one that would make a classical electron spiral in. (Only the first reason makes 1s last forever. The density of 2p stands still too, yet an atom in 2p drops to 1s after 1.6 ns on average and emits one photon, by [spontaneous emission](tut:04#einstein-coefficients).) In the Bohmian picture the 1s dots stand still. Yet the electron has +13.61 eV of kinetic energy on average, stored in the curvature of the wave ([The quantum potential holds the 1s dots still](tut:01#box-quantum-potential)).
 
 <details>
 <summary>Level 1 · Optional: squeezing costs energy {#box-squeeze-picture}</summary>
@@ -1639,7 +1649,7 @@ A spin of only *ħ*/2 gives a full Bohr magneton, twice the moment the orbital r
 <details>
 <summary>Level 1 · Optional: where the Bohmian picture gets strange {#box-bohm-strange}</summary>
 
-- **The charge is not a smeared cloud.** If the electron's charge really were spread out like \|ψ\|², the cloud would repel itself. In 1s that self-repulsion energy is about 8.5 eV (5/16 of a hartree), and hydrogen's spectrum rules it out. In Bohmian mechanics there is one point electron. The wave guides it but carries no charge and pushes on nothing electrically. The magnet of §1.4 is the quantum average set by the wave's current. A Zeeman spectrum or an NMR shift responds to the wave, not to where the point electron happens to be. That is why a single atom in \|2p, +1⟩ still shows its exact Zeeman shift. (In full Bohmian treatments of light, the electromagnetic field is steered by a wave too. That is why a stationary state radiates nothing, even though a Bohmian electron in \|2p, +1⟩ circles the axis forever.)
+- **The charge is not a smeared cloud.** If the electron's charge really were spread out like \|ψ\|², the cloud would repel itself. In 1s that self-repulsion energy is about 8.5 eV (5/16 of a hartree), and hydrogen's spectrum rules it out. In Bohmian mechanics there is one point electron. The wave guides it but carries no charge and pushes on nothing electrically. The magnet of §1.4 is the quantum average set by the wave's current. A Zeeman spectrum or an NMR shift responds to the wave, not to where the point electron happens to be. That is why a single atom in \|2p, +1⟩ still shows its exact Zeeman shift. (In full Bohmian treatments of light, the electromagnetic field is steered by a wave too. That is why a Bohmian electron circling the axis in \|2p, +1⟩ does not radiate steadily, as a circling classical charge would. The atom still drops to 1s by emitting one photon, after 1.6 ns on average ([§4.2](tut:04#einstein-coefficients)), just as in standard quantum mechanics.)
 - **More electrons.** With several electrons, each electron's velocity depends on where *all* the others are at that same instant, through the many-electron wave of §1.6. The single-electron flow of a many-electron atom then gives only the *average* velocity at each point, and the real paths are not its streamlines. The app's dots are true Bohmian paths because hydrogen has one electron.
 - **Spin.** With spin (§1.6), the velocity rule can include an extra swirl tied to the spin. The electron's spin magnet, one Bohr magneton, then comes out of the flow the same way the orbital magnet does. Because that extra swirl changes the paths but none of the predictions, experiments cannot decide whether it belongs. The app has no spin.
 - **Where the picture gets strange.** Two features show how far Bohmian paths are from classical ones. The first is **surreal trajectories** ([Englert et al. 1992](https://doi.org/10.1515/zna-1992-1201)). Put a which-slit detector at a double slit, and a Bohmian particle can pass through one slit while the detector at the *other* slit registers it. The detector reports the branch of the wave, not the particle's path, and weak-measurement experiments with photons have reconstructed this effect ([Mahler et al. 2016](https://doi.org/10.1126/sciadv.1501466)). The second is **nonlocality**. Each particle's velocity depends on where the others are *at the same instant*, so the theory needs a preferred meaning of "the same instant", which relativity does not supply. The measurable predictions never reveal that preferred moment, which is why they still agree with relativity.
@@ -1813,7 +1823,7 @@ In K and Ca 4s fills before 3d, yet transition-metal ions lose their 4s electron
 ### Quick Self-Check (Try in the Controls)
 *(**Core** = answerable from the main text and **Optional** boxes; **Stretch** = uses a **Key idea** or **Full derivation** box, or optional §1.5.)*
 
-1. **[Core]** Load **2s**, then switch *Density overlay* from `Column projection` to **`2D slice |ψ|²`**. The dark spherical node at *r* = 2 *a*₀ now cleanly separates the inner core from the outer ring. Why does the center still look brighter than the outer ring in `2D slice |ψ|²`, while most dots appear in the outer shell? Then toggle back to **`Column projection`** and see why the node gets filled in.
+1. **[Core]** Load **2s**, then switch *Density overlay* from `Column projection` to **`2D slice |ψ|²`**. The spherical node at *r* = 2 *a*₀ now shows as an empty ring with no glow, cleanly separating the inner core from the outer ring. Why is the glow still stronger at the center than in the outer ring in `2D slice |ψ|²`, while most dots appear in the outer shell? Then toggle back to **`Column projection`** and see why the node gets filled in.
 2. **[Core]** In the **2p<sub>*x*</sub>** demo, why do the dots stand completely still even though both \|2p, +1⟩ and \|2p, −1⟩ individually whirl? Switch the second component's phase from `180°` to `0°` to create **2p<sub>*y*</sub>**!
 3. **[Core]** In the **sp-type hybrid (`2s − 2p,0`)** demo, change the `2p,0` phase from `180°` to `0°`. Which way does the large lobe point now, and why?
 4. **[Stretch]** Load the **3d<sub>*x*²−*y*²</sub>** demo (`0°` on both `m_l = +2` and `−2`). Using *e*<sup>2*i*φ</sup> + *e*<sup>*i*δ</sup>*e*<sup>−2*i*φ</sup> = 2*e*<sup>*i*δ/2</sup> cos(2φ − δ/2), show that shifting `m_l = −2` by a relative phase δ rotates the cloverleaf around the *z*-axis by δ/4. What phase δ rotates 3d<sub>*x*²−*y*²</sub> by 45° onto **3d<sub>*xy*</sub>**? Verify in the controls!
