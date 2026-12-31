@@ -1174,7 +1174,7 @@ Full algebra: [Scaling, the flat-energy property of eigenstates, and the 1s chec
 **Change of basis.** A **basis** is a set of reference states from which every state can be built, as **x̂**, **ŷ**, **ẑ** build every 3D arrow. For an orthonormal basis, the coefficient of a state along each basis vector is *c*<sub>*k*</sub> = ⟨basis vector\|state⟩. The same recipe works for ordinary complex vectors. Chapter 3's elliptical polarization **ε** = **x̂** + 0.4*i* **ŷ** can be written in the circular basis **ε**<sub>±</sub> = (**x̂** ± *i* **ŷ**)/√2. The two coefficients are ⟨**ε**<sub>+</sub>\|**ε**⟩ = (1 − *i* · 0.4*i*)/√2 = 1.4/√2 and ⟨**ε**<sub>−</sub>\|**ε**⟩ = (1 + *i* · 0.4*i*)/√2 = 0.6/√2. The weights are 1.4² : 0.6² = 1.96 : 0.36, i.e. **84.5% : 15.5%** (about 84 : 16).
 
 ```figure
-{"kind": "polarization-decomposition", "caption": "The ellipse x̂ + 0.4iŷ is the sum of a big counterclockwise circle (weight 1.4) and a small clockwise one (weight 0.6): squared, 84% to 16%. Taking inner products with basis vectors is how every such split is found."}
+{"kind": "polarization-decomposition", "caption": "At the starting settings, the ellipse x̂ + 0.4iŷ is the sum of a big counterclockwise circle (radius 0.7, half of 1.4) and a small clockwise one (radius 0.3, half of 0.6): squared, 84.5% to 15.5%. Taking inner products with basis vectors is how every such split is found."}
 ```
 
 Six more tools follow, each under its own bold heading: the unitary basis change, the commutator, the Cauchy–Schwarz inequality, the triangle inequality, the orthogonality of the spherical harmonics, and first-order perturbation theory. Jump straight to the one a *You need* line points to.

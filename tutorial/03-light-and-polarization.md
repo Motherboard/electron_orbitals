@@ -201,7 +201,9 @@ Use the Bohr model for the lowest orbit (radius *r*, speed *v*), SI units.
 <details>
 <summary>Level 1 · Optional: how fast does the electron move? {#box-electron-speed}</summary>
 
-The electron's speed is set by a balance: the proton's electric pull bends its path, and quantization fixes its minimum angular momentum. Together they pin the electron's speed to a tiny fraction—about 1/137 (the fine-structure constant α)—of the speed of light.
+The 1s electron does not circle the proton: its orbital angular momentum is zero ([Why the dots are not Bohr orbits](tut:01#box-bohm-views)). Its typical speed comes from its average kinetic energy, 13.6 eV. A particle with the electron's mass and that kinetic energy moves at about 2.19 × 10⁶ m/s, which is 1/137 of the speed of light. The number 1/137 is the **fine-structure constant** α.
+
+The old **Bohr model** gives the same speed by a different route. It puts the electron on a circular orbit, held by the proton's pull, with one unit *ħ* of angular momentum. The orbit is wrong, but its speed matches.
 
 </details>
 
@@ -494,8 +496,10 @@ The *x* and *y* slider settings decide the shape of the field's path:
 The *z* amplitude slider adds a third component and tilts the line or ellipse out of the *xy*-plane. Elliptical light is an unequal superposition of σ⁺ and σ⁻. For example, `x = 1 at 0°`, `y = 0.4 at 90°` is about **84.5% σ⁺ and 15.5% σ⁻** ([An ellipse is a big circle plus a small opposite circle](tut:03#box-ellipse)).
 
 ```figure
-{"kind": "polarization-decomposition", "caption": "An elliptical field with full x-amplitude and 40% quarter-cycle-delayed y-amplitude is the sum of a large counterclockwise circle (1.4) and a small clockwise circle (0.6), so 84 percent of the light is sigma plus and 16 percent is sigma minus."}
+{"kind": "polarization-decomposition", "caption": "Any field in the xy-plane is a counterclockwise arrow (green, σ⁺) plus a clockwise arrow (orange, σ⁻), laid tip to tail on the left. At first the y amplitude is 0.4 with a 90° delay: the circles have radii 0.7 and 0.3, and the squares of the radii give 84.5% σ⁺ and 15.5% σ⁻. The sliders set the y amplitude and its delay; the x amplitude stays 1."}
 ```
+
+**Predict, then check with the sliders.** Raise `y amplitude` to 1 at a 90° delay: which circle disappears? Change the delay to 270°: which one disappears now? Then set the delay to 0°. The two circles are equal, and the two arrows, turning opposite ways, add up to a field that only swings along a line: linear light.
 
 <details>
 <summary>Level 2 · Key idea: decomposing elliptical light into σ⁺ and σ⁻</summary>
@@ -544,7 +548,7 @@ so the light is about **84% σ⁺ and 16% σ⁻**. Because σ⁺ drives 1s → \
 <details>
 <summary>Level 1 · Optional: an ellipse is a big circle plus a small opposite circle {#box-ellipse}</summary>
 
-Two arrows turning in opposite directions add up to a tip that traces an ellipse. If they have equal length, the ellipse squashes flat into a line (linear light). If one is longer, the ellipse is fat and turns the way the longer arrow turns. For `x = 1`, `y = 0.4 at 90°` the counterclockwise (σ⁺) arrow is half the sum of the two amplitudes long, 0.7. The clockwise (σ⁻) arrow is half their difference, 0.3. When the *x* swing peaks, both arrows point along +*x* and add up to 1. A quarter-cycle later they point opposite ways along *y* and leave 0.7 − 0.3 = 0.4. The figure in the main text above labels them by their coefficients on the σ⁺ and σ⁻ unit vectors, 1.4/√2 and 0.6/√2, the same 7 : 3 ratio. The share of each helicity is its squared length divided by the total.
+Two arrows turning in opposite directions add up to a tip that traces an ellipse. If they have equal length, the ellipse squashes flat into a line (linear light). If one is longer, the ellipse is fat and turns the way the longer arrow turns. For `x = 1`, `y = 0.4 at 90°` the counterclockwise (σ⁺) arrow is half the sum of the two amplitudes long, 0.7. The clockwise (σ⁻) arrow is half their difference, 0.3. When the *x* swing peaks, both arrows point along +*x* and add up to 1. A quarter-cycle later they point opposite ways along *y* and leave 0.7 − 0.3 = 0.4. The figure in the main text above shows these lengths as the radii of its two circles. The coefficients on the σ⁺ and σ⁻ unit vectors are 1.4/√2 and 0.6/√2, the same 7 : 3 ratio. The share of each helicity is its squared length divided by the total.
 
 </details>
 
@@ -824,7 +828,7 @@ The energy stored in an electric field grows as the field strength **squared**, 
 5. **[Core]** In which of the two modes (**Coherent EM wave** or **Single photon**) does the animation show only the branch where the light is absorbed?
 6. **[Stretch]** Noon sunlight has an intensity of about 0.1 W/cm². Use *I* = ½*c*ε₀ℰ₀² to find its peak electric field in V/m.
 7. **[Stretch]** For a 20-cycle pulse, what is Δω/ω<sub>L</sub>? If the carrier photon has energy 2 eV, roughly how closely spaced can two absorption lines be before the pulse can no longer tell them apart?
-8. **[Stretch]** For `x = 1 at 0°` and `y = 0.2 at 90°`, find the σ⁺ : σ⁻ ratio as percentages.
+8. **[Stretch]** For `x = 1 at 0°` and `y = 0.2 at 90°`, find the σ⁺ : σ⁻ ratio as percentages. Check your answer with the sliders of the §3.3 figure.
 
 ### Pen-and-Paper Practice
 - **P1 [Core].** A UV-Vis spectrometer reports an absorption at 254 nm. What is the photon energy in eV, and the wavenumber in cm⁻¹?

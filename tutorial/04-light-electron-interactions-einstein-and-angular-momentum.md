@@ -47,7 +47,7 @@ The coupling strength is the **transition dipole matrix element** **d**<sub>21</
 
 </details>
 
-The integral splits into two pieces that ask separate questions. The **radial** piece asks whether the two orbitals have electron density at the same distances from the nucleus. It sets the **size** of the coupling (1.2903 *a*₀ for 1s ↔ 2p). The **angular** piece asks whether their shapes fit together once you multiply by one unit of direction. It decides **whether** the coupling is zero (the **selection rules** of §4.3). For 1s → 2p₀ with *z*-polarized light, the angular piece is a factor 1/√3 ≈ 0.577, because *z* light uses one of three equal directions. The two pieces then give 1.2903 × 0.577 ≈ 0.745 *a*₀. Times the electron's charge, that is a dipole of about 1.9 debye, close to a water molecule's 1.85 D. For a picture of where the coupling comes from and the worked numbers, see [What the transition dipole measures](tut:04#box-dipole-picture).
+The integral splits into two pieces that ask separate questions. The **radial** piece asks whether the two orbitals have electron density at the same distances from the nucleus. It sets the **size** of the coupling (1.2903 *a*₀ for 1s ↔ 2p). The **angular** piece multiplies the two orbitals' angular shapes together with *x*/*r*, *y*/*r* or *z*/*r* (for light polarized along *x*, *y* or *z*) and adds up the result over all directions. If the positive and negative parts cancel completely, the coupling is zero. So this piece decides **whether** the light can drive the transition (the **selection rules** of §4.3). For 1s → 2p₀ with *z*-polarized light, the angular piece is a factor 1/√3 ≈ 0.577, because *z* light uses one of three equal directions. The two pieces then give 1.2903 × 0.577 ≈ 0.745 *a*₀. Times the electron's charge, that is a dipole of about 1.9 debye, close to a water molecule's 1.85 D. For a picture of where the coupling comes from and the worked numbers, see [What the transition dipole measures](tut:04#box-dipole-picture).
 
 <details>
 <summary>Level 2 · Key idea: factoring the dipole integral into radial and angular parts {#box-dipole-factoring}</summary>
@@ -168,6 +168,10 @@ Compare the two superpositions in the simulator: the first has a nonzero dipole,
 
 ### Hydrogen Spectral Series & Why Δ*n* Is Unrestricted
 Hydrogen's energies depend only on *n*, so its lines obey the **Rydberg formula** of general chemistry. It reads 1/λ = *R*<sub>∞</sub> (1/*n*<sub>lower</sub>² − 1/*n*<sub>upper</sub>²), with the Rydberg constant *R*<sub>∞</sub> ≈ 109,737 cm⁻¹ ([Rydberg 1890](https://doi.org/10.1080/14786449008619945)). They group into the **Lyman** (*n* ↔ 1, ultraviolet), **Balmer** (*n* ↔ 2, visible, including the red H<sub>α</sub> line at 656.3 nm) and **Paschen** (*n* ↔ 3, near-infrared) series.
+
+```figure
+{"kind": "hydrogen-levels", "series": "balmer", "caption": "Hydrogen's levels drawn to scale. The length of an arrow is the photon energy. Arrows are drawn for jumps from n = 6 and below; the strip marks the lines from shells up to n = 14. The levels crowd together toward 0 eV, so the lines crowd toward the series limit."}
+```
 
 <details>
 <summary>Level 2 · Key idea: the Rydberg formula and the Rydberg constant {#box-rydberg}</summary>
@@ -334,7 +338,7 @@ For hydrogen Lyman-α (1s → 2p) the angular parts sum to 1 and Δ*E* = 3/8 Ha 
 </details>
 
 ### The Spontaneous Decay Rate Γ = *A*<sub>21</sub> (Weisskopf–Wigner)
-Why does an excited atom in total darkness emit at all? The answer comes from **quantum electrodynamics (QED)**, the quantum theory of light ([Dirac 1927](https://doi.org/10.1098/rspa.1927.0039)). Even empty space holds every possible light wave (each one is called a **mode**) in its lowest-energy state. These **vacuum fluctuations** nudge an excited atom into emitting. **Weisskopf–Wigner theory** is the QED calculation of the resulting rate and of the exponential decay it produces ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). Einstein's relation gives the same rate without QED ([*B*₁₂ from the Schrödinger equation and *A*₂₁ from Einstein's relation](tut:04#box-a21-from-b12)).
+Why does an excited atom in total darkness emit at all? Chapter 1's Schrödinger equation says it should not: there 2p is a stationary state and lasts forever, because that equation leaves light out. The answer comes from **quantum electrodynamics (QED)**, the quantum theory of light ([Dirac 1927](https://doi.org/10.1098/rspa.1927.0039)). Even empty space holds every possible light wave (each one is called a **mode**) in its lowest-energy state. These **vacuum fluctuations** nudge an excited atom into emitting. **Weisskopf–Wigner theory** is the QED calculation of the resulting rate and of the exponential decay it produces ([Weisskopf & Wigner 1930](https://doi.org/10.1007/BF01336768)). Einstein's relation gives the same rate without QED ([*B*₁₂ from the Schrödinger equation and *A*₂₁ from Einstein's relation](tut:04#box-a21-from-b12)).
 
 The **decay rate** Γ, the probability per second of emitting, grows as the cube of the frequency times the square of the transition dipole. For a level with a single way down it equals *A*<sub>21</sub>. Hydrogen's 2p level decays at 6.27 × 10⁸ per second, a **lifetime** of 1.6 ns ([Spontaneous decay and the 2p lifetime](tut:04#box-decay-picture)). All three 2p sublevels decay at this same rate, because no direction in space is special. A level with several ways down lives shorter: 3p can drop to 1s or 2s and lives 5.3 ns. 3s lives 158 ns because s → s jumps are parity-forbidden (§4.3), leaving only the low-frequency jump to 2p. The cube of the frequency makes that jump slow ([Partial and total lifetimes](tut:04#box-partial-total)). The **Single photon** panel shows these numbers.
 
@@ -581,11 +585,15 @@ Together, every component of the angular integral can be nonzero only if \|*l*�
 
 Adding the photon's unit of angular momentum, an arrow of length 1, to an arrow of length *l* gives a length between \|*l* − 1\| and *l* + 1 (the **triangle rule**). Only a change of exactly one is therefore E1-allowed, and **1s → 2s** and **1s → 3d** are E1-forbidden ([Odd integrands cancel](tut:04#box-odd-integrands)).
 
+```figure
+{"kind": "hydrogen-levels", "view": "jump", "from": "1s", "to": "3d", "caption": "One column per l, levels to scale. Pick orbitals in two different shells: an E1-allowed jump, up or down, moves exactly one column sideways. Any other jump is E1-forbidden, even for a photon of the right energy. Try the three jumps down from 3s: only the one to 2p is allowed, one reason why 3s lives so long (§4.2)."}
+```
+
 Chemists call this parity rule the **Laporte rule** and apply it to molecules, together with a spin rule:
 
 > **Chemistry connection — Laporte and spin rules in molecules:**
 > - **Laporte rule:** in molecules and complexes with a center of symmetry, orbitals are labelled **gerade** or **ungerade**, the molecular version of orbital parity. A gerade ("g") orbital is unchanged when every point is sent through the center, and an ungerade ("u") orbital flips sign. Transitions between orbitals of the same parity (g → g or u → u) are forbidden. That is why d → d bands of octahedral transition-metal complexes are weak (ε ~ 1–100 L mol⁻¹ cm⁻¹); they only appear because vibrations briefly break the symmetry.
-> - **Spin rule, Δ*S* = 0:** the electric field of light acts on the electron's position, not its spin, so the total spin cannot change in an E1 transition. Singlet → singlet absorption is allowed; singlet → triplet is spin-forbidden. This is why **fluorescence** (singlet → singlet) takes nanoseconds while **phosphorescence** (triplet → singlet) can last milliseconds to seconds ([Lewis & Kasha 1944](https://doi.org/10.1021/ja01240a030)). Phosphorescence happens at all only because spin–orbit coupling mixes a little singlet character into the triplet. Spin–orbit coupling is the weak interaction between an electron's spin and its orbital motion, strongest with heavy atoms. This simulator has no spin (see [Chapter 7, §7.3](tut:07#model-scope)), so it cannot show this rule.
+> - **Spin rule, Δ*S* = 0:** the electric field of light acts on the electron's position, not its spin, so the total spin cannot change in an E1 transition. (**Singlet**: all spins cancel. **Triplet**: two spins are parallel.) Singlet → singlet absorption is allowed, singlet → triplet spin-forbidden. This is why **fluorescence** (singlet → singlet) takes nanoseconds while **phosphorescence** (triplet → singlet) can last milliseconds to seconds ([Lewis & Kasha 1944](https://doi.org/10.1021/ja01240a030)). Phosphorescence happens at all only because spin–orbit coupling mixes a little singlet character into the triplet. Spin–orbit coupling is the weak interaction between an electron's spin and its orbital motion, strongest with heavy atoms. This simulator has no spin (see [Chapter 7, §7.3](tut:07#model-scope)), so it cannot show this rule.
 
 <details>
 <summary>Level 1 · Optional: odd integrands cancel {#box-odd-integrands}</summary>
